@@ -1,15 +1,20 @@
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
-import type { Author, Language, Level, Post, Series, Stage, Topic } from './types'
+import { pickLang } from './pickLang'
+import type { Author, CardPost, Language, Level, Localized, Post, PostItem, Series, Stage, Topic } from './types'
 
-// Layout: contents/posts/{topic}/{slug}/{lang}.md — every {lang}.md in one {slug} folder
-// is a translation of the same post.
+// Every content item is a folder with one file per language:
+//   contents/posts/{topic}/{slug}/{lang}.md, contents/{series,authors,pages}/{id}/{lang}.md
 const contentDir = path.join(process.cwd(), 'contents')
 const postsDir = path.join(contentDir, 'posts')
 const postFile = (lang: string, topic: string, slug: string) => path.join(postsDir, topic, slug, `${lang}.md`)
 
+/** Drafts (`draft: true`) show up in `npm run dev` only, never in a build. */
+const showDrafts = process.env.NODE_ENV !== 'production'
+
 const readJson = (file: string) => JSON.parse(fs.readFileSync(path.join(contentDir, file), 'utf-8'))
+const readMd = (file: string) => matter(fs.readFileSync(file, 'utf-8'))
 
 const subdirs = (dir: string) =>
   fs.existsSync(dir)
@@ -19,43 +24,46 @@ const subdirs = (dir: string) =>
 /** "Amara Okafor" → "amara-okafor"; keeps non-Latin letters. */
 export const slugify = (name: string) =>
   name.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '')
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '')
 
 // YAML turns unquoted dates into Date objects
 const ymd = (v: unknown) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v ?? ''))
+const str = (v: unknown) => String(v ?? '')
+const levelOf = (v: unknown): Level | '' => (['beginner', 'intermediate', 'advanced'].includes(String(v)) ? (v as Level) : '')
+const titleCase = (slug: string) => slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
+const strMap = (v: unknown) =>
+  Object.fromEntries(Object.entries((v ?? {}) as Record<string, unknown>).filter(([, x]) => x)
+    .map(([k, x]) => [k, Array.isArray(x) ? x.join(', ') : ymd(x)]))
 
-/** Every content/{dir}/*.md parsed, file name as slug. */
-const readMdDir = (dir: string) => {
-  const full = path.join(contentDir, dir)
-  if (!fs.existsSync(full)) return []
-  return fs.readdirSync(full).filter(f => f.endsWith('.md'))
-    .map(f => ({ slug: f.slice(0, -3), ...matter(fs.readFileSync(path.join(full, f), 'utf-8')) }))
+const allLanguages = () => readJson('languages.json').languages as Language[]
+
+/** contents/{dir}/{id}/{lang}.md → parsed files by language (known languages only), or null. */
+function readItem(dir: string, id: string): Localized<ReturnType<typeof readMd>> | null {
+  const files = allLanguages().map(l => [l.code, path.join(contentDir, dir, id, `${l.code}.md`)]).filter(([, f]) => fs.existsSync(f))
+  return files.length ? Object.fromEntries(files.map(([code, f]) => [code, readMd(f)])) : null
 }
 
-/** Drafts (`draft: true`) show up in `npm run dev` only, never in a build. */
-const showDrafts = process.env.NODE_ENV !== 'production'
+const mapLang = <A, B>(v: Localized<A>, fn: (a: A) => B): Localized<B> =>
+  Object.fromEntries(Object.entries(v).map(([k, a]) => [k, fn(a)]))
 
-const levelOf = (v: unknown): Level | '' => (['beginner', 'intermediate', 'advanced'].includes(String(v)) ? (v as Level) : '')
-
-const titleCase = (slug: string) => slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
+// ── Languages and topics ────────────────────────────────────────────────
 
 /** Languages from languages.json that have at least one post, in file order. */
 export function getLanguages(): Language[] {
-  const all = readJson('languages.json').languages as Language[]
-  return all.filter(l => getPosts(l.code).length > 0)
+  return allLanguages().filter(l => getPosts(l.code).length > 0)
 }
 
 export function getLanguage(code: string): Language | undefined {
   return getLanguages().find(l => l.code === code)
 }
 
-/** Topics that have posts in `lang`, ordered as in topics.json, unknown folders last. */
-const topicMeta = () => readJson('topics.json') as Record<string, { icon?: string; names?: Record<string, string> }>
+const topicMeta = () => readJson('topics.json') as Record<string, { shape?: string; color?: string; names?: Localized<string> }>
 const topicLabel = (slug: string, lang: string) => {
   const m = topicMeta()[slug]
   return m?.names?.[lang] ?? m?.names?.en ?? titleCase(slug)
 }
 
+/** Topics that have posts in `lang`, ordered as in topics.json, unknown folders last. */
 export function getTopics(lang: string): Topic[] {
   const meta = topicMeta()
   const order = Object.keys(meta)
@@ -63,37 +71,51 @@ export function getTopics(lang: string): Topic[] {
   return subdirs(postsDir)
     .map(slug => ({
       slug,
-      icon: meta[slug]?.icon ?? '📄',
+      shape: str(meta[slug]?.shape),
+      color: str(meta[slug]?.color),
       label: topicLabel(slug, lang),
+      names: meta[slug]?.names,
       count: getPosts(lang, slug).length,
     }))
     .filter(g => g.count > 0)
     .sort((a, b) => rank(a.slug) - rank(b.slug) || a.slug.localeCompare(b.slug))
 }
 
+/** Every topic across all languages (English labels); `count` = posts, translations counted once. */
+export function getAllTopics(): Topic[] {
+  const items = groupTranslations(getAllPosts())
+  const all = new Map(getLanguages().flatMap(l => getTopics(l.code)).map(t => [t.slug, t]))
+  const order = Object.keys(topicMeta())
+  return [...all.values()]
+    .map(t => ({ ...t, label: topicLabel(t.slug, 'en'), count: items.filter(i => i.post.topic === t.slug).length }))
+    .sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug))
+}
+
+// ── Posts ───────────────────────────────────────────────────────────────
+
 function parsePost(lang: string, topic: string, slug: string): Post {
-  const { data, content } = matter(fs.readFileSync(postFile(lang, topic, slug), 'utf-8'))
-  const date = ymd(data.date)
+  const { data, content } = readMd(postFile(lang, topic, slug))
   const authorSlug = slugify(String(data.author ?? 'Anonymous'))
-  const authorFile = readAuthorFile(authorSlug)
+  const author = readItem('authors', authorSlug)
   return {
     lang,
     topic,
     topicLabel: topicLabel(topic, lang),
-    topicIcon: topicMeta()[topic]?.icon ?? '📄',
+    shape: str(topicMeta()[topic]?.shape),
+    color: str(topicMeta()[topic]?.color),
     slug,
     url: `/${lang}/${topic}/${slug}/`,
     title: String(data.title ?? titleCase(slug)),
-    author: authorFile?.name ?? String(data.author ?? 'Anonymous'),
+    author: str(author?.[pickLang(author, lang)].data.name ?? data.author ?? 'Anonymous'),
     authorSlug,
-    date,
-    description: String(data.description ?? ''),
-    minutes: Math.max(1, Math.round(content.split(/\s+/).length / 200)),
-    tags: (Array.isArray(data.tags) ? data.tags : []).map((t: unknown) => slugify(String(t))),
+    date: ymd(data.date),
     level: levelOf(data.level),
     updated: ymd(data.updated),
     draft: !!data.draft,
-    cover: String(data.cover ?? ''),
+    description: str(data.description),
+    minutes: Math.max(1, Math.round(content.split(/\s+/).length / 200)),
+    tags: (Array.isArray(data.tags) ? data.tags : []).map((t: unknown) => slugify(String(t))),
+    cover: str(data.cover),
     content,
   }
 }
@@ -114,17 +136,6 @@ export function getAllPosts(): Post[] {
     .sort((a, b) => b.date.localeCompare(a.date))
 }
 
-/** Every topic across all languages (English labels), with total counts, in topics.json order. */
-export function getAllTopics(): Topic[] {
-  const all = new Map<string, Topic>()
-  for (const l of getLanguages())
-    for (const g of getTopics(l.code)) {
-      const cur = all.get(g.slug)
-      all.set(g.slug, { ...g, label: topicLabel(g.slug, 'en'), names: topicMeta()[g.slug]?.names, count: (cur?.count ?? 0) + g.count })
-    }
-  return [...all.values()]
-}
-
 export function getPost(lang: string, topic: string, slug: string): Post | null {
   if (!fs.existsSync(postFile(lang, topic, slug))) return null
   const post = parsePost(lang, topic, slug)
@@ -136,43 +147,61 @@ export function getTranslations(topic: string, slug: string): Language[] {
   return getLanguages().filter(l => getPost(l.code, topic, slug))
 }
 
-const authorsDir = path.join(contentDir, 'authors')
+const keyOf = (p: { topic: string; slug: string }) => `${p.topic}/${p.slug}`
+const toCard = ({ content: _, ...card }: Post): CardPost => card
 
-/** Reads content/authors/{slug}.md (posts only; no `posts` list). */
-function readAuthorFile(slug: string): Omit<Author, 'posts'> | null {
-  const file = path.join(authorsDir, `${slug}.md`)
-  if (!fs.existsSync(file)) return null
-  const { data, content } = matter(fs.readFileSync(file, 'utf-8'))
-  const strMap = (v: unknown) =>
-    Object.fromEntries(Object.entries((v ?? {}) as Record<string, unknown>)
-      .map(([k, x]) => [k, Array.isArray(x) ? x.join(', ') : ymd(x)]))
-  return {
-    slug,
-    name: String(data.name ?? titleCase(slug)),
-    photo: String(data.photo ?? ''),
-    tagline: String(data.tagline ?? ''),
-    links: strMap(data.links),
-    details: strMap(data.details),
-    about: content.trim(),
-  }
+/** One entry per post, with its language versions. Cards show the reader's language. */
+export function groupTranslations(posts: Post[]): PostItem[] {
+  const groups = new Map<string, CardPost[]>()
+  for (const p of posts) groups.set(keyOf(p), [...(groups.get(keyOf(p)) ?? []), toCard(p)])
+  return [...groups.values()].map(versions => ({ post: versions.find(p => p.lang === 'en') ?? versions[0], versions }))
 }
 
-/**
- * Authors A–Z: everyone with a file in content/authors/ plus anyone named in a post's `author`
- * without one. A post's `author` may be the id ("amara-okafor") or the full name ("Amara Okafor").
- */
+/** Other posts to read next: shared tags first, then same topic. */
+export function getRelated(p: Post, limit = 3): PostItem[] {
+  const score = (o: CardPost) => o.tags.filter(t => p.tags.includes(t)).length * 2 + (o.topic === p.topic ? 1 : 0)
+  return groupTranslations(getAllPosts())
+    .filter(i => keyOf(i.post) !== keyOf(p))
+    .map(i => ({ i, s: score(i.post) }))
+    .filter(x => x.s > 0)
+    .sort((a, b) => b.s - a.s || b.i.post.date.localeCompare(a.i.post.date))
+    .slice(0, limit)
+    .map(x => x.i)
+}
+
+/** Older / newer post in the same language + topic. */
+export function getNeighbours(p: Post): { prev?: Post; next?: Post } {
+  const list = getPosts(p.lang, p.topic)
+  const i = list.findIndex(o => o.slug === p.slug)
+  return { next: list[i - 1], prev: list[i + 1] }
+}
+
+/** All tags with their posts (translations merged), A–Z. */
+export function getTags(): { slug: string; items: PostItem[] }[] {
+  const grouped = groupTranslations(getAllPosts())
+  const slugs = [...new Set(grouped.flatMap(i => i.post.tags))].sort()
+  return slugs.map(slug => ({ slug, items: grouped.filter(i => i.post.tags.includes(slug)) }))
+}
+
+// ── Authors ─────────────────────────────────────────────────────────────
+
+/** Everyone with a folder in contents/authors/ plus anyone named in a post's `author` without one. */
 export function getAuthors(): Author[] {
   const posts = getAllPosts()
-  const fileSlugs = fs.existsSync(authorsDir)
-    ? fs.readdirSync(authorsDir).filter(f => f.endsWith('.md')).map(f => f.slice(0, -3))
-    : []
-  const slugs = new Set([...fileSlugs, ...posts.map(w => w.authorSlug)])
+  const slugs = new Set([...subdirs(path.join(contentDir, 'authors')), ...posts.map(p => p.authorSlug)])
   return [...slugs].map(slug => {
-    const own = posts.filter(w => w.authorSlug === slug)
-    const ref = own.find(w => w.lang === 'en') ?? own[0]
-    const file = readAuthorFile(slug)
+    const own = posts.filter(p => p.authorSlug === slug)
+    const files = readItem('authors', slug)
+    const main = files?.[pickLang(files, 'en')].data ?? {}
+    const name = str(main.name ?? own[0]?.author ?? titleCase(slug))
     return {
-      ...(file ?? { slug, name: ref.author, photo: '', tagline: '', links: {}, details: {}, about: '' }),
+      slug,
+      name,
+      photo: str(main.photo),
+      links: strMap(main.links),
+      text: files
+        ? mapLang(files, ({ data, content }) => ({ name: str(data.name ?? name), tagline: str(data.tagline), details: strMap(data.details), about: content.trim() }))
+        : { en: { name, tagline: '', details: {}, about: '' } },
       posts: own,
     }
   }).sort((a, b) => a.name.localeCompare(b.name))
@@ -182,99 +211,81 @@ export function getAuthor(slug: string): Author | undefined {
   return getAuthors().find(a => a.slug === slug)
 }
 
-/** One entry per post (translations merged), preferring the English version; `langs` = every language it exists in. */
-export function groupTranslations(posts: Post[]): { post: Post; langs: string[] }[] {
-  const groups = new Map<string, Post[]>()
-  for (const w of posts) groups.set(`${w.topic}/${w.slug}`, [...(groups.get(`${w.topic}/${w.slug}`) ?? []), w])
-  return [...groups.values()].map(ws => ({
-    post: ws.find(w => w.lang === 'en') ?? ws[0],
-    langs: ws.map(w => w.lang),
-  }))
-}
+// ── Series ──────────────────────────────────────────────────────────────
 
-/** Other posts to read next: same author or shared tags first, then same topic. One per translation group, `lang` version preferred. */
-export function getRelated(w: Post, limit = 3): Post[] {
-  const score = (o: Post) =>
-    (o.authorSlug === w.authorSlug ? 3 : 0) + o.tags.filter(t => w.tags.includes(t)).length * 2 + (o.topic === w.topic ? 1 : 0)
-  const groups = new Map<string, Post[]>()
-  for (const o of getAllPosts())
-    if (`${o.topic}/${o.slug}` !== `${w.topic}/${w.slug}`) groups.set(`${o.topic}/${o.slug}`, [...(groups.get(`${o.topic}/${o.slug}`) ?? []), o])
-  return [...groups.values()]
-    .map(ws => ws.find(o => o.lang === w.lang) ?? ws.find(o => o.lang === 'en') ?? ws[0])
-    .map(o => ({ o, s: score(o) }))
-    .filter(x => x.s > 0)
-    .sort((a, b) => b.s - a.s || b.o.date.localeCompare(a.o.date))
-    .slice(0, limit)
-    .map(x => x.o)
-}
-
-/** Older / newer post in the same language + topic. */
-export function getNeighbours(w: Post): { prev?: Post; next?: Post } {
-  const list = getPosts(w.lang, w.topic)
-  const i = list.findIndex(o => o.slug === w.slug)
-  return { next: list[i - 1], prev: list[i + 1] }
-}
-
-/** All tags with their posts (translations merged), A–Z. */
-export function getTags(): { slug: string; items: ReturnType<typeof groupTranslations> }[] {
-  const grouped = groupTranslations(getAllPosts())
-  const slugs = [...new Set(grouped.flatMap(i => i.post.tags))].sort()
-  return slugs.map(slug => ({ slug, items: grouped.filter(i => i.post.tags.includes(slug)) }))
-}
+const parseStages = (v: unknown): Stage[] => (Array.isArray(v) ? v : []).map(s => ({
+  title: str(s.title),
+  parts: (Array.isArray(s.parts) ? s.parts : []).map((p: Record<string, unknown>) =>
+    p.post ? { post: String(p.post) } : { planned: str(p.planned) }),
+}))
 
 /**
- * Series from contents/series/{id}.md, A–Z by title. The order of a series lives in its file (stages → parts),
- * so one post can be in several series. `items` = the published posts, in order.
+ * Series A–Z by title. The order of a series lives in its own files (stages → parts), so one post can be in several.
+ * The English file decides order, level and draft; other languages only bring their own titles and text.
  */
-export function getAllSeries(): (Series & { items: ReturnType<typeof groupTranslations> })[] {
-  const byId = new Map(groupTranslations(getAllPosts()).map(i => [`${i.post.topic}/${i.post.slug}`, i]))
-  return readMdDir('series').filter(({ data }) => showDrafts || !data.draft).map(({ slug, data, content }) => {
-    const stages: Stage[] = (Array.isArray(data.stages) ? data.stages : []).map(s => ({
-      title: String(s.title ?? ''),
-      parts: (Array.isArray(s.parts) ? s.parts : []).map((p: Record<string, unknown>) =>
-        p.post ? { post: String(p.post) } : { planned: String(p.planned ?? '') }),
-    }))
-    return {
+export function getAllSeries(): Series[] {
+  const byKey = new Map(groupTranslations(getAllPosts()).map(i => [keyOf(i.post), i]))
+  return subdirs(path.join(contentDir, 'series')).flatMap(slug => {
+    const files = readItem('series', slug)
+    if (!files) return []
+    const { data } = files[pickLang(files, 'en')]
+    if (data.draft && !showDrafts) return []
+    const stages = parseStages(data.stages)
+    return [{
       slug,
-      title: String(data.title ?? titleCase(slug)),
-      description: String(data.description ?? ''),
       level: levelOf(data.level),
       draft: !!data.draft,
-      cover: String(data.cover ?? ''),
-      body: content.trim(),
+      cover: str(data.cover),
+      text: mapLang(files, f => ({
+        title: str(f.data.title ?? titleCase(slug)), description: str(f.data.description), body: f.content.trim(), stages: parseStages(f.data.stages),
+      })),
       stages,
-      items: stages.flatMap(s => s.parts).flatMap(p => ('post' in p && byId.get(p.post)) || []),
-    }
-  }).sort((a, b) => a.title.localeCompare(b.title))
+      items: stages.flatMap(s => s.parts).flatMap(p => ('post' in p && byKey.get(p.post)) || []),
+    }]
+  }).sort((a, b) => seriesTitle(a).localeCompare(seriesTitle(b)))
 }
+
+/** English title, for metadata and lists outside the interface. */
+export const seriesTitle = (s: Series) => s.text[pickLang(s.text, 'en')].title
+
+// ── Site, pages, interface text ─────────────────────────────────────────
 
 /** contents/site.md: site name, description, contact; body = longer "about" text. */
 export function getSite() {
-  const { data, content } = matter(fs.readFileSync(path.join(contentDir, 'site.md'), 'utf-8'))
+  const { data, content } = readMd(path.join(contentDir, 'site.md'))
   const name = String(data.name ?? 'Website')
   return {
     name,
     shortName: String(data.shortName ?? name),
     title: String(data.title ?? name),
-    description: String(data.description ?? ''),
-    tagline: String(data.tagline ?? ''),
+    description: str(data.description),
+    tagline: str(data.tagline),
     about: content.trim(),
     keywords: (Array.isArray(data.keywords) ? data.keywords : []).map(String),
-    email: String(data.email ?? ''),
-    links: Object.fromEntries(Object.entries(data.links ?? {}).filter(([, v]) => v).map(([k, v]) => [k, String(v)])) as Record<string, string>,
+    email: str(data.email),
+    links: strMap(data.links),
   }
 }
 
-/** content/pages/{slug}.md, e.g. the FAQ. */
-export function getPage(slug: string): { title: string; description: string; body: string } | null {
-  const p = readMdDir('pages').find(x => x.slug === slug)
-  return p ? { title: String(p.data.title ?? titleCase(slug)), description: String(p.data.description ?? ''), body: p.content.trim() } : null
+/** contents/pages/{slug}/{lang}.md, e.g. the FAQ. */
+export function getPage(slug: string): Localized<{ title: string; description: string; body: string }> | null {
+  const files = readItem('pages', slug)
+  return files && mapLang(files, ({ data, content }) => ({ title: str(data.title ?? titleCase(slug)), description: str(data.description), body: content.trim() }))
 }
 
-/** Interface dictionaries: content/ui/{code}.json (English first). */
-export function getUiDictionaries(): Record<string, Record<string, string | Record<string, string>>> {
+type Dict = Record<string, string | Record<string, string>>
+
+/** Interface dictionaries: contents/ui/{code}.json (English first). */
+export function getUiDictionaries(): Record<string, Dict> {
   const dir = path.join(contentDir, 'ui')
   const codes = fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5))
     .sort((a, b) => (a === 'en' ? -1 : b === 'en' ? 1 : a.localeCompare(b)))
   return Object.fromEntries(codes.map(c => [c, JSON.parse(fs.readFileSync(path.join(dir, `${c}.json`), 'utf-8'))]))
+}
+
+/** Interface text in a fixed language, for metadata of /{lang}/… pages. (Pages themselves use <T>.) */
+export function uiText(lang: string, key: string, vars: Record<string, string> = {}): string {
+  const dicts = getUiDictionaries()
+  const entry = dicts[lang]?.[key] ?? dicts.en[key] ?? key
+  return (typeof entry === 'string' ? entry : entry.other).replace(/\{(\w+)\}/g, (m, v) => vars[v] ?? m)
 }

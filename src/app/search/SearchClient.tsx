@@ -4,24 +4,27 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import PostCard from '@/components/PostCard'
 import AuthorAvatar from '@/components/AuthorAvatar'
-import { useI18n } from '@/components/I18n'
-import type { Language, Post } from '@/lib/types'
+import Local from '@/components/Local'
 import PageHeader from '@/components/PageHeader'
+import { useI18n } from '@/components/I18n'
+import type { CardPost, PostItem } from '@/lib/types'
 
-type AuthorHit = { slug: string; name: string; tagline: string; photo: string }
+type AuthorHit = { slug: string; name: string; photo: string; taglines: Record<string, string> }
 
-export default function SearchClient({ index, authors, languages }: { index: Post[]; authors: AuthorHit[]; languages: Language[] }) {
+/** Searches every language version; `text` = opening text by post address. */
+export default function SearchClient({ items, text, authors }: { items: PostItem[]; text: Record<string, string>; authors: AuthorHit[] }) {
   const [query, setQuery] = useState('')
-  const { t } = useI18n()
+  const { locale, t } = useI18n()
   // ?q= support (used by the WebSite SearchAction structured data and shareable links)
   useEffect(() => setQuery(new URLSearchParams(location.search).get('q') ?? ''), [])
   const q = query.trim().toLowerCase()
-  const authorHits = q ? authors.filter(a => [a.name, a.tagline].some(f => f.toLowerCase().includes(q))) : []
-  const byCode = Object.fromEntries(languages.map(l => [l.code, l]))
-  const results = q
-    ? index.filter(w =>
-        [w.title, w.author, w.description, w.topic, w.topicLabel, ...w.tags, w.content].some(f => f.toLowerCase().includes(q)))
-    : []
+  const hit = (p: CardPost) => [p.title, p.author, p.description, p.topic, p.topicLabel, ...p.tags, text[p.url]].some(f => f.toLowerCase().includes(q))
+  // Show the version that matched, the visitor's language first
+  const results = q ? items.flatMap(item => {
+    const hits = item.versions.filter(hit)
+    return hits.length ? [{ item, lang: (hits.find(p => p.lang === locale) ?? hits[0]).lang }] : []
+  }) : []
+  const authorHits = q ? authors.filter(a => [a.name, ...Object.values(a.taglines)].some(f => f.toLowerCase().includes(q))) : []
 
   return (
     <div>
@@ -33,27 +36,25 @@ export default function SearchClient({ index, authors, languages }: { index: Pos
         placeholder={t('search.placeholder')}
         aria-label={t('search.title')}
         autoFocus
-        className="w-full px-4 py-3 mb-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        className="mb-6 w-full max-w-2xl rounded-md border border-dim bg-page px-4 py-3 text-lg placeholder:text-dim"
       />
+      {q && <p role="status" className="mb-5 text-dim">{t('search.results', { n: results.length })}</p>}
+      <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
+        {results.map(r => <PostCard key={r.item.post.url} item={r.item} lang={r.lang} />)}
+      </div>
       {authorHits.length > 0 && (
-        <div className="mb-6 flex flex-wrap gap-3">
+        <div className="mt-10 flex flex-wrap gap-6">
           {authorHits.map(a => (
-            <Link key={a.slug} href={`/authors/${a.slug}/`}
-              className="page-enter flex items-center gap-3 rounded-2xl bg-white dark:bg-gray-800 ring-1 ring-gray-200 dark:ring-gray-700 p-3 pr-5 hover:ring-indigo-400">
-              <AuthorAvatar author={a} size={40} />
+            <Link key={a.slug} href={`/authors/${a.slug}/`} className="group flex items-center gap-3">
+              <AuthorAvatar author={a} size={44} />
               <span>
-                <span className="block font-semibold text-gray-900 dark:text-white">{a.name}</span>
-                <span className="block text-xs text-gray-500">{a.tagline}</span>
+                <span className="block font-bold underline-offset-4 group-hover:underline">{a.name}</span>
+                <span className="block text-dim"><Local v={a.taglines} /></span>
               </span>
             </Link>
           ))}
         </div>
       )}
-      {q && <p className="text-xs text-gray-400 mb-2">{t('search.results', { n: results.length })}</p>}
-      <div className="grid gap-5 sm:grid-cols-2">
-        {/* Each card animates only when it first appears, so typing doesn't flash the whole list */}
-        {results.map(w => <div key={w.url} className="page-enter"><PostCard post={w} languages={[byCode[w.lang]]} /></div>)}
-      </div>
     </div>
   )
 }

@@ -22,7 +22,7 @@ draft: true                # optional: visible in npm run dev, left out of build
 Text in Markdown.
 ```
 
-It is published at `/{language}/{topic}/{slug}/`. A second language file in the same folder is a translation.
+It is published at `/{language}/{topic}/{slug}/`. Add `bn.md` next to `en.md` for the Bangla version: everything on this site should exist in both languages, and `npm run check` warns when one is missing.
 
 ## Run
 

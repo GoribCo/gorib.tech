@@ -1,199 +1,101 @@
 @import "tailwindcss";
 
-/* Use class-based dark mode (.dark on <html>) instead of media query */
+/* Dark mode is the .dark class on <html>, not the media query */
 @variant dark (&:is(.dark *));
+
+/* Colour tokens: bg-page, text-ink, border-line, … switch with the theme, so components need no dark: classes.
+   Red (cloth, thread) is the brand and the reader's progress; blue (link, fill) is for links and controls. */
+@theme inline {
+  --color-page: var(--page);
+  --color-soft: var(--soft);
+  --color-ink: var(--ink);
+  --color-dim: var(--dim);
+  --color-line: var(--line);
+  --color-link: var(--link);
+  --color-fill: var(--fill);
+  --color-cloth: var(--cloth);
+  --color-thread: var(--thread);
+  --font-sans: var(--font-hind), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
 
 @layer base {
   :root {
-    --color-primary-50: #eef2ff;
-    --color-primary-100: #e0e7ff;
-    --color-primary-200: #c7d2fe;
-    --color-primary-500: #6366f1;
-    --color-primary-600: #4f46e5;
-    --color-primary-700: #4338ca;
-
-    --bg-body: #f9fafb;
-    --bg-card: #ffffff;
-    --text-primary: #111827;
-    --text-secondary: #6b7280;
-    --border-color: #e5e7eb;
-
-    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    color-scheme: light;
+    --page: #ffffff;
+    --soft: #eef1f7;
+    --ink: #17203a;
+    --dim: #56607a;
+    --line: #cfd6e4;
+    --link: #1f4b99;
+    --fill: #1f3f7a;
+    --cloth: #b3203a;
+    --thread: #b3203a;
   }
 
   html.dark {
-    --bg-body: #0f172a;
-    --bg-card: #1e293b;
-    --text-primary: #f1f5f9;
-    --text-secondary: #94a3b8;
-    --border-color: #334155;
-  }
-
-  html {
-    font-family: var(--font-sans);
-    background-color: var(--bg-body);
-    color: var(--text-primary);
-    transition: background-color 0.2s ease, color 0.2s ease;
+    color-scheme: dark;
+    --page: #10182b;
+    --soft: #1a2540;
+    --ink: #eef1f7;
+    --dim: #a9b4cc;
+    --line: #33405f;
+    --link: #93b6f2;
+    --fill: #2f5cad;
+    --cloth: #8f1b30;
+    --thread: #f0899a;
   }
 
   body {
     min-height: 100dvh;
   }
 
-  * {
-    box-sizing: border-box;
+  /* Links to the Bangla version on an English page use the device's own font, so those two words
+     do not make English readers download the Bangla web font (about 75 KB) */
+  html[lang='en'] :is(a, button)[lang='bn'] {
+    font-family: system-ui, sans-serif;
   }
 
-  /* Prose styles for markdown content */
-  .prose h2 {
-    @apply text-xl font-bold mt-8 mb-3 text-gray-900 dark:text-white;
+  h1, h2, h3 {
+    text-wrap: balance;
   }
 
-  .prose h3 {
-    @apply text-lg font-semibold mt-6 mb-2 text-gray-800 dark:text-gray-100;
+  :focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
   }
 
-  .prose p {
-    @apply text-gray-700 dark:text-gray-300 leading-relaxed mb-4;
-  }
-
-  .prose ul {
-    @apply list-disc list-inside space-y-1 mb-4 text-gray-700 dark:text-gray-300;
-  }
-
-  .prose ol {
-    @apply list-decimal list-inside space-y-1 mb-4 text-gray-700 dark:text-gray-300;
-  }
-
-  .prose blockquote {
-    @apply border-l-4 border-indigo-400 pl-4 py-2 my-4 bg-indigo-50 dark:bg-indigo-950 rounded-r-lg text-gray-700 dark:text-gray-300 italic;
-  }
-
-  .prose strong {
-    @apply font-semibold text-gray-900 dark:text-white;
-  }
-
-  .prose code {
-    @apply bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm font-mono text-indigo-600 dark:text-indigo-400;
-  }
-
-  .prose table {
-    @apply w-full border-collapse text-sm mb-6 rounded-xl overflow-hidden;
-  }
-
-  .prose thead tr {
-    @apply bg-indigo-50 dark:bg-indigo-950;
-  }
-
-  .prose thead th {
-    @apply px-4 py-3 text-left font-semibold text-indigo-700 dark:text-indigo-300 border-b border-indigo-200 dark:border-indigo-800;
-  }
-
-  .prose tbody tr {
-    @apply border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors;
-  }
-
-  .prose tbody td {
-    @apply px-4 py-3 text-gray-700 dark:text-gray-300;
-  }
-
-  .prose a {
-    @apply font-medium text-indigo-600 dark:text-indigo-400 underline underline-offset-2 hover:text-indigo-800;
-  }
-
-  .prose hr {
-    @apply border-gray-200 dark:border-gray-700 my-6;
-  }
-
-  /* Keeps line breaks; goes away with the Phase 3 reading styles */
-  .post p {
-    white-space: pre-line;
-  }
+  /* Text written in Markdown */
+  .prose { @apply leading-relaxed; }
+  .prose h2 { @apply mt-10 mb-3 text-2xl font-bold leading-tight; }
+  .prose h3 { @apply mt-7 mb-2 text-xl font-bold leading-tight; }
+  .prose p { @apply mb-4; }
+  .prose ul { @apply mb-4 list-disc space-y-1.5 ps-5; }
+  .prose ol { @apply mb-4 list-decimal space-y-1.5 ps-6; }
+  .prose li::marker { color: var(--dim); }
+  .prose blockquote { @apply my-5 rounded-md bg-soft px-5 py-3; }
+  .prose blockquote p:last-child { @apply mb-0; }
+  .prose strong { @apply font-bold; }
+  .prose a { @apply text-link underline underline-offset-4 decoration-1 hover:decoration-2; }
+  .prose hr { @apply my-8 border-line; }
+  .prose code { @apply rounded bg-soft px-1.5 py-0.5 font-mono text-[0.88em]; }
+  .prose pre { @apply my-5 overflow-x-auto rounded-md bg-soft p-4 leading-relaxed; }
+  .prose pre code { @apply bg-transparent p-0; }
+  .prose table { @apply my-5 w-full border-collapse text-[0.95em]; }
+  .prose th { @apply border-b-2 border-line px-3 py-2 text-start font-bold; }
+  .prose td { @apply border-b border-line px-3 py-2 align-top; }
 
   /* Slightly larger reading text; scales with the root font size (Settings → Font size) */
-  .reader {
-    font-size: 1.0625rem;
-  }
+  .reader { font-size: 1.0625rem; }
 }
 
-/* ── Motion ──────────────────────────────────────────────────────────────
-   Only opacity/transform. Fill mode is `backwards` on purpose: once an animation ends
-   no transform is left on the element (a leftover transform would trap position:fixed children). */
-
-/* Full page loads (cross-document) fade between pages in supporting browsers */
-@view-transition { navigation: auto; }
-
-@keyframes page-in {
-  from { opacity: 0; transform: translateY(0.5rem); }
-}
-@keyframes rise-in {
-  from { opacity: 0; transform: translateY(1.5rem) scale(0.98); }
+/* Running stitch, the one decoration of the site. Takes the text colour. */
+.stitch {
+  height: 4px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='4'%3E%3Cpath d='M2 2h9' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 19px 4px repeat-x;
 }
 
-/* Every page enters softly (applied by src/app/template.tsx, which re-mounts on each navigation) */
-.page-enter {
-  animation: page-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
-
-/* Cards rise in as they scroll into view. No JS: scroll-driven animation;
-   browsers without it simply show the cards. Cards already on screen are shown at once. */
-@supports (animation-timeline: view()) {
-  .reveal {
-    animation: rise-in linear backwards;
-    animation-timeline: view();
-    animation-range: entry 0% entry 40%;
-  }
-}
-
-@keyframes float {
-  50% { transform: translate(0.75rem, -1rem) scale(1.08); }
-}
-@keyframes pop-in {
-  from { opacity: 0; transform: scale(0.85); }
-}
-@keyframes wave {
-  25% { transform: rotate(-14deg) scale(1.15); }
-  75% { transform: rotate(10deg) scale(1.15); }
-}
-@keyframes stuck-shadow {
-  to { box-shadow: 0 8px 20px -12px rgb(0 0 0 / 0.35); }
-}
-
-/* Children enter one after another (hero lines, header parts, chips) */
-.stagger > * { animation: page-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
-.stagger > :nth-child(2) { animation-delay: 80ms; }
-.stagger > :nth-child(3) { animation-delay: 160ms; }
-.stagger > :nth-child(4) { animation-delay: 240ms; }
-.stagger > :nth-child(5) { animation-delay: 320ms; }
-.stagger > :nth-child(n+6) { animation-delay: 400ms; }
-.stagger-pop > * { animation: pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
-.stagger-pop > :nth-child(2) { animation-delay: 50ms; }
-.stagger-pop > :nth-child(3) { animation-delay: 100ms; }
-.stagger-pop > :nth-child(4) { animation-delay: 150ms; }
-.stagger-pop > :nth-child(5) { animation-delay: 200ms; }
-.stagger-pop > :nth-child(n+6) { animation-delay: 250ms; }
-
-/* Decorative blurred circles drift slowly (hero, author banner) */
-.drift { animation: float 12s ease-in-out infinite; }
-.drift-slow { animation: float 16s ease-in-out -6s infinite reverse; }
-
-.pop-in { animation: pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s backwards; }
-
-/* Cover image settles from a slight zoom */
-@keyframes settle { from { opacity: 0; transform: scale(1.06); } }
-.settle { animation: settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
-
-/* Flag waves when its card is hovered */
-.group:hover .wave { animation: wave 0.7s ease-in-out; }
-
-@supports (animation-timeline: scroll()) {
-  /* Sticky language/topic bar gets a shadow once the page scrolls under it */
-  .stuck-shadow {
-    animation: stuck-shadow linear both;
-    animation-timeline: scroll();
-    animation-range: 0 4rem;
-  }
-}
 /* FAQ accordion: answers open and close smoothly where the browser can animate to height:auto;
    elsewhere they simply open */
 .accordion { interpolate-size: allow-keywords; }
@@ -221,11 +123,9 @@
 
 /* Respect the visitor's "reduce motion" setting: no movement anywhere */
 @media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    animation-timeline: auto !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }

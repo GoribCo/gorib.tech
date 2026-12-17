@@ -12,21 +12,32 @@ Free tech blog ("gorib" = "poor" in Bengali; always write the name with ".tech")
 
 Anything an editor may change lives here, never in `src/config.ts` (URL, analytics and theme colours only).
 
+**Bilingual rule: every content item and feature supports English and Bangla (more languages can follow).** Each item is a folder with one file per language; `npm run check` warns about a missing one. Bangla is written as natural Bangla and keeps common English technical terms.
+
 - `site.md`: name, description, email, links. Empty values are hidden; with no email or links the Contact page is hidden too.
-- `topics.json`, `languages.json`: icon and names. Topics and languages without posts stay hidden.
+- `topics.json` (names, cover `shape` and `color`, see `src/lib/shapes.ts`), `languages.json`. Topics and languages without posts stay hidden.
 - `posts/{topic}/{slug}/{lang}.md` → `/{lang}/{topic}/{slug}/`. Files in one folder are translations of each other.
-- `series/{id}.md` → `/series/{id}/`. The order is in the series file: `stages` → `parts`, each `post: topic/slug` or `planned: "Title"`.
-- `authors/{id}.md` → `/authors/{id}/`.
-- `pages/{slug}.md`: text pages (about, contact, faq, terms, privacy) and the metadata of list pages.
+- `series/{id}/{lang}.md` → `/series/{id}/`. The English file decides the order: `stages` → `parts`, each `post: topic/slug` or `planned: "Title"`.
+- `authors/{id}/{lang}.md` → `/authors/{id}/`.
+- `pages/{slug}/{lang}.md`: text pages (about, contact, faq, terms, privacy) and the metadata of list pages.
 - `ui/en.json`, `ui/bn.json`: interface text. `<T k="…" />` on the server, `useI18n().t()` in client components.
 - `draft: true` on a post or series: visible in `npm run dev`, absent from builds, feeds and the sitemap.
+
+## Design
+
+Nakshi kantha (Bengali stitched quilts). The running stitch is the only decoration, and red stitches mean reading progress.
+
+- Colours are tokens in `globals.css` (`bg-page`, `bg-soft`, `text-ink`, `text-dim`, `border-line`, `text-link`, `bg-fill`, `bg-cloth`, `text-thread`) that switch with the theme. Do not add `dark:` classes or raw Tailwind colours. Red is the brand and progress, blue is links and controls.
+- One font, Hind Siliguri 400/700, covers Latin and Bangla. No emoji, no card boxes, no entrance animations.
+- `TopicCover` draws covers in code. `Stitch` draws progress lines.
+- Social images (`src/lib/ogImage.ts`) shape text with HarfBuzz, because `next/og` breaks Bangla letters.
 
 ## Code
 
 - `src/lib/content.ts`: all loaders. Use `process.cwd()`, never `__dirname`.
 - Routes are data-driven (`generateStaticParams`, `dynamicParams = false`). Wrap params that can be empty in `orPlaceholder()`, because a static export fails on a route without pages.
 - Files in `public/` go through `asset()`, absolute URLs through `absUrl()` (`src/lib/url.ts`), so a base path works.
-- Static HTML is rendered in English and the interface language switches in the browser.
+- Posts have one address per language. Everything else has one address: static HTML is English, and the browser switches to the visitor's language. Use `<T>` for interface text, `<Local v={{ en, bn }} />` for content; `PostCard` picks the post version itself.
 - `npm run check` runs before every `npm run build`.
 
 The privacy page says the site has no analytics. Update it, and add a consent prompt, before setting `NEXT_PUBLIC_GA_ID`.

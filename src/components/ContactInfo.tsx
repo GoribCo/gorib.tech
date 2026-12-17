@@ -6,9 +6,9 @@ const site = getSite()
 /** Without an email or a link in contents/site.md there is nothing to show: menus and the sitemap then leave Contact out. */
 export const hasContact = !!(site.email || Object.keys(site.links).length)
 
-const card = 'rounded-2xl bg-white dark:bg-gray-800/60 p-5 ring-1 ring-gray-200 dark:ring-gray-700 hover:ring-indigo-400'
-const label = 'text-sm text-gray-500 dark:text-gray-400'
-const value = 'mt-1 break-all font-semibold text-indigo-600 dark:text-indigo-400'
+const card = 'rounded-lg bg-page p-5 ring-1 ring-line hover:ring-link'
+const label = 'text-sm text-dim '
+const value = 'mt-1 break-all font-bold text-link '
 
 /** Contact page: email and links from contents/site.md. */
 export default function ContactInfo() {

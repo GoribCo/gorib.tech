@@ -25,8 +25,8 @@ Pages you have already opened are saved in your browser, so you can usually open
 
 ## Can I change the text size or the colours?
 
-Yes. Open the settings button at the top right. You can choose the theme, the font size and the language of the menus.
+Yes. Open the settings button at the top right. You can choose the theme, the font size and the language.
 
-## Is the site available in Bangla?
+## Which languages can I read in?
 
-The menus are available in Bangla: open the settings button at the top right. Posts are in English for now, and Bangla posts can be added later.
+English and Bangla. Change the language from the settings button at the top right. When a post exists in the other language, there is a link to it at the top of the post.

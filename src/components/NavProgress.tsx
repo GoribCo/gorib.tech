@@ -41,7 +41,7 @@ export default function NavProgress() {
   if (state === 'idle') return null
   return (
     <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px]">
-      <div className={`nav-progress h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 shadow-[0_0_8px_rgb(139_92_246/0.7)] ${state}`} />
+      <div className={`nav-progress h-full bg-thread ${state}`} />
     </div>
   )
 }

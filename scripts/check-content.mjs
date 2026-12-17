@@ -16,10 +16,10 @@ const slugify = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').r
 
 const languages = JSON.parse(fs.readFileSync(path.join(root, 'languages.json'), 'utf-8')).languages.map(l => l.code)
 const topics = Object.keys(JSON.parse(fs.readFileSync(path.join(root, 'topics.json'), 'utf-8')))
-const authors = new Set(mdFiles(path.join(root, 'authors')).map(f => f.slice(0, -3)))
 const posts = new Map() // topic/slug -> langs
 const subdirs = dir => (fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name) : [])
 const postsDir = path.join(root, 'posts')
+const authors = new Set(subdirs(path.join(root, 'authors')))
 
 // Layout: contents/posts/{topic}/{slug}/{lang}.md
 for (const topic of subdirs(postsDir)) {
@@ -35,7 +35,7 @@ for (const topic of subdirs(postsDir)) {
       const { data, content } = read(full)
       if (!data.title) errors.push(`${file}: missing title`)
       if (!data.author) errors.push(`${file}: missing author`)
-      else if (!authors.has(slugify(String(data.author)))) warnings.push(`${file}: no author file contents/authors/${slugify(String(data.author))}.md`)
+      else if (!authors.has(slugify(String(data.author)))) warnings.push(`${file}: no author folder contents/authors/${slugify(String(data.author))}/`)
       const d = rawDate(full)
       if (!validDate(d)) errors.push(`${file}: date must be a real YYYY-MM-DD date (got "${d}")`)
       if (!data.description) warnings.push(`${file}: missing description (used by search engines)`)
@@ -47,15 +47,37 @@ for (const topic of subdirs(postsDir)) {
   }
 }
 
-for (const [key, langs] of posts)
-  if (langs.length > 1 && !langs.includes('en')) warnings.push(`${key}: translated (${langs.join(', ')}) but no English version`)
-
-for (const f of mdFiles(path.join(root, 'authors'))) {
-  const { data } = read(path.join(root, 'authors', f))
-  if (!data.name) errors.push(`contents/authors/${f}: missing name`)
-  for (const [k, v] of Object.entries(data.links ?? {}))
-    if (!/^https?:\/\//.test(String(v))) errors.push(`contents/authors/${f}: link "${k}" must start with https://`)
+// Every content item should exist in every language of languages.json
+const needAll = (item, langs) => {
+  const missing = languages.filter(l => !langs.includes(l))
+  if (missing.length) warnings.push(`${item}: no ${missing.join(', ')} version`)
 }
+for (const [key, langs] of posts) needAll(`contents/posts/${key}/`, langs)
+
+// Layout: contents/{authors,pages,series}/{id}/{lang}.md
+for (const kind of ['authors', 'pages', 'series']) {
+  for (const f of mdFiles(path.join(root, kind))) errors.push(`contents/${kind}/${f}: must be in a folder, e.g. contents/${kind}/${f.slice(0, -3)}/en.md`)
+  for (const id of subdirs(path.join(root, kind))) {
+    const langs = mdFiles(path.join(root, kind, id)).map(f => f.slice(0, -3))
+    for (const lang of langs) {
+      const file = `contents/${kind}/${id}/${lang}.md`
+      if (!languages.includes(lang)) errors.push(`${file}: "${lang}" is not in languages.json`)
+      const { data } = read(path.join(root, kind, id, `${lang}.md`))
+      const name = kind === 'authors' ? 'name' : 'title'
+      if (!data[name]) errors.push(`${file}: missing ${name}`)
+      for (const [k, v] of Object.entries(data.links ?? {}))
+        if (v && !/^https:\/\//.test(String(v))) errors.push(`${file}: link "${k}" must start with https://`)
+    }
+    needAll(`contents/${kind}/${id}/`, langs)
+  }
+}
+
+// Interface text: every key in every language
+const ui = Object.fromEntries(languages.map(l => {
+  const f = path.join(root, 'ui', `${l}.json`)
+  return [l, fs.existsSync(f) ? Object.keys(JSON.parse(fs.readFileSync(f, 'utf-8'))) : []]
+}))
+for (const l of languages) for (const k of ui.en) if (!ui[l].includes(k)) warnings.push(`contents/ui/${l}.json: missing "${k}"`)
 
 {
   const file = 'contents/site.md'

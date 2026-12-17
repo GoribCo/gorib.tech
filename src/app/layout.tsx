@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Hind_Siliguri } from 'next/font/google'
 import NavProgress from '@/components/NavProgress'
 import './globals.css'
 import ThemeProvider from '@/components/ThemeProvider'
-import { TopNav, SiteMenu, TopicChips, BottomNav } from '@/components/SiteNav'
+import { TopNav, SiteMenu, TopicBar, BottomNav } from '@/components/SiteNav'
 import { getAllPosts, getSite, getTopics, getLanguages, getUiDictionaries, groupTranslations } from '@/lib/content'
 import { I18nProvider } from '@/components/I18n'
 import ServiceWorkerRegistrar from '@/components/ServiceWorkerRegistrar'
@@ -17,9 +17,11 @@ import { absUrl, asset } from '@/lib/url'
 
 const site = getSite()
 
-const inter = Inter({
+// Latin and Bangla in one family. Only the Latin file is preloaded; browsers fetch the Bangla one when a page needs it.
+const hind = Hind_Siliguri({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['400', '700'],
+  variable: '--font-hind',
   display: 'swap',
 })
 
@@ -91,8 +93,6 @@ export default function RootLayout({
         {/* Prevent auto-detection of phone numbers / emails */}
         <meta name="format-detection" content="telephone=no" />
 
-        {/* Android / Chrome: status bar colour */}
-        <meta name="theme-color" content="#4f46e5" />
 
         {/* Before paint: <html lang> = the page's content language (SEO); <html dir> = the visitor's site language */}
         <script dangerouslySetInnerHTML={{ __html: `(function(){var c=location.pathname.slice(${JSON.stringify(config.url.basePath.length)}).split('/')[1];if(${JSON.stringify(languages.map(l => l.code))}.indexOf(c)>-1)document.documentElement.lang=c;try{var d=document.documentElement,s=localStorage,t=s.getItem('theme'),f={small:'15px',large:'18px'}[s.getItem('fontSize')];if(['ar','fa','he','ur'].indexOf(s.getItem('uiLang'))>-1)d.dir='rtl';if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');if(f)d.style.fontSize=f}catch(e){}})()` }} />
@@ -114,18 +114,18 @@ export default function RootLayout({
         }} />
 
       </head>
-      <body className={`${inter.variable} font-sans antialiased bg-gray-50 dark:bg-slate-900 min-h-dvh`}>
+      <body className={`${hind.variable} min-h-dvh bg-page font-sans text-ink antialiased`}>
         <ThemeProvider>
         <I18nProvider dicts={getUiDictionaries()}>
           <GoogleAnalytics />
           <ServiceWorkerRegistrar />
           <NavProgress />
-          <TopNav languages={languages} siteName={site.name} />
-          {/* Desktop: site menu sidebar left of content. Topic chips above content on language pages. */}
+          <TopNav siteName={site.name} />
+          {/* Desktop: site menu sidebar left of content. Language and topic bar above content on language pages. */}
           <div className="max-w-6xl mx-auto lg:flex lg:items-start">
             <SiteMenu languages={languages} postCount={postCount} contact={hasContact} />
             <div className="flex-1 min-w-0">
-              <TopicChips languages={languages} menus={menus} />
+              <TopicBar languages={languages} menus={menus} />
               <main className="px-4 sm:px-6 pt-6 pb-12">
                 {children}
               </main>

@@ -1,9 +1,10 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 
-// Site (interface) language — separate from the language a post is in.
-// Dictionaries live in content/ui/{code}.json; missing keys fall back to English.
+// Site (interface) language — separate from the language of a page's content.
+// Dictionaries live in contents/ui/{code}.json; missing keys fall back to English.
 
 export type Dict = Record<string, string | Record<string, string>>
 type Vars = Record<string, string | number>
@@ -16,6 +17,8 @@ const Ctx = createContext({
   locales: [] as { code: string; name: string }[],
   setLocale: (_: string) => {},
   t: (key: string, _vars?: Vars) => key,
+  num: (n: number) => String(n),
+  languageName: (code: string) => code, // in the site language: "Bangla", "ইংরেজি"
 })
 
 export function I18nProvider({ dicts, children }: { dicts: Record<string, Dict>; children: React.ReactNode }) {
@@ -29,23 +32,32 @@ export function I18nProvider({ dicts, children }: { dicts: Record<string, Dict>;
     setLocaleState(saved && dicts[saved] ? saved : browser ?? 'en')
   }, [dicts])
 
+  // <html lang> = the content language on /{lang}/… pages, else the site language
+  const first = usePathname().split('/')[1]
   useEffect(() => {
     document.documentElement.dir = RTL.includes(locale) ? 'rtl' : 'ltr'
-  }, [locale])
+    document.documentElement.lang = dicts[first] ? first : locale
+  }, [dicts, locale, first])
+
+  const num = useCallback((n: number) => n.toLocaleString(locale), [locale])
 
   const setLocale = useCallback((code: string) => {
     setLocaleState(code)
     try { localStorage.setItem(STORAGE_KEY, code) } catch {}
   }, [])
 
+  const languageName = useCallback((code: string) => {
+    try { return new Intl.DisplayNames([locale], { type: 'language' }).of(code) ?? code } catch { return code }
+  }, [locale])
+
   const t = useCallback((key: string, vars: Vars = {}) => {
     let entry = dicts[locale]?.[key] ?? dicts.en?.[key] ?? key
     if (typeof entry === 'object') entry = entry[new Intl.PluralRules(locale).select(Number(vars.n))] ?? entry.other ?? key
-    return entry.replace(/\{(\w+)\}/g, (m, v) => (v in vars ? String(vars[v]) : m))
-  }, [dicts, locale])
+    return entry.replace(/\{(\w+)\}/g, (m, v) => (v in vars ? (typeof vars[v] === 'number' ? num(vars[v]) : vars[v]) : m))
+  }, [dicts, locale, num])
 
   const locales = Object.entries(dicts).map(([code, d]) => ({ code, name: String(d._name ?? code) }))
-  return <Ctx.Provider value={{ locale, locales, setLocale, t }}>{children}</Ctx.Provider>
+  return <Ctx.Provider value={{ locale, locales, setLocale, t, num, languageName }}>{children}</Ctx.Provider>
 }
 
 export const useI18n = () => useContext(Ctx)
@@ -60,12 +72,4 @@ export function LocaleDate({ date, opts = { day: 'numeric', month: 'short', year
   { date: string; opts?: Intl.DateTimeFormatOptions }) {
   const { locale } = useI18n()
   return date ? <>{new Date(date + 'T00:00:00').toLocaleDateString(locale, opts)}</> : null
-}
-
-/** Language name in the site language, e.g. "German" / "Deutsch" / "ドイツ語". */
-export function useLanguageName() {
-  const { locale } = useI18n()
-  return (code: string) => {
-    try { return new Intl.DisplayNames([locale], { type: 'language' }).of(code) ?? code } catch { return code }
-  }
 }

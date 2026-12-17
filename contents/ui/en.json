@@ -4,7 +4,6 @@
   "nav.homeAria": "{name} home",
   "nav.languages": "Languages",
   "nav.search": "Search",
-  "nav.chooseLanguage": "Choose a reading language",
   "nav.close": "Close",
   "nav.menu": "Menu",
   "menu.posts": "Posts",
@@ -15,49 +14,22 @@
   "menu.series": "Series",
   "home.intro": "{name} explains how computers, code and systems work, in clear and simple language. No fees, no accounts.",
   "home.startReading": "Start reading",
-  "stat.posts": "Posts",
-  "stat.languages": "Languages",
-  "home.seeAll": "See all →",
-  "home.series": "Series",
-  "home.themes": "Tags",
+  "home.seeAll": "See all",
   "home.readInYourLanguage": "Reading languages",
   "count.posts": {
     "one": "{n} post",
     "other": "{n} posts"
   },
-  "feed.title": "Posts",
   "feed.all": "All",
   "feed.empty": "Nothing matches these filters yet.",
   "feed.clear": "Clear filters",
   "feed.contentTypes": "Topics",
-  "card.featured": "Featured",
-  "card.min": "{n} min",
-  "post.alsoIn": "Also in:",
-  "post.previous": "← Previous",
-  "post.next": "Next →",
+  "card.min": "{n} min read",
+  "post.previous": "Previous",
+  "post.next": "Next",
   "post.readNext": "Read next",
-  "reader.share": "Share ↗",
-  "reader.copied": "Link copied ✓",
-  "author.statPosts": {
-    "one": "Post",
-    "other": "Posts"
-  },
-  "author.statLanguages": {
-    "one": "Language",
-    "other": "Languages"
-  },
-  "author.statTopics": {
-    "one": "Topic",
-    "other": "Topics"
-  },
-  "author.about": "About",
-  "author.postsBy": "Posts by {name}",
-  "author.profile": "Profile",
-  "author.writesAbout": "Writes about",
-  "author.publishedIn": "Published in",
-  "author.readIn": "Read in:",
-  "series.label": "Series",
-  "tag.theme": "Tag",
+  "reader.share": "Share",
+  "reader.copied": "Link copied",
   "search.title": "Search",
   "search.placeholder": "Title, topic, tag, author…",
   "search.results": {
@@ -80,5 +52,21 @@
   "install.title": "Install {name}",
   "install.text": "Add it to your home screen. Pages you have opened stay readable offline.",
   "install.ios": "In Safari, tap Share, then Add to Home Screen.",
-  "install.action": "Install"
+  "install.action": "Install",
+  "card.draft": "Draft",
+  "card.alsoIn": "Also in {lang}",
+  "home.latest": "Latest posts",
+  "home.topics": "Topics",
+  "count.parts": {
+    "one": "{n} part",
+    "other": "{n} parts"
+  },
+  "series.empty": "The first series is being prepared. Until then, start with the posts.",
+  "lang.title": "Tech posts in English",
+  "lang.topicTitle": "{topic} posts in English",
+  "author.none": "No posts yet.",
+  "post.readIn": "Read this post in English",
+  "level.beginner": "Beginner",
+  "level.intermediate": "Intermediate",
+  "level.advanced": "Advanced"
 }

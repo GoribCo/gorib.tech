@@ -1,5 +1,6 @@
 ---
 name: "Gorib.tech"
+photo: "/icon-192.png"
 tagline: "Rich tech knowledge. Free for everyone."
 ---
 

@@ -1,4 +1,5 @@
-import { getAllPosts, getAuthors, getSite, getAllSeries, getLanguages, groupTranslations } from '@/lib/content'
+import { getAllPosts, getAuthors, getSite, getAllSeries, getLanguages, groupTranslations, seriesTitle } from '@/lib/content'
+import { pickLang } from '@/lib/pickLang'
 import { absUrl } from '@/lib/url'
 
 const site = getSite()
@@ -18,16 +19,16 @@ export function GET() {
     '',
     '## Posts',
     '',
-    ...posts.map(({ post: w, langs }) =>
-      `- [${w.title}](${absUrl(w.url)}): ${w.topicLabel} by ${w.author}, ${w.date}. ${w.description} Languages: ${langs.map(c => byCode[c] ?? c).join(', ')}.`),
+    ...posts.map(({ post: w, versions }) =>
+      `- [${w.title}](${absUrl(w.url)}): ${w.topicLabel} by ${w.author}, ${w.date}. ${w.description} Languages: ${versions.map(v => byCode[v.lang] ?? v.lang).join(', ')}.`),
     '',
     '## Authors',
     '',
-    ...getAuthors().map(a => `- [${a.name}](${absUrl(`/authors/${a.slug}/`)}): ${a.tagline}`),
+    ...getAuthors().map(a => `- [${a.name}](${absUrl(`/authors/${a.slug}/`)}): ${a.text[pickLang(a.text, 'en')].tagline}`),
     '',
     '## Series',
     '',
-    ...getAllSeries().map(c => `- [${c.title}](${absUrl(`/series/${c.slug}/`)}): ${c.description}`),
+    ...getAllSeries().map(s => `- [${seriesTitle(s)}](${absUrl(`/series/${s.slug}/`)}): ${s.text[pickLang(s.text, 'en')].description}`),
     '',
     '## Optional',
     '',

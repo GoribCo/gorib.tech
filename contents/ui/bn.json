@@ -4,10 +4,9 @@
   "nav.homeAria": "{name} হোম",
   "nav.languages": "ভাষা",
   "nav.search": "খুঁজুন",
-  "nav.chooseLanguage": "পড়ার ভাষা বেছে নিন",
   "nav.close": "বন্ধ করুন",
   "nav.menu": "মেনু",
-  "menu.posts": "লেখাসমূহ",
+  "menu.posts": "পোস্ট",
   "menu.contact": "যোগাযোগ",
   "menu.faq": "প্রশ্নোত্তর",
   "menu.terms": "শর্তাবলি",
@@ -15,45 +14,21 @@
   "menu.series": "সিরিজ",
   "home.intro": "কম্পিউটার, কোড আর সিস্টেম কীভাবে কাজ করে, {name} তা সহজ ভাষায় বুঝিয়ে বলে। কোনো ফি নেই, অ্যাকাউন্টও লাগে না।",
   "home.startReading": "পড়া শুরু করুন",
-  "stat.posts": "লেখা",
-  "stat.languages": "ভাষা",
-  "home.seeAll": "সব দেখুন →",
-  "home.series": "সিরিজ",
-  "home.themes": "ট্যাগ",
+  "home.seeAll": "সব দেখুন",
   "home.readInYourLanguage": "যেসব ভাষায় পড়া যায়",
   "count.posts": {
-    "other": "{n}টি লেখা"
+    "other": "{n}টি পোস্ট"
   },
-  "feed.title": "লেখা",
   "feed.all": "সব",
   "feed.empty": "এই ফিল্টারে এখনো কিছু নেই।",
   "feed.clear": "ফিল্টার মুছুন",
   "feed.contentTypes": "বিষয়",
-  "card.featured": "নির্বাচিত",
-  "card.min": "{n} মিনিট",
-  "post.alsoIn": "অন্যান্য ভাষায়:",
-  "post.previous": "← আগের",
-  "post.next": "পরের →",
+  "card.min": "{n} মিনিটের পড়া",
+  "post.previous": "আগের পোস্ট",
+  "post.next": "পরের পোস্ট",
   "post.readNext": "এরপর পড়ুন",
-  "reader.share": "শেয়ার ↗",
-  "reader.copied": "লিংক কপি হয়েছে ✓",
-  "author.statPosts": {
-    "other": "লেখা"
-  },
-  "author.statLanguages": {
-    "other": "ভাষা"
-  },
-  "author.statTopics": {
-    "other": "বিষয়"
-  },
-  "author.about": "পরিচিতি",
-  "author.postsBy": "{name}-এর লেখা",
-  "author.profile": "প্রোফাইল",
-  "author.writesAbout": "যা নিয়ে লেখেন",
-  "author.publishedIn": "প্রকাশিত ভাষা",
-  "author.readIn": "পড়ুন:",
-  "series.label": "সিরিজ",
-  "tag.theme": "ট্যাগ",
+  "reader.share": "শেয়ার করুন",
+  "reader.copied": "লিংক কপি হয়েছে",
   "search.title": "খুঁজুন",
   "search.placeholder": "শিরোনাম, বিষয়, ট্যাগ, লেখক…",
   "search.results": {
@@ -75,5 +50,20 @@
   "install.title": "{name} ইনস্টল করুন",
   "install.text": "হোম স্ক্রিনে যোগ করুন। খোলা পাতাগুলো অফলাইনেও পড়া যাবে।",
   "install.ios": "Safari-তে Share চাপুন, তারপর Add to Home Screen বেছে নিন।",
-  "install.action": "ইনস্টল"
+  "install.action": "ইনস্টল",
+  "card.draft": "খসড়া",
+  "card.alsoIn": "{lang} ভাষাতেও আছে",
+  "home.latest": "নতুন পোস্ট",
+  "home.topics": "বিষয়",
+  "count.parts": {
+    "other": "{n}টি পর্ব"
+  },
+  "series.empty": "প্রথম সিরিজ তৈরি হচ্ছে। ততদিন পোস্টগুলো দিয়ে শুরু করতে পারেন।",
+  "lang.title": "বাংলায় প্রযুক্তির লেখা",
+  "lang.topicTitle": "{topic}: বাংলা লেখা",
+  "author.none": "এখনো কোনো পোস্ট নেই।",
+  "post.readIn": "পোস্টটি বাংলায় পড়ুন",
+  "level.beginner": "প্রাথমিক",
+  "level.intermediate": "মাঝারি",
+  "level.advanced": "উচ্চতর"
 }

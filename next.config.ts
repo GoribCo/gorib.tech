@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || '',
+  // Build-time only (social images); they load their own .wasm / native files
+  serverExternalPackages: ['harfbuzzjs', 'sharp'],
 }
 
 export default nextConfig

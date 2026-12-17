@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getTopics, getLanguage, getLanguages, getPosts } from '@/lib/content'
+import { getLanguage, getLanguages, getPosts, getTopics, groupTranslations, uiText } from '@/lib/content'
 import PostCard from '@/components/PostCard'
 import PageHeader from '@/components/PageHeader'
 
@@ -15,7 +15,14 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { lang, topic } = await params
   const g = getTopics(lang).find(x => x.slug === topic)
-  return g ? { title: `${g.label} · ${getLanguage(lang)?.nativeName}`, alternates: { canonical: `/${lang}/${topic}/` } } : {}
+  if (!g) return {}
+  return {
+    title: uiText(lang, 'lang.topicTitle', { topic: g.label }),
+    alternates: {
+      canonical: `/${lang}/${topic}/`,
+      languages: Object.fromEntries(getLanguages().filter(l => getPosts(l.code, topic).length).map(l => [l.code, `/${l.code}/${topic}/`])),
+    },
+  }
 }
 
 export default async function TopicPage({ params }: { params: Promise<Params> }) {
@@ -26,9 +33,9 @@ export default async function TopicPage({ params }: { params: Promise<Params> })
 
   return (
     <div lang={lang} dir={language.dir ?? 'ltr'}>
-      <PageHeader kicker={<><span aria-hidden>{language.flag}</span> {language.nativeName}</>} title={<><span aria-hidden>{g.icon}</span> {g.label}</>} />
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {getPosts(lang, topic).map(w => <PostCard key={w.url} post={w} />)}
+      <PageHeader title={g.label} />
+      <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
+        {groupTranslations(getPosts(lang, topic)).map(i => <PostCard key={i.post.url} item={i} lang={lang} />)}
       </div>
     </div>
   )

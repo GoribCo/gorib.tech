@@ -28,9 +28,9 @@ const config = {
 
   // ── Theme ──────────────────────────────────────────────────────────────────
   theme: {
-    colorLight: '#f9fafb',
-    colorDark: '#0f172a',
-    primary: '#4f46e5',
+    colorLight: '#ffffff',
+    colorDark: '#10182b',
+    primary: '#b3203a',
   },
 } as const
 

@@ -1,15 +1,15 @@
 {
-  "system-design": { "icon": "🏗️", "names": { "en": "System Design", "bn": "সিস্টেম ডিজাইন" } },
-  "databases": { "icon": "🗄️", "names": { "en": "Databases", "bn": "ডেটাবেস" } },
-  "programming": { "icon": "💻", "names": { "en": "Programming", "bn": "প্রোগ্রামিং" } },
-  "frontend": { "icon": "🖥️", "names": { "en": "Frontend", "bn": "ফ্রন্টএন্ড" } },
-  "backend": { "icon": "⚙️", "names": { "en": "Backend", "bn": "ব্যাকএন্ড" } },
-  "networking": { "icon": "🌐", "names": { "en": "Networking", "bn": "নেটওয়ার্কিং" } },
-  "operating-systems": { "icon": "🐧", "names": { "en": "Operating Systems", "bn": "অপারেটিং সিস্টেম" } },
-  "cloud-devops": { "icon": "☁️", "names": { "en": "Cloud & DevOps", "bn": "ক্লাউড ও ডেভঅপস" } },
-  "data-engineering": { "icon": "🔀", "names": { "en": "Data Engineering", "bn": "ডেটা ইঞ্জিনিয়ারিং" } },
-  "ai": { "icon": "🤖", "names": { "en": "AI", "bn": "কৃত্রিম বুদ্ধিমত্তা" } },
-  "security": { "icon": "🔐", "names": { "en": "Security", "bn": "নিরাপত্তা" } },
-  "hardware": { "icon": "🔧", "names": { "en": "Hardware", "bn": "হার্ডওয়্যার" } },
-  "career": { "icon": "🧭", "names": { "en": "Career", "bn": "ক্যারিয়ার" } }
+  "system-design": { "shape": "diamond", "color": "green", "names": { "en": "System Design", "bn": "সিস্টেম ডিজাইন" } },
+  "databases": { "shape": "cylinder", "color": "blue", "names": { "en": "Databases", "bn": "ডেটাবেস" } },
+  "programming": { "shape": "triangle", "color": "red", "names": { "en": "Programming", "bn": "প্রোগ্রামিং" } },
+  "frontend": { "shape": "circle", "color": "gold", "names": { "en": "Frontend", "bn": "ফ্রন্টএন্ড" } },
+  "backend": { "shape": "block", "color": "gold", "names": { "en": "Backend", "bn": "ব্যাকএন্ড" } },
+  "networking": { "shape": "hexagon", "color": "green", "names": { "en": "Networking", "bn": "নেটওয়ার্কিং" } },
+  "operating-systems": { "shape": "octagon", "color": "blue", "names": { "en": "Operating Systems", "bn": "অপারেটিং সিস্টেম" } },
+  "cloud-devops": { "shape": "cloud", "color": "blue", "names": { "en": "Cloud & DevOps", "bn": "ক্লাউড ও DevOps" } },
+  "data-engineering": { "shape": "funnel", "color": "green", "names": { "en": "Data Engineering", "bn": "ডেটা ইঞ্জিনিয়ারিং" } },
+  "ai": { "shape": "star", "color": "blue", "names": { "en": "AI", "bn": "কৃত্রিম বুদ্ধিমত্তা" } },
+  "security": { "shape": "shield", "color": "red", "names": { "en": "Security", "bn": "নিরাপত্তা" } },
+  "hardware": { "shape": "cross", "color": "red", "names": { "en": "Hardware", "bn": "হার্ডওয়্যার" } },
+  "career": { "shape": "pentagon", "color": "gold", "names": { "en": "Career", "bn": "ক্যারিয়ার" } }
 }

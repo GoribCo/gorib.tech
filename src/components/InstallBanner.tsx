@@ -57,19 +57,19 @@ export default function InstallBanner({ name }: { name: string }) {
 
   return (
     <div className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-4 left-4 right-4 max-w-sm mx-auto z-40">
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 p-4 flex items-start gap-3">
+      <div className="bg-page rounded-lg shadow-xl border border-line p-4 flex items-start gap-3">
         {/* Icon */}
-        <img src={asset('/icon-192.png')} alt="" className="h-10 w-10 shrink-0 rounded-xl" />
+        <img src={asset('/icon-192.png')} alt="" className="h-10 w-10 shrink-0 rounded-lg" />
 
         {/* Text */}
         <div className="flex-1 min-w-0">
-          <p className="font-semibold text-sm text-gray-900 dark:text-white">{t('install.title', { name })}</p>
+          <p className="font-bold text-sm text-ink ">{t('install.title', { name })}</p>
           {isIos && !deferredPrompt ? (
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+            <p className="text-xs text-dim mt-0.5">
               {t('install.ios')}
             </p>
           ) : (
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+            <p className="text-xs text-dim mt-0.5">
               {t('install.text')}
             </p>
           )}
@@ -80,7 +80,7 @@ export default function InstallBanner({ name }: { name: string }) {
           {!isIos && deferredPrompt && (
             <button
               onClick={handleInstall}
-              className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold transition-colors"
+              className="px-3 py-1.5 bg-fill hover:bg-fill text-white rounded-lg text-xs font-bold transition-colors"
             >
               {t('install.action')}
             </button>
@@ -88,7 +88,7 @@ export default function InstallBanner({ name }: { name: string }) {
           <button
             onClick={handleDismiss}
             aria-label={t('nav.close')}
-            className="px-3 py-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 rounded-lg text-xs transition-colors"
+            className="px-3 py-1.5 text-dim hover:text-dim rounded-lg text-xs transition-colors"
           >
             ✕
           </button>
