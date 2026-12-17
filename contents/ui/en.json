@@ -82,5 +82,25 @@
   "callout.warning": "Warning",
   "callout.caution": "Caution",
   "card.inLanguages": "In {n} languages",
-  "post.otherLanguages": "Also in:"
+  "post.otherLanguages": "Also in:",
+  "series.part": "Part {n} of {total}",
+  "series.comingSoon": "Coming soon",
+  "series.published": {
+    "one": "{n} published",
+    "other": "{n} published"
+  },
+  "series.progress": "{done} of {total} parts read",
+  "series.markRead": "Mark as read",
+  "series.isRead": "Read",
+  "series.start": "Start with part 1",
+  "series.continue": "Continue with part {n}",
+  "series.done": "You have read every published part.",
+  "series.inSeries": "Series",
+  "series.readTime": "{n} min of reading",
+  "series.partN": "Part {n}",
+  "menu.topics": "Topics",
+  "feed.levels": "Levels",
+  "feed.rss": "RSS feed",
+  "topics.languages": "Read in",
+  "search.none": "No results. Try a shorter or different word."
 }

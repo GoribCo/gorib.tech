@@ -10,6 +10,7 @@ Você pode ler este site sem cadastro. Não pedimos seu nome, seu e-mail nem nen
 Essas informações ficam no seu aparelho. Elas não são enviadas para nós.
 
 - **Suas configurações:** tema, tamanho da letra e idioma, se você mudar.
+- **As partes que você marcou como lidas:** uma lista desses artigos, para mostrar seu progresso numa série.
 - **As páginas que você abriu:** ficam salvas para abrir mesmo sem internet.
 - **A mensagem de instalação:** se você fechar, o navegador lembra disso até você fechar a aba.
 

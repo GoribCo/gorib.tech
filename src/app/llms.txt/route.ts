@@ -1,4 +1,4 @@
-import { getAllPosts, getAuthors, getSite, getAllSeries, getLanguages, groupTranslations, seriesTitle } from '@/lib/content'
+import { getAllPosts, getAllTopics, getAuthors, getSite, getAllSeries, getLanguages, groupTranslations, seriesTitle } from '@/lib/content'
 import { pickLang } from '@/lib/pickLang'
 import { absUrl } from '@/lib/url'
 
@@ -30,9 +30,13 @@ export function GET() {
     '',
     ...getAllSeries().map(s => `- [${seriesTitle(s)}](${absUrl(`/series/${s.slug}/`)}): ${s.text[pickLang(s.text, 'en')].description}`),
     '',
+    '## Topics',
+    '',
+    ...getAllTopics().map(t => `- [${t.label}](${absUrl(`/posts/?topic=${t.slug}`)}): ${t.count} ${t.count === 1 ? "post" : "posts"}`),
+    '',
     '## Optional',
     '',
-    ...getLanguages().map(l => `- [Posts in ${l.name}](${absUrl(`/${l.code}/`)})`),
+    ...getLanguages().map(l => `- [Posts in ${l.name}](${absUrl(`/${l.code}/`)}), [RSS feed](${absUrl(`/${l.code}/feed.xml`)})`),
     '',
   ]
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })

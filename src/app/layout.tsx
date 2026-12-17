@@ -88,6 +88,10 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="manifest" href={asset('/manifest.json')} />
+        {/* One RSS feed per language: /{lang}/feed.xml */}
+        {languages.map(l => (
+          <link key={l.code} rel="alternate" type="application/rss+xml" hrefLang={l.code} title={`${site.name}: ${l.nativeName}`} href={asset(`/${l.code}/feed.xml`)} />
+        ))}
 
         {/* Apple PWA — enables "Add to Home Screen" via Safari on iOS */}
         <meta name="apple-mobile-web-app-capable" content="yes" />

@@ -22,6 +22,8 @@ Anything an editor may change lives here, never in `src/config.ts` (URL, analyti
   - Callouts: `> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`. `##` and `###` build the table of contents.
   - `updated: YYYY-MM-DD` shows next to the published date.
 - `series/{id}/{lang}.md` → `/series/{id}/`. The English file decides the order: `stages` → `parts`, each `post: topic/slug` or `planned: "Title"`.
+  Other languages repeat the same stages and parts in order, with their own `title` and `planned` text (`- {}` for a post part). A part whose post is a draft shows as "Coming soon".
+- Readers' "Mark as read" lives in localStorage (`src/lib/readState.ts`, one `topic/slug` key per post). The Privacy page lists it.
 - `authors/{id}/{lang}.md` → `/authors/{id}/`.
 - `pages/{slug}/{lang}.md`: text pages (about, contact, faq, terms, privacy) and the metadata of list pages.
 - `ui/en.json`, `ui/bn.json`: interface text. `<T k="…" />` on the server, `useI18n().t()` in client components.

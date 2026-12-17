@@ -10,6 +10,7 @@ You can read this site without an account. We do not ask for your name, email ad
 These things stay on your device. They are not sent to us.
 
 - **Your settings:** theme, font size and language, if you change them.
+- **Parts you marked as read:** a list of those posts, to show your progress in a series.
 - **Pages you have opened:** saved so that they can still open when you are offline.
 - **The install message:** if you close it, your browser remembers that until you close the tab.
 

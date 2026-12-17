@@ -15,7 +15,8 @@ const more = 'text-link underline underline-offset-4 decoration-1 hover:decorati
 
 export default function HomePage() {
   const posts = groupTranslations(getAllPosts()).slice(0, 6)
-  const series = getAllSeries().filter(s => s.items.length > 0)
+  // Series marked `featured: true` first, then the others with published parts
+  const series = getAllSeries().filter(s => s.items.length > 0).sort((a, b) => Number(b.featured) - Number(a.featured))
   return (
     <div className="space-y-14">
       <section className="-mx-4 -mt-6 overflow-hidden bg-cloth text-white sm:-mx-6 lg:me-0 lg:ms-0 lg:mt-0 lg:rounded-lg">
@@ -56,7 +57,10 @@ export default function HomePage() {
       </section>
 
       <section>
-        <h2 className={`${h2} mb-4`}><T k="home.topics" /></h2>
+        <div className="mb-4 flex items-baseline justify-between gap-4">
+          <h2 className={h2}><T k="home.topics" /></h2>
+          <Link href="/topics/" className={more}><T k="home.seeAll" /></Link>
+        </div>
         <TopicLinks topics={getAllTopics()} />
       </section>
 

@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     entry('/', newest(posts)),
     entry('/series/'),
+    entry('/topics/', newest(posts)),
     entry('/posts/', newest(posts)),
     ...['about', ...(hasContact ? ['contact'] : []), 'faq', 'terms', 'privacy'].map(p => entry(`/${p}/`)),
     entry('/search/'),

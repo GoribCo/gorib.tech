@@ -79,5 +79,24 @@
   "callout.warning": "সতর্কতা",
   "callout.caution": "সাবধান",
   "card.inLanguages": "{n}টি ভাষায় আছে",
-  "post.otherLanguages": "অন্য ভাষায়:"
+  "post.otherLanguages": "অন্য ভাষায়:",
+  "series.part": "{total}টির মধ্যে {n} নম্বর পর্ব",
+  "series.comingSoon": "শিগগিরই আসছে",
+  "series.published": {
+    "other": "{n}টি প্রকাশিত"
+  },
+  "series.progress": "{total}টি পর্বের {done}টি পড়েছেন",
+  "series.markRead": "পড়া হয়েছে চিহ্ন দিন",
+  "series.isRead": "পড়া হয়েছে",
+  "series.start": "১ নম্বর পর্ব দিয়ে শুরু করুন",
+  "series.continue": "{n} নম্বর পর্ব থেকে চালিয়ে যান",
+  "series.done": "প্রকাশিত সব পর্ব পড়া হয়ে গেছে।",
+  "series.inSeries": "সিরিজ",
+  "series.readTime": "মোট {n} মিনিটের পড়া",
+  "series.partN": "{n} নম্বর পর্ব",
+  "menu.topics": "বিষয়",
+  "feed.levels": "লেভেল",
+  "feed.rss": "RSS ফিড",
+  "topics.languages": "পড়ুন",
+  "search.none": "কিছু পাওয়া যায়নি। ছোট বা অন্য কোনো শব্দ দিয়ে চেষ্টা করুন।"
 }

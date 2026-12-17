@@ -19,6 +19,7 @@ const icons = {
   home: <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />,
   posts: <><path d="M5 3h10l4 4v14H5z" /><path d="M9 11h6M9 15h6" /></>,
   series: <><circle cx="6" cy="5" r="2.5" /><circle cx="18" cy="12" r="2.5" /><circle cx="6" cy="19" r="2.5" /><path d="M8.5 5H12a3 3 0 0 1 3 3v1M15 15v1a3 3 0 0 1-3 3H8.5" strokeDasharray="2.5 3.5" /></>,
+  topics: <><path d="M12 3 16.5 7.5 12 12 7.5 7.5Z" /><circle cx="7" cy="16.5" r="3.5" /><path d="M14 13.5h6.5v6.5H14z" /></>,
   search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></>,
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,
   about: <><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.01" /></>,
@@ -54,7 +55,7 @@ export function TopNav({ siteName }: { siteName: string }) {
 
 // Fixed site menu (desktop sidebar + mobile "Menu" sheet). Groups are separated by a divider.
 const MENU: [string, keyof typeof icons, string][][] = [
-  [['/', 'home', 'nav.home'], ['/posts/', 'posts', 'menu.posts'], ['/series/', 'series', 'menu.series']],
+  [['/', 'home', 'nav.home'], ['/posts/', 'posts', 'menu.posts'], ['/series/', 'series', 'menu.series'], ['/topics/', 'topics', 'menu.topics']],
   [['/about/', 'about', 'menu.about'], ['/contact/', 'contact', 'menu.contact']],
   [['/faq/', 'faq', 'menu.faq'], ['/terms/', 'terms', 'menu.terms'], ['/privacy/', 'privacy', 'menu.privacy']],
 ]

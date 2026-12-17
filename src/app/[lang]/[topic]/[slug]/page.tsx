@@ -1,19 +1,26 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getSite, getTopics, getLanguage, getLanguages, getNeighbours, getRelated, getTranslations, getPost, getPosts } from '@/lib/content'
+import { getSite, getTopics, getLanguage, getLanguages, getNeighbours, getRelated, getTranslations, getPost, getPosts, getSeriesOf } from '@/lib/content'
 import { renderPost } from '@/components/Markdown'
 import Toc from '@/components/Toc'
+import SeriesBox, { SeriesLines } from '@/components/SeriesBox'
 import PostCard from '@/components/PostCard'
 import ReaderTools from '@/components/ReaderTools'
 import { LocaleDate, T } from '@/components/I18n'
 import JsonLd from '@/components/JsonLd'
 import { absAsset, absUrl, asset } from '@/lib/url'
 import { READING } from '@/components/PageHeader'
+import { breadcrumbs } from '@/lib/breadcrumbs'
+import { pickLang } from '@/lib/pickLang'
 
 const site = getSite()
 
 export const dynamicParams = false
+
+/** hreflang links, plus x-default: the English version when there is one */
+const hreflang = (codes: string[], path: (code: string) => string) =>
+  Object.fromEntries([...codes.map(c => [c, path(c)]), ...(codes.length ? [['x-default', path(codes.includes('en') ? 'en' : codes[0])]] : [])])
 
 type Params = { lang: string; topic: string; slug: string }
 
@@ -33,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     // hreflang links between translations of the same post
     alternates: {
       canonical: w.url,
-      languages: Object.fromEntries(getTranslations(topic, slug).map(l => [l.code, `/${l.code}/${topic}/${slug}/`])),
+      languages: hreflang(getTranslations(topic, slug).map(l => l.code), code => `/${code}/${topic}/${slug}/`),
     },
     openGraph: {
       title: w.title, description: w.description, type: 'article', locale: lang, url: w.url,
@@ -50,7 +57,9 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
   if (!w || !language) notFound()
   const g = getTopics(lang).find(x => x.slug === topic)
   const translations = getTranslations(topic, slug)
-  const { prev, next } = getNeighbours(w)
+  // In a series: its previous/next parts. In none: the previous/next post of the topic.
+  const places = getSeriesOf(w)
+  const { prev, next } = places.length ? {} : getNeighbours(w)
   const related = getRelated(w)
   const { body, headings } = renderPost(w.content, lang)
   const toc = headings.length > 1
@@ -59,13 +68,18 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
     <article>
       <JsonLd data={{
         '@context': 'https://schema.org',
-        '@type': 'Article',
+        '@graph': [{
+        '@type': 'TechArticle',
         headline: w.title,
         description: w.description,
         inLanguage: lang,
         articleSection: g?.label ?? topic,
         keywords: w.tags.join(', '),
         datePublished: w.date,
+        dateModified: w.updated || w.date,
+        // schema.org knows only these two
+        ...(w.level === 'beginner' && { proficiencyLevel: 'Beginner' }),
+        ...(w.level === 'advanced' && { proficiencyLevel: 'Expert' }),
         url: absUrl(w.url),
         wordCount: w.content.split(/\s+/).length,
         image: w.cover ? absAsset(w.cover) : absUrl(`/og/${lang}/${topic}/${slug}.png`),
@@ -73,6 +87,10 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
         publisher: { '@type': 'Organization', name: site.name, url: absUrl('/') },
         workTranslation: translations.filter(l => l.code !== lang)
           .map(l => ({ '@type': 'CreativeWork', inLanguage: l.code, url: absUrl(`/${l.code}/${topic}/${slug}/`) })),
+        ...(places.length && { isPartOf: places.map(pl => ({
+          '@type': 'CreativeWorkSeries', name: pl.series.text[pickLang(pl.series.text, lang)].title, url: absUrl(`/series/${pl.series.slug}/`),
+        })) }),
+      }, breadcrumbs([[language.nativeName, `/${lang}/`], [g?.label ?? topic, `/${lang}/${topic}/`], [w.title, w.url]])],
       }} />
 
       <div lang={lang} dir={language.dir ?? 'ltr'}>
@@ -87,6 +105,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
             {w.updated && w.updated !== w.date && <LocaleDate date={w.updated} k="post.updated" />}
             <Link href={`/authors/${w.authorSlug}/`} className="text-link underline underline-offset-4">{w.author}</Link>
           </p>
+          <SeriesLines places={places} lang={lang} />
           {translations.length > 1 && (
             <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
               <span className="text-dim"><T k="post.otherLanguages" /></span>
@@ -109,6 +128,8 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           <ReaderTools title={w.title} text={w.description} />
           {w.tags.map(t => <Link key={t} href={`/tags/${t}/`} className="text-link underline underline-offset-4">#{t}</Link>)}
         </div>
+
+        {places.length > 0 && <SeriesBox places={places} lang={lang} id={`${topic}/${slug}`} />}
 
         {(prev || next) && (
           <nav aria-label={g?.label ?? topic} className="mt-10 grid gap-4 border-t border-line pt-5 sm:grid-cols-2">

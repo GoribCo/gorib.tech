@@ -94,6 +94,10 @@ export function getAllTopics(): Topic[] {
 // ── Posts ───────────────────────────────────────────────────────────────
 
 const FENCED = /^(`{3,}|~{3,}).*\n[\s\S]*?^\1.*$/gm
+
+/** The text of the `##` and `###` headings, without Markdown marks (for search). */
+export const headingsOf = (content: string) =>
+  [...content.replace(FENCED, '').matchAll(/^#{2,3}\s+(.+)$/gm)].map(m => m[1].replace(/[*_`]|\[([^\]]*)\]\([^)]*\)/g, '$1').trim())
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length
 
 /** 200 words a minute. Code is skimmed more than read, so its words count for a third. */
@@ -254,6 +258,7 @@ export function getAllSeries(): Series[] {
       slug,
       level: levelOf(data.level),
       draft: !!data.draft,
+      featured: !!data.featured,
       cover: str(data.cover),
       text: mapLang(files, f => ({ title: str(f.data.title ?? titleCase(slug)), description: str(f.data.description), body: f.content.trim() })),
       stages,

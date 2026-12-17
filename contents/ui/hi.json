@@ -82,5 +82,25 @@
   "callout.warning": "चेतावनी",
   "callout.caution": "सावधान",
   "card.inLanguages": "{n} भाषाओं में",
-  "post.otherLanguages": "दूसरी भाषाओं में:"
+  "post.otherLanguages": "दूसरी भाषाओं में:",
+  "series.part": "{total} में से भाग {n}",
+  "series.comingSoon": "जल्द आ रहा है",
+  "series.published": {
+    "one": "{n} प्रकाशित",
+    "other": "{n} प्रकाशित"
+  },
+  "series.progress": "{total} में से {done} भाग पढ़े",
+  "series.markRead": "पढ़ा हुआ मार्क करें",
+  "series.isRead": "पढ़ लिया",
+  "series.start": "भाग 1 से शुरू करें",
+  "series.continue": "भाग {n} से आगे पढ़ें",
+  "series.done": "आपने सभी प्रकाशित भाग पढ़ लिए हैं।",
+  "series.inSeries": "सीरीज़",
+  "series.readTime": "कुल {n} मिनट की पढ़ाई",
+  "series.partN": "भाग {n}",
+  "menu.topics": "विषय",
+  "feed.levels": "लेवल",
+  "feed.rss": "RSS फ़ीड",
+  "topics.languages": "पढ़ें",
+  "search.none": "कुछ नहीं मिला। कोई छोटा या दूसरा शब्द आज़माएँ।"
 }

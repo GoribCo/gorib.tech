@@ -82,5 +82,25 @@
   "callout.warning": "Atención",
   "callout.caution": "Cuidado",
   "card.inLanguages": "En {n} idiomas",
-  "post.otherLanguages": "También en:"
+  "post.otherLanguages": "También en:",
+  "series.part": "Parte {n} de {total}",
+  "series.comingSoon": "Próximamente",
+  "series.published": {
+    "one": "{n} publicada",
+    "other": "{n} publicadas"
+  },
+  "series.progress": "Leíste {done} de {total} partes",
+  "series.markRead": "Marcar como leída",
+  "series.isRead": "Leída",
+  "series.start": "Empieza por la parte 1",
+  "series.continue": "Sigue con la parte {n}",
+  "series.done": "Leíste todas las partes publicadas.",
+  "series.inSeries": "Serie",
+  "series.readTime": "{n} min de lectura en total",
+  "series.partN": "Parte {n}",
+  "menu.topics": "Temas",
+  "feed.levels": "Niveles",
+  "feed.rss": "Feed RSS",
+  "topics.languages": "Leer en",
+  "search.none": "Sin resultados. Prueba con una palabra más corta o distinta."
 }

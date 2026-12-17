@@ -3,12 +3,13 @@ import { notFound } from 'next/navigation'
 import { getAllSeries } from '@/lib/content'
 import { pickLang } from '@/lib/pickLang'
 import { orPlaceholder } from '@/lib/staticParams'
-import PostCard from '@/components/PostCard'
+import SeriesRoadmap, { SeriesProgress } from '@/components/SeriesRoadmap'
 import JsonLd from '@/components/JsonLd'
 import Local from '@/components/Local'
 import Markdown from '@/components/Markdown'
 import PageHeader, { READING } from '@/components/PageHeader'
 import { absUrl } from '@/lib/url'
+import { breadcrumbs } from '@/lib/breadcrumbs'
 
 export const dynamicParams = false
 
@@ -34,16 +35,18 @@ export default async function SeriesPage({ params }: { params: Promise<Params> }
   const each = (fn: (t: typeof main, lang: string) => React.ReactNode) => Object.fromEntries(Object.entries(s.text).map(([l, t]) => [l, fn(t, l)]))
   return (
     <div>
+      <JsonLd data={{ '@context': 'https://schema.org', ...breadcrumbs([['Series', '/series/'], [main.title, `/series/${slug}/`]]) }} />
       <JsonLd data={{
         '@context': 'https://schema.org', '@type': 'ItemList', name: main.title, description: main.description,
+        numberOfItems: s.items.length,
         url: absUrl(`/series/${slug}/`),
-        itemListElement: s.items.map((i, n) => ({ '@type': 'ListItem', position: n + 1, name: i.post.title, url: absUrl(i.post.url) })),
+        itemListElement: s.stages.flatMap(x => x.parts).flatMap(p => p.item
+          ? [{ '@type': 'ListItem', position: p.n, name: p.item.post.title, url: absUrl(p.item.post.url) }] : []),
       }} />
       <PageHeader title={<Local v={each(t => t.title)} />} intro={<Local v={each(t => t.description)} />} />
-      <Local as="div" v={each((t, lang) => <div className={`prose ${READING} mb-8`}><Markdown lang={lang}>{t.body}</Markdown></div>)} />
-      <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
-        {s.items.map(i => <PostCard key={i.post.url} item={i} />)}
-      </div>
+      <SeriesProgress s={s} />
+      <Local as="div" v={each((t, lang) => t.body ? <div className={`prose ${READING} mb-10`}><Markdown lang={lang}>{t.body}</Markdown></div> : null)} />
+      <SeriesRoadmap s={s} />
     </div>
   )
 }

@@ -3,6 +3,8 @@ import type { Metadata } from 'next'
 import { getLanguage, getLanguages, getPosts, getSite, groupTranslations, uiText } from '@/lib/content'
 import PostCard from '@/components/PostCard'
 import PageHeader from '@/components/PageHeader'
+import { T } from '@/components/I18n'
+import { asset } from '@/lib/url'
 
 export const dynamicParams = false
 
@@ -17,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: uiText(lang, 'lang.title'),
     description: uiText(lang, 'home.intro', { name: getSite().name }),
-    alternates: { canonical: `/${lang}/`, languages: Object.fromEntries(getLanguages().map(l => [l.code, `/${l.code}/`])) },
+    alternates: { canonical: `/${lang}/`, languages: { ...Object.fromEntries(getLanguages().map(l => [l.code, `/${l.code}/`])), 'x-default': '/en/' } },
   }
 }
 
@@ -29,6 +31,7 @@ export default async function LanguagePage({ params }: { params: Promise<Params>
   return (
     <div lang={lang} dir={language.dir ?? 'ltr'}>
       <PageHeader title={uiText(lang, 'lang.title')} />
+      <p className="-mt-5 mb-8"><a href={asset(`/${lang}/feed.xml`)} type="application/rss+xml" className="text-link underline underline-offset-4"><T k="feed.rss" /></a></p>
       <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
         {groupTranslations(getPosts(lang)).map(i => <PostCard key={i.post.url} item={i} lang={lang} />)}
       </div>

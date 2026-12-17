@@ -59,18 +59,30 @@ export interface Author {
   posts: Post[] // newest first, all languages
 }
 
-/** A part is a post ("{topic}/{slug}") or a title that has no post yet. */
-export interface Stage {
-  title: string
-  parts: ({ post: string } | { planned: string })[]
+/**
+ * One part of a series, numbered across the whole series. `key` = "{topic}/{slug}" of its post, '' if only planned.
+ * `item` is missing while the post is planned or still a draft: then the part shows as "Coming soon" with `titles`.
+ */
+export interface SeriesPart {
+  n: number
+  key: string
+  item?: PostItem
+  titles: Localized<string>
+}
+
+export interface SeriesStage {
+  titles: Localized<string>
+  parts: SeriesPart[]
 }
 
 export interface Series {
   slug: string // folder name in contents/series/
   level: Level | ''
   draft: boolean
+  featured: boolean // shown first on the home page
   cover: string
-  text: Localized<{ title: string; description: string; body: string; stages: Stage[] }>
-  stages: Stage[] // from the English file (or the first one): decides the order
+  text: Localized<{ title: string; description: string; body: string }>
+  stages: SeriesStage[] // order from the English file (or the first one)
+  total: number // all parts, planned ones included
   items: PostItem[] // the published posts, in order
 }
