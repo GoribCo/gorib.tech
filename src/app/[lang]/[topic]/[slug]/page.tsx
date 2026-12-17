@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: `${w.title} – ${w.author}`,
     description: w.description,
-    authors: [{ name: w.author, url: `/authors/${w.authorSlug}/` }],
+    authors: [{ name: w.author, url: absUrl(`/authors/${w.authorSlug}/`) }],
     keywords: [w.topicLabel, ...w.tags],
     // hreflang links between translations of the same post
     alternates: {
