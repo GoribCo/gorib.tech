@@ -2,33 +2,163 @@
 
 Rich tech knowledge. Free for everyone.
 
-A static tech blog built with Next.js. There is no database: every post is a Markdown file.
+A free tech blog in English, Bangla, Spanish, Portuguese (Brazil) and Hindi. It is a static site built with Next.js: no database, no accounts, no server. Every post, series and page is a Markdown file in `contents/`.
+
+How to write posts (tone, accuracy, the five languages) is in [contents/WRITING-GUIDE.md](contents/WRITING-GUIDE.md).
+
+## Run it
+
+You need Node.js 24.
+
+```bash
+npm install
+npm run dev       # local server; shows drafts
+npm run check     # checks the content files
+npm run build     # checks the content, then builds the site into out/
+```
+
+`npm run check` stops the build on errors (for example a missing title or a series that points to a missing post) and prints warnings for things to fix soon (for example a missing translation).
 
 ## Add a post
 
-Create `contents/posts/{topic}/{slug}/{language}.md`, for example `contents/posts/databases/database-indexing/en.md`:
+Each post is a folder with one file per language:
+
+```
+contents/posts/{topic}/{slug}/en.md
+contents/posts/{topic}/{slug}/bn.md
+contents/posts/{topic}/{slug}/es.md
+contents/posts/{topic}/{slug}/pt.md
+contents/posts/{topic}/{slug}/hi.md
+```
+
+`{topic}` is a key from `contents/topics.json`, such as `databases`. `{slug}` is the English address, such as `database-indexing`. The files in one folder are translations of each other, and each is published at `/{language}/{topic}/{slug}/`.
 
 ```markdown
 ---
 title: "Database Indexing: How It Works and When to Use It"
-description: "One or two sentences for lists and search results."
-author: gorib-tech
-date: 2026-12-20
-level: beginner            # beginner | intermediate | advanced
+description: "One or two sentences for lists, search results and link previews."
+author: gorib-tech            # a folder in contents/authors/
+date: 2026-12-20              # first published
+updated: 2027-01-15           # optional: last real change
+level: beginner               # beginner | intermediate | advanced
 tags: [database, performance]
-draft: true                # optional: visible in npm run dev, left out of builds
+draft: true                   # visible in npm run dev only; remove to publish
 ---
 
 Text in Markdown.
 ```
 
-It is published at `/{language}/{topic}/{slug}/`. Add `bn.md` next to `en.md` for the Bangla version: everything on this site should exist in both languages, and `npm run check` warns when one is missing.
+Inside the text you can use:
 
-## Run
+- Code with a language and an optional file name: ` ```js title="app.js" `. Use ` ```text ` for plain text.
+- Diagrams: ` ```mermaid title="Caption" ` ([Mermaid syntax](https://mermaid.js.org/intro/)).
+- Callouts: a quote starting with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]`.
+- Tables, footnotes and task lists (GitHub style).
+- `##` and `###` headings, which build the table of contents.
+- Links to other pages of the site as `/en/databases/caching/`, and images saved in `public/` as `/name.png`.
 
-```bash
-npm install
-npm run dev       # development server, shows drafts
-npm run check     # checks the content files
-npm run build     # static site in out/
+## Add a series
+
+A series puts posts in order, in stages. Create `contents/series/{id}/en.md`; it is published at `/series/{id}/`.
+
+```markdown
+---
+title: "Become a Junior Frontend Developer"
+description: "From your first web page to your first job."
+level: beginner
+featured: true                # optional: shown first on the home page
+draft: true                   # optional
+stages:
+  - title: "The basics"
+    parts:
+      - post: frontend/how-the-web-works     # topic/slug of a post
+      - planned: "HTML from zero"            # not written yet: "Coming soon"
+  - title: "Your first projects"
+    parts:
+      - post: frontend/css-layout
+---
+
+Optional text shown above the roadmap.
 ```
+
+The English file decides the order. The other languages (`bn.md`, `es.md`, `pt.md`, `hi.md`) repeat the same stages and parts in the same order, with their own titles. Write `- {}` for a part that is a post, because its title comes from the post:
+
+```markdown
+---
+title: "জুনিয়র ফ্রন্টএন্ড ডেভেলপার হওয়ার পথ"
+description: "প্রথম ওয়েব পেজ থেকে প্রথম চাকরি পর্যন্ত।"
+stages:
+  - title: "শুরুর কথা"
+    parts:
+      - {}
+      - planned: "একদম শুরু থেকে HTML"
+  - title: "প্রথম প্রজেক্ট"
+    parts:
+      - {}
+---
+```
+
+A post can be in several series. A part whose post is still a draft shows as "Coming soon".
+
+## Add a topic
+
+Add an entry to `contents/topics.json`:
+
+```json
+"mobile": { "shape": "hexagon", "color": "blue", "names": { "en": "Mobile", "bn": "মোবাইল", "es": "Móvil", "pt": "Mobile", "hi": "मोबाइल" } }
+```
+
+`shape` and `color` draw the topic's cover. The shapes and colours are listed in `src/lib/shapes.ts`. The order of the file is the order on the site. A topic appears once it has a post.
+
+## Add a language
+
+1. Add it to `contents/languages.json`: `{ "code": "fr", "name": "French", "nativeName": "Français" }`. For a right-to-left language, add `"dir": "rtl"`.
+2. Copy `contents/ui/en.json` to `contents/ui/fr.json` and translate the values (not the keys).
+3. Add `fr.md` to every folder in `contents/pages/` and `contents/authors/`, and a `"fr"` name to every topic in `topics.json`.
+4. Translate the posts. `npm run check` lists everything that is still missing.
+5. If the language uses a script other than Latin, Bengali or Devanagari, add a font in `src/app/layout.tsx` and in `src/lib/ogImage.ts` (social images).
+
+The language appears on the site once it has a post.
+
+## Other content
+
+- `contents/site.md`: site name, description, email and links. With no email and no links, the Contact page is hidden.
+- `contents/pages/{slug}/{lang}.md`: About, Contact, FAQ, Terms, Privacy, and the titles of the list pages.
+- `contents/authors/{id}/{lang}.md`: author pages.
+
+## Deploy
+
+Every push to `main` builds the site and publishes it on GitHub Pages (`.github/workflows/nextjs.yml`). In the repository, set **Settings → Pages → Source** to **GitHub Actions**.
+
+The address comes from the Pages settings, so nothing in the code changes between the two kinds of address:
+
+- **Without a domain:** `https://{owner}.github.io/{repository}/`. The site is built with the base path `/{repository}`.
+- **With a custom domain, such as `gorib.tech`:** the site is built at the root, with an empty base path.
+
+### Use a custom domain
+
+1. At your domain registrar, add these DNS records:
+
+   | Type | Name | Value |
+   |------|------|-------|
+   | A | `@` | `185.199.108.153` |
+   | A | `@` | `185.199.109.153` |
+   | A | `@` | `185.199.110.153` |
+   | A | `@` | `185.199.111.153` |
+   | AAAA | `@` | `2606:50c0:8000::153` |
+   | AAAA | `@` | `2606:50c0:8001::153` |
+   | AAAA | `@` | `2606:50c0:8002::153` |
+   | AAAA | `@` | `2606:50c0:8003::153` |
+   | CNAME | `www` | `{owner}.github.io` |
+
+   Remove any other A, AAAA or CNAME records for `@` and `www`.
+2. Recommended: verify the domain in your GitHub account or organization settings (**Pages → Add a domain**), so that no one else can use it with GitHub Pages.
+3. In the repository, open **Settings → Pages**, enter `gorib.tech` under **Custom domain** and save. GitHub checks the DNS; this can take up to a day.
+4. When the check passes, turn on **Enforce HTTPS**.
+5. Run the workflow again (**Actions → Deploy to GitHub Pages → Run workflow**), so the site is rebuilt for the new address. Links, the sitemap and social images then use `https://gorib.tech`.
+
+A `CNAME` file is not needed, because the site is published by GitHub Actions. GitHub's own guide: [Managing a custom domain for your GitHub Pages site](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+
+## Analytics
+
+The site has no analytics, and the Privacy page says so. Before setting `NEXT_PUBLIC_GA_ID` (as a repository secret), update the Privacy page in every language and add a consent prompt.

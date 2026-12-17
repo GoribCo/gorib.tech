@@ -16,7 +16,21 @@ const slugify = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').r
 
 const languages = JSON.parse(fs.readFileSync(path.join(root, 'languages.json'), 'utf-8')).languages.map(l => l.code)
 const topics = Object.keys(JSON.parse(fs.readFileSync(path.join(root, 'topics.json'), 'utf-8')))
+const LEVELS = ['beginner', 'intermediate', 'advanced']
 const posts = new Map() // topic/slug -> langs
+const drafts = new Map() // topic/slug -> true when its English (or first) version is a draft
+
+// Opening code fences (``` or ~~~) that name no language, e.g. ```js is fine, ``` is not
+function unlabelledFences(text) {
+  let open = null, n = 0
+  for (const line of text.split('\n')) {
+    const m = line.match(/^\s*(`{3,}|~{3,})\s*(\S*)/)
+    if (!m) continue
+    if (!open) { open = m[1]; if (!m[2]) n++ }
+    else if (m[1][0] === open[0] && m[1].length >= open.length && !m[2]) open = null
+  }
+  return n
+}
 const subdirs = dir => (fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name) : [])
 const postsDir = path.join(root, 'posts')
 const authors = new Set(subdirs(path.join(root, 'authors')))
@@ -39,10 +53,14 @@ for (const topic of subdirs(postsDir)) {
       const d = rawDate(full)
       if (!validDate(d)) errors.push(`${file}: date must be a real YYYY-MM-DD date (got "${d}")`)
       if (!data.description) warnings.push(`${file}: missing description (used by search engines)`)
+      if (data.level && !LEVELS.includes(data.level)) errors.push(`${file}: level must be ${LEVELS.join(', ')} (got "${data.level}")`)
+      const bare = unlabelledFences(content)
+      if (bare) warnings.push(`${file}: ${bare} code block(s) without a language, e.g. \`\`\`js (use \`\`\`text for plain text)`)
       if (data.tags && !Array.isArray(data.tags)) errors.push(`${file}: tags must be a list, e.g. [database, performance]`)
       if (!content.trim()) errors.push(`${file}: empty text`)
       const key = `${topic}/${slug}`
       posts.set(key, [...(posts.get(key) ?? []), lang])
+      if (lang === 'en' || !drafts.has(key)) drafts.set(key, !!data.draft)
     }
   }
 }
@@ -69,6 +87,36 @@ for (const kind of ['authors', 'pages', 'series']) {
         if (v && !/^https:\/\//.test(String(v))) errors.push(`${file}: link "${k}" must start with https://`)
     }
     needAll(`contents/${kind}/${id}/`, langs)
+  }
+}
+
+// Series: contents/series/{id}/{lang}.md. The English file (or the first) decides the stages and parts.
+for (const id of subdirs(path.join(root, 'series'))) {
+  const langs = mdFiles(path.join(root, 'series', id)).map(f => f.slice(0, -3)).filter(l => languages.includes(l))
+  if (!langs.length) continue
+  const main = langs.includes('en') ? 'en' : langs[0]
+  const file = `contents/series/${id}/${main}.md`
+  const { data } = read(path.join(root, 'series', id, `${main}.md`))
+  if (data.level && !LEVELS.includes(data.level)) errors.push(`${file}: level must be ${LEVELS.join(', ')} (got "${data.level}")`)
+  const stages = Array.isArray(data.stages) ? data.stages : []
+  if (!stages.length) warnings.push(`${file}: no stages yet`)
+  const seen = new Set()
+  stages.forEach((st, i) => (Array.isArray(st?.parts) ? st.parts : []).forEach((p, j) => {
+    const where = `${file}: stage ${i + 1}, part ${j + 1}`
+    if (!p?.post && !p?.planned) return errors.push(`${where}: needs "post: topic/slug" or "planned: Title"`)
+    if (!p.post) return
+    const key = String(p.post)
+    if (!posts.has(key)) errors.push(`${where}: no post contents/posts/${key}/`)
+    else if (!data.draft && drafts.get(key)) warnings.push(`${where}: ${key} is a draft, so this published series shows it as "Coming soon"`)
+    if (seen.has(key)) errors.push(`${where}: ${key} is in this series twice`)
+    seen.add(key)
+  }))
+  // Translations repeat the same stages and parts, in the same order
+  const shape = st => (Array.isArray(st) ? st : []).map(x => (Array.isArray(x?.parts) ? x.parts.length : 0)).join(',')
+  for (const l of langs.filter(l => l !== main)) {
+    const other = read(path.join(root, 'series', id, `${l}.md`)).data.stages
+    if (other !== undefined && shape(other) !== shape(stages))
+      warnings.push(`contents/series/${id}/${l}.md: stages and parts do not match ${main}.md (parts per stage: ${shape(other) || 'none'} instead of ${shape(stages)})`)
   }
 }
 
