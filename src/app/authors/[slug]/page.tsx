@@ -1,7 +1,5 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import ReactMarkdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
 import { getAuthor, getAuthors, groupTranslations } from '@/lib/content'
 import type { Author } from '@/lib/types'
 import { pickLang } from '@/lib/pickLang'
@@ -9,6 +7,7 @@ import AuthorAvatar from '@/components/AuthorAvatar'
 import PostCard from '@/components/PostCard'
 import JsonLd from '@/components/JsonLd'
 import Local from '@/components/Local'
+import Markdown from '@/components/Markdown'
 import { T } from '@/components/I18n'
 import { absAsset, absUrl } from '@/lib/url'
 import { READING } from '@/components/PageHeader'
@@ -33,7 +32,7 @@ export default async function AuthorPage({ params }: { params: Promise<Params> }
   const a = getAuthor(slug)
   if (!a) notFound()
   const posts = groupTranslations(a.posts)
-  const each = (fn: (t: Author['text'][string]) => React.ReactNode) => Object.fromEntries(Object.entries(a.text).map(([l, t]) => [l, fn(t)]))
+  const each = (fn: (t: Author['text'][string], lang: string) => React.ReactNode) => Object.fromEntries(Object.entries(a.text).map(([l, t]) => [l, fn(t, l)]))
 
   return (
     <div>
@@ -60,8 +59,8 @@ export default async function AuthorPage({ params }: { params: Promise<Params> }
         </div>
       </header>
 
-      <Local as="div" v={each(t => <>
-        <div className={`prose ${READING}`}><ReactMarkdown remarkPlugins={[remarkGfm]}>{t.about}</ReactMarkdown></div>
+      <Local as="div" v={each((t, lang) => <>
+        <div className={`prose ${READING}`}><Markdown lang={lang}>{t.about}</Markdown></div>
         {Object.keys(t.details).length > 0 && (
           <dl className="mt-4 flex flex-wrap gap-x-10 gap-y-3">
             {Object.entries(t.details).map(([k, v]) => <div key={k}><dt className="text-dim">{k}</dt><dd>{v}</dd></div>)}

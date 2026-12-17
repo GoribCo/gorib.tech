@@ -38,7 +38,7 @@ export function TopNav({ siteName }: { siteName: string }) {
   const { t } = useI18n()
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-page pt-[env(safe-area-inset-top)]">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4">
+      <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-4">
         <Link href="/" className="me-auto flex items-center gap-2.5" aria-label={t('nav.homeAria', { name: siteName })}>
           <img src={asset('/logo.svg')} alt="" width="32" height="32" />
           <span className="text-xl font-bold">{siteName}</span>

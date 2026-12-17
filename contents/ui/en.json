@@ -68,5 +68,18 @@
   "post.readIn": "Read this post in English",
   "level.beginner": "Beginner",
   "level.intermediate": "Intermediate",
-  "level.advanced": "Advanced"
+  "level.advanced": "Advanced",
+  "post.contents": "On this page",
+  "post.published": "Published {date}",
+  "post.updated": "Updated {date}",
+  "post.footnotes": "Footnotes",
+  "post.footnoteBack": "Back to the text",
+  "code.copy": "Copy",
+  "code.copied": "Copied",
+  "diagram.failed": "This diagram could not be drawn. Here is its source:",
+  "callout.note": "Note",
+  "callout.tip": "Tip",
+  "callout.important": "Important",
+  "callout.warning": "Warning",
+  "callout.caution": "Caution"
 }

@@ -14,7 +14,7 @@ const link = 'text-dim hover:text-link'
 export default function SiteFooter() {
   return (
     <footer className="border-t border-line pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-8 pt-8">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
         <div>
           <p className="font-bold text-ink ">{site.name}</p>
           <p className="text-sm text-dim "><T k="site.tagline" /></p>

@@ -6,7 +6,8 @@ Free tech blog ("gorib" = "poor" in Bengali; always write the name with ".tech")
 
 - Next.js 16 App Router, static export (`output: 'export'`, `trailingSlash: true`), GitHub Pages. No server, database, CMS or login.
 - React 19, TypeScript, Tailwind v4 (`@import "tailwindcss"`). Dark mode is the `.dark` class on `<html>` through `@variant dark` in `globals.css`.
-- gray-matter for frontmatter, react-markdown + remark-gfm + rehype-slug for Markdown.
+- gray-matter for frontmatter. `src/components/Markdown.tsx` renders all Markdown (react-markdown, remark-gfm, rehype-slug); `renderPost()` also returns the headings.
+- Shiki highlights code at build time. Mermaid loads in the browser, only on pages with a diagram.
 
 ## Content (`contents/`)
 
@@ -17,6 +18,9 @@ Anything an editor may change lives here, never in `src/config.ts` (URL, analyti
 - `site.md`: name, description, email, links. Empty values are hidden; with no email or links the Contact page is hidden too.
 - `topics.json` (names, cover `shape` and `color`, see `src/lib/shapes.ts`), `languages.json`. Topics and languages without posts stay hidden.
 - `posts/{topic}/{slug}/{lang}.md` → `/{lang}/{topic}/{slug}/`. Files in one folder are translations of each other.
+  - Code: ` ```js title="app.js" ` (title optional). Diagrams: ` ```mermaid title="Caption" `.
+  - Callouts: `> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`. `##` and `###` build the table of contents.
+  - `updated: YYYY-MM-DD` shows next to the published date.
 - `series/{id}/{lang}.md` → `/series/{id}/`. The English file decides the order: `stages` → `parts`, each `post: topic/slug` or `planned: "Title"`.
 - `authors/{id}/{lang}.md` → `/authors/{id}/`.
 - `pages/{slug}/{lang}.md`: text pages (about, contact, faq, terms, privacy) and the metadata of list pages.
@@ -27,7 +31,7 @@ Anything an editor may change lives here, never in `src/config.ts` (URL, analyti
 
 Nakshi kantha (Bengali stitched quilts). The running stitch is the only decoration, and red stitches mean reading progress.
 
-- Colours are tokens in `globals.css` (`bg-page`, `bg-soft`, `text-ink`, `text-dim`, `border-line`, `text-link`, `bg-fill`, `bg-cloth`, `text-thread`) that switch with the theme. Do not add `dark:` classes or raw Tailwind colours. Red is the brand and progress, blue is links and controls.
+- Colours are tokens in `globals.css` (`bg-page`, `bg-soft`, `text-ink`, `text-dim`, `border-line`, `text-link`, `bg-fill`, `bg-cloth`, `text-thread`) that switch with the theme. Do not add `dark:` classes or raw Tailwind colours. Red is the brand and progress, blue is links and controls; `leaf`, `gold`, `plum` are for code and callouts only.
 - One font, Hind Siliguri 400/700, covers Latin and Bangla. No emoji, no card boxes, no entrance animations.
 - `TopicCover` draws covers in code. `Stitch` draws progress lines.
 - Social images (`src/lib/ogImage.ts`) shape text with HarfBuzz, because `next/og` breaks Bangla letters.

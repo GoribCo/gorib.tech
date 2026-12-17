@@ -93,6 +93,15 @@ export function getAllTopics(): Topic[] {
 
 // ── Posts ───────────────────────────────────────────────────────────────
 
+const FENCED = /^(`{3,}|~{3,}).*\n[\s\S]*?^\1.*$/gm
+const words = (s: string) => s.split(/\s+/).filter(Boolean).length
+
+/** 200 words a minute. Code is skimmed more than read, so its words count for a third. */
+const readingMinutes = (content: string) => {
+  const prose = words(content.replace(FENCED, ''))
+  return Math.max(1, Math.round((prose + (words(content) - prose) / 3) / 200))
+}
+
 function parsePost(lang: string, topic: string, slug: string): Post {
   const { data, content } = readMd(postFile(lang, topic, slug))
   const authorSlug = slugify(String(data.author ?? 'Anonymous'))
@@ -113,7 +122,7 @@ function parsePost(lang: string, topic: string, slug: string): Post {
     updated: ymd(data.updated),
     draft: !!data.draft,
     description: str(data.description),
-    minutes: Math.max(1, Math.round(content.split(/\s+/).length / 200)),
+    minutes: readingMinutes(content),
     tags: (Array.isArray(data.tags) ? data.tags : []).map((t: unknown) => slugify(String(t))),
     cover: str(data.cover),
     content,

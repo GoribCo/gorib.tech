@@ -1,10 +1,9 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import ReactMarkdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
-import rehypeSlug from 'rehype-slug'
 import { getSite, getTopics, getLanguage, getLanguages, getNeighbours, getRelated, getTranslations, getPost, getPosts, uiText } from '@/lib/content'
+import { renderPost } from '@/components/Markdown'
+import Toc from '@/components/Toc'
 import PostCard from '@/components/PostCard'
 import ReaderTools from '@/components/ReaderTools'
 import { LocaleDate, T } from '@/components/I18n'
@@ -38,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     },
     openGraph: {
       title: w.title, description: w.description, type: 'article', locale: lang, url: w.url,
-      publishedTime: w.date, authors: [w.author], tags: w.tags,
+      publishedTime: w.date, ...(w.updated && { modifiedTime: w.updated }), authors: [w.author], tags: w.tags,
       images: [w.cover ? absAsset(w.cover) : { url: `/og/${lang}/${topic}/${slug}.png`, width: 1200, height: 630 }],
     },
   }
@@ -53,6 +52,8 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
   const translations = getTranslations(topic, slug)
   const { prev, next } = getNeighbours(w)
   const related = getRelated(w)
+  const { body, headings } = renderPost(w.content, lang)
+  const toc = headings.length > 1
 
   return (
     <article>
@@ -82,7 +83,8 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
             {w.draft && <strong className="text-thread"><T k="card.draft" /></strong>}
             {w.level && <span><T k={`level.${w.level}`} /></span>}
             <span><T k="card.min" n={w.minutes} /></span>
-            <LocaleDate date={w.date} />
+            <LocaleDate date={w.date} k="post.published" />
+            {w.updated && w.updated !== w.date && <LocaleDate date={w.updated} k="post.updated" />}
             <Link href={`/authors/${w.authorSlug}/`} className="text-link underline underline-offset-4">{w.author}</Link>
           </p>
           {translations.filter(l => l.code !== lang).map(l => (
@@ -95,10 +97,9 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           {w.cover && <img src={asset(w.cover)} alt="" className="mt-6 aspect-[2/1] w-full rounded-md object-cover" />}
         </header>
 
-        <div className={`prose reader ${READING}`}>
-          <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSlug]}>
-            {w.content}
-          </ReactMarkdown>
+        <div className={toc ? 'xl:grid xl:grid-cols-[minmax(0,1fr)_13rem] xl:items-start xl:gap-10' : ''}>
+          {toc && <Toc headings={headings} />}
+          <div className="prose reader">{body}</div>
         </div>
 
         <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">

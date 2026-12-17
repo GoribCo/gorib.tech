@@ -122,7 +122,7 @@ export default function RootLayout({
           <NavProgress />
           <TopNav siteName={site.name} />
           {/* Desktop: site menu sidebar left of content. Language and topic bar above content on language pages. */}
-          <div className="max-w-6xl mx-auto lg:flex lg:items-start">
+          <div className="max-w-7xl mx-auto lg:flex lg:items-start">
             <SiteMenu languages={languages} postCount={postCount} contact={hasContact} />
             <div className="flex-1 min-w-0">
               <TopicBar languages={languages} menus={menus} />

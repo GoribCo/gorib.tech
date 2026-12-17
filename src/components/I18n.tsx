@@ -67,9 +67,11 @@ export function T({ k, ...vars }: { k: string } & Vars) {
   return <>{useI18n().t(k, vars)}</>
 }
 
-/** Date in the site language. */
-export function LocaleDate({ date, opts = { day: 'numeric', month: 'short', year: 'numeric' } }:
-  { date: string; opts?: Intl.DateTimeFormatOptions }) {
-  const { locale } = useI18n()
-  return date ? <>{new Date(date + 'T00:00:00').toLocaleDateString(locale, opts)}</> : null
+/** Date in the site language, alone or inside interface text `k` with a {date}. */
+export function LocaleDate({ date, k, opts = { day: 'numeric', month: 'short', year: 'numeric' } }:
+  { date: string; k?: string; opts?: Intl.DateTimeFormatOptions }) {
+  const { locale, t } = useI18n()
+  if (!date) return null
+  const text = new Date(date + 'T00:00:00').toLocaleDateString(locale, opts)
+  return <time dateTime={date}>{k ? t(k, { date: text }) : text}</time>
 }

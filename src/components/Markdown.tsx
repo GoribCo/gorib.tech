@@ -1,0 +1,61 @@
+import Link from 'next/link'
+import type { Element, Root, RootContent } from 'hast'
+import { visit } from 'unist-util-visit'
+import ReactMarkdown, { type Components } from 'react-markdown'
+import remarkGfm from 'remark-gfm'
+import rehypeSlug from 'rehype-slug'
+import { uiText } from '@/lib/content'
+import { asset } from '@/lib/url'
+import remarkCallouts, { type CalloutType } from '@/lib/remarkCallouts'
+import Callout from './Callout'
+import CodeBlock from './CodeBlock'
+import Mermaid from './Mermaid'
+
+export interface Heading { id: string; text: string; level: 2 | 3 }
+
+const textOf = (n: RootContent): string => ('value' in n ? n.value : 'children' in n ? n.children.map(textOf).join('') : '')
+const hasLink = (n: Element): boolean => n.children.some(c => c.type === 'element' && (c.tagName === 'a' || hasLink(c)))
+
+const components = (lang: string): Components => ({
+  // links and images inside the site get the base path
+  a: ({ node: _, href = '', children, ...rest }) =>
+    href.startsWith('/') ? <Link href={href}>{children}</Link> : <a href={href} {...rest}>{children}</a>,
+  img: ({ node: _, src, alt = '', ...rest }) => <img src={asset(String(src ?? ''))} alt={alt} loading="lazy" {...rest} />,
+  table: ({ children }) => <div className="wide overflow-x-auto" tabIndex={0}><table>{children}</table></div>,
+  aside: ({ node, children }) => <Callout type={node?.properties.dataCallout as CalloutType} lang={lang}>{children}</Callout>,
+  pre: ({ node }) => {
+    const code = node?.children[0] as Element
+    const source = textOf(code).replace(/\n$/, '')
+    const name = [code.properties.className].flat().map(String).find(c => c.startsWith('language-'))?.slice(9) ?? ''
+    // ```js title="app.js"
+    const title = (code.data as { meta?: string } | undefined)?.meta?.match(/title="([^"]+)"/)?.[1]
+    return name === 'mermaid' ? <Mermaid source={source} title={title} /> : <CodeBlock code={source} lang={name.toLowerCase()} title={title} />
+  },
+})
+
+const render = (text: string, lang: string, rehypePlugins: React.ComponentProps<typeof ReactMarkdown>['rehypePlugins'] = []) =>
+  // Called as a function (it has no hooks), so that the plugins have run when it returns
+  ReactMarkdown({
+    children: text,
+    remarkPlugins: [remarkGfm, remarkCallouts],
+    remarkRehypeOptions: { footnoteLabel: uiText(lang, 'post.footnotes'), footnoteBackLabel: uiText(lang, 'post.footnoteBack') },
+    rehypePlugins,
+    components: components(lang),
+  })
+
+/** Markdown of a text page. Wrap it in `.prose`. */
+export default function Markdown({ children, lang }: { children: string; lang: string }) {
+  return render(children, lang)
+}
+
+/** Markdown of a post: headings get ids and link to themselves, and come back as a list for the table of contents. */
+export function renderPost(text: string, lang: string): { body: React.ReactNode; headings: Heading[] } {
+  const headings: Heading[] = []
+  const collect = () => (tree: Root) => visit(tree, 'element', el => {
+    const id = String(el.properties.id ?? '')
+    if (!/^h[23]$/.test(el.tagName) || !id || id === 'footnote-label') return
+    headings.push({ id, text: textOf(el), level: Number(el.tagName[1]) as 2 | 3 })
+    if (!hasLink(el)) el.children = [{ type: 'element', tagName: 'a', properties: { href: `#${id}`, className: ['anchor'] }, children: el.children }]
+  })
+  return { body: render(text, lang, [rehypeSlug, collect]), headings }
+}

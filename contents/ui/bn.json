@@ -65,5 +65,18 @@
   "post.readIn": "পোস্টটি বাংলায় পড়ুন",
   "level.beginner": "প্রাথমিক",
   "level.intermediate": "মাঝারি",
-  "level.advanced": "উচ্চতর"
+  "level.advanced": "উচ্চতর",
+  "post.contents": "এই পাতায় যা আছে",
+  "post.published": "প্রকাশ: {date}",
+  "post.updated": "আপডেট: {date}",
+  "post.footnotes": "পাদটীকা",
+  "post.footnoteBack": "লেখায় ফিরে যান",
+  "code.copy": "কপি করুন",
+  "code.copied": "কপি হয়েছে",
+  "diagram.failed": "ডায়াগ্রামটি আঁকা যায়নি। এর সোর্স নিচে দেওয়া হলো:",
+  "callout.note": "জেনে রাখুন",
+  "callout.tip": "পরামর্শ",
+  "callout.important": "গুরুত্বপূর্ণ",
+  "callout.warning": "সতর্কতা",
+  "callout.caution": "সাবধান"
 }

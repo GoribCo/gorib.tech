@@ -4,7 +4,8 @@
 @variant dark (&:is(.dark *));
 
 /* Colour tokens: bg-page, text-ink, border-line, … switch with the theme, so components need no dark: classes.
-   Red (cloth, thread) is the brand and the reader's progress; blue (link, fill) is for links and controls. */
+   Red (cloth, thread) is the brand and the reader's progress; blue (link, fill) is for links and controls.
+   leaf, gold and plum are for code and callouts only. */
 @theme inline {
   --color-page: var(--page);
   --color-soft: var(--soft);
@@ -15,6 +16,9 @@
   --color-fill: var(--fill);
   --color-cloth: var(--cloth);
   --color-thread: var(--thread);
+  --color-leaf: var(--leaf);
+  --color-gold: var(--gold);
+  --color-plum: var(--plum);
   --font-sans: var(--font-hind), system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -31,6 +35,9 @@
     --fill: #1f3f7a;
     --cloth: #b3203a;
     --thread: #b3203a;
+    --leaf: #1d6350;
+    --gold: #8a5200;
+    --plum: #7a2f8f;
   }
 
   html.dark {
@@ -44,6 +51,9 @@
     --fill: #2f5cad;
     --cloth: #8f1b30;
     --thread: #f0899a;
+    --leaf: #8fd6b4;
+    --gold: #f2c063;
+    --plum: #d9a9ec;
   }
 
   body {
@@ -66,7 +76,7 @@
   }
 
   /* Text written in Markdown */
-  .prose { @apply leading-relaxed; }
+  .prose { @apply leading-relaxed; overflow-wrap: break-word; }
   .prose h2 { @apply mt-10 mb-3 text-2xl font-bold leading-tight; }
   .prose h3 { @apply mt-7 mb-2 text-xl font-bold leading-tight; }
   .prose p { @apply mb-4; }
@@ -79,14 +89,41 @@
   .prose a { @apply text-link underline underline-offset-4 decoration-1 hover:decoration-2; }
   .prose hr { @apply my-8 border-line; }
   .prose code { @apply rounded bg-soft px-1.5 py-0.5 font-mono text-[0.88em]; }
-  .prose pre { @apply my-5 overflow-x-auto rounded-md bg-soft p-4 leading-relaxed; }
+  .prose pre { @apply overflow-x-auto rounded-md bg-soft p-4 leading-relaxed; }
   .prose pre code { @apply bg-transparent p-0; }
-  .prose table { @apply my-5 w-full border-collapse text-[0.95em]; }
+  .prose :is(figure, .wide, .callout) { @apply my-6; }
+  .prose table { @apply w-full border-collapse text-[0.95em]; }
+  .prose :is(th, td) { min-width: 8.5rem; }
   .prose th { @apply border-b-2 border-line px-3 py-2 text-start font-bold; }
   .prose td { @apply border-b border-line px-3 py-2 align-top; }
 
-  /* Slightly larger reading text; scales with the root font size (Settings → Font size) */
+  .prose img { @apply rounded-md; }
+
+  /* Code block: file name or language and the copy button above the code */
+  .prose .code { @apply rounded-md bg-soft; }
+  .code figcaption { @apply flex items-center gap-3 border-b border-line ps-4; }
+  .prose .code pre { @apply rounded-t-none py-3 text-[0.95em]; }
+  .tok-comment { color: var(--dim); }
+  .tok-keyword { color: var(--plum); }
+  .tok-function { color: var(--link); }
+  .tok-constant { color: var(--gold); }
+  :is(.tok-string, .tok-string-expression, .tok-inserted) { color: var(--leaf); }
+  .tok-deleted { color: var(--thread); }
+
+  /* Diagrams shrink to 85% of their size (--w) on small screens, then scroll */
+  .diagram svg { width: max(min(100%, var(--w)), 0.85 * var(--w)); max-width: none !important; height: auto; }
+
+  .callout { @apply rounded-md bg-soft px-5 pt-3 pb-4; }
+  .prose :is(.callout, blockquote) :not(pre) > code { @apply bg-page; }
+  .callout > p:first-child { margin-bottom: 0.25rem; }
+  .callout > :last-child { margin-bottom: 0; }
+
+  /* Posts. Slightly larger reading text (scales with Settings → Font size) at a comfortable width;
+     code, tables and diagrams (.wide) may use the whole column */
   .reader { font-size: 1.0625rem; }
+  .reader > :not(.wide) { max-width: 42rem; }
+  .reader :is(h2, h3) { scroll-margin-top: 5rem; }
+  .reader .anchor { @apply text-ink no-underline hover:underline; }
 }
 
 /* Running stitch, the one decoration of the site. Takes the text colour. */
