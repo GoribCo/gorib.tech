@@ -19,11 +19,11 @@ export function GET() {
     '## Writings',
     '',
     ...writings.map(({ writing: w, langs }) =>
-      `- [${w.title}](${absUrl(w.url)}): ${w.genreLabel} by ${w.author}${w.country ? ` (${w.country})` : ''}, ${w.date}. ${w.description} Languages: ${langs.map(c => byCode[c] ?? c).join(', ')}.`),
+      `- [${w.title}](${absUrl(w.url)}): ${w.genreLabel} by ${w.author}, ${w.date}. ${w.description} Languages: ${langs.map(c => byCode[c] ?? c).join(', ')}.`),
     '',
     '## Authors',
     '',
-    ...getAuthors().map(a => `- [${a.name}](${absUrl(`/authors/${a.slug}/`)}): ${[a.tagline, a.country].filter(Boolean).join(', ')}.`),
+    ...getAuthors().map(a => `- [${a.name}](${absUrl(`/authors/${a.slug}/`)}): ${a.tagline}`),
     '',
     '## Collections',
     '',
@@ -31,8 +31,6 @@ export function GET() {
     '',
     '## Optional',
     '',
-    `- [Events](${absUrl('/events/')}): weekly meetings and readings`,
-    `- [Submit your writing](${absUrl('/submit/')})`,
     ...getLanguages().map(l => `- [Writings in ${l.name}](${absUrl(`/${l.code}/`)})`),
     '',
   ]

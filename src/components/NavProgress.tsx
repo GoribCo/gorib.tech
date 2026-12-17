@@ -17,7 +17,7 @@ export default function NavProgress() {
     const onClick = (e: MouseEvent) => {
       if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
       const a = (e.target as Element).closest?.('a')
-      if (!a || !a.href || (a.target && a.target !== '_self') || a.hasAttribute('download') || a.hasAttribute('data-lightbox')) return
+      if (!a || !a.href || (a.target && a.target !== '_self') || a.hasAttribute('download')) return
       const url = new URL(a.href)
       if (url.origin !== location.origin || url.pathname === location.pathname) return // other site, or same page / #hash
       started.current = performance.now()

@@ -24,11 +24,8 @@ export interface Writing {
   title: string
   author: string
   authorSlug: string
-  country: string
-  countrySlug: string // /countries/{countrySlug}/
   date: string // YYYY-MM-DD
   description: string
-  translator: string
   minutes: number // reading time
   tags: string[] // tag slugs
   collection: string // collection id ('' = none)
@@ -39,24 +36,12 @@ export interface Writing {
 export interface Author {
   slug: string // = file name in content/authors/
   name: string
-  country: string
-  flag: string // emoji from `countryCode` (ISO 3166 alpha-2), may be empty
   photo: string // URL or path under public/, may be empty
-  tagline: string // one line, e.g. "Poet · MSc Environmental Engineering"
+  tagline: string // one line, e.g. "Backend engineer"
   links: Record<string, string> // label → URL (website, instagram, linkedin, …)
-  details: Record<string, string> // free label → value facts (Joined, Studies, Languages, …)
+  details: Record<string, string> // free label → value facts (Role, Languages, …)
   about: string // Markdown body of the author file
   writings: Writing[] // newest first, all languages
-}
-
-export interface EventItem {
-  slug: string // file name in content/events/
-  title: string
-  date: string // YYYY-MM-DD
-  time: string // free text, e.g. "18:00–20:00"
-  place: string
-  description: string
-  body: string // Markdown
 }
 
 export interface Collection {

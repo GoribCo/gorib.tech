@@ -1,7 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
-import type { Author, EventItem, Collection, Genre, Language, Writing } from './types'
+import type { Author, Collection, Genre, Language, Writing } from './types'
 
 // Layout: contents/posts/{genre}/{slug}/{lang}.md — every {lang}.md in one {slug} folder
 // is a translation of the same writing.
@@ -23,10 +23,6 @@ export const slugify = (name: string) =>
 
 // YAML turns unquoted dates into Date objects
 const ymd = (v: unknown) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v ?? ''))
-
-/** "NG" → 🇳🇬 */
-const flagOf = (code: string) =>
-  /^[a-z]{2}$/i.test(code) ? String.fromCodePoint(...[...code.toUpperCase()].map(c => 0x1f1a5 + c.charCodeAt(0))) : ''
 
 /** Every content/{dir}/*.md parsed, file name as slug. */
 const readMdDir = (dir: string) => {
@@ -75,8 +71,6 @@ function parseWriting(lang: string, genre: string, slug: string): Writing {
   const date = ymd(data.date)
   const authorSlug = slugify(String(data.author ?? 'Anonymous'))
   const authorFile = readAuthorFile(authorSlug)
-  // The author's country wins, so it matches the /countries/ pages
-  const country = authorFile?.country || String(data.country ?? '')
   return {
     lang,
     genre,
@@ -87,11 +81,8 @@ function parseWriting(lang: string, genre: string, slug: string): Writing {
     title: String(data.title ?? titleCase(slug)),
     author: authorFile?.name ?? String(data.author ?? 'Anonymous'),
     authorSlug,
-    country,
-    countrySlug: slugify(country),
     date,
     description: String(data.description ?? ''),
-    translator: String(data.translator ?? ''),
     minutes: Math.max(1, Math.round(content.split(/\s+/).length / 200)),
     tags: (Array.isArray(data.tags) ? data.tags : []).map((t: unknown) => slugify(String(t))),
     collection: String(data.collection ?? ''),
@@ -148,8 +139,6 @@ function readAuthorFile(slug: string): Omit<Author, 'writings'> | null {
   return {
     slug,
     name: String(data.name ?? titleCase(slug)),
-    country: String(data.country ?? ''),
-    flag: flagOf(String(data.countryCode ?? '')),
     photo: String(data.photo ?? ''),
     tagline: String(data.tagline ?? ''),
     links: strMap(data.links),
@@ -173,8 +162,7 @@ export function getAuthors(): Author[] {
     const ref = own.find(w => w.lang === 'en') ?? own[0]
     const file = readAuthorFile(slug)
     return {
-      ...(file ?? { slug, name: ref.author, country: ref.country, flag: '', photo: '', tagline: '', links: {}, details: {}, about: '' }),
-      country: file?.country || ref?.country || '',
+      ...(file ?? { slug, name: ref.author, photo: '', tagline: '', links: {}, details: {}, about: '' }),
       writings: own,
     }
   }).sort((a, b) => a.name.localeCompare(b.name))
@@ -217,38 +205,11 @@ export function getNeighbours(w: Writing): { prev?: Writing; next?: Writing } {
   return { next: list[i - 1], prev: list[i + 1] }
 }
 
-/** Countries of the authors (most writings first), each with its authors and their writings (translations merged). */
-export function getCountries() {
-  // Not Object.groupBy: CI builds on Node 20, which doesn't have it
-  const byCountry = new Map<string, Author[]>()
-  for (const a of getAuthors()) if (a.country) byCountry.set(a.country, [...(byCountry.get(a.country) ?? []), a])
-  return [...byCountry].map(([name, authors]) => ({
-    slug: slugify(name),
-    name,
-    flag: authors.find(a => a.flag)?.flag ?? '🌍',
-    authors,
-    items: groupTranslations(authors.flatMap(a => a.writings)).sort((a, b) => b.writing.date.localeCompare(a.writing.date)),
-  })).sort((a, b) => b.items.length - a.items.length || b.authors.length - a.authors.length || a.name.localeCompare(b.name))
-}
-
 /** All tags with their writings (translations merged), A–Z. */
 export function getTags(): { slug: string; items: ReturnType<typeof groupTranslations> }[] {
   const grouped = groupTranslations(getAllWritings())
   const slugs = [...new Set(grouped.flatMap(i => i.writing.tags))].sort()
   return slugs.map(slug => ({ slug, items: grouped.filter(i => i.writing.tags.includes(slug)) }))
-}
-
-/** Events, soonest first. */
-export function getEvents(): EventItem[] {
-  return readMdDir('events').map(({ slug, data, content }) => ({
-    slug,
-    title: String(data.title ?? titleCase(slug)),
-    date: ymd(data.date),
-    time: String(data.time ?? ''),
-    place: String(data.place ?? ''),
-    description: String(data.description ?? ''),
-    body: content.trim(),
-  })).sort((a, b) => a.date.localeCompare(b.date))
 }
 
 /** Collections, newest file first (by name). */
@@ -264,7 +225,7 @@ export function getCollections(): (Collection & { items: ReturnType<typeof group
   })).sort((a, b) => b.slug.localeCompare(a.slug))
 }
 
-/** contents/site.md: site name, description, university, contact, meeting place; body = longer "about" text. */
+/** contents/site.md: site name, description, contact; body = longer "about" text. */
 export function getSite() {
   const { data, content } = matter(fs.readFileSync(path.join(contentDir, 'site.md'), 'utf-8'))
   const name = String(data.name ?? 'Website')
@@ -275,55 +236,15 @@ export function getSite() {
     title: String(data.title ?? name),
     description: String(data.description ?? ''),
     tagline: String(data.tagline ?? ''),
-    university: String(data.university ?? ''),
-    universityUrl: String(data.universityUrl ?? ''),
     about: content.trim(),
     keywords: (Array.isArray(data.keywords) ? data.keywords : []).map(String),
     email: String(data.email ?? ''),
     instagram,
     instagramHandle: instagram ? '@' + instagram.replace(/\/+$/, '').split('/').pop() : '',
-    meetingPlace: String(data.meetingPlace ?? ''),
-    meetingAddress: String(data.meetingAddress ?? ''),
   }
 }
 
-export type MediaItem = { kind: 'image' | 'video' | 'youtube'; src: string; caption: string }
-
-/** "/gallery/a.jpg" → image, ".mp4/.webm/.mov" → video, YouTube link → embed (privacy-enhanced youtube-nocookie). */
-const mediaItem = (raw: unknown): MediaItem => {
-  const o = (typeof raw === 'string' ? { src: raw } : raw ?? {}) as Record<string, unknown>
-  const src = String(o.src ?? '')
-  const caption = String(o.caption ?? '')
-  const yt = src.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/)
-  if (yt) return { kind: 'youtube', src: `https://www.youtube-nocookie.com/embed/${yt[1]}`, caption }
-  return { kind: /\.(mp4|webm|mov)$/i.test(src) ? 'video' : 'image', src, caption }
-}
-
-/** Gallery albums: contents/gallery/{yyyy-mm-dd-slug}.md, newest first. `items` = photos/videos. */
-export function getAlbums() {
-  return readMdDir('gallery').map(({ slug, data, content }) => ({
-    slug,
-    title: String(data.title ?? titleCase(slug)),
-    date: ymd(data.date),
-    body: content.trim(),
-    items: (Array.isArray(data.items) ? data.items : []).map(mediaItem).filter(i => i.src),
-  })).sort((a, b) => b.date.localeCompare(a.date))
-}
-
-/** Magazine issues: contents/magazine/{slug}.md with a `pdf` in public/, newest first. */
-export function getIssues() {
-  return readMdDir('magazine').map(({ slug, data, content }) => ({
-    slug,
-    title: String(data.title ?? titleCase(slug)),
-    date: ymd(data.date),
-    description: String(data.description ?? ''),
-    cover: String(data.cover ?? ''),
-    pdf: String(data.pdf ?? ''),
-    body: content.trim(),
-  })).sort((a, b) => b.date.localeCompare(a.date))
-}
-
-/** content/pages/{slug}.md, e.g. the submit page. */
+/** content/pages/{slug}.md, e.g. the FAQ. */
 export function getPage(slug: string): { title: string; description: string; body: string } | null {
   const p = readMdDir('pages').find(x => x.slug === slug)
   return p ? { title: String(p.data.title ?? titleCase(slug)), description: String(p.data.description ?? ''), body: p.content.trim() } : null

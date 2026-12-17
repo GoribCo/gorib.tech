@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { getAllWritings, getAuthors, getCollections, getCountries, getGenres, getIssues, getLanguages, getTags, getTranslations } from '@/lib/content'
+import { getAllWritings, getAuthors, getCollections, getGenres, getLanguages, getTags, getTranslations } from '@/lib/content'
 import config from '@/config'
 
 export const dynamic = 'force-static'
@@ -12,12 +12,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     entry('/', newest(writings)),
-    entry('/authors/', newest(writings)),
-    entry('/events/'),
     entry('/collections/'),
     entry('/posts/', newest(writings)),
-    entry('/submit/'),
-    ...['magazine', 'gallery', 'contact', 'social', 'faq', 'help', 'terms', 'privacy'].map(p => entry(`/${p}/`)),
+    ...['contact', 'social', 'faq', 'help', 'terms', 'privacy'].map(p => entry(`/${p}/`)),
     entry('/search/'),
     ...getLanguages().flatMap(l => [
       entry(`/${l.code}/`, newest(writings.filter(w => w.lang === l.code))),
@@ -29,8 +26,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...getAuthors().map(a => entry(`/authors/${a.slug}/`, newest(a.writings))),
     ...getCollections().map(c => entry(`/collections/${c.slug}/`, newest(c.items.map(i => i.writing)))),
-    ...getIssues().map(i => entry(`/magazine/${i.slug}/`, i.date)),
-    ...getCountries().map(c => entry(`/countries/${c.slug}/`, newest(c.items.map(i => i.writing)))),
     ...getTags().map(t => entry(`/tags/${t.slug}/`, newest(t.items.map(i => i.writing)))),
   ]
 }

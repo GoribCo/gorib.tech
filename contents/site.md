@@ -5,16 +5,11 @@ shortName: "BTU Writers"                  # under the app icon when installed on
 title: "BTU Writer's Club – Cottbus"      # browser tab / search result title of the home page
 description: "Stories, poems, travel writing, guides and drama in many languages by the international students of the BTU Cottbus-Senftenberg writers club."
 tagline: "Stories from every corner of the world."   # big text on the link preview image (social media, chats)
-university: "BTU Cottbus-Senftenberg"       # shown on the home page, footer, preview images
-universityUrl: https://www.b-tu.de
 keywords: [BTU Cottbus, writers club, creative writing, poems, stories, travel writing, international students]
 
 email: btuwritersclub@gmail.com
 instagram: https://www.instagram.com/btuwritersclub/
 
-# Regular meeting place (Contact page + map; the map pin is found from the address)
-meetingPlace: "IKMZ Library, Room 2.12"
-meetingAddress: "Platz der Deutschen Einheit 2, 03044 Cottbus"
 ---
 
 Original creative writing by international students at BTU Cottbus-Senftenberg, Germany. Each writing is published in the language it was written in; some have translations. Author pages describe each writer.

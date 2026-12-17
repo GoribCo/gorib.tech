@@ -49,14 +49,13 @@ export function TopNav({ languages, siteName }: { languages: Language[]; siteNam
 
 // Fixed site menu (desktop sidebar + mobile "Menu" sheet). Groups are separated by a divider.
 const MENU = [
-  [['/', '🏠', 'nav.home'], ['/posts/', '📚', 'menu.posts'], ['/magazine/', '📰', 'menu.magazine'], ['/gallery/', '🖼️', 'menu.gallery'],
-    ['/collections/', '🗂️', 'footer.collections'], ['/authors/', '👥', 'nav.authors'], ['/events/', '📅', 'footer.events']],
-  [['/submit/', '✍️', 'footer.submit'], ['/contact/', '✉️', 'menu.contact'], ['/social/', '💬', 'menu.social']],
+  [['/', '🏠', 'nav.home'], ['/posts/', '📚', 'menu.posts'], ['/collections/', '🗂️', 'footer.collections']],
+  [['/contact/', '✉️', 'menu.contact'], ['/social/', '💬', 'menu.social']],
   [['/faq/', '❓', 'menu.faq'], ['/help/', '🛟', 'menu.help'], ['/terms/', '📜', 'menu.terms'], ['/privacy/', '🔒', 'menu.privacy']],
 ] as const
 
 // Already in the mobile bottom bar, so left out of the Menu sheet
-const IN_BOTTOM_BAR = ['/', '/posts/', '/authors/', '/events/']
+const IN_BOTTOM_BAR = ['/', '/posts/', '/collections/']
 
 /** Posts is the site's main section: /posts/ and every /{lang}/… page. */
 function usePostsActive(languages: Language[]) {
@@ -65,7 +64,7 @@ function usePostsActive(languages: Language[]) {
   return pathname.startsWith('/posts/') || languages.some(l => l.code === lang)
 }
 
-/** Desktop sidebar: a list. Mobile Menu sheet (`tiles`): search link + 3-column icon tiles, minus the bottom-bar items. */
+/** Desktop sidebar: a list. Mobile Menu sheet (`tiles`): 3-column icon tiles, minus the bottom-bar items. */
 function MenuList({ languages, postCount, onPick, tiles }: { languages: Language[]; postCount: number; onPick?: () => void; tiles?: boolean }) {
   const pathname = usePathname()
   const { t } = useI18n()
@@ -95,12 +94,6 @@ function MenuList({ languages, postCount, onPick, tiles }: { languages: Language
     {slid && mark && (
       <span aria-hidden style={{ top: mark.top, height: mark.height }}
         className="absolute inset-x-0 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 transition-[top,height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" />
-    )}
-    {tiles && (
-      <Link href="/search/" onClick={onPick} className="mb-4 flex items-center gap-3 rounded-2xl bg-gray-100 dark:bg-gray-800 px-4 py-3 text-sm text-gray-500 dark:text-gray-400">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>{icons.search}</svg>
-        {t('nav.search')}
-      </Link>
     )}
     {groups.map((group, i) => (
     <div key={i} className={`${tiles ? 'grid grid-cols-3 gap-2' : 'flex flex-col gap-1'} ${i ? 'mt-3 pt-3 border-t border-gray-200 dark:border-gray-800' : ''}`}>
@@ -247,14 +240,13 @@ export function GenreChips({ languages, menus }: { languages: Language[]; menus:
 const icons = {
   home: <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />,
   globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></>,
-  authors: <><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></>,
+  collections: <><path d="m12 3 9 5-9 5-9-5z" /><path d="m3 13 9 5 9-5" /></>,
   search: <><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /></>,
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,
-  events: <><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></>,
   posts: <><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" /><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></>,
 }
 
-/** Mobile/tablet: app-style bottom tab bar — Home · Authors · Posts (raised centre) · Events · Menu (sheet). */
+/** Mobile/tablet: app-style bottom tab bar — Home · Collections · Posts (raised centre) · Search · Menu (sheet). */
 export function BottomNav({ languages, postCount }: { languages: Language[]; postCount: number }) {
   const pathname = usePathname()
   const { lang } = useSegments()
@@ -263,7 +255,7 @@ export function BottomNav({ languages, postCount }: { languages: Language[]; pos
   const postsActive = usePostsActive(languages)
   const { t } = useI18n()
   // Tabs are 5 equal columns. Index of the highlighted one (Posts highlights its own raised button, so no indicator there).
-  const current = open ? 4 : pathname === '/' ? 0 : lang === 'authors' ? 1 : postsActive ? 2 : lang === 'events' ? 3 : -1
+  const current = open ? 4 : pathname === '/' ? 0 : lang === 'collections' ? 1 : postsActive ? 2 : lang === 'search' ? 3 : -1
 
   const tab = (active: boolean) =>
     `group flex-1 flex flex-col items-center gap-0.5 pt-2 pb-1.5 text-[11px] font-medium transition-colors ${
@@ -292,7 +284,7 @@ export function BottomNav({ languages, postCount }: { languages: Language[]; pos
           className={`absolute top-0 h-1 w-8 rounded-b-full bg-indigo-600 dark:bg-indigo-400 transition-[inset-inline-start,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             current < 0 || current === 2 ? 'opacity-0' : 'opacity-100'}`} />
         <Link href="/" className={tab(pathname === '/' && !open)}>{icon(icons.home)}{t('nav.home')}</Link>
-        <Link href="/authors/" className={tab(lang === 'authors' && !open)}>{icon(icons.authors)}{t('nav.authors')}</Link>
+        <Link href="/collections/" className={tab(lang === 'collections' && !open)}>{icon(icons.collections)}{t('footer.collections')}</Link>
         <Link href="/posts/" aria-current={postsActive ? 'page' : undefined} className={`${tab(postsActive && !open)} !pt-0`}>
           <span className={`-mt-5 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg ring-4 ring-white dark:ring-gray-900 transition-[scale,background-color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-active:scale-85 group-active:duration-100 ${
             postsActive && !open ? 'bg-indigo-700' : 'bg-indigo-600'
@@ -301,7 +293,7 @@ export function BottomNav({ languages, postCount }: { languages: Language[]; pos
           </span>
           {t('menu.posts')}
         </Link>
-        <Link href="/events/" className={tab(lang === 'events' && !open)}>{icon(icons.events)}{t('footer.events')}</Link>
+        <Link href="/search/" className={tab(lang === 'search' && !open)}>{icon(icons.search)}{t('nav.search')}</Link>
         <button onClick={() => setOpen(o => !o)} aria-expanded={open} className={tab(open)}>{icon(icons.menu)}{t('nav.menu')}</button>
       </nav>
     </div>

@@ -72,7 +72,6 @@ export default async function WritingPage({ params }: { params: Promise<Params> 
         wordCount: w.content.split(/\s+/).length,
         image: w.cover ? absAsset(w.cover) : absUrl(`/og/${lang}/${genre}/${slug}.png`),
         author: { '@type': 'Person', name: w.author, url: absUrl(`/authors/${w.authorSlug}/`) },
-        ...(w.translator && { translator: { '@type': 'Person', name: w.translator } }),
         ...(collection && { isPartOf: { '@type': 'Collection', name: collection.title, url: absUrl(`/collections/${collection.slug}/`) } }),
         publisher: { '@type': 'Organization', name: site.name, url: absUrl('/') },
         workTranslation: translations.filter(l => l.code !== lang)
@@ -118,16 +117,15 @@ export default async function WritingPage({ params }: { params: Promise<Params> 
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white mb-2">{w.title}</h1>
           <p className="text-indigo-600 dark:text-indigo-400 font-medium">
             <Link href={`/authors/${w.authorSlug}/`} className="hover:underline">{w.author}</Link>
-            {w.country && <> · <Link href={`/countries/${w.countrySlug}/`} className="hover:underline">{w.country}</Link></>}
           </p>
           <p className="text-xs text-gray-400 mt-1">
-            <LocaleDate date={w.date} /> · <T k="card.min" n={w.minutes} />{w.translator && <> · <T k="writing.translatedBy" name={w.translator} /></>}
+            <LocaleDate date={w.date} /> · <T k="card.min" n={w.minutes} />
           </p>
         </header>
 
         <div className="mb-6" dir="ltr"><ReaderTools title={w.title} text={w.description} /></div>
 
-        <div className={`prose writing reader ${READING} ${genre === 'poem' ? 'stanzas' : ''}`}>
+        <div className={`prose writing reader ${READING}`}>
           <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSlug]}>
             {w.content}
           </ReactMarkdown>

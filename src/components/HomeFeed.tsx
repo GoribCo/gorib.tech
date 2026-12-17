@@ -6,21 +6,19 @@ import { useI18n } from './I18n'
 import type { Genre, Language, Writing } from '@/lib/types'
 
 type Item = { writing: Writing; langs: string[] }
-type Country = { slug: string; name: string; flag: string }
 
 /**
  * Content-type menu (All / Stories / Poems …) + filtered feed. Featured = newest of the selection.
- * With `filters` (the /posts/ page) there are also Language and Country filters; all three combine
- * and are kept in the address (?genre=&lang=&country=) so a filtered list can be shared or reloaded.
+ * With `filters` (the /posts/ page) there is also a Language filter; both combine
+ * and are kept in the address (?genre=&lang=) so a filtered list can be shared or reloaded.
  * `filters.all` = every language version (one item per file): a language filter shows that language's version.
  */
 export default function HomeFeed({ items, genres, languages, filters }: {
   items: Item[]; genres: Genre[]; languages: Language[]
-  filters?: { all: Item[]; countries: Country[] }
+  filters?: { all: Item[] }
 }) {
   const [genre, setGenre] = useState('')
   const [lang, setLang] = useState('')
-  const [country, setCountry] = useState('')
   const { locale, t } = useI18n()
   const byCode = Object.fromEntries(languages.map(l => [l.code, l]))
 
@@ -32,7 +30,6 @@ export default function HomeFeed({ items, genres, languages, filters }: {
     const pick = (v: string | null, ok: (v: string) => boolean) => (v && ok(v) ? v : '')
     setGenre(pick(q.get('genre'), v => genres.some(g => g.slug === v)))
     setLang(pick(q.get('lang'), v => languages.some(l => l.code === v)))
-    setCountry(pick(q.get('country'), v => filters.countries.some(c => c.slug === v)))
     synced.current = true
   }, []) // eslint-disable-line react-hooks/exhaustive-deps -- read once on arrival
   useEffect(() => {
@@ -40,17 +37,16 @@ export default function HomeFeed({ items, genres, languages, filters }: {
     const q = new URLSearchParams()
     if (genre) q.set('genre', genre)
     if (lang) q.set('lang', lang)
-    if (country) q.set('country', country)
     const url = location.pathname + (q.size ? `?${q}` : '')
     if (url !== location.pathname + location.search) history.replaceState(history.state, '', url)
-  }, [filters, genre, lang, country])
+  }, [filters, genre, lang])
 
   // A language filter switches to that language's versions; otherwise one card per writing
   const pool = (code = lang) => (code && filters ? filters.all.filter(i => i.writing.lang === code) : items)
-  const fits = (i: Item, g = genre, c = country) => (!g || i.writing.genre === g) && (!c || i.writing.countrySlug === c)
+  const fits = (i: Item, g = genre) => !g || i.writing.genre === g
   const shown = pool().filter(i => fits(i))
   const [first, ...rest] = shown
-  const active = !!(genre || lang || country)
+  const active = !!(genre || lang)
 
   // Each count answers "how many would I see if I picked this", given the other filters
   const tabs = [{ slug: '', label: t('feed.all'), icon: '✨', count: pool().filter(i => fits(i, '')).length },
@@ -67,16 +63,15 @@ export default function HomeFeed({ items, genres, languages, filters }: {
     measure()
     addEventListener('resize', measure)
     return () => removeEventListener('resize', measure)
-  }, [genre, locale, lang, country]) // counts change the tab widths
+  }, [genre, locale, lang]) // counts change the tab widths
 
-  // On the filter page, a card's flags and country set the filters (and bring the list top into view)
+  // On the filter page, a card's flags set the language filter (and bring the list top into view)
   const top = useRef<HTMLElement>(null)
   const refilter = (set: () => void) => { set(); top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
   const card = (i: Item, featured = false) => (
     <WritingCard key={i.writing.url} writing={i.writing} featured={featured}
       languages={i.langs.map(c => byCode[c]).filter(Boolean)}
-      onLanguage={filters ? code => refilter(() => setLang(code)) : undefined}
-      onCountry={filters ? slug => refilter(() => setCountry(slug)) : undefined} />
+      onLanguage={filters ? code => refilter(() => setLang(code)) : undefined} />
   )
   // `none`: picking it would show nothing (given the other filters), so it is dimmed
   const chip = (on: boolean, none = false) =>
@@ -99,18 +94,6 @@ export default function HomeFeed({ items, genres, languages, filters }: {
               return (
                 <button key={l.code} lang={l.code} aria-pressed={lang === l.code} onClick={() => setLang(lang === l.code ? '' : l.code)} className={chip(lang === l.code, n === 0)}>
                   <span aria-hidden>{l.flag}</span>{l.nativeName}{count(n, lang === l.code)}
-                </button>
-              )
-            })}
-          </div>
-          <div role="group" aria-label={t('countries.title')} className="flex flex-wrap items-center gap-2">
-            <span className="text-gray-500 dark:text-gray-400">{t('countries.title')}:</span>
-            <button aria-pressed={!country} onClick={() => setCountry('')} className={chip(!country)}>{t('feed.all')}</button>
-            {filters.countries.map(c => {
-              const n = pool().filter(i => fits(i, genre, c.slug)).length
-              return (
-                <button key={c.slug} aria-pressed={country === c.slug} onClick={() => setCountry(country === c.slug ? '' : c.slug)} className={chip(country === c.slug, n === 0)}>
-                  <span aria-hidden>{c.flag}</span>{c.name}{count(n, country === c.slug)}
                 </button>
               )
             })}
@@ -146,14 +129,14 @@ export default function HomeFeed({ items, genres, languages, filters }: {
       </div>
 
       {/* Keyed by the filters: any change re-mounts the feed, which fades it in */}
-      <div key={`${genre}|${lang}|${country}`} className="page-enter">
+      <div key={`${genre}|${lang}`} className="page-enter">
         {first && <div className="mb-6">{card(first, true)}</div>}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{rest.map(i => card(i))}</div>
         {!first && (
           <div className="rounded-3xl border-2 border-dashed border-gray-200 dark:border-gray-700 px-6 py-12 text-center">
             <p className="text-gray-500 dark:text-gray-400">{t('feed.empty')}</p>
             {active && (
-              <button onClick={() => { setGenre(''); setLang(''); setCountry('') }}
+              <button onClick={() => { setGenre(''); setLang('') }}
                 className="mt-4 rounded-full bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 active:scale-95 transition">
                 {t('feed.clear')}
               </button>

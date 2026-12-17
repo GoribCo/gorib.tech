@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { getCollections, getLanguages } from '@/lib/content'
+import { orPlaceholder } from '@/lib/staticParams'
 import WritingCard from '@/components/WritingCard'
 import JsonLd from '@/components/JsonLd'
 import { T } from '@/components/I18n'
@@ -13,7 +14,7 @@ export const dynamicParams = false
 type Params = { slug: string }
 
 export function generateStaticParams(): Params[] {
-  return getCollections().map(c => ({ slug: c.slug }))
+  return orPlaceholder(getCollections().map(c => ({ slug: c.slug })), { slug: '_' })
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {

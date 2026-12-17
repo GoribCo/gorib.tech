@@ -17,10 +17,10 @@ export const genreCover = (genre: string) =>
 
 /**
  * Pass `languages` to show which languages the writing is available in (mixed-language lists).
- * `onLanguage` / `onCountry` (filterable lists): the flags and the country filter the list instead of opening a page.
+ * `onLanguage` (filterable lists): the flags filter the list.
  */
-export default function WritingCard({ writing: w, languages, featured = false, onLanguage, onCountry }:
-  { writing: Writing; languages?: Language[]; featured?: boolean; onLanguage?: (code: string) => void; onCountry?: (slug: string) => void }) {
+export default function WritingCard({ writing: w, languages, featured = false, onLanguage }:
+  { writing: Writing; languages?: Language[]; featured?: boolean; onLanguage?: (code: string) => void }) {
   return (
     <article
       lang={w.lang}
@@ -52,7 +52,7 @@ export default function WritingCard({ writing: w, languages, featured = false, o
       <div className={`flex flex-1 flex-col p-5 ${featured ? 'md:p-8 md:justify-center' : ''}`}>
         {featured && <span className="mb-2 text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400"><T k="card.featured" /></span>}
         <h3 dir="auto" className={`font-bold leading-snug text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors ${featured ? 'text-2xl md:text-3xl' : 'text-lg'}`}>
-          {/* Stretched link: the whole card opens the writing; the country link sits above it */}
+          {/* Stretched link: the whole card opens the writing */}
           <Link href={w.url} className="after:absolute after:inset-0 after:content-['']">{w.title}</Link>
         </h3>
         {w.description && (
@@ -62,9 +62,6 @@ export default function WritingCard({ writing: w, languages, featured = false, o
           <AuthorAvatar author={{ name: w.author }} size={28} />
           <span className="min-w-0 truncate">
             <span className="font-semibold text-gray-800 dark:text-gray-200">{w.author}</span>
-            {w.country && <> · {onCountry
-              ? <button type="button" onClick={() => onCountry(w.countrySlug)} className="relative z-10 hover:text-indigo-600 hover:underline">{w.country}</button>
-              : <Link href={`/countries/${w.countrySlug}/`} className="relative z-10 hover:text-indigo-600 hover:underline">{w.country}</Link>}</>}
           </span>
           <span className="ms-auto shrink-0"><LocaleDate date={w.date} /> · <T k="card.min" n={w.minutes} /></span>
         </div>

@@ -41,7 +41,7 @@ for (const genre of subdirs(posts)) {
       if (!validDate(d)) errors.push(`${file}: date must be a real YYYY-MM-DD date (got "${d}")`)
       if (!data.description) warnings.push(`${file}: missing description (used by search engines)`)
       if (data.collection && !collections.has(String(data.collection))) errors.push(`${file}: unknown collection "${data.collection}"`)
-      if (data.tags && !Array.isArray(data.tags)) errors.push(`${file}: tags must be a list, e.g. [winter, food]`)
+      if (data.tags && !Array.isArray(data.tags)) errors.push(`${file}: tags must be a list, e.g. [database, performance]`)
       if (!content.trim()) errors.push(`${file}: empty text`)
       const key = `${genre}/${slug}`
       writings.set(key, [...(writings.get(key) ?? []), lang])
@@ -55,46 +55,13 @@ for (const [key, langs] of writings)
 for (const f of mdFiles(path.join(root, 'authors'))) {
   const { data } = read(path.join(root, 'authors', f))
   if (!data.name) errors.push(`contents/authors/${f}: missing name`)
-  if (data.countryCode && !/^[A-Za-z]{2}$/.test(data.countryCode)) errors.push(`contents/authors/${f}: countryCode must be 2 letters`)
   for (const [k, v] of Object.entries(data.links ?? {}))
     if (!/^https?:\/\//.test(String(v))) errors.push(`contents/authors/${f}: link "${k}" must start with https://`)
 }
 
-for (const f of mdFiles(path.join(root, 'events'))) {
-  const { data } = read(path.join(root, 'events', f))
-  if (!data.title) errors.push(`contents/events/${f}: missing title`)
-  if (!validDate(rawDate(path.join(root, 'events', f)))) errors.push(`contents/events/${f}: date must be a real YYYY-MM-DD date`)
-}
-
-// public/ file referenced by a content file (external URLs are not checked)
-const missing = src => src.startsWith('/') && !fs.existsSync(path.join(process.cwd(), 'public', src))
-
-for (const f of mdFiles(path.join(root, 'gallery'))) {
-  const file = `contents/gallery/${f}`
-  const { data } = read(path.join(root, 'gallery', f))
-  if (!data.title) errors.push(`${file}: missing title`)
-  if (!validDate(rawDate(path.join(root, 'gallery', f)))) errors.push(`${file}: date must be a real YYYY-MM-DD date`)
-  if (!Array.isArray(data.items) || !data.items.length) errors.push(`${file}: items must be a list of photos/videos`)
-  for (const it of Array.isArray(data.items) ? data.items : []) {
-    const src = String(typeof it === 'string' ? it : it?.src ?? '')
-    if (!src) errors.push(`${file}: an item has no src`)
-    else if (missing(src)) errors.push(`${file}: file not found: public${src}`)
-  }
-}
-
-for (const f of mdFiles(path.join(root, 'magazine'))) {
-  const file = `contents/magazine/${f}`
-  const { data } = read(path.join(root, 'magazine', f))
-  if (!data.title) errors.push(`${file}: missing title`)
-  if (!validDate(rawDate(path.join(root, 'magazine', f)))) errors.push(`${file}: date must be a real YYYY-MM-DD date`)
-  if (!data.pdf) errors.push(`${file}: missing pdf (e.g. pdf: /magazine/issue-01.pdf)`)
-  else if (missing(String(data.pdf))) errors.push(`${file}: file not found: public${data.pdf}`)
-  if (data.cover && missing(String(data.cover))) errors.push(`${file}: cover not found: public${data.cover}`)
-}
-
 {
   const file = 'contents/site.md'
-  if (!fs.existsSync(path.join(root, 'site.md'))) errors.push(`${file}: missing (site name, description, email, Instagram, meeting place)`)
+  if (!fs.existsSync(path.join(root, 'site.md'))) errors.push(`${file}: missing (site name, description)`)
   else {
     const { data } = read(path.join(root, 'site.md'))
     if (!data.name) errors.push(`${file}: missing name`)

@@ -3,15 +3,13 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { getAuthor, getAuthors, getSite, getLanguages, groupTranslations, slugify } from '@/lib/content'
+import { getAuthor, getAuthors, getLanguages, groupTranslations } from '@/lib/content'
 import AuthorAvatar from '@/components/AuthorAvatar'
 import WritingCard from '@/components/WritingCard'
 import JsonLd from '@/components/JsonLd'
 import { T } from '@/components/I18n'
 import { absAsset, absUrl } from '@/lib/url'
 import { READING } from '@/components/PageHeader'
-
-const site = getSite()
 
 export const dynamicParams = false
 
@@ -56,16 +54,13 @@ export default async function AuthorPage({ params }: { params: Promise<Params> }
           '@type': 'Person',
           name: a.name,
           description: a.tagline || undefined,
-          ...(a.country && { nationality: { '@type': 'Country', name: a.country } }),
           ...(a.photo && { image: absAsset(a.photo) }),
           sameAs: Object.values(a.links),
           knowsLanguage: langs,
-          memberOf: { '@type': 'Organization', name: site.name, url: absUrl('/') },
           url: absUrl(`/authors/${a.slug}/`),
         },
         hasPart: works.map(i => ({ '@type': 'Article', headline: i.writing.title, url: absUrl(i.writing.url), inLanguage: i.langs })),
       }} />
-      <Link href="/authors/" className="inline-flex items-center gap-1 mb-4 text-sm font-medium text-gray-500 hover:text-indigo-600"><T k="author.all" /></Link>
 
       {/* Profile header */}
       <section className={`${card} overflow-hidden mb-8`}>
@@ -78,7 +73,6 @@ export default async function AuthorPage({ params }: { params: Promise<Params> }
             <div dir="auto" className="stagger min-w-0">
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">{a.name}</h1>
               {a.tagline && <p className="mt-1 text-gray-600 dark:text-gray-300">{a.tagline}</p>}
-              {a.country && <Link href={`/countries/${slugify(a.country)}/`} className="mt-1 inline-block text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">{a.flag || '📍'} {a.country}</Link>}
             </div>
           </div>
 

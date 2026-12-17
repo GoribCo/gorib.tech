@@ -1,5 +1,5 @@
-// Developer configuration only. Everything editors may change (site name, description, university,
-// email, Instagram, meeting place) lives in contents/site.md → getSite() in lib/content.ts.
+// Developer configuration only. Everything editors may change (site name, description,
+// email, social links) lives in contents/site.md → getSite() in lib/content.ts.
 
 const config = {
   // ── Site identity ──────────────────────────────────────────────────────────

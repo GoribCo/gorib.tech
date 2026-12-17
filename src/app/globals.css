@@ -151,9 +151,6 @@
 @keyframes pop-in {
   from { opacity: 0; transform: scale(0.85); }
 }
-@keyframes fade-in {
-  from { opacity: 0; }
-}
 @keyframes wave {
   25% { transform: rotate(-14deg) scale(1.15); }
   75% { transform: rotate(10deg) scale(1.15); }
@@ -189,11 +186,6 @@
 /* Flag waves when its card is hovered */
 .group:hover .wave { animation: wave 0.7s ease-in-out; }
 
-/* Gallery lightbox: picture zooms open, backdrop fades */
-@keyframes zoom-open { from { opacity: 0; transform: scale(0.9); } }
-dialog.lightbox[open] { animation: zoom-open 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
-dialog.lightbox[open]::backdrop { animation: fade-in 0.3s ease-out; background: rgb(0 0 0 / 0.85); }
-
 @supports (animation-timeline: scroll()) {
   /* Sticky language/genre bar gets a shadow once the page scrolls under it */
   .stuck-shadow {
@@ -202,15 +194,6 @@ dialog.lightbox[open]::backdrop { animation: fade-in 0.3s ease-out; background: 
     animation-range: 0 4rem;
   }
 }
-@supports (animation-timeline: view()) {
-  /* Poems: stanzas fade in as they scroll into view */
-  .stanzas p {
-    animation: fade-in linear backwards;
-    animation-timeline: view();
-    animation-range: entry 0% entry 60%;
-  }
-}
-
 /* FAQ accordion: answers open and close smoothly where the browser can animate to height:auto;
    elsewhere they simply open */
 .accordion { interpolate-size: allow-keywords; }

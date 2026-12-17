@@ -28,7 +28,7 @@ export function ogImage({ kicker, title, subtitle, genre = '' }: { kicker: strin
           <div style={{ display: 'flex', fontSize: 76, fontWeight: 800, lineHeight: 1.1 }}>{latin(title) ? title : site.name}</div>
           <div style={{ display: 'flex', fontSize: 36, marginTop: 24, opacity: 0.9 }}>{latin(subtitle) ? subtitle : ''}</div>
         </div>
-        <div style={{ display: 'flex', fontSize: 28, opacity: 0.8 }}>{[site.name, site.university].filter(Boolean).join(' · ')}</div>
+        <div style={{ display: 'flex', fontSize: 28, opacity: 0.8 }}>{site.name}</div>
       </div>
     ),
     ogSize,

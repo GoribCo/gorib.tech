@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getLanguages, getTags } from '@/lib/content'
+import { orPlaceholder } from '@/lib/staticParams'
 import WritingCard from '@/components/WritingCard'
 import { T } from '@/components/I18n'
 import PageHeader from '@/components/PageHeader'
@@ -10,7 +11,7 @@ export const dynamicParams = false
 type Params = { tag: string }
 
 export function generateStaticParams(): Params[] {
-  return getTags().map(t => ({ tag: t.slug }))
+  return orPlaceholder(getTags().map(t => ({ tag: t.slug })), { tag: '_' })
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {

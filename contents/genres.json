@@ -1,7 +1,15 @@
 {
-  "story":  { "icon": "📖", "names": { "en": "Stories", "de": "Geschichten", "bn": "গল্প", "ar": "قصص" } },
-  "poem":   { "icon": "🪶", "names": { "en": "Poems", "de": "Gedichte", "bn": "কবিতা", "ar": "قصائد" } },
-  "travel": { "icon": "🧭", "names": { "en": "Travel Stories", "de": "Reiseberichte", "bn": "ভ্রমণকাহিনি", "ar": "أدب الرحلات" } },
-  "guide":  { "icon": "🗺️", "names": { "en": "Guides", "de": "Ratgeber", "bn": "নির্দেশিকা", "ar": "أدلة" } },
-  "drama":  { "icon": "🎭", "names": { "en": "Drama", "de": "Drama", "bn": "নাটক", "ar": "مسرح" } }
+  "system-design": { "icon": "🏗️", "names": { "en": "System Design", "bn": "সিস্টেম ডিজাইন" } },
+  "databases": { "icon": "🗄️", "names": { "en": "Databases", "bn": "ডেটাবেস" } },
+  "programming": { "icon": "💻", "names": { "en": "Programming", "bn": "প্রোগ্রামিং" } },
+  "frontend": { "icon": "🖥️", "names": { "en": "Frontend", "bn": "ফ্রন্টএন্ড" } },
+  "backend": { "icon": "⚙️", "names": { "en": "Backend", "bn": "ব্যাকএন্ড" } },
+  "networking": { "icon": "🌐", "names": { "en": "Networking", "bn": "নেটওয়ার্কিং" } },
+  "operating-systems": { "icon": "🐧", "names": { "en": "Operating Systems", "bn": "অপারেটিং সিস্টেম" } },
+  "cloud-devops": { "icon": "☁️", "names": { "en": "Cloud & DevOps", "bn": "ক্লাউড ও ডেভঅপস" } },
+  "data-engineering": { "icon": "🔀", "names": { "en": "Data Engineering", "bn": "ডেটা ইঞ্জিনিয়ারিং" } },
+  "ai": { "icon": "🤖", "names": { "en": "AI", "bn": "কৃত্রিম বুদ্ধিমত্তা" } },
+  "security": { "icon": "🔐", "names": { "en": "Security", "bn": "নিরাপত্তা" } },
+  "hardware": { "icon": "🔧", "names": { "en": "Hardware", "bn": "হার্ডওয়্যার" } },
+  "career": { "icon": "🧭", "names": { "en": "Career", "bn": "ক্যারিয়ার" } }
 }

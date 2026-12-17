@@ -10,7 +10,3 @@ No. Beginners are welcome — we read together and help each other.
 ## Can I write in my own language?
 
 Yes. We publish in any language. Translations are welcome but not required.
-
-## How do I publish?
-
-See [Submit your writing](/submit/).

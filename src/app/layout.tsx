@@ -101,8 +101,8 @@ export default function RootLayout({
             {
               '@type': 'Organization', '@id': absUrl('/#org'), name: site.name, url: absUrl('/'),
               logo: absUrl('/icon-512.png'), description: site.description,
-              email: site.email, sameAs: [site.instagram],
-              ...(site.university && { parentOrganization: { '@type': 'CollegeOrUniversity', name: site.university, url: site.universityUrl || undefined } }),
+              ...(site.email && { email: site.email }),
+              ...(site.instagram && { sameAs: [site.instagram] }),
             },
             {
               '@type': 'WebSite', '@id': absUrl('/#site'), name: site.name, url: absUrl('/'),

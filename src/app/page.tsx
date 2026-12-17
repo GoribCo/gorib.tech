@@ -1,9 +1,7 @@
 import Link from 'next/link'
-import { getAllGenres, getAllWritings, getAuthors, getSite, getCollections, getEvents, getLanguages, getTags, getWritings, groupTranslations } from '@/lib/content'
-import NextEvent from '@/components/NextEvent'
+import { getAllGenres, getAllWritings, getSite, getCollections, getLanguages, getTags, getWritings, groupTranslations } from '@/lib/content'
 import CollectionCard from '@/components/CollectionCard'
 import HomeFeed from '@/components/HomeFeed'
-import AuthorAvatar from '@/components/AuthorAvatar'
 import CountUp from '@/components/CountUp'
 import { T } from '@/components/I18n'
 
@@ -15,12 +13,10 @@ export default function HomePage() {
   const languages = getLanguages()
   // Drop the body text: the feed is a client component and only needs card fields
   const items = groupTranslations(getAllWritings()).map(i => ({ ...i, writing: { ...i.writing, content: '' } }))
-  const authors = getAuthors()
   const collections = getCollections()
   const tags = getTags()
   const stats = [
     { n: items.length, label: 'stat.writings' },
-    { n: authors.length, label: 'stat.authors' },
     { n: languages.length, label: 'stat.languages' },
   ]
 
@@ -31,9 +27,6 @@ export default function HomePage() {
         <div aria-hidden className="drift absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/10 blur-2xl" />
         <div aria-hidden className="drift-slow absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-fuchsia-300/20 blur-3xl" />
         <div className="stagger relative max-w-2xl">
-          <p className="mb-3 inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tracking-wide backdrop-blur">
-            <T k="home.kicker" university={site.university} />
-          </p>
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
             <T k="home.title" />
           </h1>
@@ -54,8 +47,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      <NextEvent events={getEvents()} />
 
       <HomeFeed items={items} genres={getAllGenres()} languages={languages} />
 
@@ -82,35 +73,6 @@ export default function HomePage() {
           </div>
         </section>
       )}
-
-      {/* Authors */}
-      <section>
-        <div className="mb-4 flex items-end justify-between">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white"><T k="home.meetAuthors" /></h2>
-          <Link href="/authors/" className="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"><T k="home.seeAll" /></Link>
-        </div>
-        <div className="-mx-4 sm:mx-0 px-4 sm:px-0 flex gap-4 overflow-x-auto pb-2 [scrollbar-width:none]">
-          {authors.map(a => (
-            <Link key={a.slug} href={`/authors/${a.slug}/`}
-              className="group w-36 shrink-0 rounded-3xl bg-white dark:bg-gray-800/80 ring-1 ring-gray-200/70 dark:ring-gray-700/60 p-4 text-center hover:shadow-lg hover:-translate-y-0.5 transition-all">
-              <AuthorAvatar author={a} size={64} className="mx-auto ring-4 ring-white dark:ring-gray-800 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3" />
-              <div className="mt-3 truncate text-sm font-bold text-gray-900 dark:text-white group-hover:text-indigo-600">{a.name}</div>
-              <div className="truncate text-xs text-gray-500 dark:text-gray-400">{a.country}</div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Submit */}
-      <section className="flex flex-col sm:flex-row sm:items-center gap-4 justify-between rounded-[2rem] bg-gray-900 dark:bg-white px-6 py-8 sm:px-10 text-white dark:text-gray-900">
-        <div>
-          <h2 className="text-2xl font-bold"><T k="home.shareTitle" /></h2>
-          <p className="mt-1 text-white/70 dark:text-gray-600"><T k="home.shareText" /></p>
-        </div>
-        <Link href="/submit/" className="shrink-0 rounded-full bg-white dark:bg-gray-900 px-6 py-3 text-center font-semibold text-gray-900 dark:text-white hover:opacity-90">
-          <T k="home.shareCta" />
-        </Link>
-      </section>
 
       {/* Languages */}
       <section>

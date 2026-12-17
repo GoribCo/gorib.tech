@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { getAllGenres, getAllWritings, getCountries, getLanguages, groupTranslations } from '@/lib/content'
+import { getAllGenres, getAllWritings, getLanguages, groupTranslations } from '@/lib/content'
 import HomeFeed from '@/components/HomeFeed'
 import { T } from '@/components/I18n'
 import { markdownPage } from '@/components/MarkdownPage'
@@ -15,11 +15,10 @@ export default function PostsPage() {
   // Every language version on its own (for the Language filter), each still listing all its languages
   const langsOf = Object.fromEntries(items.map(i => [`${i.writing.genre}/${i.writing.slug}`, i.langs]))
   const all = writings.map(w => ({ writing: w, langs: langsOf[`${w.genre}/${w.slug}`] ?? [w.lang] }))
-  const countries = getCountries().map(c => ({ slug: c.slug, name: c.name, flag: c.flag }))
   return (
     <div>
       <PageHeader title={<T k="menu.posts" />} />
-      <HomeFeed items={items} genres={getAllGenres()} languages={getLanguages()} filters={{ all, countries }} />
+      <HomeFeed items={items} genres={getAllGenres()} languages={getLanguages()} filters={{ all }} />
     </div>
   )
 }

@@ -8,7 +8,7 @@ import { useI18n } from '@/components/I18n'
 import type { Language, Writing } from '@/lib/types'
 import PageHeader from '@/components/PageHeader'
 
-type AuthorHit = { slug: string; name: string; country: string; tagline: string; photo: string }
+type AuthorHit = { slug: string; name: string; tagline: string; photo: string }
 
 export default function SearchClient({ index, authors, languages }: { index: Writing[]; authors: AuthorHit[]; languages: Language[] }) {
   const [query, setQuery] = useState('')
@@ -16,11 +16,11 @@ export default function SearchClient({ index, authors, languages }: { index: Wri
   // ?q= support (used by the WebSite SearchAction structured data and shareable links)
   useEffect(() => setQuery(new URLSearchParams(location.search).get('q') ?? ''), [])
   const q = query.trim().toLowerCase()
-  const authorHits = q ? authors.filter(a => [a.name, a.country, a.tagline].some(f => f.toLowerCase().includes(q))) : []
+  const authorHits = q ? authors.filter(a => [a.name, a.tagline].some(f => f.toLowerCase().includes(q))) : []
   const byCode = Object.fromEntries(languages.map(l => [l.code, l]))
   const results = q
     ? index.filter(w =>
-        [w.title, w.author, w.country, w.description, w.genre, w.genreLabel, ...w.tags, w.content].some(f => f.toLowerCase().includes(q)))
+        [w.title, w.author, w.description, w.genre, w.genreLabel, ...w.tags, w.content].some(f => f.toLowerCase().includes(q)))
     : []
 
   return (
@@ -43,7 +43,7 @@ export default function SearchClient({ index, authors, languages }: { index: Wri
               <AuthorAvatar author={a} size={40} />
               <span>
                 <span className="block font-semibold text-gray-900 dark:text-white">{a.name}</span>
-                <span className="block text-xs text-gray-500">{[a.tagline, a.country].filter(Boolean).join(' · ')}</span>
+                <span className="block text-xs text-gray-500">{a.tagline}</span>
               </span>
             </Link>
           ))}
