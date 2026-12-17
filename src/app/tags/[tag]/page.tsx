@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getLanguages, getTags } from '@/lib/content'
 import { orPlaceholder } from '@/lib/staticParams'
-import WritingCard from '@/components/WritingCard'
+import PostCard from '@/components/PostCard'
 import { T } from '@/components/I18n'
 import PageHeader from '@/components/PageHeader'
 
@@ -16,7 +16,7 @@ export function generateStaticParams(): Params[] {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { tag } = await params
-  return { title: `#${tag}`, description: `Writings about ${tag.replace(/-/g, ' ')}`, alternates: { canonical: `/tags/${tag}/` } }
+  return { title: `#${tag}`, description: `Posts about ${tag.replace(/-/g, ' ')}`, alternates: { canonical: `/tags/${tag}/` } }
 }
 
 export default async function TagPage({ params }: { params: Promise<Params> }) {
@@ -28,7 +28,7 @@ export default async function TagPage({ params }: { params: Promise<Params> }) {
     <div>
       <PageHeader kicker={<T k="tag.theme" />} title={`#${tag}`} />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {t.items.map(i => <WritingCard key={i.writing.url} writing={i.writing} languages={i.langs.map(c => byCode[c]).filter(Boolean)} />)}
+        {t.items.map(i => <PostCard key={i.post.url} post={i.post} languages={i.langs.map(c => byCode[c]).filter(Boolean)} />)}
       </div>
     </div>
   )

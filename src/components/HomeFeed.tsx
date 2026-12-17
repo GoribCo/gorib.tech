@@ -1,23 +1,23 @@
 'use client'
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import WritingCard from './WritingCard'
+import PostCard from './PostCard'
 import { useI18n } from './I18n'
-import type { Genre, Language, Writing } from '@/lib/types'
+import type { Topic, Language, Post } from '@/lib/types'
 
-type Item = { writing: Writing; langs: string[] }
+type Item = { post: Post; langs: string[] }
 
 /**
- * Content-type menu (All / Stories / Poems …) + filtered feed. Featured = newest of the selection.
+ * Topic menu (All / Databases / Networking …) + filtered feed. Featured = newest of the selection.
  * With `filters` (the /posts/ page) there is also a Language filter; both combine
- * and are kept in the address (?genre=&lang=) so a filtered list can be shared or reloaded.
+ * and are kept in the address (?topic=&lang=) so a filtered list can be shared or reloaded.
  * `filters.all` = every language version (one item per file): a language filter shows that language's version.
  */
-export default function HomeFeed({ items, genres, languages, filters }: {
-  items: Item[]; genres: Genre[]; languages: Language[]
+export default function HomeFeed({ items, topics, languages, filters }: {
+  items: Item[]; topics: Topic[]; languages: Language[]
   filters?: { all: Item[] }
 }) {
-  const [genre, setGenre] = useState('')
+  const [topic, setTopic] = useState('')
   const [lang, setLang] = useState('')
   const { locale, t } = useI18n()
   const byCode = Object.fromEntries(languages.map(l => [l.code, l]))
@@ -28,48 +28,48 @@ export default function HomeFeed({ items, genres, languages, filters }: {
     if (!filters) return
     const q = new URLSearchParams(location.search)
     const pick = (v: string | null, ok: (v: string) => boolean) => (v && ok(v) ? v : '')
-    setGenre(pick(q.get('genre'), v => genres.some(g => g.slug === v)))
+    setTopic(pick(q.get('topic'), v => topics.some(g => g.slug === v)))
     setLang(pick(q.get('lang'), v => languages.some(l => l.code === v)))
     synced.current = true
   }, []) // eslint-disable-line react-hooks/exhaustive-deps -- read once on arrival
   useEffect(() => {
     if (!filters || !synced.current) return
     const q = new URLSearchParams()
-    if (genre) q.set('genre', genre)
+    if (topic) q.set('topic', topic)
     if (lang) q.set('lang', lang)
     const url = location.pathname + (q.size ? `?${q}` : '')
     if (url !== location.pathname + location.search) history.replaceState(history.state, '', url)
-  }, [filters, genre, lang])
+  }, [filters, topic, lang])
 
-  // A language filter switches to that language's versions; otherwise one card per writing
-  const pool = (code = lang) => (code && filters ? filters.all.filter(i => i.writing.lang === code) : items)
-  const fits = (i: Item, g = genre) => !g || i.writing.genre === g
+  // A language filter switches to that language's versions; otherwise one card per post
+  const pool = (code = lang) => (code && filters ? filters.all.filter(i => i.post.lang === code) : items)
+  const fits = (i: Item, g = topic) => !g || i.post.topic === g
   const shown = pool().filter(i => fits(i))
   const [first, ...rest] = shown
-  const active = !!(genre || lang)
+  const active = !!(topic || lang)
 
   // Each count answers "how many would I see if I picked this", given the other filters
   const tabs = [{ slug: '', label: t('feed.all'), icon: '✨', count: pool().filter(i => fits(i, '')).length },
-    ...genres.map(g => ({ ...g, label: g.names?.[locale] ?? g.label, count: pool().filter(i => fits(i, g.slug)).length }))]
+    ...topics.map(g => ({ ...g, label: g.names?.[locale] ?? g.label, count: pool().filter(i => fits(i, g.slug)).length }))]
 
   // Sliding pill behind the active tab. Until measured (server HTML, first paint) the active tab paints its own background.
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({})
   const [pill, setPill] = useState<{ left: number; width: number } | null>(null)
   useLayoutEffect(() => {
     const measure = () => {
-      const el = tabRefs.current[genre]
+      const el = tabRefs.current[topic]
       if (el) setPill({ left: el.offsetLeft, width: el.offsetWidth })
     }
     measure()
     addEventListener('resize', measure)
     return () => removeEventListener('resize', measure)
-  }, [genre, locale, lang]) // counts change the tab widths
+  }, [topic, locale, lang]) // counts change the tab widths
 
   // On the filter page, a card's flags set the language filter (and bring the list top into view)
   const top = useRef<HTMLElement>(null)
   const refilter = (set: () => void) => { set(); top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
   const card = (i: Item, featured = false) => (
-    <WritingCard key={i.writing.url} writing={i.writing} featured={featured}
+    <PostCard key={i.post.url} post={i.post} featured={featured}
       languages={i.langs.map(c => byCode[c]).filter(Boolean)}
       onLanguage={filters ? code => refilter(() => setLang(code)) : undefined} />
   )
@@ -113,30 +113,30 @@ export default function HomeFeed({ items, genres, languages, filters }: {
               key={t.slug}
               ref={el => { tabRefs.current[t.slug] = el }}
               role="tab"
-              aria-selected={genre === t.slug}
-              onClick={() => setGenre(t.slug)}
+              aria-selected={topic === t.slug}
+              onClick={() => setTopic(t.slug)}
               className={`relative shrink-0 flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                genre === t.slug
+                topic === t.slug
                   ? `text-white dark:text-gray-900 ${pill ? '' : 'bg-gray-900 dark:bg-white shadow-md'}`
                   : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 ring-1 ring-gray-200 dark:ring-gray-700 hover:ring-gray-400'
               }`}
             >
               <span aria-hidden>{t.icon}</span>{t.label}
-              <span className={`text-xs ${genre === t.slug ? 'opacity-70' : 'text-gray-400'}`}>{t.count}</span>
+              <span className={`text-xs ${topic === t.slug ? 'opacity-70' : 'text-gray-400'}`}>{t.count}</span>
             </button>
           ))}
         </div>
       </div>
 
       {/* Keyed by the filters: any change re-mounts the feed, which fades it in */}
-      <div key={`${genre}|${lang}`} className="page-enter">
+      <div key={`${topic}|${lang}`} className="page-enter">
         {first && <div className="mb-6">{card(first, true)}</div>}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{rest.map(i => card(i))}</div>
         {!first && (
           <div className="rounded-3xl border-2 border-dashed border-gray-200 dark:border-gray-700 px-6 py-12 text-center">
             <p className="text-gray-500 dark:text-gray-400">{t('feed.empty')}</p>
             {active && (
-              <button onClick={() => { setGenre(''); setLang('') }}
+              <button onClick={() => { setTopic(''); setLang('') }}
                 className="mt-4 rounded-full bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 active:scale-95 transition">
                 {t('feed.clear')}
               </button>

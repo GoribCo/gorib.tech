@@ -1,6 +1,6 @@
 ---
 title: "Contact"
-description: "Questions, ideas, or want to join? Write to us — we answer in English and German, and often in your language too."
+description: "Questions, corrections and ideas for new posts are welcome."
 ---
 
-The easiest way to reach us is by email or a message on Instagram.
+Found a mistake? Please include the link to the post and the sentence or code that is wrong.

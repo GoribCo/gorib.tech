@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getLanguage, getLanguages, getWritings } from '@/lib/content'
-import WritingCard from '@/components/WritingCard'
+import { getLanguage, getLanguages, getPosts } from '@/lib/content'
+import PostCard from '@/components/PostCard'
 import PageHeader from '@/components/PageHeader'
 
 export const dynamicParams = false
@@ -15,7 +15,7 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { lang } = await params
   const l = getLanguage(lang)
-  return l ? { title: `Writings in ${l.name}`, alternates: { canonical: `/${lang}/` } } : {}
+  return l ? { title: `Posts in ${l.name}`, alternates: { canonical: `/${lang}/` } } : {}
 }
 
 export default async function LanguagePage({ params }: { params: Promise<Params> }) {
@@ -27,7 +27,7 @@ export default async function LanguagePage({ params }: { params: Promise<Params>
     <div lang={lang} dir={language.dir ?? 'ltr'}>
       <PageHeader title={<><span aria-hidden>{language.flag}</span> {language.nativeName}</>} />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {getWritings(lang).map(w => <WritingCard key={w.url} writing={w} />)}
+        {getPosts(lang).map(w => <PostCard key={w.url} post={w} />)}
       </div>
     </div>
   )

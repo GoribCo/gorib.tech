@@ -1,8 +1,11 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useI18n } from './I18n'
+import { asset } from '@/lib/url'
 
 export default function InstallBanner({ name }: { name: string }) {
+  const { t } = useI18n()
   const [show, setShow] = useState(false)
   const [isIos, setIsIos] = useState(false)
   const [isStandalone, setIsStandalone] = useState(false)
@@ -56,20 +59,18 @@ export default function InstallBanner({ name }: { name: string }) {
     <div className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-4 left-4 right-4 max-w-sm mx-auto z-40">
       <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 p-4 flex items-start gap-3">
         {/* Icon */}
-        <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shrink-0">
-          <span className="text-white font-bold text-sm">L</span>
-        </div>
+        <img src={asset('/icon-192.png')} alt="" className="h-10 w-10 shrink-0 rounded-xl" />
 
         {/* Text */}
         <div className="flex-1 min-w-0">
-          <p className="font-semibold text-sm text-gray-900 dark:text-white">Install {name}</p>
+          <p className="font-semibold text-sm text-gray-900 dark:text-white">{t('install.title', { name })}</p>
           {isIos && !deferredPrompt ? (
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-              Tap <strong>Share</strong> then <strong>Add to Home Screen</strong> in Safari
+              {t('install.ios')}
             </p>
           ) : (
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-              Add to your home screen for offline access
+              {t('install.text')}
             </p>
           )}
         </div>
@@ -81,11 +82,12 @@ export default function InstallBanner({ name }: { name: string }) {
               onClick={handleInstall}
               className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold transition-colors"
             >
-              Install
+              {t('install.action')}
             </button>
           )}
           <button
             onClick={handleDismiss}
+            aria-label={t('nav.close')}
             className="px-3 py-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 rounded-lg text-xs transition-colors"
           >
             ✕

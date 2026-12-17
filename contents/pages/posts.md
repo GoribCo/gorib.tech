@@ -1,5 +1,5 @@
 ---
 # Browser tab title and search-engine description of /posts/
 title: "Posts"
-description: "Every writing on the site, in every language."
+description: "Every post on Gorib.tech. Filter by topic and language."
 ---

@@ -5,13 +5,13 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import SettingsMenu from './SettingsMenu'
 import { useI18n, useLanguageName } from './I18n'
-import type { Genre, Language } from '@/lib/types'
+import type { Topic, Language } from '@/lib/types'
 
 // Menus are built at build time from the content folders (see layout.tsx);
-// these components only pick the current language/genre from the URL.
+// these components only pick the current language/topic from the URL.
 function useSegments() {
-  const [, lang = '', genre = ''] = usePathname().split('/')
-  return { lang, genre }
+  const [, lang = '', topic = ''] = usePathname().split('/')
+  return { lang, topic }
 }
 
 // `slid`: the sliding indicator paints the active background, so the chip itself stays transparent
@@ -49,13 +49,13 @@ export function TopNav({ languages, siteName }: { languages: Language[]; siteNam
 
 // Fixed site menu (desktop sidebar + mobile "Menu" sheet). Groups are separated by a divider.
 const MENU = [
-  [['/', '🏠', 'nav.home'], ['/posts/', '📚', 'menu.posts'], ['/collections/', '🗂️', 'footer.collections']],
-  [['/contact/', '✉️', 'menu.contact'], ['/social/', '💬', 'menu.social']],
-  [['/faq/', '❓', 'menu.faq'], ['/help/', '🛟', 'menu.help'], ['/terms/', '📜', 'menu.terms'], ['/privacy/', '🔒', 'menu.privacy']],
+  [['/', '🏠', 'nav.home'], ['/posts/', '📚', 'menu.posts'], ['/series/', '🗂️', 'menu.series']],
+  [['/about/', '👋', 'menu.about'], ['/contact/', '✉️', 'menu.contact']],
+  [['/faq/', '❓', 'menu.faq'], ['/terms/', '📜', 'menu.terms'], ['/privacy/', '🔒', 'menu.privacy']],
 ] as const
 
 // Already in the mobile bottom bar, so left out of the Menu sheet
-const IN_BOTTOM_BAR = ['/', '/posts/', '/collections/']
+const IN_BOTTOM_BAR = ['/', '/posts/', '/series/']
 
 /** Posts is the site's main section: /posts/ and every /{lang}/… page. */
 function usePostsActive(languages: Language[]) {
@@ -65,12 +65,12 @@ function usePostsActive(languages: Language[]) {
 }
 
 /** Desktop sidebar: a list. Mobile Menu sheet (`tiles`): 3-column icon tiles, minus the bottom-bar items. */
-function MenuList({ languages, postCount, onPick, tiles }: { languages: Language[]; postCount: number; onPick?: () => void; tiles?: boolean }) {
+function MenuList({ languages, postCount, contact, onPick, tiles }: { languages: Language[]; postCount: number; contact: boolean; onPick?: () => void; tiles?: boolean }) {
   const pathname = usePathname()
   const { t } = useI18n()
   const postsActive = usePostsActive(languages)
   const active = (href: string) => (href === '/' ? pathname === '/' : href === '/posts/' ? postsActive : pathname.startsWith(href))
-  const groups = MENU.map(g => g.filter(([href]) => !tiles || !IN_BOTTOM_BAR.includes(href))).filter(g => g.length)
+  const groups = MENU.map(g => g.filter(([href]) => (contact || href !== '/contact/') && (!tiles || !IN_BOTTOM_BAR.includes(href)))).filter(g => g.length)
   const activeHref = groups.flat().find(([href]) => active(href))?.[0]
 
   // Sidebar only: a highlight that slides to the active item. Until measured, the active item paints its own background.
@@ -125,21 +125,22 @@ function MenuList({ languages, postCount, onPick, tiles }: { languages: Language
 }
 
 /** Desktop: always-visible left sidebar with the site menu. */
-export function SiteMenu({ languages, postCount }: { languages: Language[]; postCount: number }) {
+/** `contact`: false hides the Contact page while site.md has no email or links */
+export function SiteMenu({ languages, postCount, contact }: { languages: Language[]; postCount: number; contact: boolean }) {
   const { t } = useI18n()
   return (
     <nav aria-label={t('nav.menu')} className="hidden lg:flex flex-col sticky top-14 w-56 shrink-0 px-3 py-6 h-[calc(100dvh-3.5rem)] overflow-y-auto border-r border-gray-200 dark:border-gray-800">
-      <MenuList languages={languages} postCount={postCount} />
+      <MenuList languages={languages} postCount={postCount} contact={contact} />
     </nav>
   )
 }
 
 /**
- * Bar above the content on /{lang}/… pages (all screen sizes): a language switcher, then the genres of that language.
- * Switching keeps the current genre when the other language has it.
+ * Bar above the content on /{lang}/… pages (all screen sizes): a language switcher, then the topics of that language.
+ * Switching keeps the current topic when the other language has it.
  */
-export function GenreChips({ languages, menus }: { languages: Language[]; menus: Record<string, Genre[]> }) {
-  const { lang, genre } = useSegments()
+export function TopicChips({ languages, menus }: { languages: Language[]; menus: Record<string, Topic[]> }) {
+  const { lang, topic } = useSegments()
   const pathname = usePathname()
   const { t } = useI18n()
   const languageName = useLanguageName()
@@ -155,7 +156,7 @@ export function GenreChips({ languages, menus }: { languages: Language[]; menus:
     return () => { document.removeEventListener('mousedown', onClick); document.removeEventListener('keydown', onKey) }
   }, [open])
 
-  // Indigo pill that slides to the active genre chip (the bar stays mounted between pages, so it animates)
+  // Indigo pill that slides to the active topic chip (the bar stays mounted between pages, so it animates)
   const chipsRef = useRef<HTMLElement>(null)
   const chipRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
   const [mark, setMark] = useState<{ left: number; width: number } | null>(null)
@@ -163,21 +164,21 @@ export function GenreChips({ languages, menus }: { languages: Language[]; menus:
     const nav = chipsRef.current
     if (!nav) return setMark(null)
     const measure = () => {
-      const el = chipRefs.current[genre]
+      const el = chipRefs.current[topic]
       setMark(el ? { left: el.offsetLeft, width: el.offsetWidth } : null)
     }
     measure()
     // Keep the active chip in sight on narrow screens
-    const el = chipRefs.current[genre]
+    const el = chipRefs.current[topic]
     if (el) nav.scrollTo({ left: el.offsetLeft - nav.clientWidth / 2 + el.offsetWidth / 2, behavior: 'smooth' })
     const ro = new ResizeObserver(measure) // font size / site language change the chip widths
     ro.observe(nav)
     return () => ro.disconnect()
-  }, [lang, genre, menus])
+  }, [lang, topic, menus])
 
   const language = languages.find(l => l.code === lang)
   if (!language) return null
-  const hrefIn = (code: string) => (genre && menus[code]?.some(g => g.slug === genre) ? `/${code}/${genre}/` : `/${code}/`)
+  const hrefIn = (code: string) => (topic && menus[code]?.some(g => g.slug === topic) ? `/${code}/${topic}/` : `/${code}/`)
 
   return (
     // The switcher sits outside the scrolling chip row so its panel is not clipped
@@ -195,14 +196,14 @@ export function GenreChips({ languages, menus }: { languages: Language[]; menus:
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden className={`transition-transform ${open ? 'rotate-180' : ''}`}><path d="m6 9 6 6 6-6" /></svg>
       </button>
       <span aria-hidden className="h-5 w-px shrink-0 bg-gray-300 dark:bg-gray-700" />
-      <nav ref={chipsRef} aria-label="Genres" lang={lang} className="relative flex min-w-0 gap-1 overflow-x-auto [scrollbar-width:none]">
+      <nav ref={chipsRef} aria-label="Topics" lang={lang} className="relative flex min-w-0 gap-1 overflow-x-auto [scrollbar-width:none]">
         {mark && (
           <span aria-hidden style={{ left: mark.left, width: mark.width }}
             className="absolute inset-y-0 rounded-full bg-indigo-600 shadow-md shadow-indigo-600/30 transition-[left,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" />
         )}
-        <Link ref={el => { chipRefs.current[''] = el }} href={`/${lang}/`} className={pill(!genre, !!mark)}>{t('feed.all')}</Link>
+        <Link ref={el => { chipRefs.current[''] = el }} href={`/${lang}/`} className={pill(!topic, !!mark)}>{t('feed.all')}</Link>
         {(menus[lang] ?? []).map(g => (
-          <Link key={g.slug} ref={el => { chipRefs.current[g.slug] = el }} href={`/${lang}/${g.slug}/`} className={pill(g.slug === genre, !!mark)}>
+          <Link key={g.slug} ref={el => { chipRefs.current[g.slug] = el }} href={`/${lang}/${g.slug}/`} className={pill(g.slug === topic, !!mark)}>
             <span aria-hidden>{g.icon}</span>{g.label}
           </Link>
         ))}
@@ -240,14 +241,14 @@ export function GenreChips({ languages, menus }: { languages: Language[]; menus:
 const icons = {
   home: <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />,
   globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></>,
-  collections: <><path d="m12 3 9 5-9 5-9-5z" /><path d="m3 13 9 5 9-5" /></>,
+  series: <><path d="m12 3 9 5-9 5-9-5z" /><path d="m3 13 9 5 9-5" /></>,
   search: <><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /></>,
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,
   posts: <><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" /><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></>,
 }
 
-/** Mobile/tablet: app-style bottom tab bar — Home · Collections · Posts (raised centre) · Search · Menu (sheet). */
-export function BottomNav({ languages, postCount }: { languages: Language[]; postCount: number }) {
+/** Mobile/tablet: app-style bottom tab bar — Home · Series · Posts (raised centre) · Search · Menu (sheet). */
+export function BottomNav({ languages, postCount, contact }: { languages: Language[]; postCount: number; contact: boolean }) {
   const pathname = usePathname()
   const { lang } = useSegments()
   const [open, setOpen] = useState(false)
@@ -255,7 +256,7 @@ export function BottomNav({ languages, postCount }: { languages: Language[]; pos
   const postsActive = usePostsActive(languages)
   const { t } = useI18n()
   // Tabs are 5 equal columns. Index of the highlighted one (Posts highlights its own raised button, so no indicator there).
-  const current = open ? 4 : pathname === '/' ? 0 : lang === 'collections' ? 1 : postsActive ? 2 : lang === 'search' ? 3 : -1
+  const current = open ? 4 : pathname === '/' ? 0 : lang === 'series' ? 1 : postsActive ? 2 : lang === 'search' ? 3 : -1
 
   const tab = (active: boolean) =>
     `group flex-1 flex flex-col items-center gap-0.5 pt-2 pb-1.5 text-[11px] font-medium transition-colors ${
@@ -275,7 +276,7 @@ export function BottomNav({ languages, postCount }: { languages: Language[]; pos
         className={`fixed inset-x-0 bottom-0 z-50 max-h-[75dvh] overflow-y-auto rounded-t-3xl bg-white dark:bg-gray-900 p-4 pb-[calc(5rem+env(safe-area-inset-bottom))] shadow-2xl transition-[translate,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           open ? 'translate-y-0' : 'translate-y-full invisible'}`}>
         <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-gray-300 dark:bg-gray-700" />
-        <MenuList languages={languages} postCount={postCount} onPick={() => setOpen(false)} tiles />
+        <MenuList languages={languages} postCount={postCount} contact={contact} onPick={() => setOpen(false)} tiles />
       </div>
 
       <nav aria-label={t('nav.home')} className="fixed inset-x-0 bottom-0 z-50 flex border-t border-gray-200 dark:border-gray-800 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md pb-[env(safe-area-inset-bottom)]">
@@ -284,7 +285,7 @@ export function BottomNav({ languages, postCount }: { languages: Language[]; pos
           className={`absolute top-0 h-1 w-8 rounded-b-full bg-indigo-600 dark:bg-indigo-400 transition-[inset-inline-start,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             current < 0 || current === 2 ? 'opacity-0' : 'opacity-100'}`} />
         <Link href="/" className={tab(pathname === '/' && !open)}>{icon(icons.home)}{t('nav.home')}</Link>
-        <Link href="/collections/" className={tab(lang === 'collections' && !open)}>{icon(icons.collections)}{t('footer.collections')}</Link>
+        <Link href="/series/" className={tab(lang === 'series' && !open)}>{icon(icons.series)}{t('menu.series')}</Link>
         <Link href="/posts/" aria-current={postsActive ? 'page' : undefined} className={`${tab(postsActive && !open)} !pt-0`}>
           <span className={`-mt-5 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg ring-4 ring-white dark:ring-gray-900 transition-[scale,background-color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-active:scale-85 group-active:duration-100 ${
             postsActive && !open ? 'bg-indigo-700' : 'bg-indigo-600'

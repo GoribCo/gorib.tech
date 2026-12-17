@@ -1,18 +1,28 @@
 ---
 title: "Privacy"
-description: "What data this site collects."
+description: "What this site stores, and what it does not."
 ---
 
-*(Draft — have the club or university review this text.)*
+You can read this site without an account. We do not ask for your name, email address or any other personal details.
 
-## Settings
+## Saved in your browser
 
-Your theme, font size and site language are saved only in your browser (local storage).
+These things stay on your device. They are not sent to us.
 
-## Analytics
+- **Your settings:** theme, font size and menu language, if you change them.
+- **Pages you have opened:** saved so that they can still open when you are offline.
+- **The install message:** if you close it, your browser remembers that until you close the tab.
 
-If enabled, this site uses Google Analytics to count visits. No account or personal data is required to read.
+You can remove all of this by clearing the site's data in your browser settings.
 
-## Contact
+## Analytics and advertising
 
-Questions: see [Contact](/contact/).
+This site does not use analytics or advertising.
+
+## Hosting
+
+The site is hosted on GitHub Pages. When you open a page, GitHub receives your IP address, as any web host does. See [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+## Links to other sites
+
+Other websites that we link to have their own privacy rules.

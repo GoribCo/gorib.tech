@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import type { Language, Writing } from '@/lib/types'
+import type { Language, Post } from '@/lib/types'
 import AuthorAvatar from './AuthorAvatar'
 import { asset } from '@/lib/url'
 import { LocaleDate, T } from './I18n'
@@ -11,27 +11,27 @@ const covers: Record<string, string> = {
   guide: 'from-sky-200 via-blue-200 to-indigo-300 dark:from-sky-900 dark:via-blue-900 dark:to-indigo-900',
   drama: 'from-rose-200 via-fuchsia-200 to-violet-300 dark:from-rose-900 dark:via-fuchsia-900 dark:to-violet-900',
 }
-/** Gradient "cover art" for a genre (writings have no images). */
-export const genreCover = (genre: string) =>
-  covers[genre] ?? 'from-slate-200 to-slate-300 dark:from-slate-800 dark:to-slate-700'
+/** Gradient "cover art" for a topic (posts have no images). */
+export const topicCover = (topic: string) =>
+  covers[topic] ?? 'from-slate-200 to-slate-300 dark:from-slate-800 dark:to-slate-700'
 
 /**
- * Pass `languages` to show which languages the writing is available in (mixed-language lists).
+ * Pass `languages` to show which languages the post is available in (mixed-language lists).
  * `onLanguage` (filterable lists): the flags filter the list.
  */
-export default function WritingCard({ writing: w, languages, featured = false, onLanguage }:
-  { writing: Writing; languages?: Language[]; featured?: boolean; onLanguage?: (code: string) => void }) {
+export default function PostCard({ post: w, languages, featured = false, onLanguage }:
+  { post: Post; languages?: Language[]; featured?: boolean; onLanguage?: (code: string) => void }) {
   return (
     <article
       lang={w.lang}
       className={`reveal group relative flex flex-col overflow-hidden rounded-3xl bg-white dark:bg-gray-800/80 ring-1 ring-gray-200/70 dark:ring-gray-700/60 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 ${featured ? 'md:flex-row' : ''}`}
     >
-      <div className={`relative bg-gradient-to-br ${genreCover(w.genre)} flex items-center justify-center overflow-hidden ${featured ? 'h-48 md:h-auto md:w-2/5' : 'h-32'}`}>
+      <div className={`relative bg-gradient-to-br ${topicCover(w.topic)} flex items-center justify-center overflow-hidden ${featured ? 'h-48 md:h-auto md:w-2/5' : 'h-32'}`}>
         {w.cover
           ? <img src={asset(w.cover)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
-          : <span aria-hidden className={`${featured ? 'text-7xl' : 'text-5xl'} drop-shadow-sm group-hover:scale-110 transition-transform duration-300`}>{w.genreIcon}</span>}
+          : <span aria-hidden className={`${featured ? 'text-7xl' : 'text-5xl'} drop-shadow-sm group-hover:scale-110 transition-transform duration-300`}>{w.topicIcon}</span>}
         <span className="absolute top-3 start-3 rounded-full bg-white/80 dark:bg-black/40 backdrop-blur px-2.5 py-1 text-[11px] font-semibold text-gray-800 dark:text-gray-100">
-          {w.genreLabel}
+          {w.topicLabel}
         </span>
         {languages && languages.length > 0 && (
           onLanguage ? (
@@ -52,7 +52,7 @@ export default function WritingCard({ writing: w, languages, featured = false, o
       <div className={`flex flex-1 flex-col p-5 ${featured ? 'md:p-8 md:justify-center' : ''}`}>
         {featured && <span className="mb-2 text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400"><T k="card.featured" /></span>}
         <h3 dir="auto" className={`font-bold leading-snug text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors ${featured ? 'text-2xl md:text-3xl' : 'text-lg'}`}>
-          {/* Stretched link: the whole card opens the writing */}
+          {/* Stretched link: the whole card opens the post */}
           <Link href={w.url} className="after:absolute after:inset-0 after:content-['']">{w.title}</Link>
         </h3>
         {w.description && (

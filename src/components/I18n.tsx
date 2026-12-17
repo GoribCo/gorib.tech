@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 
-// Site (interface) language — separate from the language a writing is in.
+// Site (interface) language — separate from the language a post is in.
 // Dictionaries live in content/ui/{code}.json; missing keys fall back to English.
 
 export type Dict = Record<string, string | Record<string, string>>
@@ -50,7 +50,7 @@ export function I18nProvider({ dicts, children }: { dicts: Record<string, Dict>;
 
 export const useI18n = () => useContext(Ctx)
 
-/** Translated text for server components: <T k="nav.home" /> or <T k="count.writings" n={3} /> */
+/** Translated text for server components: <T k="nav.home" /> or <T k="count.posts" n={3} /> */
 export function T({ k, ...vars }: { k: string } & Vars) {
   return <>{useI18n().t(k, vars)}</>
 }

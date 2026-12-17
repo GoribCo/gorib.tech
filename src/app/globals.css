@@ -105,8 +105,8 @@
     @apply border-gray-200 dark:border-gray-700 my-6;
   }
 
-  /* Keep the author's line breaks — poems and dialogue depend on them */
-  .writing p {
+  /* Keeps line breaks; goes away with the Phase 3 reading styles */
+  .post p {
     white-space: pre-line;
   }
 
@@ -187,7 +187,7 @@
 .group:hover .wave { animation: wave 0.7s ease-in-out; }
 
 @supports (animation-timeline: scroll()) {
-  /* Sticky language/genre bar gets a shadow once the page scrolls under it */
+  /* Sticky language/topic bar gets a shadow once the page scrolls under it */
   .stuck-shadow {
     animation: stuck-shadow linear both;
     animation-timeline: scroll();

@@ -9,61 +9,57 @@
   "nav.menu": "Menu",
   "menu.posts": "Posts",
   "menu.contact": "Contact",
-  "menu.social": "Social",
   "menu.faq": "FAQ",
-  "menu.help": "Help",
   "menu.terms": "Terms",
   "menu.privacy": "Privacy",
-  "footer.collections": "Collections",
-  "home.title": "Stories from every corner of the world.",
-  "home.intro": "{name} members meet every week to share their writing — stories, poems, travel diaries, guides and drama, published in the languages they were written in.",
+  "menu.series": "Series",
+  "home.intro": "{name} explains how computers, code and systems work, in clear and simple language. No fees, no accounts.",
   "home.startReading": "Start reading",
-  "stat.writings": "Writings",
+  "stat.posts": "Posts",
   "stat.languages": "Languages",
   "home.seeAll": "See all →",
-  "home.collections": "Collections",
-  "home.themes": "Explore themes",
-  "home.readInYourLanguage": "Read in your language",
-  "count.writings": {
-    "one": "{n} writing",
-    "other": "{n} writings"
+  "home.series": "Series",
+  "home.themes": "Tags",
+  "home.readInYourLanguage": "Reading languages",
+  "count.posts": {
+    "one": "{n} post",
+    "other": "{n} posts"
   },
-  "feed.title": "Writings",
+  "feed.title": "Posts",
   "feed.all": "All",
   "feed.empty": "Nothing matches these filters yet.",
   "feed.clear": "Clear filters",
-  "feed.contentTypes": "Content types",
+  "feed.contentTypes": "Topics",
   "card.featured": "Featured",
   "card.min": "{n} min",
-  "writing.alsoIn": "Also in:",
-  "writing.previous": "← Previous",
-  "writing.next": "Next →",
-  "writing.readNext": "Read next",
+  "post.alsoIn": "Also in:",
+  "post.previous": "← Previous",
+  "post.next": "Next →",
+  "post.readNext": "Read next",
   "reader.share": "Share ↗",
   "reader.copied": "Link copied ✓",
-  "author.statWritings": {
-    "one": "Writing",
-    "other": "Writings"
+  "author.statPosts": {
+    "one": "Post",
+    "other": "Posts"
   },
   "author.statLanguages": {
     "one": "Language",
     "other": "Languages"
   },
-  "author.statGenres": {
-    "one": "Genre",
-    "other": "Genres"
+  "author.statTopics": {
+    "one": "Topic",
+    "other": "Topics"
   },
   "author.about": "About",
-  "author.writingsBy": "Writings by {name}",
+  "author.postsBy": "Posts by {name}",
   "author.profile": "Profile",
   "author.writesAbout": "Writes about",
   "author.publishedIn": "Published in",
   "author.readIn": "Read in:",
-  "collections.title": "Collections",
-  "collection.label": "Collection",
-  "tag.theme": "Theme",
+  "series.label": "Series",
+  "tag.theme": "Tag",
   "search.title": "Search",
-  "search.placeholder": "Title, author, theme, words…",
+  "search.placeholder": "Title, topic, tag, author…",
   "search.results": {
     "one": "{n} result",
     "other": "{n} results"
@@ -79,5 +75,10 @@
   "font.large": "Large",
   "settings.language": "Language",
   "contact.email": "Email",
-  "footer.followUs": "Follow us"
+  "site.tagline": "Rich tech knowledge. Free for everyone.",
+  "menu.about": "About",
+  "install.title": "Install {name}",
+  "install.text": "Add it to your home screen. Pages you have opened stay readable offline.",
+  "install.ios": "In Safari, tap Share, then Add to Home Screen.",
+  "install.action": "Install"
 }

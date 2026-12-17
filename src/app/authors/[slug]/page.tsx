@@ -5,7 +5,7 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { getAuthor, getAuthors, getLanguages, groupTranslations } from '@/lib/content'
 import AuthorAvatar from '@/components/AuthorAvatar'
-import WritingCard from '@/components/WritingCard'
+import PostCard from '@/components/PostCard'
 import JsonLd from '@/components/JsonLd'
 import { T } from '@/components/I18n'
 import { absAsset, absUrl } from '@/lib/url'
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params
   const a = getAuthor(slug)
   return a
-    ? { title: a.name, description: a.tagline || `Writings by ${a.name}`, alternates: { canonical: `/authors/${slug}/` } }
+    ? { title: a.name, description: a.tagline || `Posts by ${a.name}`, alternates: { canonical: `/authors/${slug}/` } }
     : {}
 }
 
@@ -35,13 +35,13 @@ export default async function AuthorPage({ params }: { params: Promise<Params> }
   if (!a) notFound()
   const languages = getLanguages()
   const byCode = Object.fromEntries(languages.map(l => [l.code, l]))
-  const works = groupTranslations(a.writings)
-  const langs = [...new Set(a.writings.map(w => w.lang))]
-  const genres = [...new Set(works.map(i => i.writing.genreLabel))]
+  const works = groupTranslations(a.posts)
+  const langs = [...new Set(a.posts.map(w => w.lang))]
+  const topics = [...new Set(works.map(i => i.post.topicLabel))]
   const stats = [
-    { n: works.length, label: 'author.statWritings' },
+    { n: works.length, label: 'author.statPosts' },
     { n: langs.length, label: 'author.statLanguages' },
-    { n: new Set(a.writings.map(w => w.genre)).size, label: 'author.statGenres' },
+    { n: new Set(a.posts.map(w => w.topic)).size, label: 'author.statTopics' },
   ]
 
   return (
@@ -59,7 +59,7 @@ export default async function AuthorPage({ params }: { params: Promise<Params> }
           knowsLanguage: langs,
           url: absUrl(`/authors/${a.slug}/`),
         },
-        hasPart: works.map(i => ({ '@type': 'Article', headline: i.writing.title, url: absUrl(i.writing.url), inLanguage: i.langs })),
+        hasPart: works.map(i => ({ '@type': 'Article', headline: i.post.title, url: absUrl(i.post.url), inLanguage: i.langs })),
       }} />
 
       {/* Profile header */}
@@ -103,7 +103,7 @@ export default async function AuthorPage({ params }: { params: Promise<Params> }
           {a.about && (
             <section className={`${card} p-6 sm:p-8`}>
               <h2 className="mb-3 text-xl font-bold text-gray-900 dark:text-white"><T k="author.about" /></h2>
-              <div dir="auto" className={`prose writing ${READING} text-gray-700 dark:text-gray-300`}>
+              <div dir="auto" className={`prose post ${READING} text-gray-700 dark:text-gray-300`}>
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>{a.about}</ReactMarkdown>
               </div>
             </section>
@@ -111,16 +111,16 @@ export default async function AuthorPage({ params }: { params: Promise<Params> }
 
           {works.length > 0 && (
             <section>
-              <h2 className="mb-4 text-xl font-bold text-gray-900 dark:text-white"><T k="author.writingsBy" name={a.name.split(' ')[0]} /></h2>
+              <h2 className="mb-4 text-xl font-bold text-gray-900 dark:text-white"><T k="author.postsBy" name={a.name.split(' ')[0]} /></h2>
               <div className="grid gap-5 sm:grid-cols-2">
                 {works.map(i => (
-                  <div key={i.writing.url} className="flex flex-col gap-2">
-                    <WritingCard writing={i.writing} languages={i.langs.map(c => byCode[c]).filter(Boolean)} />
+                  <div key={i.post.url} className="flex flex-col gap-2">
+                    <PostCard post={i.post} languages={i.langs.map(c => byCode[c]).filter(Boolean)} />
                     {i.langs.length > 1 && (
-                      <nav aria-label={`${i.writing.title} in other languages`} className="flex flex-wrap gap-1.5 px-2 text-xs">
+                      <nav aria-label={`${i.post.title} in other languages`} className="flex flex-wrap gap-1.5 px-2 text-xs">
                         <span className="text-gray-400"><T k="author.readIn" /></span>
                         {i.langs.map(c => byCode[c] && (
-                          <Link key={c} href={`/${c}/${i.writing.genre}/${i.writing.slug}/`} lang={c} hrefLang={c}
+                          <Link key={c} href={`/${c}/${i.post.topic}/${i.post.slug}/`} lang={c} hrefLang={c}
                             className="font-medium text-indigo-600 dark:text-indigo-400 hover:underline">
                             {byCode[c].flag} {byCode[c].nativeName}
                           </Link>
@@ -138,7 +138,7 @@ export default async function AuthorPage({ params }: { params: Promise<Params> }
           <section className={`${card} p-5`}>
             <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-gray-500"><T k="author.profile" /></h2>
             <dl className="space-y-3 text-sm">
-              {Object.entries({ ...a.details, 'author.writesAbout': genres.join(', ') }).filter(([, v]) => v).map(([k, v]) => (
+              {Object.entries({ ...a.details, 'author.writesAbout': topics.join(', ') }).filter(([, v]) => v).map(([k, v]) => (
                 <div key={k}>
                   <dt className="text-xs text-gray-400">{k === 'author.writesAbout' ? <T k={k} /> : k}</dt>
                   <dd dir="auto" className="font-medium text-gray-800 dark:text-gray-200">{v}</dd>

@@ -9,57 +9,53 @@
   "nav.menu": "মেনু",
   "menu.posts": "লেখাসমূহ",
   "menu.contact": "যোগাযোগ",
-  "menu.social": "সোশ্যাল",
   "menu.faq": "প্রশ্নোত্তর",
-  "menu.help": "সাহায্য",
   "menu.terms": "শর্তাবলি",
   "menu.privacy": "গোপনীয়তা",
-  "footer.collections": "সংকলন",
-  "home.title": "পৃথিবীর প্রতিটি কোণ থেকে গল্প।",
-  "home.intro": "{name}-এর সদস্যরা প্রতি সপ্তাহে নিজেদের লেখা ভাগ করে নিতে মিলিত হন — গল্প, কবিতা, ভ্রমণকাহিনি, নির্দেশিকা আর নাটক, যে ভাষায় লেখা হয়েছে সেই ভাষাতেই প্রকাশিত।",
+  "menu.series": "সিরিজ",
+  "home.intro": "কম্পিউটার, কোড আর সিস্টেম কীভাবে কাজ করে, {name} তা সহজ ভাষায় বুঝিয়ে বলে। কোনো ফি নেই, অ্যাকাউন্টও লাগে না।",
   "home.startReading": "পড়া শুরু করুন",
-  "stat.writings": "লেখা",
+  "stat.posts": "লেখা",
   "stat.languages": "ভাষা",
   "home.seeAll": "সব দেখুন →",
-  "home.collections": "সংকলন",
-  "home.themes": "বিষয় অনুযায়ী দেখুন",
-  "home.readInYourLanguage": "আপনার ভাষায় পড়ুন",
-  "count.writings": {
+  "home.series": "সিরিজ",
+  "home.themes": "ট্যাগ",
+  "home.readInYourLanguage": "যেসব ভাষায় পড়া যায়",
+  "count.posts": {
     "other": "{n}টি লেখা"
   },
   "feed.title": "লেখা",
   "feed.all": "সব",
   "feed.empty": "এই ফিল্টারে এখনো কিছু নেই।",
   "feed.clear": "ফিল্টার মুছুন",
-  "feed.contentTypes": "লেখার ধরন",
+  "feed.contentTypes": "বিষয়",
   "card.featured": "নির্বাচিত",
   "card.min": "{n} মিনিট",
-  "writing.alsoIn": "অন্যান্য ভাষায়:",
-  "writing.previous": "← আগের",
-  "writing.next": "পরের →",
-  "writing.readNext": "এরপর পড়ুন",
+  "post.alsoIn": "অন্যান্য ভাষায়:",
+  "post.previous": "← আগের",
+  "post.next": "পরের →",
+  "post.readNext": "এরপর পড়ুন",
   "reader.share": "শেয়ার ↗",
   "reader.copied": "লিংক কপি হয়েছে ✓",
-  "author.statWritings": {
+  "author.statPosts": {
     "other": "লেখা"
   },
   "author.statLanguages": {
     "other": "ভাষা"
   },
-  "author.statGenres": {
-    "other": "ধরন"
+  "author.statTopics": {
+    "other": "বিষয়"
   },
   "author.about": "পরিচিতি",
-  "author.writingsBy": "{name}-এর লেখা",
+  "author.postsBy": "{name}-এর লেখা",
   "author.profile": "প্রোফাইল",
   "author.writesAbout": "যা নিয়ে লেখেন",
   "author.publishedIn": "প্রকাশিত ভাষা",
   "author.readIn": "পড়ুন:",
-  "collections.title": "সংকলন",
-  "collection.label": "সংকলন",
-  "tag.theme": "বিষয়",
+  "series.label": "সিরিজ",
+  "tag.theme": "ট্যাগ",
   "search.title": "খুঁজুন",
-  "search.placeholder": "শিরোনাম, লেখক, বিষয়, শব্দ…",
+  "search.placeholder": "শিরোনাম, বিষয়, ট্যাগ, লেখক…",
   "search.results": {
     "other": "{n}টি ফলাফল"
   },
@@ -74,5 +70,10 @@
   "font.large": "বড়",
   "settings.language": "ভাষা",
   "contact.email": "ইমেইল",
-  "footer.followUs": "আমাদের অনুসরণ করুন"
+  "site.tagline": "সমৃদ্ধ প্রযুক্তি-জ্ঞান। সবার জন্য বিনামূল্যে।",
+  "menu.about": "পরিচিতি",
+  "install.title": "{name} ইনস্টল করুন",
+  "install.text": "হোম স্ক্রিনে যোগ করুন। খোলা পাতাগুলো অফলাইনেও পড়া যাবে।",
+  "install.ios": "Safari-তে Share চাপুন, তারপর Add to Home Screen বেছে নিন।",
+  "install.action": "ইনস্টল"
 }

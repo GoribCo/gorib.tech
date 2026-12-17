@@ -15,23 +15,22 @@ const mdFiles = dir => (fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.e
 const slugify = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '')
 
 const languages = JSON.parse(fs.readFileSync(path.join(root, 'languages.json'), 'utf-8')).languages.map(l => l.code)
-const genres = Object.keys(JSON.parse(fs.readFileSync(path.join(root, 'genres.json'), 'utf-8')))
+const topics = Object.keys(JSON.parse(fs.readFileSync(path.join(root, 'topics.json'), 'utf-8')))
 const authors = new Set(mdFiles(path.join(root, 'authors')).map(f => f.slice(0, -3)))
-const collections = new Set(mdFiles(path.join(root, 'collections')).map(f => f.slice(0, -3)))
-const writings = new Map() // genre/slug -> langs
+const posts = new Map() // topic/slug -> langs
 const subdirs = dir => (fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name) : [])
-const posts = path.join(root, 'posts')
+const postsDir = path.join(root, 'posts')
 
-// Layout: contents/posts/{genre}/{slug}/{lang}.md
-for (const genre of subdirs(posts)) {
-  if (!genres.includes(genre)) warnings.push(`contents/posts/${genre}/: genre not in genres.json (no icon/translated name)`)
-  for (const slug of subdirs(path.join(posts, genre))) {
-    const files = mdFiles(path.join(posts, genre, slug))
-    if (!files.length) warnings.push(`contents/posts/${genre}/${slug}/: no {lang}.md files`)
+// Layout: contents/posts/{topic}/{slug}/{lang}.md
+for (const topic of subdirs(postsDir)) {
+  if (!topics.includes(topic)) warnings.push(`contents/posts/${topic}/: topic not in topics.json (no icon/translated name)`)
+  for (const slug of subdirs(path.join(postsDir, topic))) {
+    const files = mdFiles(path.join(postsDir, topic, slug))
+    if (!files.length) warnings.push(`contents/posts/${topic}/${slug}/: no {lang}.md files`)
     for (const f of files) {
       const lang = f.slice(0, -3)
-      const file = `contents/posts/${genre}/${slug}/${f}`
-      const full = path.join(posts, genre, slug, f)
+      const file = `contents/posts/${topic}/${slug}/${f}`
+      const full = path.join(postsDir, topic, slug, f)
       if (!languages.includes(lang)) { errors.push(`${file}: "${lang}" is not in languages.json`); continue }
       const { data, content } = read(full)
       if (!data.title) errors.push(`${file}: missing title`)
@@ -40,16 +39,15 @@ for (const genre of subdirs(posts)) {
       const d = rawDate(full)
       if (!validDate(d)) errors.push(`${file}: date must be a real YYYY-MM-DD date (got "${d}")`)
       if (!data.description) warnings.push(`${file}: missing description (used by search engines)`)
-      if (data.collection && !collections.has(String(data.collection))) errors.push(`${file}: unknown collection "${data.collection}"`)
       if (data.tags && !Array.isArray(data.tags)) errors.push(`${file}: tags must be a list, e.g. [database, performance]`)
       if (!content.trim()) errors.push(`${file}: empty text`)
-      const key = `${genre}/${slug}`
-      writings.set(key, [...(writings.get(key) ?? []), lang])
+      const key = `${topic}/${slug}`
+      posts.set(key, [...(posts.get(key) ?? []), lang])
     }
   }
 }
 
-for (const [key, langs] of writings)
+for (const [key, langs] of posts)
   if (langs.length > 1 && !langs.includes('en')) warnings.push(`${key}: translated (${langs.join(', ')}) but no English version`)
 
 for (const f of mdFiles(path.join(root, 'authors'))) {
@@ -67,11 +65,12 @@ for (const f of mdFiles(path.join(root, 'authors'))) {
     if (!data.name) errors.push(`${file}: missing name`)
     if (!data.description) warnings.push(`${file}: missing description (used by search engines)`)
     if (data.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) errors.push(`${file}: email looks wrong`)
-    if (data.instagram && !/^https:\/\//.test(data.instagram)) errors.push(`${file}: instagram must be a full https:// link`)
+    for (const [k, v] of Object.entries(data.links ?? {}))
+      if (v && !/^https:\/\//.test(v)) errors.push(`${file}: link "${k}" must start with https://`)
   }
 }
 
 warnings.forEach(w => console.warn(`⚠️  ${w}`))
 errors.forEach(e => console.error(`❌ ${e}`))
-console.log(`Content check: ${writings.size} writings, ${authors.size} authors — ${errors.length} errors, ${warnings.length} warnings`)
+console.log(`Content check: ${posts.size} posts, ${authors.size} authors — ${errors.length} errors, ${warnings.length} warnings`)
 process.exit(errors.length ? 1 : 0)

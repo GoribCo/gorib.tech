@@ -2,15 +2,15 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import WritingCard from '@/components/WritingCard'
+import PostCard from '@/components/PostCard'
 import AuthorAvatar from '@/components/AuthorAvatar'
 import { useI18n } from '@/components/I18n'
-import type { Language, Writing } from '@/lib/types'
+import type { Language, Post } from '@/lib/types'
 import PageHeader from '@/components/PageHeader'
 
 type AuthorHit = { slug: string; name: string; tagline: string; photo: string }
 
-export default function SearchClient({ index, authors, languages }: { index: Writing[]; authors: AuthorHit[]; languages: Language[] }) {
+export default function SearchClient({ index, authors, languages }: { index: Post[]; authors: AuthorHit[]; languages: Language[] }) {
   const [query, setQuery] = useState('')
   const { t } = useI18n()
   // ?q= support (used by the WebSite SearchAction structured data and shareable links)
@@ -20,7 +20,7 @@ export default function SearchClient({ index, authors, languages }: { index: Wri
   const byCode = Object.fromEntries(languages.map(l => [l.code, l]))
   const results = q
     ? index.filter(w =>
-        [w.title, w.author, w.description, w.genre, w.genreLabel, ...w.tags, w.content].some(f => f.toLowerCase().includes(q)))
+        [w.title, w.author, w.description, w.topic, w.topicLabel, ...w.tags, w.content].some(f => f.toLowerCase().includes(q)))
     : []
 
   return (
@@ -52,7 +52,7 @@ export default function SearchClient({ index, authors, languages }: { index: Wri
       {q && <p className="text-xs text-gray-400 mb-2">{t('search.results', { n: results.length })}</p>}
       <div className="grid gap-5 sm:grid-cols-2">
         {/* Each card animates only when it first appears, so typing doesn't flash the whole list */}
-        {results.map(w => <div key={w.url} className="page-enter"><WritingCard writing={w} languages={[byCode[w.lang]]} /></div>)}
+        {results.map(w => <div key={w.url} className="page-enter"><PostCard post={w} languages={[byCode[w.lang]]} /></div>)}
       </div>
     </div>
   )

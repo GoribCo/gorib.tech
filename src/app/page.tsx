@@ -1,6 +1,6 @@
 import Link from 'next/link'
-import { getAllGenres, getAllWritings, getSite, getCollections, getLanguages, getTags, getWritings, groupTranslations } from '@/lib/content'
-import CollectionCard from '@/components/CollectionCard'
+import { getAllTopics, getAllPosts, getSite, getAllSeries, getLanguages, getTags, getPosts, groupTranslations } from '@/lib/content'
+import SeriesCard from '@/components/SeriesCard'
 import HomeFeed from '@/components/HomeFeed'
 import CountUp from '@/components/CountUp'
 import { T } from '@/components/I18n'
@@ -12,11 +12,11 @@ export const dynamic = 'force-static'
 export default function HomePage() {
   const languages = getLanguages()
   // Drop the body text: the feed is a client component and only needs card fields
-  const items = groupTranslations(getAllWritings()).map(i => ({ ...i, writing: { ...i.writing, content: '' } }))
-  const collections = getCollections()
+  const items = groupTranslations(getAllPosts()).map(i => ({ ...i, post: { ...i.post, content: '' } }))
+  const series = getAllSeries()
   const tags = getTags()
   const stats = [
-    { n: items.length, label: 'stat.writings' },
+    { n: items.length, label: 'stat.posts' },
     { n: languages.length, label: 'stat.languages' },
   ]
 
@@ -28,7 +28,7 @@ export default function HomePage() {
         <div aria-hidden className="drift-slow absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-fuchsia-300/20 blur-3xl" />
         <div className="stagger relative max-w-2xl">
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-            <T k="home.title" />
+            <T k="site.tagline" />
           </h1>
           <p className="mt-4 text-white/85 text-base sm:text-lg">
             <T k="home.intro" name={site.name} />
@@ -48,15 +48,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      <HomeFeed items={items} genres={getAllGenres()} languages={languages} />
+      <HomeFeed items={items} topics={getAllTopics()} languages={languages} />
 
-      {collections.length > 0 && (
+      {series.length > 0 && (
         <section>
           <div className="mb-4 flex items-end justify-between">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white"><T k="home.collections" /></h2>
-            <Link href="/collections/" className="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"><T k="home.seeAll" /></Link>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white"><T k="home.series" /></h2>
+            <Link href="/series/" className="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"><T k="home.seeAll" /></Link>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2">{collections.slice(0, 2).map(c => <CollectionCard key={c.slug} c={c} />)}</div>
+          <div className="grid gap-5 sm:grid-cols-2">{series.slice(0, 2).map(c => <SeriesCard key={c.slug} c={c} />)}</div>
         </section>
       )}
 
@@ -84,7 +84,7 @@ export default function HomePage() {
               <span className="wave inline-block text-3xl" aria-hidden>{l.flag}</span>
               <span className="min-w-0">
                 <span className="block truncate font-semibold text-gray-900 dark:text-white">{l.nativeName}</span>
-                <span className="block text-xs text-gray-400"><T k="count.writings" n={getWritings(l.code).length} /></span>
+                <span className="block text-xs text-gray-400"><T k="count.posts" n={getPosts(l.code).length} /></span>
               </span>
             </Link>
           ))}

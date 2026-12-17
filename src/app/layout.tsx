@@ -3,8 +3,8 @@ import { Inter } from 'next/font/google'
 import NavProgress from '@/components/NavProgress'
 import './globals.css'
 import ThemeProvider from '@/components/ThemeProvider'
-import { TopNav, SiteMenu, GenreChips, BottomNav } from '@/components/SiteNav'
-import { getAllWritings, getSite, getGenres, getLanguages, getUiDictionaries, groupTranslations } from '@/lib/content'
+import { TopNav, SiteMenu, TopicChips, BottomNav } from '@/components/SiteNav'
+import { getAllPosts, getSite, getTopics, getLanguages, getUiDictionaries, groupTranslations } from '@/lib/content'
 import { I18nProvider } from '@/components/I18n'
 import ServiceWorkerRegistrar from '@/components/ServiceWorkerRegistrar'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
@@ -12,6 +12,7 @@ import InstallBanner from '@/components/InstallBanner'
 import config from '@/config'
 import JsonLd from '@/components/JsonLd'
 import SiteFooter from '@/components/SiteFooter'
+import { hasContact } from '@/components/ContactInfo'
 import { absUrl, asset } from '@/lib/url'
 
 const site = getSite()
@@ -71,8 +72,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   const languages = getLanguages()
-  const menus = Object.fromEntries(languages.map(l => [l.code, getGenres(l.code)]))
-  const postCount = groupTranslations(getAllWritings()).length
+  const menus = Object.fromEntries(languages.map(l => [l.code, getTopics(l.code)]))
+  const postCount = groupTranslations(getAllPosts()).length
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -85,7 +86,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href={asset('/apple-touch-icon.png')} />
 
         {/* Splash screens for common iPhone sizes */}
-        <link rel="apple-touch-startup-image" href="/apple-touch-icon.png" />
+        <link rel="apple-touch-startup-image" href={asset('/apple-touch-icon.png')} />
 
         {/* Prevent auto-detection of phone numbers / emails */}
         <meta name="format-detection" content="telephone=no" />
@@ -102,7 +103,7 @@ export default function RootLayout({
               '@type': 'Organization', '@id': absUrl('/#org'), name: site.name, url: absUrl('/'),
               logo: absUrl('/icon-512.png'), description: site.description,
               ...(site.email && { email: site.email }),
-              ...(site.instagram && { sameAs: [site.instagram] }),
+              ...(Object.keys(site.links).length && { sameAs: Object.values(site.links) }),
             },
             {
               '@type': 'WebSite', '@id': absUrl('/#site'), name: site.name, url: absUrl('/'),
@@ -120,18 +121,18 @@ export default function RootLayout({
           <ServiceWorkerRegistrar />
           <NavProgress />
           <TopNav languages={languages} siteName={site.name} />
-          {/* Desktop: site menu sidebar left of content. Genre chips above content on language pages. */}
+          {/* Desktop: site menu sidebar left of content. Topic chips above content on language pages. */}
           <div className="max-w-6xl mx-auto lg:flex lg:items-start">
-            <SiteMenu languages={languages} postCount={postCount} />
+            <SiteMenu languages={languages} postCount={postCount} contact={hasContact} />
             <div className="flex-1 min-w-0">
-              <GenreChips languages={languages} menus={menus} />
+              <TopicChips languages={languages} menus={menus} />
               <main className="px-4 sm:px-6 pt-6 pb-12">
                 {children}
               </main>
             </div>
           </div>
           <SiteFooter />
-          <BottomNav languages={languages} postCount={postCount} />
+          <BottomNav languages={languages} postCount={postCount} contact={hasContact} />
           <InstallBanner name={site.name} />
         </I18nProvider>
         </ThemeProvider>

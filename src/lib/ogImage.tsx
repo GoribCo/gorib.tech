@@ -16,11 +16,11 @@ const gradients: Record<string, string> = {
 // shortcut: the built-in OG font is Latin-only, so non-Latin titles fall back to a Latin line; add Noto fonts to render them
 const latin = (s: string) => /^[\p{Script=Latin}\p{N}\p{P}\p{S}\s]*$/u.test(s)
 
-/** Social preview card (1200×630) shared by the site and every writing. */
-export function ogImage({ kicker, title, subtitle, genre = '' }: { kicker: string; title: string; subtitle: string; genre?: string }) {
+/** Social preview card (1200×630) shared by the site and every post. */
+export function ogImage({ kicker, title, subtitle, topic = '' }: { kicker: string; title: string; subtitle: string; topic?: string }) {
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 72, color: 'white', background: gradients[genre] ?? 'linear-gradient(135deg, #4f46e5, #7c3aed, #d946ef)' }}>
+      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 72, color: 'white', background: gradients[topic] ?? 'linear-gradient(135deg, #4f46e5, #7c3aed, #d946ef)' }}>
         <div style={{ display: 'flex', fontSize: 30, fontWeight: 700, opacity: 0.85, textTransform: 'uppercase', letterSpacing: 4 }}>
           {latin(kicker) ? kicker : site.name}
         </div>

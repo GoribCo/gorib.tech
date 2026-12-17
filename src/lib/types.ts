@@ -6,19 +6,21 @@ export interface Language {
   dir?: 'rtl'
 }
 
-export interface Genre {
+export interface Topic {
   slug: string
   label: string
   icon: string
   count: number
-  names?: Record<string, string> // label per language code (genres.json)
+  names?: Record<string, string> // label per language code (topics.json)
 }
 
-export interface Writing {
+export type Level = 'beginner' | 'intermediate' | 'advanced'
+
+export interface Post {
   lang: string
-  genre: string
-  genreLabel: string // in the writing's own language
-  genreIcon: string
+  topic: string
+  topicLabel: string // in the post's own language
+  topicIcon: string
   slug: string
   url: string
   title: string
@@ -28,26 +30,37 @@ export interface Writing {
   description: string
   minutes: number // reading time
   tags: string[] // tag slugs
-  collection: string // collection id ('' = none)
+  level: Level | ''
+  updated: string // YYYY-MM-DD, '' if never updated
+  draft: boolean // only ever true in `npm run dev`
   cover: string // optional image (URL or path under public/)
   content: string
 }
 
 export interface Author {
-  slug: string // = file name in content/authors/
+  slug: string // = file name in contents/authors/
   name: string
   photo: string // URL or path under public/, may be empty
   tagline: string // one line, e.g. "Backend engineer"
   links: Record<string, string> // label → URL (website, instagram, linkedin, …)
   details: Record<string, string> // free label → value facts (Role, Languages, …)
   about: string // Markdown body of the author file
-  writings: Writing[] // newest first, all languages
+  posts: Post[] // newest first, all languages
 }
 
-export interface Collection {
-  slug: string // file name in content/collections/
+/** A part is a post ("{topic}/{slug}") or a title that has no post yet. */
+export interface Stage {
+  title: string
+  parts: ({ post: string } | { planned: string })[]
+}
+
+export interface Series {
+  slug: string // file name in contents/series/
   title: string
   description: string
+  level: Level | ''
+  draft: boolean
   cover: string
   body: string // Markdown
+  stages: Stage[]
 }

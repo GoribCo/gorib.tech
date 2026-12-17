@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useI18n } from './I18n'
 
-/** Reading progress bar + share, for writing pages. */
+/** Reading progress bar + share, for post pages. */
 export default function ReaderTools({ title, text }: { title: string; text: string }) {
   const [progress, setProgress] = useState(0)
   const [copied, setCopied] = useState(false)

@@ -1,5 +1,5 @@
 /**
- * The one page title style. Every page (except the banner pages: home, author, collection) starts with this,
+ * The one page title style. Every page (except the banner pages: home, author, series) starts with this,
  * so titles sit in the same place, at the same size, with the same space below.
  * Layout rule: pages use the full content column; long text is capped with `READING` (left-aligned, not centred).
  */
