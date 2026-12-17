@@ -19,7 +19,7 @@
   --color-leaf: var(--leaf);
   --color-gold: var(--gold);
   --color-plum: var(--plum);
-  --font-sans: var(--font-hind), system-ui, sans-serif;
+  --font-sans: var(--font-hind), var(--font-hind-deva), system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -60,10 +60,16 @@
     min-height: 100dvh;
   }
 
-  /* Links to the Bangla version on an English page use the device's own font, so those two words
-     do not make English readers download the Bangla web font (about 75 KB) */
-  html[lang='en'] :is(a, button)[lang='bn'] {
+  /* Language names in their own script (বাংলা, हिन्दी) use the device's font on pages in other languages,
+     so that two words do not make every reader download the Bangla or Hindi web font (about 75 KB each) */
+  html:not([lang='bn']) :is(a, button)[lang='bn'],
+  html:not([lang='hi']) :is(a, button)[lang='hi'] {
     font-family: system-ui, sans-serif;
+  }
+
+  /* Hindi text: Devanagari font first. Otherwise the full stop । (shared with Bangla) would download the Bangla font */
+  :lang(hi) {
+    font-family: var(--font-hind-deva), var(--font-hind), system-ui, sans-serif;
   }
 
   h1, h2, h3 {

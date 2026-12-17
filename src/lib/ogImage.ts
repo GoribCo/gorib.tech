@@ -13,12 +13,20 @@ const W = 1200
 const H = 630
 const MARGIN = 72
 
-const face = new hb.Face(new hb.Blob(new Uint8Array(fs.readFileSync(path.join(process.cwd(), 'src/assets/fonts/HindSiliguri-Bold.ttf')))))
-const font = new hb.Font(face)
-const UPEM = face.upem
+const load = (file: string) => {
+  const face = new hb.Face(new hb.Blob(new Uint8Array(fs.readFileSync(path.join(process.cwd(), 'src/assets/fonts', file)))))
+  return { face, font: new hb.Font(face) }
+}
+// Hind Siliguri: Latin and Bangla. Hind (same design): Devanagari, for Hindi.
+const MAIN = load('HindSiliguri-Bold.ttf')
+const DEVANAGARI = load('Hind-Bold.ttf')
+const UPEM = MAIN.face.upem
 
-/** One word → glyph paths and width, in font units. */
+/** One word → glyph paths and width, in units of the main font. */
 function shapeWord(word: string) {
+  // Devanagari letters only: Bangla shares the full stop । (U+0964) with Hindi
+  const { face, font } = /[\u0900-\u0963\u0966-\u097F]/.test(word) ? DEVANAGARI : MAIN
+  const k = UPEM / face.upem
   const buffer = new hb.Buffer()
   buffer.addText(word)
   buffer.guessSegmentProperties()
@@ -31,7 +39,7 @@ function shapeWord(word: string) {
     x += p.xAdvance
     return d
   })
-  return { svg: paths.join(''), width: x }
+  return { svg: k === 1 ? paths.join('') : `<g transform="scale(${k})">${paths.join('')}</g>`, width: x * k }
 }
 
 const SPACE = 240
@@ -78,14 +86,16 @@ export function postImage({ heading, topic, shape, color }: { heading: string; t
   return png(bg, thread, `${art}<rect width="740" height="${H}" fill="${bg}"/>${draw(t.lines, t.size, MARGIN + t.size * 0.85)}${draw(layout(getSite().name, 36, 600), 36, H - MARGIN)}${draw(layout(topic, 30, 600), 30, H - MARGIN - 52)}`)
 }
 
-/** Site card: the tagline in each language next to the mark. */
-export function siteImage(taglines: string[]) {
+/** Site card: the English tagline next to the mark, with the names of the other reading languages below it. */
+export function siteImage(tagline: string, languages: string[]) {
   const hero = fs.readFileSync(path.join(process.cwd(), 'public/hero.svg'), 'utf-8').replace(/^<svg[^>]*>|<\/svg>\s*$/g, '')
-  const [first, ...rest] = taglines
-  const a = layout(first, 70, 600)
+  const a = layout(tagline, 70, 600)
   let y = MARGIN + 60
   let text = draw(a, 70, y)
-  y += a.length * 70 * 1.22
-  for (const line of rest) { const l = layout(line, 40, 600); y += 20; text += draw(l, 40, y, 1.35); y += l.length * 54 }
+  y += (a.length - 1) * 70 * 1.22 + 90
+  let x = 0
+  let names = ''
+  for (const n of languages.map(shapeWord)) { names += `<g transform="translate(${x} 0)">${n.svg}</g>`; x += n.width + SPACE * 4 }
+  text += draw([{ svg: names }], 38, y)
   return png(clothOf('red').bg, '#fff', `<g transform="translate(985 315) scale(1.75)">${hero}</g><rect width="690" height="${H}" fill="${clothOf('red').bg}"/>${text}${draw(layout(getSite().name, 36, 600), 36, H - MARGIN)}`)
 }

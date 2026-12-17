@@ -13,7 +13,7 @@ Free tech blog ("gorib" = "poor" in Bengali; always write the name with ".tech")
 
 Anything an editor may change lives here, never in `src/config.ts` (URL, analytics and theme colours only).
 
-**Bilingual rule: every content item and feature supports English and Bangla (more languages can follow).** Each item is a folder with one file per language; `npm run check` warns about a missing one. Bangla is written as natural Bangla and keeps common English technical terms.
+**Language rule: every content item and feature exists in all languages of `languages.json`: English (en), Bangla (bn), Spanish (es), Portuguese of Brazil (pt) and Hindi (hi).** Each item is a folder with one file per language; `npm run check` warns about a missing one. Write each language naturally, keep common English technical terms, and link to documentation in that language where it exists.
 
 - `site.md`: name, description, email, links. Empty values are hidden; with no email or links the Contact page is hidden too.
 - `topics.json` (names, cover `shape` and `color`, see `src/lib/shapes.ts`), `languages.json`. Topics and languages without posts stay hidden.
@@ -32,9 +32,9 @@ Anything an editor may change lives here, never in `src/config.ts` (URL, analyti
 Nakshi kantha (Bengali stitched quilts). The running stitch is the only decoration, and red stitches mean reading progress.
 
 - Colours are tokens in `globals.css` (`bg-page`, `bg-soft`, `text-ink`, `text-dim`, `border-line`, `text-link`, `bg-fill`, `bg-cloth`, `text-thread`) that switch with the theme. Do not add `dark:` classes or raw Tailwind colours. Red is the brand and progress, blue is links and controls; `leaf`, `gold`, `plum` are for code and callouts only.
-- One font, Hind Siliguri 400/700, covers Latin and Bangla. No emoji, no card boxes, no entrance animations.
+- One type design: Hind Siliguri 400/700 for Latin and Bangla, Hind for Devanagari (Hindi). Language names in another script use the system font, so they do not download a web font. No emoji, no card boxes, no entrance animations.
 - `TopicCover` draws covers in code. `Stitch` draws progress lines.
-- Social images (`src/lib/ogImage.ts`) shape text with HarfBuzz, because `next/og` breaks Bangla letters.
+- Social images (`src/lib/ogImage.ts`) shape text with HarfBuzz, because `next/og` breaks Bangla and Hindi letters.
 
 ## Code
 

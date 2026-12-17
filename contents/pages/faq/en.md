@@ -29,4 +29,4 @@ Yes. Open the settings button at the top right. You can choose the theme, the fo
 
 ## Which languages can I read in?
 
-English and Bangla. Change the language from the settings button at the top right. When a post exists in the other language, there is a link to it at the top of the post.
+English, Bangla, Spanish, Portuguese and Hindi. Change the language from the settings button at the top right. At the top of each post there are links to its other languages.

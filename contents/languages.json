@@ -1,6 +1,9 @@
 {
   "languages": [
     { "code": "en", "name": "English", "nativeName": "English" },
-    { "code": "bn", "name": "Bangla", "nativeName": "বাংলা" }
+    { "code": "bn", "name": "Bangla", "nativeName": "বাংলা" },
+    { "code": "es", "name": "Spanish", "nativeName": "Español" },
+    { "code": "pt", "name": "Portuguese (Brazil)", "nativeName": "Português" },
+    { "code": "hi", "name": "Hindi", "nativeName": "हिन्दी" }
   ]
 }

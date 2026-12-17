@@ -65,7 +65,6 @@
   "lang.title": "Tech posts in English",
   "lang.topicTitle": "{topic} posts in English",
   "author.none": "No posts yet.",
-  "post.readIn": "Read this post in English",
   "level.beginner": "Beginner",
   "level.intermediate": "Intermediate",
   "level.advanced": "Advanced",
@@ -81,5 +80,7 @@
   "callout.tip": "Tip",
   "callout.important": "Important",
   "callout.warning": "Warning",
-  "callout.caution": "Caution"
+  "callout.caution": "Caution",
+  "card.inLanguages": "In {n} languages",
+  "post.otherLanguages": "Also in:"
 }

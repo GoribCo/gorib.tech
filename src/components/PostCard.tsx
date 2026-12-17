@@ -32,7 +32,8 @@ export default function PostCard({ item, lang, featured = false }: { item: PostI
           <span>{p.topicLabel}</span>
           {p.level && <span><T k={`level.${p.level}`} /></span>}
           <span><T k="card.min" n={p.minutes} /></span>
-          {others.map(o => <span key={o.lang}><T k="card.alsoIn" lang={languageName(o.lang)} /></span>)}
+          {others.length === 1 && <span><T k="card.alsoIn" lang={languageName(others[0].lang)} /></span>}
+          {others.length > 1 && <span><T k="card.inLanguages" n={item.versions.length} /></span>}
         </p>
       </div>
     </article>

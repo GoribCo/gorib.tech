@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getSite, getTopics, getLanguage, getLanguages, getNeighbours, getRelated, getTranslations, getPost, getPosts, uiText } from '@/lib/content'
+import { getSite, getTopics, getLanguage, getLanguages, getNeighbours, getRelated, getTranslations, getPost, getPosts } from '@/lib/content'
 import { renderPost } from '@/components/Markdown'
 import Toc from '@/components/Toc'
 import PostCard from '@/components/PostCard'
@@ -87,13 +87,16 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
             {w.updated && w.updated !== w.date && <LocaleDate date={w.updated} k="post.updated" />}
             <Link href={`/authors/${w.authorSlug}/`} className="text-link underline underline-offset-4">{w.author}</Link>
           </p>
-          {translations.filter(l => l.code !== lang).map(l => (
-            <p key={l.code} className="mt-2">
-              <Link href={`/${l.code}/${topic}/${slug}/`} lang={l.code} hrefLang={l.code} className="text-link underline underline-offset-4">
-                {uiText(l.code, 'post.readIn')}
-              </Link>
+          {translations.length > 1 && (
+            <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+              <span className="text-dim"><T k="post.otherLanguages" /></span>
+              {translations.filter(l => l.code !== lang).map(l => (
+                <Link key={l.code} href={`/${l.code}/${topic}/${slug}/`} lang={l.code} hrefLang={l.code} className="text-link underline underline-offset-4">
+                  {l.nativeName}
+                </Link>
+              ))}
             </p>
-          ))}
+          )}
           {w.cover && <img src={asset(w.cover)} alt="" className="mt-6 aspect-[2/1] w-full rounded-md object-cover" />}
         </header>
 

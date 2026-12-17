@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Hind_Siliguri } from 'next/font/google'
+import { Hind, Hind_Siliguri } from 'next/font/google'
 import NavProgress from '@/components/NavProgress'
 import './globals.css'
 import ThemeProvider from '@/components/ThemeProvider'
@@ -17,12 +17,20 @@ import { absUrl, asset } from '@/lib/url'
 
 const site = getSite()
 
-// Latin and Bangla in one family. Only the Latin file is preloaded; browsers fetch the Bangla one when a page needs it.
+// Latin and Bangla in one family; Hind (same designer) adds Devanagari for Hindi. Only the Latin file is preloaded:
+// browsers fetch the Bangla or Hindi file when a page has those letters.
 const hind = Hind_Siliguri({
   subsets: ['latin'],
   weight: ['400', '700'],
   variable: '--font-hind',
   display: 'swap',
+})
+const hindDeva = Hind({
+  subsets: ['devanagari'],
+  weight: ['400', '700'],
+  variable: '--font-hind-deva',
+  display: 'swap',
+  preload: false,
 })
 
 export const metadata: Metadata = {
@@ -114,7 +122,7 @@ export default function RootLayout({
         }} />
 
       </head>
-      <body className={`${hind.variable} min-h-dvh bg-page font-sans text-ink antialiased`}>
+      <body className={`${hind.variable} ${hindDeva.variable} min-h-dvh bg-page font-sans text-ink antialiased`}>
         <ThemeProvider>
         <I18nProvider dicts={getUiDictionaries()}>
           <GoogleAnalytics />

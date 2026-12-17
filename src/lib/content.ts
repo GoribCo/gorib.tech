@@ -2,7 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import { pickLang } from './pickLang'
-import type { Author, CardPost, Language, Level, Localized, Post, PostItem, Series, Stage, Topic } from './types'
+import type { Author, CardPost, Language, Level, Localized, Post, PostItem, Series, SeriesPart, SeriesStage, Topic } from './types'
 
 // Every content item is a folder with one file per language:
 //   contents/posts/{topic}/{slug}/{lang}.md, contents/{series,authors,pages}/{id}/{lang}.md
@@ -222,15 +222,16 @@ export function getAuthor(slug: string): Author | undefined {
 
 // ── Series ──────────────────────────────────────────────────────────────
 
-const parseStages = (v: unknown): Stage[] => (Array.isArray(v) ? v : []).map(s => ({
-  title: str(s.title),
-  parts: (Array.isArray(s.parts) ? s.parts : []).map((p: Record<string, unknown>) =>
-    p.post ? { post: String(p.post) } : { planned: str(p.planned) }),
-}))
+type RawStage = { title?: unknown; parts?: { post?: unknown; planned?: unknown }[] }
+const rawStages = (v: unknown): RawStage[] => (Array.isArray(v) ? v : [])
+/** Text per language that exists, e.g. the stage titles from every file. */
+const texts = (files: Localized<unknown>, get: (lang: string) => unknown): Localized<string> =>
+  Object.fromEntries(Object.keys(files).map(l => [l, str(get(l))]).filter(([, t]) => t))
 
 /**
  * Series A–Z by title. The order of a series lives in its own files (stages → parts), so one post can be in several.
- * The English file decides order, level and draft; other languages only bring their own titles and text.
+ * The English file decides order, level and draft; other languages bring their own titles and text, with the same
+ * stages and parts in the same order (stage titles, planned titles).
  */
 export function getAllSeries(): Series[] {
   const byKey = new Map(groupTranslations(getAllPosts()).map(i => [keyOf(i.post), i]))
@@ -239,19 +240,39 @@ export function getAllSeries(): Series[] {
     if (!files) return []
     const { data } = files[pickLang(files, 'en')]
     if (data.draft && !showDrafts) return []
-    const stages = parseStages(data.stages)
+    const raw = (l: string) => rawStages(files[l].data.stages)
+    let n = 0
+    const stages: SeriesStage[] = rawStages(data.stages).map((s, i) => ({
+      titles: texts(files, l => raw(l)[i]?.title),
+      parts: (Array.isArray(s.parts) ? s.parts : []).map((p, j): SeriesPart => {
+        const key = p.post ? String(p.post) : ''
+        const titles = texts(files, l => raw(l)[i]?.parts?.[j]?.planned)
+        return { n: ++n, key, item: byKey.get(key), titles: Object.keys(titles).length ? titles : { en: titleCase(key.split('/')[1] ?? '') } }
+      }),
+    }))
     return [{
       slug,
       level: levelOf(data.level),
       draft: !!data.draft,
       cover: str(data.cover),
-      text: mapLang(files, f => ({
-        title: str(f.data.title ?? titleCase(slug)), description: str(f.data.description), body: f.content.trim(), stages: parseStages(f.data.stages),
-      })),
+      text: mapLang(files, f => ({ title: str(f.data.title ?? titleCase(slug)), description: str(f.data.description), body: f.content.trim() })),
       stages,
-      items: stages.flatMap(s => s.parts).flatMap(p => ('post' in p && byKey.get(p.post)) || []),
+      total: n,
+      items: stages.flatMap(s => s.parts).flatMap(p => p.item ?? []),
     }]
   }).sort((a, b) => seriesTitle(a).localeCompare(seriesTitle(b)))
+}
+
+export interface SeriesPlace { series: Series; part: SeriesPart; prev?: SeriesPart; next?: SeriesPart }
+
+/** Every series a post is in, with its part and the nearest published parts before and after (planned ones skipped). */
+export function getSeriesOf(p: { topic: string; slug: string }): SeriesPlace[] {
+  return getAllSeries().flatMap(series => {
+    const parts = series.stages.flatMap(s => s.parts)
+    const i = parts.findIndex(x => x.key === keyOf(p))
+    if (i < 0) return []
+    return [{ series, part: parts[i], prev: parts.slice(0, i).findLast(x => x.item), next: parts.slice(i + 1).find(x => x.item) }]
+  })
 }
 
 /** English title, for metadata and lists outside the interface. */
@@ -284,11 +305,13 @@ export function getPage(slug: string): Localized<{ title: string; description: s
 
 type Dict = Record<string, string | Record<string, string>>
 
-/** Interface dictionaries: contents/ui/{code}.json (English first). */
+/** Interface dictionaries: contents/ui/{code}.json, in the order of languages.json (others after). */
 export function getUiDictionaries(): Record<string, Dict> {
   const dir = path.join(contentDir, 'ui')
+  const order = allLanguages().map(l => l.code)
+  const rank = (c: string) => (order.includes(c) ? order.indexOf(c) : order.length)
   const codes = fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5))
-    .sort((a, b) => (a === 'en' ? -1 : b === 'en' ? 1 : a.localeCompare(b)))
+    .sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))
   return Object.fromEntries(codes.map(c => [c, JSON.parse(fs.readFileSync(path.join(dir, `${c}.json`), 'utf-8'))]))
 }
 
