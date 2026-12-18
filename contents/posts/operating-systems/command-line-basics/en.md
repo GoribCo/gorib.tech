@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [terminal, command-line, tools, beginners]
-draft: true
 ---
 
 Sooner or later, every guide for developers says: "open a terminal and run this command". You see a dark window with a blinking line, no buttons, and no hint about what to do. Many people copy the command and hope.

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [typescript, javascript, programming, beginners]
-draft: true
 ---
 
 Here is a function that adds up expenses, and a list where one amount came from a form:

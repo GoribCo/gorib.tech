@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [ai, machine-learning, llm, python]
-draft: true
 ---
 
 You ask a chatbot a question, and it answers in clear sentences, word by word. It can write a poem, explain a [bug](/glossary/#bug) and translate a letter. The next moment it gives you a book title that does not exist, and sounds just as sure.

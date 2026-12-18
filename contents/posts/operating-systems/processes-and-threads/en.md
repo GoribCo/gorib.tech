@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [operating-systems, concurrency, python, performance]
-draft: true
 ---
 
 You start a program that downloads 100 files one after another. It takes ten minutes, and during almost all of that time your computer is doing nothing: it is waiting for the network. Surely it could download several at once?

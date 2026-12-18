@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [javascript, npm, nodejs, tools, beginners]
-draft: true
 ---
 
 Your `script.js` has grown to 400 lines. You search for one function, you are afraid to rename a variable, and for the next project you copy half of the file. At the same time, you spend an evening on a problem that thousands of people have solved before.

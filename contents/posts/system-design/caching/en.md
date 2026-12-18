@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [caching, performance, redis, http]
-draft: true
 ---
 
 Your product page reads the same product from the [database](/glossary/#database) every time someone opens it. A thousand visitors means a thousand identical [queries](/glossary/#query) with a thousand identical answers. The database gets busy, pages get slow, and nothing useful was gained by asking again.

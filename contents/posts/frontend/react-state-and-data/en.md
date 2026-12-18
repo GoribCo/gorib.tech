@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: intermediate
 tags: [react, state, api, typescript]
-draft: true
 ---
 
 Your first React app had everything in one component. Real apps are not like that. A button here changes something over there, and the data comes from a server that is sometimes slow.

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [github-pages, deployment, web, beginners]
-draft: true
 ---
 
 Your page works on your computer. Nobody else can see it. To change that, its files must lie on a computer that is always on and answers everybody who asks: a web server.

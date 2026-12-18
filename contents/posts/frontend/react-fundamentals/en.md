@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [react, javascript, typescript, beginners]
-draft: true
 ---
 
 In [The DOM and Events](/en/frontend/dom-and-events/) you built an expense list by hand. After every change, you emptied the list, made new elements and put them into the page. For one list that is fine. With twenty parts that depend on each other, you spend your day telling the browser **how** to change the page.

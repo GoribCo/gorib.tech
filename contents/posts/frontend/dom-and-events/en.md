@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [javascript, dom, web, beginners]
-draft: true
 ---
 
 You can write JavaScript that calculates something. But your visitors do not open the Console. They click buttons, fill in fields, and expect the page to answer.

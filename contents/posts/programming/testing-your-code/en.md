@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [testing, javascript, programming, beginners]
-draft: true
 ---
 
 You change one line, reload the page, click around a little, and it works. A week later, somebody tells you that another part has been broken since that day. You never clicked there.

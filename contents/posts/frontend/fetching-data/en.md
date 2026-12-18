@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [javascript, api, async, web, beginners]
-draft: true
 ---
 
 Weather, prices, messages, search results: most of what you see in an app is not in the page itself. The page asks a server for it, and the answer arrives a moment later. Or much later. Or never.

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [career, teamwork, code-review, beginners]
-draft: true
 ---
 
 On the first day you open the project of your new team. There are thousands of files, words that you have never heard, and colleagues who change something somewhere in five minutes. You wonder when they will notice that you know nothing.

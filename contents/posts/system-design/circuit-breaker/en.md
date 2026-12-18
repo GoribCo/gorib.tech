@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: intermediate
 tags: [microservices, resilience, architecture, backend]
-draft: true
 ---
 
 Your checkout service calls a payment service. One evening the payment service starts to hang: every call waits two seconds and then times out. Checkout keeps calling it. Each waiting request holds a connection and some memory. Soon checkout has no connections left, and now pages that have nothing to do with payments stop loading too.

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [accessibility, html, web, beginners]
-draft: true
 ---
 
 Here is a page where people can order tea. It has a title, a picture, a field and a blue button. It looks fine, and with a mouse it works.

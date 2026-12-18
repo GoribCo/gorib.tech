@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [git, github, tools, beginners]
-draft: true
 ---
 
 You have a folder with `website`, `website-final`, `website-final-2` and `website-final-REALLY`. Yesterday the page worked. Today it does not, and you cannot remember what you changed.

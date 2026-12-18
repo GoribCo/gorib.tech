@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: intermediate
 tags: [security, passwords, authentication, nodejs]
-draft: true
 ---
 
 You are building a login page. A person types a password, and tomorrow you must be able to tell whether they typed the same one again. The simple way is to save the password in the [database](/glossary/#database) and compare.

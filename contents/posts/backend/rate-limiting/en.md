@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: intermediate
 tags: [api, backend, security, performance]
-draft: true
 ---
 
 One [client](/glossary/#client) has a [bug](/glossary/#bug) and calls your [API](/glossary/#api) in a tight loop: a thousand requests a second. Your server slows down for everyone. Or someone tries every password for one account. Or a scraper downloads your whole catalogue in a minute.

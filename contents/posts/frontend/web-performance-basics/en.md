@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [performance, web, beginners]
-draft: true
 ---
 
 You built your page on a good computer with a good connection, and it appears at once. One of your readers opens it on a cheap phone, in a bus, with a weak signal. They look at a white screen. After a few seconds they go somewhere else, and they have paid for the data anyway.

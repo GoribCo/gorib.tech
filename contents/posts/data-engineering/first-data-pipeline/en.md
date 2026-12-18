@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [data-engineering, etl, python, sql]
-draft: true
 ---
 
 Every evening a shop gets a file with the orders of the day. The owner wants to know which product sells best. The file has product names written in three different ways, and one price that is not a number. Somebody cleans it by hand in a spreadsheet, every day, and sometimes makes a mistake.

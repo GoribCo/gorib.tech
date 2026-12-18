@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: intermediate
 tags: [hardware, performance, memory, javascript]
-draft: true
 ---
 
 Here are two ways to add up all the numbers in a large grid. One goes row by row, the other column by column. They read the same numbers, do the same additions and get the same sum.

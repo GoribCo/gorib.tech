@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [javascript, programming, beginners]
-draft: true
 ---
 
 HTML says what is on a page, and CSS says how it looks. Neither can add two numbers, remember what a visitor typed, or decide what to show. For that you need a programming language, and the one that every browser understands is **JavaScript**.

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [vite, build-tools, javascript, beginners]
-draft: true
 ---
 
 Your first page was three files that you could open with a double-click. A modern project has hundreds of files, a folder with many megabytes of packages, and a command that you must run before you see anything. Why?

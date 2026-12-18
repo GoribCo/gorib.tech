@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: intermediate
 tags: [api, microservices, architecture, backend]
-draft: true
 ---
 
 Your shop started as one application. Now it is several services: one for users, one for orders, one for payments. Each runs on its own address. The mobile app has to know all of these addresses, and every service checks the login token, limits requests and writes logs in its own slightly different way.

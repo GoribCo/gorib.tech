@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [career, cv, github, beginners]
-draft: true
 ---
 
 You can build things now. But the person who reads your application does not know that. They have a pile of them and little time for each, and the first question is simple: **is it worth talking to this person?**

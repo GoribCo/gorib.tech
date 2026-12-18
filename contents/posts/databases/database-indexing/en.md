@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [database, performance, sql]
-draft: true
 ---
 
 Your app finds a user by email in no time while the table has a thousand rows. A year later the table has a million rows, and the same [query](/glossary/#query) takes long enough for people to notice. Nothing in the code changed. The database simply has much more to read.

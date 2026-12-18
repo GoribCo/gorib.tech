@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [career, interview, javascript, beginners]
-draft: true
 ---
 
 The message says: "We would like to get to know you." For a moment you are happy. Then you open a list with 300 interview questions, and you feel as if you know nothing.

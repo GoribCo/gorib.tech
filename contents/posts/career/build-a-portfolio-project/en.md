@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [career, portfolio, projects, beginners]
-draft: true
 ---
 
 You have followed lessons, and everything worked. Then you open an empty folder to build something of your own, and you do not know where to begin. Or you begin with something huge, and after three weeks it is half done and no fun any more.

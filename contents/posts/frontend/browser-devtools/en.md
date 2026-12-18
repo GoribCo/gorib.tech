@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [devtools, debugging, web, beginners]
-draft: true
 ---
 
 You changed a colour and nothing happened. A picture does not show. A button does nothing at all. The code looks right, so you change things at random and reload, again and again.
