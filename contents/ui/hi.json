@@ -13,9 +13,7 @@
   "menu.privacy": "प्राइवेसी",
   "menu.series": "सीरीज़",
   "home.intro": "कंप्यूटर, कोड और सिस्टम कैसे काम करते हैं, {name} यह आसान भाषा में समझाता है। न कोई फ़ीस, न कोई अकाउंट।",
-  "home.startReading": "पढ़ना शुरू करें",
   "home.seeAll": "सब देखें",
-  "home.readInYourLanguage": "इन भाषाओं में पढ़ें",
   "count.posts": {
     "one": "{n} पोस्ट",
     "other": "{n} पोस्ट"
@@ -56,7 +54,6 @@
   "card.draft": "ड्राफ़्ट",
   "card.alsoIn": "{lang} में भी",
   "home.latest": "नई पोस्ट",
-  "home.topics": "विषय",
   "count.parts": {
     "one": "{n} भाग",
     "other": "{n} भाग"
@@ -102,5 +99,6 @@
   "feed.levels": "लेवल",
   "feed.rss": "RSS फ़ीड",
   "topics.languages": "पढ़ें",
-  "search.none": "कुछ नहीं मिला। कोई छोटा या दूसरा शब्द आज़माएँ।"
+  "search.none": "कुछ नहीं मिला। कोई छोटा या दूसरा शब्द आज़माएँ।",
+  "ad.label": "विज्ञापन"
 }

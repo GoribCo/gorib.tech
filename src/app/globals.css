@@ -147,6 +147,10 @@
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='19'%3E%3Cpath d='M2 2v9' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 4px 19px repeat-y;
 }
 
+/* Ad space (Ad.tsx): a thin line above the label, and nothing at all when Google has no ad to fill it */
+.ad { border-top: 1px solid var(--color-line); padding-top: 0.75rem; }
+.ad:has(ins[data-ad-status="unfilled"]) { display: none; }
+
 /* FAQ accordion: answers open and close smoothly where the browser can animate to height:auto;
    elsewhere they simply open */
 .accordion { interpolate-size: allow-keywords; }

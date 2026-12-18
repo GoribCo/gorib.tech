@@ -26,6 +26,14 @@ const config = {
     gaId: process.env.NEXT_PUBLIC_GA_ID ?? '',
   },
 
+  // ── Ads (Google AdSense) ───────────────────────────────────────────────────
+  // Off while empty: no Google code loads. Set NEXT_PUBLIC_ADSENSE_CLIENT=ca-pub-… (and NEXT_PUBLIC_ADSENSE_SLOT
+  // for the site's own ad spaces) only after the steps in README → Advertising.
+  ads: {
+    client: process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? '',
+    slot: process.env.NEXT_PUBLIC_ADSENSE_SLOT ?? '',
+  },
+
   // ── Theme ──────────────────────────────────────────────────────────────────
   theme: {
     colorLight: '#ffffff',

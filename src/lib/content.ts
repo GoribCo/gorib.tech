@@ -1,6 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
+import { adBlocks } from './ads'
 import { pickLang } from './pickLang'
 import type { Author, CardPost, Language, Level, Localized, Post, PostItem, Series, SeriesPart, SeriesStage, Topic } from './types'
 
@@ -305,7 +306,7 @@ export function getSite() {
 /** contents/pages/{slug}/{lang}.md, e.g. the FAQ. */
 export function getPage(slug: string): Localized<{ title: string; description: string; body: string }> | null {
   const files = readItem('pages', slug)
-  return files && mapLang(files, ({ data, content }) => ({ title: str(data.title ?? titleCase(slug)), description: str(data.description), body: content.trim() }))
+  return files && mapLang(files, ({ data, content }) => ({ title: str(data.title ?? titleCase(slug)), description: str(data.description), body: adBlocks(content.trim()) }))
 }
 
 type Dict = Record<string, string | Record<string, string>>

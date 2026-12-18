@@ -10,6 +10,8 @@ import remarkCallouts, { type CalloutType } from '@/lib/remarkCallouts'
 import Callout from './Callout'
 import CodeBlock from './CodeBlock'
 import Mermaid from './Mermaid'
+import Ad from './Ad'
+import { adSpacesOn } from '@/lib/ads'
 
 export interface Heading { id: string; text: string; level: 2 | 3 }
 
@@ -22,7 +24,9 @@ const components = (lang: string): Components => ({
     href.startsWith('/') ? <Link href={href}>{children}</Link> : <a href={href} {...rest}>{children}</a>,
   img: ({ node: _, src, alt = '', ...rest }) => <img src={asset(String(src ?? ''))} alt={alt} loading="lazy" {...rest} />,
   table: ({ children }) => <div className="wide overflow-x-auto" tabIndex={0}><table>{children}</table></div>,
-  aside: ({ node, children }) => <Callout type={node?.properties.dataCallout as CalloutType} lang={lang}>{children}</Callout>,
+  aside: ({ node, children }) => node?.properties.dataAd !== undefined
+    ? <Ad className="my-8" />
+    : <Callout type={node?.properties.dataCallout as CalloutType} lang={lang}>{children}</Callout>,
   pre: ({ node }) => {
     const code = node?.children[0] as Element
     const source = textOf(code).replace(/\n$/, '')
@@ -57,5 +61,10 @@ export function renderPost(text: string, lang: string): { body: React.ReactNode;
     headings.push({ id, text: textOf(el), level: Number(el.tagName[1]) as 2 | 3 })
     if (!hasLink(el)) el.children = [{ type: 'element', tagName: 'a', properties: { href: `#${id}`, className: ['anchor'] }, children: el.children }]
   })
-  return { body: render(text, lang, [rehypeSlug, collect]), headings }
+  // An ad space between the introduction and the first section, when there is an introduction (and ads are on)
+  const adAfterIntro = () => (tree: Root) => {
+    const first = tree.children.findIndex(n => n.type === 'element' && n.tagName === 'h2')
+    if (first > 0) tree.children.splice(first, 0, { type: 'element', tagName: 'aside', properties: { dataAd: '' }, children: [] })
+  }
+  return { body: render(text, lang, [rehypeSlug, collect, ...(adSpacesOn ? [adAfterIntro] : [])]), headings }
 }

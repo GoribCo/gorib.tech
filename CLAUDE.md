@@ -9,10 +9,11 @@ Free tech blog ("gorib" = "poor" in Bengali; always write the name with ".tech")
 ## Rules
 
 - **Five languages, always:** every content item and feature exists in all of `contents/languages.json` (en, bn, es, pt, hi). Each item is a folder with one file per language. Write each language naturally and keep common English tech terms.
-- Editors' content lives in `contents/`. `src/config.ts` holds only the URL, analytics and theme colours.
+- Editors' content lives in `contents/`. `src/config.ts` holds only the URL, analytics, ad ids and theme colours.
 - `draft: true` (post or series): visible in `npm run dev`, absent from builds, feeds, sitemap and search.
 - `npm run check` (`scripts/check-content.mjs`) runs before every build. Add a rule there when a new content mistake becomes possible.
 - No analytics. Before setting `NEXT_PUBLIC_GA_ID`, update the Privacy page in every language and add a consent prompt. Anything new that is stored in the browser also goes on the Privacy page.
+- Ads (Google AdSense) are off until `NEXT_PUBLIC_ADSENSE_CLIENT` is set (README → Advertising). Ad spaces come only from `src/components/Ad.tsx`. The Privacy page keeps both an `<!-- if ads -->` and an `<!-- if no ads -->` part in every language.
 - Never push to the `origin` of the old project. Commit only when asked.
 
 ## Stack

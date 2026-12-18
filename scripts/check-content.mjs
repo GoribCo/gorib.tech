@@ -140,6 +140,25 @@ for (const l of languages) for (const k of ui.en) if (!ui[l].includes(k)) warnin
   }
 }
 
+// Ads (README → Advertising). Read the env files in the order Next.js uses for a build; set variables win.
+for (const f of ['.env.production.local', '.env.local', '.env.production', '.env']) if (fs.existsSync(f)) process.loadEnvFile(f)
+{
+  const client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? ''
+  const slot = process.env.NEXT_PUBLIC_ADSENSE_SLOT ?? ''
+  if (client && !/^ca-pub-\d{16}$/.test(client)) errors.push(`NEXT_PUBLIC_ADSENSE_CLIENT: "${client}" should be ca-pub- and 16 digits, as AdSense shows it`)
+  if (slot && !/^\d+$/.test(slot)) errors.push(`NEXT_PUBLIC_ADSENSE_SLOT: "${slot}" should be the ad unit's number, as AdSense shows it`)
+  if (slot && !client) warnings.push('NEXT_PUBLIC_ADSENSE_SLOT is set without NEXT_PUBLIC_ADSENSE_CLIENT, so no ads are shown')
+}
+// Text pages can differ with ads on and off: <!-- if ads -->…<!-- end --> and <!-- if no ads -->…<!-- end -->
+for (const id of subdirs(path.join(root, 'pages'))) for (const f of mdFiles(path.join(root, 'pages', id))) {
+  const file = `contents/pages/${id}/${f}`
+  const text = fs.readFileSync(path.join(root, 'pages', id, f), 'utf-8')
+  const opens = (text.match(/<!-- if (no )?ads -->/g) ?? []).length
+  if (opens !== (text.match(/<!-- end -->/g) ?? []).length) errors.push(`${file}: every "<!-- if ads -->" or "<!-- if no ads -->" needs its own "<!-- end -->"`)
+  if (id === 'privacy') for (const tag of ['<!-- if ads -->', '<!-- if no ads -->'])
+    if (!text.includes(tag)) errors.push(`${file}: no "${tag} … <!-- end -->" section. The Privacy page must say what happens with ads on and with ads off`)
+}
+
 warnings.forEach(w => console.warn(`⚠️  ${w}`))
 errors.forEach(e => console.error(`❌ ${e}`))
 console.log(`Content check: ${posts.size} posts, ${authors.size} authors — ${errors.length} errors, ${warnings.length} warnings`)

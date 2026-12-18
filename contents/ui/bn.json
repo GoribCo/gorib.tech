@@ -13,9 +13,7 @@
   "menu.privacy": "গোপনীয়তা",
   "menu.series": "সিরিজ",
   "home.intro": "কম্পিউটার, কোড আর সিস্টেম কীভাবে কাজ করে, {name} তা সহজ ভাষায় বুঝিয়ে বলে। কোনো ফি নেই, অ্যাকাউন্টও লাগে না।",
-  "home.startReading": "পড়া শুরু করুন",
   "home.seeAll": "সব দেখুন",
-  "home.readInYourLanguage": "যেসব ভাষায় পড়া যায়",
   "count.posts": {
     "other": "{n}টি পোস্ট"
   },
@@ -54,7 +52,6 @@
   "card.draft": "খসড়া",
   "card.alsoIn": "{lang} ভাষাতেও আছে",
   "home.latest": "নতুন পোস্ট",
-  "home.topics": "বিষয়",
   "count.parts": {
     "other": "{n}টি পর্ব"
   },
@@ -98,5 +95,6 @@
   "feed.levels": "লেভেল",
   "feed.rss": "RSS ফিড",
   "topics.languages": "পড়ুন",
-  "search.none": "কিছু পাওয়া যায়নি। ছোট বা অন্য কোনো শব্দ দিয়ে চেষ্টা করুন।"
+  "search.none": "কিছু পাওয়া যায়নি। ছোট বা অন্য কোনো শব্দ দিয়ে চেষ্টা করুন।",
+  "ad.label": "বিজ্ঞাপন"
 }

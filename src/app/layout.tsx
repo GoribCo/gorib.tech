@@ -8,8 +8,10 @@ import { getAllPosts, getSite, getTopics, getLanguages, getUiDictionaries, group
 import { I18nProvider } from '@/components/I18n'
 import ServiceWorkerRegistrar from '@/components/ServiceWorkerRegistrar'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
+import AdSenseScript from '@/components/AdSenseScript'
 import InstallBanner from '@/components/InstallBanner'
 import config from '@/config'
+import { adsOn } from '@/lib/ads'
 import JsonLd from '@/components/JsonLd'
 import SiteFooter from '@/components/SiteFooter'
 import { hasContact } from '@/components/ContactInfo'
@@ -59,6 +61,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: config.url.site,
   },
+  // AdSense finds the site by this tag; the ad script itself loads after the page (see the body)
+  ...(adsOn && { other: { 'google-adsense-account': config.ads.client } }),
   robots: {
     index: true,
     follow: true,
@@ -130,6 +134,10 @@ export default function RootLayout({
         <ThemeProvider>
         <I18nProvider dicts={getUiDictionaries()}>
           <GoogleAnalytics />
+          {/* Google AdSense, only when NEXT_PUBLIC_ADSENSE_CLIENT is set. Loaded after hydration, because it adds
+              its own scripts to <head>. It also brings Google's consent message for Europe, which must be
+              switched on in AdSense first (README → Advertising). */}
+          {adsOn && <AdSenseScript />}
           <ServiceWorkerRegistrar />
           <NavProgress />
           <TopNav siteName={site.name} />

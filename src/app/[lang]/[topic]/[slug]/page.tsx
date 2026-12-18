@@ -7,6 +7,7 @@ import Toc from '@/components/Toc'
 import SeriesBox, { SeriesLines } from '@/components/SeriesBox'
 import PostCard from '@/components/PostCard'
 import ReaderTools from '@/components/ReaderTools'
+import Ad from '@/components/Ad'
 import { LocaleDate, T } from '@/components/I18n'
 import JsonLd from '@/components/JsonLd'
 import { absAsset, absUrl, asset } from '@/lib/url'
@@ -128,6 +129,8 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           <ReaderTools title={w.title} text={w.description} />
           {w.tags.map(t => <Link key={t} href={`/tags/${t}/`} className="text-link underline underline-offset-4">#{t}</Link>)}
         </div>
+
+        <Ad className="mt-10" />
 
         {places.length > 0 && <SeriesBox places={places} lang={lang} id={`${topic}/${slug}`} />}
 

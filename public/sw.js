@@ -7,7 +7,8 @@ self.addEventListener('activate', e => e.waitUntil(
 
 // Network-first so newly published posts show up; cache is the offline fallback.
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return
+  // Only this site's own files: ads, fonts and other sites go straight to the network and are never stored
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return
   e.respondWith(fetch(e.request).then(res => {
     if (res && res.status === 200 && res.type !== 'opaque') {
       const clone = res.clone()

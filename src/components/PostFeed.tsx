@@ -2,11 +2,13 @@
 
 import { useEffect, useRef, useState } from 'react'
 import PostCard from './PostCard'
+import Ad from './Ad'
 import { TopicIcon } from './TopicCover'
 import { useI18n } from './I18n'
 import type { Language, Level, PostItem, Topic } from '@/lib/types'
 
 const LEVELS: Level[] = ['beginner', 'intermediate', 'advanced']
+const AD_EVERY = 6 // posts between ad spaces in the list
 
 export const chip = (on: boolean) =>
   `inline-flex min-h-10 shrink-0 items-center gap-2 rounded-md border px-3 py-1.5 transition-colors ${
@@ -75,7 +77,10 @@ export default function PostFeed({ items, topics, languages }: { items: PostItem
       </div>
 
       <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
-        {shown.map(i => <PostCard key={i.post.url} item={i} lang={lang || undefined} />)}
+        {shown.flatMap((i, n) => [
+          <PostCard key={i.post.url} item={i} lang={lang || undefined} />,
+          (n + 1) % AD_EVERY === 0 && n < shown.length - 1 && <Ad key={`ad-${n}`} className="col-span-full" />,
+        ])}
       </div>
       {!shown.length && (
         <div>

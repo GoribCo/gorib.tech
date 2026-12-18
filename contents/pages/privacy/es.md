@@ -18,7 +18,20 @@ Puedes borrar todo esto eliminando los datos del sitio en los ajustes de tu nave
 
 ## Analítica y publicidad
 
+<!-- if no ads -->
 Este sitio no usa analítica ni publicidad.
+<!-- end -->
+<!-- if ads -->
+Este sitio no usa analítica. Muestra anuncios de **Google AdSense**, que ayudan a que siga siendo gratis.
+
+- Proveedores externos, incluido Google, usan cookies para mostrar anuncios según tus visitas anteriores a este sitio y a otros sitios web.
+- Las cookies de publicidad permiten a Google y a sus socios mostrarte anuncios según tus visitas a este sitio y a otros sitios de internet.
+- Otras empresas de publicidad que trabajan con Google también pueden mostrar anuncios aquí y usar sus propias cookies de la misma forma.
+- Puedes desactivar los anuncios personalizados de Google en [Configuración de anuncios](https://www.google.com/settings/ads), y los de muchas otras empresas en [aboutads.info](https://www.aboutads.info/choices/) o, en Europa, en [youronlinechoices.eu](https://www.youronlinechoices.eu/).
+- En el Espacio Económico Europeo, el Reino Unido y Suiza, el mensaje de consentimiento de Google te pide primero tu elección.
+
+Estas cookies las pone Google y sus socios, no este sitio. Lee [cómo usa Google la información de los sitios que muestran sus anuncios](https://policies.google.com/technologies/partner-sites).
+<!-- end -->
 
 ## Alojamiento
 

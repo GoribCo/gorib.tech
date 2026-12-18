@@ -13,9 +13,7 @@
   "menu.privacy": "Privacidade",
   "menu.series": "Séries",
   "home.intro": "O {name} explica como funcionam computadores, código e sistemas, em linguagem clara e simples. Sem taxas e sem cadastro.",
-  "home.startReading": "Começar a ler",
   "home.seeAll": "Ver tudo",
-  "home.readInYourLanguage": "Idiomas de leitura",
   "count.posts": {
     "one": "{n} artigo",
     "other": "{n} artigos"
@@ -56,7 +54,6 @@
   "card.draft": "Rascunho",
   "card.alsoIn": "Também em {lang}",
   "home.latest": "Artigos recentes",
-  "home.topics": "Temas",
   "count.parts": {
     "one": "{n} parte",
     "other": "{n} partes"
@@ -102,5 +99,6 @@
   "feed.levels": "Níveis",
   "feed.rss": "Feed RSS",
   "topics.languages": "Ler em",
-  "search.none": "Nenhum resultado. Tente uma palavra mais curta ou diferente."
+  "search.none": "Nenhum resultado. Tente uma palavra mais curta ou diferente.",
+  "ad.label": "Publicidade"
 }

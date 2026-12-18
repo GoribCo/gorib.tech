@@ -13,9 +13,7 @@
   "menu.privacy": "Privacy",
   "menu.series": "Series",
   "home.intro": "{name} explains how computers, code and systems work, in clear and simple language. No fees, no accounts.",
-  "home.startReading": "Start reading",
   "home.seeAll": "See all",
-  "home.readInYourLanguage": "Reading languages",
   "count.posts": {
     "one": "{n} post",
     "other": "{n} posts"
@@ -56,7 +54,6 @@
   "card.draft": "Draft",
   "card.alsoIn": "Also in {lang}",
   "home.latest": "Latest posts",
-  "home.topics": "Topics",
   "count.parts": {
     "one": "{n} part",
     "other": "{n} parts"
@@ -102,5 +99,6 @@
   "feed.levels": "Levels",
   "feed.rss": "RSS feed",
   "topics.languages": "Read in",
-  "search.none": "No results. Try a shorter or different word."
+  "search.none": "No results. Try a shorter or different word.",
+  "ad.label": "Advertisement"
 }

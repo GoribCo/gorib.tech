@@ -162,3 +162,27 @@ A `CNAME` file is not needed, because the site is published by GitHub Actions. G
 ## Analytics
 
 The site has no analytics, and the Privacy page says so. Before setting `NEXT_PUBLIC_GA_ID` (as a repository secret), update the Privacy page in every language and add a consent prompt.
+
+## Advertising
+
+Ads from Google AdSense are built in and **off**. While `NEXT_PUBLIC_ADSENSE_CLIENT` is empty, no Google code loads, `/ads.txt` says the site shows no ads, and the Privacy page says there is no advertising.
+
+AdSense needs two things first: a domain of your own (it does not accept a `github.io` address, and it reads `ads.txt` only at the root of a domain; see [Use a custom domain](#use-a-custom-domain)), and published posts for Google to review.
+
+To switch ads on:
+
+1. Apply at [AdSense](https://adsense.google.com/) with `https://gorib.tech`.
+2. In AdSense, open **Privacy & messaging → European regulations** and publish the consent message, with the site's languages. Google requires a certified consent message for visitors in the EEA, the UK and Switzerland, and this one is certified. It loads with the ad code, so the site needs no banner of its own.
+3. In **Ads → By ad unit**, create one responsive **Display ad** unit and note its number (`data-ad-slot`).
+4. In the repository, open **Settings → Secrets and variables → Actions → Variables** and add:
+   - `NEXT_PUBLIC_ADSENSE_CLIENT`: your publisher id, `ca-pub-` and 16 digits.
+   - `NEXT_PUBLIC_ADSENSE_SLOT`: the ad unit's number. Without it, only Google's Auto ads can appear (if you turn them on in AdSense).
+5. Run the workflow again. Then check that `https://gorib.tech/ads.txt` shows `google.com, pub-…, DIRECT, f08c47fec0942fa0`.
+
+What changes with ads on:
+
+- **Ad spaces:** the post list (home page and `/posts/`) has one after every 6 posts (`AD_EVERY` in `src/components/PostFeed.tsx`). A post has one after its introduction and one after the text. Other pages have none. Each space is labelled "Advertisement" and disappears when Google has no ad for it.
+- **Privacy page:** text between `<!-- if ads -->` and `<!-- end -->` is shown, and text between `<!-- if no ads -->` and `<!-- end -->` is hidden. Keep both parts in every language; `npm run check` fails otherwise.
+- **Service worker:** it stores only the site's own files, never ads.
+
+Ads do not fill on `localhost`, so a local test only shows that the spaces and the Google script are in the page.

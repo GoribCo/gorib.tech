@@ -58,6 +58,10 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           # Analytics stays off unless this secret is set. Before setting it, update the Privacy page and add a consent prompt.
           NEXT_PUBLIC_GA_ID: ${{ secrets.NEXT_PUBLIC_GA_ID }}
+          # Ads stay off unless these repository variables are set (Settings → Secrets and variables → Actions →
+          # Variables). They are public ids, not secrets. See README → Advertising first.
+          NEXT_PUBLIC_ADSENSE_CLIENT: ${{ vars.NEXT_PUBLIC_ADSENSE_CLIENT }}
+          NEXT_PUBLIC_ADSENSE_SLOT: ${{ vars.NEXT_PUBLIC_ADSENSE_SLOT }}
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v5

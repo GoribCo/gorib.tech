@@ -18,7 +18,20 @@ You can remove all of this by clearing the site's data in your browser settings.
 
 ## Analytics and advertising
 
+<!-- if no ads -->
 This site does not use analytics or advertising.
+<!-- end -->
+<!-- if ads -->
+This site does not use analytics. It shows ads from **Google AdSense**, which help keep it free.
+
+- Third-party vendors, including Google, use cookies to show ads based on your earlier visits to this site and to other websites.
+- Google's use of advertising cookies lets it and its partners show you ads based on your visits to this site and other sites on the internet.
+- Other ad companies that work with Google may also show ads here and use their own cookies in the same way.
+- You can turn off personalised ads from Google in [Ads Settings](https://www.google.com/settings/ads), and from many other companies at [aboutads.info](https://www.aboutads.info/choices/) or, in Europe, [youronlinechoices.eu](https://www.youronlinechoices.eu/).
+- In the European Economic Area, the UK and Switzerland, Google's consent message asks for your choice first.
+
+These cookies are set by Google and its partners, not by this site. Read [how Google uses information from sites that show its ads](https://policies.google.com/technologies/partner-sites).
+<!-- end -->
 
 ## Hosting
 
