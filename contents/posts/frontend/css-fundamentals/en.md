@@ -8,7 +8,9 @@ tags: [css, web, beginners]
 draft: true
 ---
 
-In [HTML Fundamentals](/en/frontend/html-fundamentals/) you built a profile page. It has a good structure, but it looks like a document from 1995: black text, blue underlined links, a bulleted menu, form fields squeezed onto one line.
+In [HTML Fundamentals](/en/frontend/html-fundamentals/) you built a profile page. It has a good structure, but it looks like a document from 1995: black text, blue underlined links, a bulleted menu, form labels and fields running into each other.
+
+If you do not have that page, copy its complete code from there first.
 
 **CSS** (Cascading Style Sheets) decides how HTML looks: colours, fonts, spacing, sizes and layout. In this post you style that same page, and you learn the three ideas behind most "why does my CSS not work?" questions: **selectors**, the **cascade** and the **box model**.
 
@@ -72,7 +74,7 @@ p      { color: green; }
 In the browser, the first paragraph is **purple**, the second **orange**, and the third **green**, even though `p { color: green; }` comes last. The browser decides with the **cascade**, in this order:
 
 1. **Importance.** A declaration marked `!important` beats normal ones. (Avoid it; see the mistakes below.)
-2. **Specificity.** The more specific selector wins. Roughly: an ID beats any number of classes, and a class beats any number of element names. So `#intro` beats `.note`, and `.note` beats `p`.
+2. **Specificity.** The more specific selector wins. Roughly: an ID beats any number of classes, and a class beats any number of element names. So `#intro` beats `.note`, and `.note` beats `p`. A `style` attribute written in the HTML itself beats all of these selectors.
 3. **Order.** If specificity is equal, the rule that comes **later** in the CSS wins.
 
 So with two rules of equal weight:
@@ -250,6 +252,7 @@ A few lines deserve a closer look:
 - `system-ui` uses the operating system's own font, so nothing extra is downloaded.
 - `:focus-visible` draws a clear outline around the link or field that has keyboard focus. People who use a keyboard instead of a mouse need to see where they are. Never remove the outline without putting something as visible in its place.
 - `display: block` on the labels puts each label on its own line above its field. `display: inline-block` on the menu items does the opposite: it puts them next to each other.
+- `height: auto` keeps the proportions of a photo, whatever `height` the HTML gives it. `border-radius: 50%` rounds the corners so far that a square photo becomes a circle. A photo of another shape becomes an oval.
 - `font: inherit` makes form fields and buttons use the page font. Browsers give them their own small font by default.
 
 Reload the page in the browser. Before and after, on a phone-sized screen:
@@ -260,7 +263,7 @@ Reload the page in the browser. Before and after, on a phone-sized screen:
 
 The HTML did not change at all. Only the stylesheet is new.
 
-You can check your CSS for mistakes with the [W3C CSS Validation Service](https://jigsaw.w3.org/css-validator/#validate_by_input). This stylesheet passes with no errors or warnings.
+You can check your CSS for mistakes with the [W3C CSS Validation Service](https://jigsaw.w3.org/css-validator/#validate_by_input). This stylesheet passes with no errors. With its stricter settings, it also reminds you to check the contrast of two text colours, which we did above.
 
 ## When a rule does not work
 
@@ -276,9 +279,10 @@ You can also edit values right there and see the effect at once. The changes are
 ## Common mistakes
 
 - **Fighting specificity with `!important`.** It wins today, and tomorrow you need another `!important` to beat it. Use classes, keep selectors short, and let order decide between equal rules.
-- **Styling with IDs.** An ID selector is so strong that a class can never change what it set. Keep IDs for links (`#contact`) and for JavaScript.
+- **Styling with IDs.** An ID selector is so strong that a normal class rule cannot change what it set. Keep IDs for links (`#contact`) and for JavaScript.
 - **Fixed widths.** `width: 800px` overflows a phone screen. Use `max-width` and let boxes shrink.
 - **Forgetting `box-sizing: border-box`.** Then a full-width field with padding is wider than its container and sticks out.
+- **Giving a width to a link.** `width` has no effect on elements that sit inside a line of text, such as `<a>`, `<span>` and `<strong>`. Give them `display: inline-block` first.
 - **Low contrast.** Light grey text on white looks elegant and is hard to read for many people, and for everyone on a phone in the sun.
 - **Removing the focus outline.** `outline: none` with nothing in its place makes the page unusable with a keyboard.
 
@@ -290,6 +294,40 @@ You can also edit values right there and see the effect at once. The changes are
 - Use `rem` for text and spacing, `max-width` instead of fixed widths, and colours with enough contrast.
 - When a rule does not work, inspect the element and read the Styles panel.
 
-**Next:** your page looks good in one column. The next part of this roadmap, CSS Layout with Flexbox and Grid, puts things side by side and builds layouts that change with the screen size.
+## Check yourself
+
+> [!QUESTION] The HTML is `<p class="note" id="intro">`. The CSS has `#intro { color: purple; }` first and `.note { color: orange; }` after it. What colour is the text?
+>
+> - [ ] Orange, because that rule comes later
+> - [x] Purple, because an ID beats a class
+> - [ ] A mix of both, because both rules match
+>
+> Order decides only between selectors of equal weight. An ID is more specific than a class, so it wins wherever it stands.
+
+> [!QUESTION] A box has `width: 200px`, `padding: 10px` and `border: 2px solid`, and no `box-sizing`. How wide is it on the screen?
+>
+> - [ ] 200 pixels
+> - [ ] 212 pixels
+> - [x] 224 pixels
+>
+> By default, `width` is only the content. Padding and border are added on both sides: 200 + 10 + 10 + 2 + 2 = 224. With `box-sizing: border-box` it would be 200.
+
+> [!QUESTION] A rule seems to do nothing. What is the best first step?
+>
+> - [x] Inspect the element and read the Styles panel
+> - [ ] Add `!important` to the rule
+> - [ ] Move the rule to the end of the file
+>
+> The Styles panel shows whether the rule reaches the element, and which rule beats it if it is crossed out. The other two are guesses, and they can hide the real cause.
+
+> [!QUESTION] Why is `rem` a good unit for text?
+>
+> - [ ] It always looks the same on every screen
+> - [x] It grows when the reader sets a larger font size in the browser
+> - [ ] It makes the text fit the width of the screen
+>
+> `rem` is relative to the font size of the page. Text in `px` ignores the size that the reader has chosen in the browser settings.
+
+**Next:** your page looks good in one column. The next subject is layout: Flexbox and Grid put things side by side and build pages that change with the screen size. MDN's [CSS layout](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout) is a good place to start.
 
 **Read more:** MDN's [CSS styling basics](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics), [Specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity), [The box model](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model) and [`box-sizing`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing).

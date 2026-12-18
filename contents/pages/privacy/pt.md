@@ -13,7 +13,7 @@ Essas informações ficam no seu aparelho. Elas não são enviadas para nós.
 - **As partes que você marcou como lidas:** uma lista desses artigos, para mostrar seu progresso numa série.
 - **Os artigos que você salvou para depois:** uma lista desses artigos, para a sua página Salvos.
 - **As páginas que você abriu e as séries que você baixou:** ficam salvas para abrir mesmo sem internet.
-- **A mensagem de instalação:** se você fechar, o navegador lembra disso até você fechar a aba.
+- **A mensagem de instalação:** se você fechar, o navegador lembra disso para que ela não apareça de novo.
 
 Você pode apagar tudo isso limpando os dados do site nas configurações do navegador.
 
