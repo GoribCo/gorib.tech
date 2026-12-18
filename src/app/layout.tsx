@@ -1,24 +1,38 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Hind, Hind_Siliguri } from 'next/font/google'
+import NavProgress from '@/components/NavProgress'
 import './globals.css'
 import ThemeProvider from '@/components/ThemeProvider'
-import { TopNav, SiteMenu, GenreChips, BottomNav } from '@/components/SiteNav'
-import { getAllWritings, getSite, getGenres, getLanguages, getUiDictionaries, groupTranslations } from '@/lib/content'
-import { I18nProvider } from '@/components/I18n'
+import { TopNav, SiteMenu, TopicBar, BottomNav } from '@/components/SiteNav'
+import { getAllPosts, getAllSeries, getAllTopics, getSite, getTopics, getLanguages, getUiDictionaries, groupTranslations } from '@/lib/content'
+import { I18nProvider, T } from '@/components/I18n'
 import ServiceWorkerRegistrar from '@/components/ServiceWorkerRegistrar'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
+import AdSenseScript from '@/components/AdSenseScript'
 import InstallBanner from '@/components/InstallBanner'
 import config from '@/config'
+import { adsOn } from '@/lib/ads'
 import JsonLd from '@/components/JsonLd'
 import SiteFooter from '@/components/SiteFooter'
+import { hasContact } from '@/components/ContactInfo'
 import { absUrl, asset } from '@/lib/url'
 
 const site = getSite()
 
-const inter = Inter({
+// Latin and Bangla in one family; Hind (same designer) adds Devanagari for Hindi. Only the Latin file is preloaded:
+// browsers fetch the Bangla or Hindi file when a page has those letters.
+const hind = Hind_Siliguri({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['400', '700'],
+  variable: '--font-hind',
   display: 'swap',
+})
+const hindDeva = Hind({
+  subsets: ['devanagari'],
+  weight: ['400', '700'],
+  variable: '--font-hind-deva',
+  display: 'swap',
+  preload: false,
 })
 
 export const metadata: Metadata = {
@@ -47,6 +61,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: config.url.site,
   },
+  // AdSense finds the site by this tag; the ad script itself loads after the page (see the body)
+  ...(adsOn && { other: { 'google-adsense-account': config.ads.client } }),
   robots: {
     index: true,
     follow: true,
@@ -70,12 +86,16 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   const languages = getLanguages()
-  const menus = Object.fromEntries(languages.map(l => [l.code, getGenres(l.code)]))
-  const postCount = groupTranslations(getAllWritings()).length
+  const menus = Object.fromEntries(languages.map(l => [l.code, getTopics(l.code)]))
+  const counts = { '/posts/': groupTranslations(getAllPosts()).length, '/series/': getAllSeries().length, '/topics/': getAllTopics().length }
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="manifest" href={asset('/manifest.json')} />
+        {/* One RSS feed per language: /{lang}/feed.xml */}
+        {languages.map(l => (
+          <link key={l.code} rel="alternate" type="application/rss+xml" hrefLang={l.code} title={`${site.name}: ${l.nativeName}`} href={asset(`/${l.code}/feed.xml`)} />
+        ))}
 
         {/* Apple PWA — enables "Add to Home Screen" via Safari on iOS */}
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -84,13 +104,11 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href={asset('/apple-touch-icon.png')} />
 
         {/* Splash screens for common iPhone sizes */}
-        <link rel="apple-touch-startup-image" href="/apple-touch-icon.png" />
+        <link rel="apple-touch-startup-image" href={asset('/apple-touch-icon.png')} />
 
         {/* Prevent auto-detection of phone numbers / emails */}
         <meta name="format-detection" content="telephone=no" />
 
-        {/* Android / Chrome: status bar colour */}
-        <meta name="theme-color" content="#4f46e5" />
 
         {/* Before paint: <html lang> = the page's content language (SEO); <html dir> = the visitor's site language */}
         <script dangerouslySetInnerHTML={{ __html: `(function(){var c=location.pathname.slice(${JSON.stringify(config.url.basePath.length)}).split('/')[1];if(${JSON.stringify(languages.map(l => l.code))}.indexOf(c)>-1)document.documentElement.lang=c;try{var d=document.documentElement,s=localStorage,t=s.getItem('theme'),f={small:'15px',large:'18px'}[s.getItem('fontSize')];if(['ar','fa','he','ur'].indexOf(s.getItem('uiLang'))>-1)d.dir='rtl';if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');if(f)d.style.fontSize=f}catch(e){}})()` }} />
@@ -100,8 +118,8 @@ export default function RootLayout({
             {
               '@type': 'Organization', '@id': absUrl('/#org'), name: site.name, url: absUrl('/'),
               logo: absUrl('/icon-512.png'), description: site.description,
-              email: site.email, sameAs: [site.instagram],
-              ...(site.university && { parentOrganization: { '@type': 'CollegeOrUniversity', name: site.university, url: site.universityUrl || undefined } }),
+              ...(site.email && { email: site.email }),
+              ...(Object.keys(site.links).length && { sameAs: Object.values(site.links) }),
             },
             {
               '@type': 'WebSite', '@id': absUrl('/#site'), name: site.name, url: absUrl('/'),
@@ -112,24 +130,30 @@ export default function RootLayout({
         }} />
 
       </head>
-      <body className={`${inter.variable} font-sans antialiased bg-gray-50 dark:bg-slate-900 min-h-dvh`}>
+      <body className={`${hind.variable} ${hindDeva.variable} min-h-dvh bg-page font-sans text-ink antialiased`}>
         <ThemeProvider>
         <I18nProvider dicts={getUiDictionaries()}>
           <GoogleAnalytics />
+          {/* Google AdSense, only when NEXT_PUBLIC_ADSENSE_CLIENT is set. Loaded after hydration, because it adds
+              its own scripts to <head>. It also brings Google's consent message for Europe, which must be
+              switched on in AdSense first (README → Advertising). */}
+          {adsOn && <AdSenseScript />}
           <ServiceWorkerRegistrar />
-          <TopNav languages={languages} siteName={site.name} />
-          {/* Desktop: site menu sidebar left of content. Genre chips above content on language pages. */}
-          <div className="max-w-6xl mx-auto lg:flex lg:items-start">
-            <SiteMenu languages={languages} postCount={postCount} />
+          <a href="#main" className="no-print sr-only rounded-md bg-fill px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:start-4 focus:top-2 focus:z-[70] focus:px-4 focus:py-2"><T k="nav.skip" /></a>
+          <NavProgress />
+          <TopNav siteName={site.name} />
+          {/* Desktop: site menu sidebar left of content. Language and topic bar above content on language pages. */}
+          <div className="max-w-7xl mx-auto lg:flex lg:items-start">
+            <SiteMenu languages={languages} counts={counts} contact={hasContact} />
             <div className="flex-1 min-w-0">
-              <GenreChips languages={languages} menus={menus} />
-              <main className="px-4 sm:px-6 pt-6 pb-12">
+              <TopicBar languages={languages} menus={menus} />
+              <main id="main" tabIndex={-1} className="scroll-mt-20 px-4 sm:px-6 pt-6 pb-12">
                 {children}
               </main>
             </div>
           </div>
           <SiteFooter />
-          <BottomNav languages={languages} postCount={postCount} />
+          <BottomNav languages={languages} counts={counts} contact={hasContact} />
           <InstallBanner name={site.name} />
         </I18nProvider>
         </ThemeProvider>

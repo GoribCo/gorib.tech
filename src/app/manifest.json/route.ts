@@ -17,7 +17,7 @@ export function GET() {
     orientation: 'any',
     background_color: config.theme.colorLight,
     theme_color: config.theme.primary,
-    categories: ['books', 'education'],
+    categories: ['education'],
     lang: 'en',
     icons: [icon('./icon-192.png', 192, 'any'), icon('./icon-512.png', 512, 'any'), icon('./icon-maskable.png', 512, 'maskable')],
   })

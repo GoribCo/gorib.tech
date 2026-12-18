@@ -1,16 +1,16 @@
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import ReactMarkdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
-import { getAuthor, getAuthors, getSite, getLanguages, groupTranslations, slugify } from '@/lib/content'
+import { getAuthor, getAuthors, groupTranslations } from '@/lib/content'
+import type { Author } from '@/lib/types'
+import { pickLang } from '@/lib/pickLang'
 import AuthorAvatar from '@/components/AuthorAvatar'
-import WritingCard from '@/components/WritingCard'
+import PostCard from '@/components/PostCard'
 import JsonLd from '@/components/JsonLd'
+import Local from '@/components/Local'
+import Markdown from '@/components/Markdown'
 import { T } from '@/components/I18n'
 import { absAsset, absUrl } from '@/lib/url'
-
-const site = getSite()
+import { READING } from '@/components/PageHeader'
 
 export const dynamicParams = false
 
@@ -23,30 +23,19 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params
   const a = getAuthor(slug)
-  return a
-    ? { title: a.name, description: a.tagline || `Writings by ${a.name}`, alternates: { canonical: `/authors/${slug}/` } }
-    : {}
+  if (!a) return {}
+  return { title: a.name, description: a.text[pickLang(a.text, 'en')].tagline || `Posts by ${a.name}`, alternates: { canonical: `/authors/${slug}/` } }
 }
-
-const card = 'rounded-3xl bg-white dark:bg-gray-800/80 ring-1 ring-gray-200/70 dark:ring-gray-700/60'
 
 export default async function AuthorPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params
   const a = getAuthor(slug)
   if (!a) notFound()
-  const languages = getLanguages()
-  const byCode = Object.fromEntries(languages.map(l => [l.code, l]))
-  const works = groupTranslations(a.writings)
-  const langs = [...new Set(a.writings.map(w => w.lang))]
-  const genres = [...new Set(works.map(i => i.writing.genreLabel))]
-  const stats = [
-    { n: works.length, label: 'author.statWritings' },
-    { n: langs.length, label: 'author.statLanguages' },
-    { n: new Set(a.writings.map(w => w.genre)).size, label: 'author.statGenres' },
-  ]
+  const posts = groupTranslations(a.posts)
+  const each = (fn: (t: Author['text'][string], lang: string) => React.ReactNode) => Object.fromEntries(Object.entries(a.text).map(([l, t]) => [l, fn(t, l)]))
 
   return (
-    <div className="max-w-5xl mx-auto">
+    <div>
       <JsonLd data={{
         '@context': 'https://schema.org',
         '@type': 'ProfilePage',
@@ -54,116 +43,45 @@ export default async function AuthorPage({ params }: { params: Promise<Params> }
         mainEntity: {
           '@type': 'Person',
           name: a.name,
-          description: a.tagline || undefined,
-          ...(a.country && { nationality: { '@type': 'Country', name: a.country } }),
+          description: a.text[pickLang(a.text, 'en')].tagline || undefined,
           ...(a.photo && { image: absAsset(a.photo) }),
           sameAs: Object.values(a.links),
-          knowsLanguage: langs,
-          memberOf: { '@type': 'Organization', name: site.name, url: absUrl('/') },
           url: absUrl(`/authors/${a.slug}/`),
         },
-        hasPart: works.map(i => ({ '@type': 'Article', headline: i.writing.title, url: absUrl(i.writing.url), inLanguage: i.langs })),
+        hasPart: posts.map(i => ({ '@type': 'Article', headline: i.post.title, url: absUrl(i.post.url), inLanguage: i.versions.map(v => v.lang) })),
       }} />
-      <Link href="/authors/" className="inline-flex items-center gap-1 mb-4 text-sm font-medium text-gray-500 hover:text-indigo-600"><T k="author.all" /></Link>
 
-      {/* Profile header */}
-      <section className={`${card} overflow-hidden mb-8`}>
-        <div className="relative h-36 sm:h-48 bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-500">
-          <div aria-hidden className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
+      <header className="mb-6 flex items-center gap-5">
+        <AuthorAvatar author={a} size={88} />
+        <div className="min-w-0">
+          <h1 className="text-3xl font-bold leading-tight sm:text-4xl"><Local v={each(t => t.name)} /></h1>
+          <p className="mt-1 text-lg text-dim"><Local v={each(t => t.tagline)} /></p>
         </div>
-        <div className="px-5 sm:px-8 pb-6">
-          <div className="relative -mt-14 sm:-mt-16 flex flex-col gap-3">
-            <AuthorAvatar author={a} size={112} className="ring-4 ring-white dark:ring-gray-800 shadow-lg" />
-            <div dir="auto" className="min-w-0">
-              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">{a.name}</h1>
-              {a.tagline && <p className="mt-1 text-gray-600 dark:text-gray-300">{a.tagline}</p>}
-              {a.country && <Link href={`/countries/${slugify(a.country)}/`} className="mt-1 inline-block text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">{a.flag || '📍'} {a.country}</Link>}
-            </div>
-          </div>
+      </header>
 
-          {Object.keys(a.links).length > 0 && (
-            <div className="mt-5 flex flex-wrap gap-2">
-              {Object.entries(a.links).map(([label, href]) => (
-                <a key={label} href={href} target="_blank" rel="noopener noreferrer me"
-                  className="rounded-full bg-gray-900 dark:bg-white px-4 py-2 text-sm font-semibold capitalize text-white dark:text-gray-900 hover:opacity-80 transition">
-                  {label} ↗
-                </a>
-              ))}
-            </div>
-          )}
+      <Local as="div" v={each((t, lang) => <>
+        <div className={`prose ${READING}`}><Markdown lang={lang}>{t.about}</Markdown></div>
+        {Object.keys(t.details).length > 0 && (
+          <dl className="mt-4 flex flex-wrap gap-x-10 gap-y-3">
+            {Object.entries(t.details).map(([k, v]) => <div key={k}><dt className="text-dim">{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+        )}
+      </>)} />
 
-          <div className="mt-6 grid grid-cols-3 divide-x divide-gray-200 dark:divide-gray-700 rounded-2xl bg-gray-50 dark:bg-gray-900/50 py-4 text-center">
-            {stats.map(s => (
-              <div key={s.label}>
-                <div className="text-2xl font-extrabold text-gray-900 dark:text-white">{s.n}</div>
-                <div className="text-xs uppercase tracking-wider text-gray-500"><T k={s.label} n={s.n} /></div>
-              </div>
-            ))}
-          </div>
-        </div>
+      {Object.keys(a.links).length > 0 && (
+        <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+          {Object.entries(a.links).map(([label, href]) => (
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer me" className="text-link underline underline-offset-4">{label}</a>
+          ))}
+        </p>
+      )}
+
+      <section className="mt-12">
+        <h2 className="mb-5 text-2xl font-bold"><T k="menu.posts" /></h2>
+        {posts.length
+          ? <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">{posts.map(i => <PostCard key={i.post.url} item={i} />)}</div>
+          : <p className="text-dim"><T k="author.none" /></p>}
       </section>
-
-      <div className="grid gap-8 lg:grid-cols-[1fr_18rem]">
-        <div className="space-y-8 min-w-0">
-          {a.about && (
-            <section className={`${card} p-6 sm:p-8`}>
-              <h2 className="mb-3 text-xl font-bold text-gray-900 dark:text-white"><T k="author.about" /></h2>
-              <div dir="auto" className="prose writing max-w-none text-gray-700 dark:text-gray-300">
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>{a.about}</ReactMarkdown>
-              </div>
-            </section>
-          )}
-
-          {works.length > 0 && (
-            <section>
-              <h2 className="mb-4 text-xl font-bold text-gray-900 dark:text-white"><T k="author.writingsBy" name={a.name.split(' ')[0]} /></h2>
-              <div className="grid gap-5 sm:grid-cols-2">
-                {works.map(i => (
-                  <div key={i.writing.url} className="flex flex-col gap-2">
-                    <WritingCard writing={i.writing} languages={i.langs.map(c => byCode[c]).filter(Boolean)} />
-                    {i.langs.length > 1 && (
-                      <nav aria-label={`${i.writing.title} in other languages`} className="flex flex-wrap gap-1.5 px-2 text-xs">
-                        <span className="text-gray-400"><T k="author.readIn" /></span>
-                        {i.langs.map(c => byCode[c] && (
-                          <Link key={c} href={`/${c}/${i.writing.genre}/${i.writing.slug}/`} lang={c} hrefLang={c}
-                            className="font-medium text-indigo-600 dark:text-indigo-400 hover:underline">
-                            {byCode[c].flag} {byCode[c].nativeName}
-                          </Link>
-                        ))}
-                      </nav>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-        </div>
-
-        <aside className="space-y-4 lg:sticky lg:top-20 self-start">
-          <section className={`${card} p-5`}>
-            <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-gray-500"><T k="author.profile" /></h2>
-            <dl className="space-y-3 text-sm">
-              {Object.entries({ ...a.details, 'author.writesAbout': genres.join(', ') }).filter(([, v]) => v).map(([k, v]) => (
-                <div key={k}>
-                  <dt className="text-xs text-gray-400">{k === 'author.writesAbout' ? <T k={k} /> : k}</dt>
-                  <dd dir="auto" className="font-medium text-gray-800 dark:text-gray-200">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-          <section className={`${card} p-5`}>
-            <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-gray-500"><T k="author.publishedIn" /></h2>
-            <div className="flex flex-wrap gap-2">
-              {langs.map(c => byCode[c] && (
-                <Link key={c} href={`/${c}/`} lang={c}
-                  className="rounded-full bg-gray-100 dark:bg-gray-900 px-3 py-1.5 text-sm hover:ring-2 hover:ring-indigo-400 transition">
-                  <span aria-hidden>{byCode[c].flag}</span> {byCode[c].nativeName}
-                </Link>
-              ))}
-            </div>
-          </section>
-        </aside>
-      </div>
     </div>
   )
 }

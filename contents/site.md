@@ -1,20 +1,16 @@
 ---
 # Site details used everywhere (header, footer, Contact page, browser titles, search engines, app install).
-name: "BTU Writer's Club"
-shortName: "BTU Writers"                  # under the app icon when installed on a phone
-title: "BTU Writer's Club – Cottbus"      # browser tab / search result title of the home page
-description: "Stories, poems, travel writing, guides and drama in many languages by the international students of the BTU Cottbus-Senftenberg writers club."
-tagline: "Stories from every corner of the world."   # big text on the link preview image (social media, chats)
-university: "BTU Cottbus-Senftenberg"       # shown on the home page, footer, preview images
-universityUrl: https://www.b-tu.de
-keywords: [BTU Cottbus, writers club, creative writing, poems, stories, travel writing, international students]
+name: "Gorib.tech"
+shortName: "Gorib.tech"                   # under the app icon when installed on a phone
+title: "Gorib.tech – Free tech knowledge for everyone"   # browser tab / search result title of the home page
+description: "Clear, free explanations of how computers, code and systems work, from your first program to large-scale design. In simple English, with no fees and no accounts."
+tagline: "Rich tech knowledge. Free for everyone."   # link preview image; on the site itself it is "site.tagline" in contents/ui/
+keywords: [programming, system design, databases, networking, devops, learn programming, free tech education]
 
-email: btuwritersclub@gmail.com
-instagram: https://www.instagram.com/btuwritersclub/
-
-# Regular meeting place (Contact page + map; the map pin is found from the address)
-meetingPlace: "IKMZ Library, Room 2.12"
-meetingAddress: "Platz der Deutschen Einheit 2, 03044 Cottbus"
+# Empty values are hidden. Without an email or any link, the Contact page is hidden too.
+email: ""
+repository: ""                            # https://github.com/owner/name. "Report a mistake" under each post opens an issue there; without it, an email
+links:                                    # any label: https:// link, e.g. GitHub: "https://github.com/…"
 ---
 
-Original creative writing by international students at BTU Cottbus-Senftenberg, Germany. Each writing is published in the language it was written in; some have translations. Author pages describe each writer.
+Gorib.tech is a free tech blog. "Gorib" (গরিব) is Bengali for "poor", and the mission is good tech knowledge for everyone, whatever their income. It has two kinds of content: posts, which each explain one subject, and series, which put posts in order as a path to a role or a skill. Posts are written with AI help and reviewed by a person.

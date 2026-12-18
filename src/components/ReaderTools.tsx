@@ -2,9 +2,13 @@
 
 import { useEffect, useState } from 'react'
 import { useI18n } from './I18n'
+import SaveButton from './SaveButton'
 
-/** Reading progress bar + share, for writing pages. */
-export default function ReaderTools({ title, text }: { title: string; text: string }) {
+const BAR = 56 // height of the top bar
+const TURN = 24 // how far to scroll before the bar goes or comes back, so a resting thumb does not move it
+
+/** Reading progress bar, share and save, for post pages. On phones it also hides the top bar while the reader scrolls down (.top-bar in globals.css). */
+export default function ReaderTools({ id, title, text }: { id: string; title: string; text: string }) {
   const [progress, setProgress] = useState(0)
   const [copied, setCopied] = useState(false)
   const { t } = useI18n()
@@ -19,6 +23,24 @@ export default function ReaderTools({ title, text }: { title: string; text: stri
     return () => removeEventListener('scroll', onScroll)
   }, [])
 
+  useEffect(() => {
+    const root = document.documentElement
+    let hidden = false
+    let from = scrollY // the highest point while the bar shows, the lowest while it is hidden
+    const onScroll = () => {
+      // Without the bounce past either end of the page (iPhone)
+      const y = Math.max(0, Math.min(scrollY, root.scrollHeight - innerHeight))
+      from = hidden ? Math.max(from, y) : Math.min(from, y)
+      const hide = y > BAR && (hidden ? y > from - TURN : y > from + TURN)
+      if (hide === hidden) return
+      hidden = hide
+      from = y
+      root.toggleAttribute('data-bar-hidden', hide)
+    }
+    addEventListener('scroll', onScroll, { passive: true })
+    return () => { removeEventListener('scroll', onScroll); root.removeAttribute('data-bar-hidden') }
+  }, [])
+
   const share = async () => {
     const url = location.href
     if (navigator.share) return navigator.share({ title, text, url }).catch(() => {})
@@ -27,14 +49,15 @@ export default function ReaderTools({ title, text }: { title: string; text: stri
     setTimeout(() => setCopied(false), 2000)
   }
 
-  const btn = 'h-9 min-w-9 px-2 rounded-full ring-1 ring-gray-200 dark:ring-gray-700 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-40'
+  const btn = 'min-h-10 rounded-md border border-line px-4 hover:border-link'
   return (
     <>
-      <div aria-hidden className="fixed left-0 right-0 top-[calc(3.5rem+env(safe-area-inset-top))] z-50 h-0.5">
-        <div className="h-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 origin-left" style={{ transform: `scaleX(${progress})` }} />
+      <div aria-hidden className="bar-line fixed inset-x-0 top-[calc(3.5rem+env(safe-area-inset-top))] z-50">
+        <div className="stitch text-thread" style={{ width: `${progress * 100}%` }} />
       </div>
-      <div className="flex items-center gap-2">
-        <button className={`${btn} px-4`} onClick={share}>{t(copied ? 'reader.copied' : 'reader.share')}</button>
+      <div className="flex flex-wrap items-center gap-2">
+        <button className={btn} onClick={share}>{t(copied ? 'reader.copied' : 'reader.share')}</button>
+        <SaveButton id={id} />
       </div>
     </>
   )

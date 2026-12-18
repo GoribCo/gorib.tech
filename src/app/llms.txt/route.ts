@@ -1,4 +1,5 @@
-import { getAllWritings, getAuthors, getSite, getCollections, getLanguages, groupTranslations } from '@/lib/content'
+import { getAllPosts, getAllTopics, getAuthors, getSite, getAllSeries, getLanguages, groupTranslations, seriesTitle } from '@/lib/content'
+import { pickLang } from '@/lib/pickLang'
 import { absUrl } from '@/lib/url'
 
 const site = getSite()
@@ -8,7 +9,7 @@ export const dynamic = 'force-static'
 /** llms.txt (llmstxt.org): a plain map of the site for AI tools. */
 export function GET() {
   const byCode = Object.fromEntries(getLanguages().map(l => [l.code, l.name]))
-  const writings = groupTranslations(getAllWritings())
+  const posts = groupTranslations(getAllPosts())
   const lines = [
     `# ${site.name}`,
     '',
@@ -16,24 +17,26 @@ export function GET() {
     '',
     site.about,
     '',
-    '## Writings',
+    '## Posts',
     '',
-    ...writings.map(({ writing: w, langs }) =>
-      `- [${w.title}](${absUrl(w.url)}): ${w.genreLabel} by ${w.author}${w.country ? ` (${w.country})` : ''}, ${w.date}. ${w.description} Languages: ${langs.map(c => byCode[c] ?? c).join(', ')}.`),
+    ...posts.map(({ post: w, versions }) =>
+      `- [${w.title}](${absUrl(w.url)}): ${w.topicLabel} by ${w.author}, ${w.date}. ${w.description} Languages: ${versions.map(v => byCode[v.lang] ?? v.lang).join(', ')}.`),
     '',
     '## Authors',
     '',
-    ...getAuthors().map(a => `- [${a.name}](${absUrl(`/authors/${a.slug}/`)}): ${[a.tagline, a.country].filter(Boolean).join(', ')}.`),
+    ...getAuthors().map(a => `- [${a.name}](${absUrl(`/authors/${a.slug}/`)}): ${a.text[pickLang(a.text, 'en')].tagline}`),
     '',
-    '## Collections',
+    '## Series',
     '',
-    ...getCollections().map(c => `- [${c.title}](${absUrl(`/collections/${c.slug}/`)}): ${c.description}`),
+    ...getAllSeries().map(s => `- [${seriesTitle(s)}](${absUrl(`/series/${s.slug}/`)}): ${s.text[pickLang(s.text, 'en')].description}`),
+    '',
+    '## Topics',
+    '',
+    ...getAllTopics().map(t => `- [${t.label}](${absUrl(`/posts/?topic=${t.slug}`)}): ${t.count} ${t.count === 1 ? "post" : "posts"}`),
     '',
     '## Optional',
     '',
-    `- [Events](${absUrl('/events/')}): weekly meetings and readings`,
-    `- [Submit your writing](${absUrl('/submit/')})`,
-    ...getLanguages().map(l => `- [Writings in ${l.name}](${absUrl(`/${l.code}/`)})`),
+    ...getLanguages().map(l => `- [Posts in ${l.name}](${absUrl(`/${l.code}/`)}), [RSS feed](${absUrl(`/${l.code}/feed.xml`)})`),
     '',
   ]
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })

@@ -2,67 +2,89 @@ export interface Language {
   code: string
   name: string
   nativeName: string
-  flag: string
   dir?: 'rtl'
 }
 
-export interface Genre {
+/** One value per language code, e.g. { en: …, bn: … }. Pick with `pickLang()`. */
+export type Localized<T> = Record<string, T>
+
+export interface Topic {
   slug: string
   label: string
-  icon: string
+  shape: string // stitched cover shape, see lib/shapes.ts
+  color: string // sari colour, see lib/shapes.ts
   count: number
-  names?: Record<string, string> // label per language code (genres.json)
+  names?: Localized<string>
 }
 
-export interface Writing {
+export type Level = 'beginner' | 'intermediate' | 'advanced'
+
+export interface Post {
   lang: string
-  genre: string
-  genreLabel: string // in the writing's own language
-  genreIcon: string
+  topic: string
+  topicLabel: string // in the post's own language
+  shape: string
+  color: string
   slug: string
   url: string
   title: string
   author: string
   authorSlug: string
-  country: string
-  countrySlug: string // /countries/{countrySlug}/
   date: string // YYYY-MM-DD
+  updated: string // YYYY-MM-DD, '' if never updated
+  level: Level | ''
+  draft: boolean // only ever true in `npm run dev`
   description: string
-  translator: string
   minutes: number // reading time
   tags: string[] // tag slugs
-  collection: string // collection id ('' = none)
-  cover: string // optional image (URL or path under public/)
+  cover: string // optional image (site path or URL)
+  facebook: string // optional link to a Facebook post about it
   content: string
 }
 
+/** What a card needs; keeps the text out of the pages' JavaScript data. */
+export type CardPost = Omit<Post, 'content'>
+
+/** One post in every language it exists in. `post` = the English version, or the first one. */
+export interface PostItem {
+  post: CardPost
+  versions: CardPost[]
+}
+
 export interface Author {
-  slug: string // = file name in content/authors/
+  slug: string // = folder name in contents/authors/
   name: string
-  country: string
-  flag: string // emoji from `countryCode` (ISO 3166 alpha-2), may be empty
   photo: string // URL or path under public/, may be empty
-  tagline: string // one line, e.g. "Poet · MSc Environmental Engineering"
-  links: Record<string, string> // label → URL (website, instagram, linkedin, …)
-  details: Record<string, string> // free label → value facts (Joined, Studies, Languages, …)
-  about: string // Markdown body of the author file
-  writings: Writing[] // newest first, all languages
+  links: Record<string, string> // label → URL
+  text: Localized<{ name: string; tagline: string; details: Record<string, string>; about: string }>
+  posts: Post[] // newest first, all languages
 }
 
-export interface EventItem {
-  slug: string // file name in content/events/
-  title: string
-  date: string // YYYY-MM-DD
-  time: string // free text, e.g. "18:00–20:00"
-  place: string
-  description: string
-  body: string // Markdown
+/**
+ * One part of a series, numbered across the whole series. `key` = "{topic}/{slug}" of its post, '' if only planned.
+ * `item` is missing while the post is planned or still a draft: then the part shows as "Coming soon" with `titles`.
+ */
+export interface SeriesPart {
+  n: number
+  key: string
+  item?: PostItem
+  titles: Localized<string>
 }
 
-export interface Collection {
-  slug: string // file name in content/collections/
-  title: string
-  description: string
+export interface SeriesStage {
+  titles: Localized<string>
+  parts: SeriesPart[]
+}
+
+export interface Series {
+  slug: string // folder name in contents/series/
+  level: Level | ''
+  draft: boolean
+  featured: boolean // shown first on the home page
+  goal: string // key in contents/goals.json, '' if none
   cover: string
-  body: string // Markdown
+  text: Localized<{ title: string; description: string; body: string }>
+  stages: SeriesStage[] // order from the English file (or the first one)
+  total: number // all parts, planned ones included
+  items: PostItem[] // the published posts, in order
 }

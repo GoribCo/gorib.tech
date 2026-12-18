@@ -1,0 +1,15 @@
+{
+  "system-design": { "shape": "diamond", "color": "green", "names": { "en": "System Design", "bn": "সিস্টেম ডিজাইন", "es": "Diseño de sistemas", "pt": "Design de sistemas", "hi": "सिस्टम डिज़ाइन" } },
+  "databases": { "shape": "cylinder", "color": "blue", "names": { "en": "Databases", "bn": "ডেটাবেস", "es": "Bases de datos", "pt": "Bancos de dados", "hi": "डेटाबेस" } },
+  "programming": { "shape": "triangle", "color": "red", "names": { "en": "Programming", "bn": "প্রোগ্রামিং", "es": "Programación", "pt": "Programação", "hi": "प्रोग्रामिंग" } },
+  "frontend": { "shape": "circle", "color": "gold", "names": { "en": "Frontend", "bn": "ফ্রন্টএন্ড", "es": "Frontend", "pt": "Frontend", "hi": "फ्रंटएंड" } },
+  "backend": { "shape": "block", "color": "gold", "names": { "en": "Backend", "bn": "ব্যাকএন্ড", "es": "Backend", "pt": "Backend", "hi": "बैकएंड" } },
+  "networking": { "shape": "hexagon", "color": "green", "names": { "en": "Networking", "bn": "নেটওয়ার্কিং", "es": "Redes", "pt": "Redes", "hi": "नेटवर्किंग" } },
+  "operating-systems": { "shape": "octagon", "color": "blue", "names": { "en": "Operating Systems", "bn": "অপারেটিং সিস্টেম", "es": "Sistemas operativos", "pt": "Sistemas operacionais", "hi": "ऑपरेटिंग सिस्टम" } },
+  "cloud-devops": { "shape": "cloud", "color": "blue", "names": { "en": "Cloud & DevOps", "bn": "ক্লাউড ও DevOps", "es": "Nube y DevOps", "pt": "Nuvem e DevOps", "hi": "क्लाउड और DevOps" } },
+  "data-engineering": { "shape": "funnel", "color": "green", "names": { "en": "Data Engineering", "bn": "ডেটা ইঞ্জিনিয়ারিং", "es": "Ingeniería de datos", "pt": "Engenharia de dados", "hi": "डेटा इंजीनियरिंग" } },
+  "ai": { "shape": "star", "color": "blue", "names": { "en": "AI", "bn": "কৃত্রিম বুদ্ধিমত্তা", "es": "IA", "pt": "IA", "hi": "AI" } },
+  "security": { "shape": "shield", "color": "red", "names": { "en": "Security", "bn": "নিরাপত্তা", "es": "Seguridad", "pt": "Segurança", "hi": "सिक्योरिटी" } },
+  "hardware": { "shape": "cross", "color": "red", "names": { "en": "Hardware", "bn": "হার্ডওয়্যার", "es": "Hardware", "pt": "Hardware", "hi": "हार्डवेयर" } },
+  "career": { "shape": "pentagon", "color": "gold", "names": { "en": "Career", "bn": "ক্যারিয়ার", "es": "Carrera profesional", "pt": "Carreira", "hi": "करियर" } }
+}

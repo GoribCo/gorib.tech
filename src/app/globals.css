@@ -1,117 +1,228 @@
 @import "tailwindcss";
 
-/* Use class-based dark mode (.dark on <html>) instead of media query */
+/* Dark mode is the .dark class on <html>, not the media query */
 @variant dark (&:is(.dark *));
+
+/* Colour tokens: bg-page, text-ink, border-line, … switch with the theme, so components need no dark: classes.
+   Red (cloth, thread) is the brand and the reader's progress; blue (link, fill) is for links and controls.
+   leaf, gold and plum are for code and callouts only. */
+@theme inline {
+  --color-page: var(--page);
+  --color-soft: var(--soft);
+  --color-ink: var(--ink);
+  --color-dim: var(--dim);
+  --color-line: var(--line);
+  --color-link: var(--link);
+  --color-fill: var(--fill);
+  --color-cloth: var(--cloth);
+  --color-thread: var(--thread);
+  --color-leaf: var(--leaf);
+  --color-gold: var(--gold);
+  --color-plum: var(--plum);
+  --font-sans: var(--font-hind), var(--font-hind-deva), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
 
 @layer base {
   :root {
-    --color-primary-50: #eef2ff;
-    --color-primary-100: #e0e7ff;
-    --color-primary-200: #c7d2fe;
-    --color-primary-500: #6366f1;
-    --color-primary-600: #4f46e5;
-    --color-primary-700: #4338ca;
-
-    --bg-body: #f9fafb;
-    --bg-card: #ffffff;
-    --text-primary: #111827;
-    --text-secondary: #6b7280;
-    --border-color: #e5e7eb;
-
-    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    color-scheme: light;
+    --page: #ffffff;
+    --soft: #eef1f7;
+    --ink: #17203a;
+    --dim: #56607a;
+    --line: #cfd6e4;
+    --link: #1f4b99;
+    --fill: #1f3f7a;
+    --cloth: #b3203a;
+    --thread: #b3203a;
+    --leaf: #1d6350;
+    --gold: #8a5200;
+    --plum: #7a2f8f;
   }
 
   html.dark {
-    --bg-body: #0f172a;
-    --bg-card: #1e293b;
-    --text-primary: #f1f5f9;
-    --text-secondary: #94a3b8;
-    --border-color: #334155;
-  }
-
-  html {
-    font-family: var(--font-sans);
-    background-color: var(--bg-body);
-    color: var(--text-primary);
-    transition: background-color 0.2s ease, color 0.2s ease;
+    color-scheme: dark;
+    --page: #10182b;
+    --soft: #1a2540;
+    --ink: #eef1f7;
+    --dim: #a9b4cc;
+    --line: #33405f;
+    --link: #93b6f2;
+    --fill: #2f5cad;
+    --cloth: #8f1b30;
+    --thread: #f0899a;
+    --leaf: #8fd6b4;
+    --gold: #f2c063;
+    --plum: #d9a9ec;
   }
 
   body {
     min-height: 100dvh;
   }
 
-  * {
-    box-sizing: border-box;
+  /* Language names in their own script (বাংলা, हिन्दी) use the device's font on pages in other languages,
+     so that two words do not make every reader download the Bangla or Hindi web font (about 75 KB each) */
+  html:not([lang='bn']) :is(a, button)[lang='bn'],
+  html:not([lang='hi']) :is(a, button)[lang='hi'] {
+    font-family: system-ui, sans-serif;
   }
 
-  /* Prose styles for markdown content */
-  .prose h2 {
-    @apply text-xl font-bold mt-8 mb-3 text-gray-900 dark:text-white;
+  /* Hindi text: Devanagari font first. Otherwise the full stop । (shared with Bangla) would download the Bangla font */
+  :lang(hi) {
+    font-family: var(--font-hind-deva), var(--font-hind), system-ui, sans-serif;
   }
 
-  .prose h3 {
-    @apply text-lg font-semibold mt-6 mb-2 text-gray-800 dark:text-gray-100;
+  h1, h2, h3 {
+    text-wrap: balance;
   }
 
-  .prose p {
-    @apply text-gray-700 dark:text-gray-300 leading-relaxed mb-4;
+  :focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
   }
 
-  .prose ul {
-    @apply list-disc list-inside space-y-1 mb-4 text-gray-700 dark:text-gray-300;
-  }
+  /* Text written in Markdown */
+  .prose { @apply leading-relaxed; overflow-wrap: break-word; }
+  .prose h2 { @apply mt-10 mb-3 text-2xl font-bold leading-tight; }
+  .prose h3 { @apply mt-7 mb-2 text-xl font-bold leading-tight; }
+  .prose p { @apply mb-4; }
+  .prose ul { @apply mb-4 list-disc space-y-1.5 ps-5; }
+  .prose ol { @apply mb-4 list-decimal space-y-1.5 ps-6; }
+  .prose li::marker { color: var(--dim); }
+  .prose blockquote { @apply my-5 rounded-md bg-soft px-5 py-3; }
+  .prose blockquote p:last-child { @apply mb-0; }
+  .prose strong { @apply font-bold; }
+  .prose a { @apply text-link underline underline-offset-4 decoration-1 hover:decoration-2; }
+  .prose hr { @apply my-8 border-line; }
+  .prose code { @apply rounded bg-soft px-1.5 py-0.5 font-mono text-[0.88em]; }
+  .prose pre { @apply overflow-x-auto rounded-md bg-soft p-4 leading-relaxed; }
+  .prose pre code { @apply bg-transparent p-0; }
+  .prose :is(figure, .wide, .callout) { @apply my-6; }
+  .prose table { @apply w-full border-collapse text-[0.95em]; }
+  .prose :is(th, td) { min-width: 8.5rem; }
+  .prose th { @apply border-b-2 border-line px-3 py-2 text-start font-bold; }
+  .prose td { @apply border-b border-line px-3 py-2 align-top; }
 
-  .prose ol {
-    @apply list-decimal list-inside space-y-1 mb-4 text-gray-700 dark:text-gray-300;
-  }
+  /* A thin line, so screenshots with a white page do not melt into the post */
+  .prose img { @apply rounded-md border border-line; }
 
-  .prose blockquote {
-    @apply border-l-4 border-indigo-400 pl-4 py-2 my-4 bg-indigo-50 dark:bg-indigo-950 rounded-r-lg text-gray-700 dark:text-gray-300 italic;
-  }
+  /* Code block: file name or language and the copy button above the code */
+  .prose .code { @apply rounded-md bg-soft; }
+  .code figcaption { @apply flex items-center gap-3 border-b border-line ps-4; }
+  .prose .code pre { @apply rounded-t-none py-3 text-[0.95em]; }
+  .tok-comment { color: var(--dim); }
+  .tok-keyword { color: var(--plum); }
+  .tok-function { color: var(--link); }
+  .tok-constant { color: var(--gold); }
+  :is(.tok-string, .tok-string-expression, .tok-inserted) { color: var(--leaf); }
+  .tok-deleted { color: var(--thread); }
 
-  .prose strong {
-    @apply font-semibold text-gray-900 dark:text-white;
-  }
+  /* Diagrams shrink to 85% of their size (--w) on small screens, then scroll */
+  .diagram svg { width: max(min(100%, var(--w)), 0.85 * var(--w)); max-width: none !important; height: auto; }
 
-  .prose code {
-    @apply bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm font-mono text-indigo-600 dark:text-indigo-400;
-  }
+  .callout { @apply rounded-md bg-soft px-5 pt-3 pb-4; }
+  .prose :is(.callout, blockquote) :not(pre) > code { @apply bg-page; }
+  /* The part that is being read aloud (ListenButton) */
+  .reader [data-speaking] { background: var(--soft); box-shadow: 0 0 0 0.4rem var(--soft); border-radius: 0.125rem; }
 
-  .prose table {
-    @apply w-full border-collapse text-sm mb-6 rounded-xl overflow-hidden;
-  }
+  /* Questions at the end of a post (> [!QUESTION]) */
+  .question { @apply border-b border-line; }
+  .question summary { @apply flex cursor-pointer list-none items-start gap-3 py-3.5 font-bold; }
+  .question summary::-webkit-details-marker { display: none; }
+  h2 + .question { @apply border-t; }
+  .question + :not(.question), .quiz + * { @apply mt-6; }
 
-  .prose thead tr {
-    @apply bg-indigo-50 dark:bg-indigo-950;
-  }
+  .callout > p:first-child { margin-bottom: 0.25rem; }
+  .callout > :last-child { margin-bottom: 0; }
 
-  .prose thead th {
-    @apply px-4 py-3 text-left font-semibold text-indigo-700 dark:text-indigo-300 border-b border-indigo-200 dark:border-indigo-800;
-  }
+  /* Posts. Slightly larger reading text (scales with Settings → Font size) at a comfortable width;
+     code, tables and diagrams (.wide) may use the whole column */
+  .reader { font-size: 1.0625rem; }
+  .reader > :not(.wide) { max-width: 42rem; }
+  .reader :is(h2, h3) { scroll-margin-top: 5rem; }
+  .reader .anchor { @apply text-ink no-underline hover:underline; }
+}
 
-  .prose tbody tr {
-    @apply border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors;
-  }
+/* Running stitch, the one decoration of the site. Takes the text colour. */
+.stitch {
+  height: 4px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='4'%3E%3Cpath d='M2 2h9' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 19px 4px repeat-x;
+}
 
-  .prose tbody td {
-    @apply px-4 py-3 text-gray-700 dark:text-gray-300;
-  }
+/* The same stitch running downwards (series roadmap) */
+.stitch-v {
+  width: 4px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='19'%3E%3Cpath d='M2 2v9' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 4px 19px repeat-y;
+}
 
-  .prose a {
-    @apply font-medium text-indigo-600 dark:text-indigo-400 underline underline-offset-2 hover:text-indigo-800;
+/* Post pages on phones and tablets: the top bar slides away on scroll down (ReaderTools), and the reading progress moves up with it.
+   What stays is the strip behind the phone's clock. The bar stays while its settings are open or a keyboard is in it. */
+@media (width < 64rem) {
+  .top-bar, .bar-line { transition: translate 0.2s ease-out; }
+  .top-bar > div { transition: opacity 0.2s ease-out; }
+  html[data-bar-hidden]:not(:has(.top-bar :is(:focus-visible, [aria-expanded="true"]))) {
+    & .top-bar, & .bar-line { translate: 0 -3.5rem; }
+    & .top-bar > div { opacity: 0; }
   }
+}
 
-  .prose hr {
-    @apply border-gray-200 dark:border-gray-700 my-6;
+/* Printing, or saving as a PDF: the text only, in the light colours */
+@media print {
+  html.dark {
+    color-scheme: light;
+    --page: #ffffff; --soft: #eef1f7; --ink: #17203a; --dim: #56607a; --line: #cfd6e4; --link: #1f4b99;
+    --thread: #b3203a; --leaf: #1d6350; --gold: #8a5200; --plum: #7a2f8f;
   }
+  /* A diagram is already drawn in the dark colours, so it keeps its dark background */
+  html.dark .diagram > [role="img"] { background: #10182b; print-color-adjust: exact; }
+  .no-print, .top-bar, .bar-line, .ad, .quiz, h2:has(+ .quiz), .code button { display: none !important; }
+  .reader > :not(.wide) { max-width: none; }
+  .prose pre { white-space: pre-wrap; }
+  .prose :is(h2, h3) { break-after: avoid; }
+  .prose :is(figure, .callout, tr, img) { break-inside: avoid; }
+  details::details-content { height: auto !important; content-visibility: visible !important; }
+}
 
-  /* Keep the author's line breaks — poems and dialogue depend on them */
-  .writing p {
-    white-space: pre-line;
-  }
+/* The listening controls take the place of the install message */
+body:has(.listen-bar) .install-banner { display: none; }
 
-  /* Slightly larger reading text; scales with the root font size (Settings → Font size) */
-  .reader {
-    font-size: 1.0625rem;
+/* Ad space (Ad.tsx): a thin line above the label, and nothing at all when Google has no ad to fill it */
+.ad { border-top: 1px solid var(--color-line); padding-top: 0.75rem; }
+.ad:has(ins[data-ad-status="unfilled"]) { display: none; }
+
+/* FAQ accordion: answers open and close smoothly where the browser can animate to height:auto;
+   elsewhere they simply open */
+.accordion { interpolate-size: allow-keywords; }
+.accordion::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), content-visibility 0.35s allow-discrete;
+}
+.accordion[open]::details-content { height: auto; }
+
+/* Page-loading bar (NavProgress): creeps towards 85% while waiting, then completes and fades */
+@keyframes nav-trickle { from { width: 0; } to { width: 85%; } }
+@keyframes nav-show { from { opacity: 0; } to { opacity: 1; } }
+.nav-progress.loading {
+  animation: nav-trickle 10s cubic-bezier(0.1, 0.8, 0.2, 1) forwards, nav-show 0.2s 0.15s both;
+}
+.nav-progress.done {
+  width: 100%;
+  opacity: 0;
+  transition: width 0.2s ease-out, opacity 0.3s 0.15s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-progress.loading { animation: nav-show 0.01ms 0.15s both; width: 85%; }
+}
+
+/* Respect the visitor's "reduce motion" setting: no movement anywhere */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

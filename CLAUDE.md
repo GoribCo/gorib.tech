@@ -1,166 +1,45 @@
-# BTU Writer's Club — Project Knowledge
+# Gorib.tech
 
-## What This Is
+Free tech blog ("gorib" = "poor" in Bengali; always write the name with ".tech"). Static Next.js site, Markdown content, GitHub Pages. No server, database, CMS or login: keep it that way.
 
-**BTU Writer's Club** — website of the international writers club at BTU Cottbus-Senftenberg. Students publish stories, poems, travel writing, guides and drama in many languages. No database — all content is plain Markdown. Static export for GitHub Pages. (Converted from the "writers-club" language-learning app; the old learning features were removed.)
+- `README.md`: content formats, adding posts, series, topics and languages, deployment.
+- `contents/WRITING-GUIDE.md`: how posts are written. To write one, use the `write-post` skill.
+- `GORIB-TECH-PLAN.md`: the build plan (Phase 7, first content, is still open).
 
-## Tech Stack
+## Rules
 
-- **Next.js 16** (Turbopack build) — App Router, `output: 'export'` (static), `trailingSlash: true`
-- **React 19.3**
-- **Tailwind CSS v4** — uses `@import "tailwindcss"` in globals.css, NOT `@tailwind base/components/utilities`
-- **gray-matter** — parses Markdown frontmatter
-- **react-markdown + remark-gfm + rehype-slug** — renders Markdown (server-side)
-- TypeScript throughout
+- **Five languages, always:** every content item and feature exists in all of `contents/languages.json` (en, bn, es, pt, hi). Each item is a folder with one file per language. Write each language naturally and keep common English tech terms.
+- Editors' content lives in `contents/`. `src/config.ts` holds only the URL, analytics, ad ids and theme colours.
+- `draft: true` (post or series): visible in `npm run dev`, absent from builds, feeds, sitemap and search.
+- `npm run check` (`scripts/check-content.mjs`) runs before every build. Add a rule there when a new content mistake becomes possible.
+- No analytics. Before setting `NEXT_PUBLIC_GA_ID`, update the Privacy page in every language and add a consent prompt. Anything new that is stored in the browser also goes on the Privacy page.
+- Ads (README → Advertising) come only from `src/components/Ad.tsx`: the site's own (`contents/sponsors/`, placed by `placeSponsors()`) first when the topic matches, otherwise Google AdSense, which is off until `NEXT_PUBLIC_ADSENSE_CLIENT` is set. The Privacy page keeps `<!-- if google ads -->`, `<!-- if own ads -->` and `<!-- if no ads -->` parts in every language.
+- Never push to the `origin` of the old project. Commit only when asked.
 
-## Critical: Tailwind v4 Dark Mode
+## Stack
 
-Dark mode uses the `.dark` class on `<html>`, NOT the media query. This requires:
+Next.js 16 App Router with `output: 'export'` and `trailingSlash`, React 19, TypeScript, Tailwind v4, gray-matter, react-markdown with remark-gfm and rehype-slug. Shiki highlights code at build time. Mermaid loads in the browser, only on pages with a diagram. HarfBuzz and sharp draw the social images (`next/og` breaks Bangla and Hindi letters).
 
-```css
-/* src/app/globals.css */
-@import "tailwindcss";
-@variant dark (&:is(.dark *));
-```
+## Code
 
-Without `@variant dark`, all `dark:` utility classes are silently ignored.
+- `src/lib/content.ts`: every loader. Use `process.cwd()`, never `__dirname`.
+- `src/components/Markdown.tsx`: all Markdown. `renderPost()` also returns the headings for the table of contents.
+- Routes are built from data (`generateStaticParams`, `dynamicParams = false`). Wrap params that can be empty in `orPlaceholder()`: a static export fails on a route with no pages.
+- Pictures of posts and own ads lie beside their text in `contents/` and are named there by file name only. `mediaPath()` turns that into `/media/…`, which `src/app/media/` serves from `getMedia()` (no drafts). `public/` is only for icons and the like.
+- Paths to files in `public/` go through `asset()`, absolute URLs through `absUrl()` (`src/lib/url.ts`), so the GitHub Pages base path works.
+- Posts have one address per language (`/{lang}/{topic}/{slug}/`). Every other page has one address: its HTML is English and the browser switches to the visitor's language. Interface text: `<T k="…" />` or `useI18n().t()`, from `contents/ui/{lang}.json`. Content in several languages: `<Local v={{ en, bn, … }} />`.
+- The home page is a feed, with no hero: `PostList feed` shows `PostRow`s in one column, 10 at a time. `/posts/` (in the left menu and the phone's Menu sheet, not in the phone's bottom bar) is the same list, all at once: the newest post large, then a grid of `PostCard`.
+- On post pages below `lg`, the top bar hides on scroll down (`ReaderTools.tsx`, `.top-bar` in `globals.css`). Other pages keep it, because the filter row sticks to it.
+- Printing shows only the text: give anything else on a post page the class `no-print`.
+- Topics and languages keep growing: choose them from a menu (`Dropdown`), never from a row of buttons or links.
+- Series: the English file decides stages and parts; `getSeriesOf()` gives a post's places. "Mark as read" and "Save for later" are localStorage (`src/lib/readState.ts`). "Download to read offline" (`src/lib/offline.ts`) writes to the service worker's cache; its name is in both files.
+- `ListenButton` uses only voices with `localService`, because the others send the text to a company. `Certificate` appears when every part of a series is published and read; `SeriesFinder` from three published series with a `goal`.
+- No comments: Facebook retired its comment plugin in February 2026. A post can link to a Facebook post (`facebook:`).
 
-## Project Structure
+## Design
 
-```
-src/
-  app/
-    layout.tsx                      # Builds menus from content, renders TopNav + SideNav
-    page.tsx                        # Home: hero + stats, content-type tabs + feed (HomeFeed), authors strip, languages
-    [lang]/page.tsx                 # All writings in a language
-    [lang]/[genre]/page.tsx         # Writings in one genre + language
-    [lang]/[genre]/[slug]/page.tsx  # A writing + "Also in" translation switcher
-    search/                         # Client-side search over all writings
-    authors/page.tsx                # All authors + "Where we come from" (by country)
-    tags/[tag]/                     # Writings with a theme tag
-    countries/[country]/            # Writings by authors from one country (getCountries(); linked from authors, author pages, /posts/)
-    collections/, collections/[slug]/  # Themed collections / anthologies
-    events/                         # Meetings (upcoming/past decided in the browser)
-    submit/                         # Renders contents/pages/submit.md
-    og/site.png, og/[lang]/[genre]/[file]/  # Social preview PNGs (route handlers, built statically)
-    llms.txt/                       # Plain site map for AI tools
-    authors/[slug]/page.tsx         # Author details + all their writings (every language)
-    sitemap.ts, robots.ts
-  components/
-    SiteNav.tsx                     # TopNav (languages) + SideNav (genres; chips on mobile)
-    WritingCard.tsx                 # Magazine card (genre gradient cover, author, date, reading time); `featured` variant
-    HomeFeed.tsx                    # Client: genre filter tabs + featured + grid
-    AuthorAvatar.tsx                # Photo or coloured initials
-    SettingsMenu.tsx                # Theme / font size / site language popover
-    ThemeProvider, GoogleAnalytics, InstallBanner, ServiceWorkerRegistrar
-  lib/content.ts                    # All fs-based loaders
-  lib/types.ts
-contents/
-  site.md                           # Site name, university, description, email, Instagram, meeting place; body = about
-  languages.json                    # Known languages (order = top menu order; "dir": "rtl" optional)
-  genres.json                       # Optional icon + translated names per genre folder
-  authors/{id}.md                   # Author profile; file name = id. Frontmatter: name, country, photo, tagline, links{}, details{}; body = About. See authors/README.md.example
-  events/{yyyy-mm-dd-slug}.md       # title, date, time, place, description; body = details
-  collections/{id}.md               # title, description, cover; body = intro. Writings join with `collection: {id}`
-  pages/{slug}.md                   # Text pages (submit, contact, gallery/magazine intros, faq, help, terms, privacy, social); also title/description-only files for posts, authors, search, events, collections
-  gallery/{yyyy-mm-dd-slug}.md      # Album: title, date, items[] (src = /gallery/… image/video file or YouTube link). See README.md.example
-  magazine/{slug}.md                # Issue: title, date, description, pdf (/magazine/….pdf in public/), cover?. See README.md.example
-  ui/{code}.json                    # Site (interface) language dictionaries — NOT content. en.json is the fallback
-  posts/{genre}/{slug}/{lang}.md    # One writing in one language
-```
+Nakshi kantha (Bengali stitched quilts): the running stitch is the only decoration, and red stitches mean reading progress.
 
-## Content Model
-
-- `contents/posts/{genre}/{slug}/{lang}.md` → URL `/{lang}/{genre}/{slug}/` (e.g. `posts/poem/nodi/bn.md` → `/bn/poem/nodi/`)
-- Every `{lang}.md` in one `{slug}` folder = translations of the same writing (linked via "Also in" + hreflang).
-- A language appears only if it is in `languages.json` AND has at least one writing. A genre appears only if it has writings.
-- Genre label: `genres.json` name for that language → English name → title-cased folder name.
-- Frontmatter: `title`, `author` (author id = file name in `contents/authors/`, or a full name), `country`, `date` (YYYY-MM-DD), `description`, optional `translator`, `tags: [a, b]`, `collection: id`, `cover: /path.jpg`. Lists sort newest first.
-- `.writing p { white-space: pre-line }` keeps authors' line breaks (poems, dialogue).
-
-## Content Loaders (`src/lib/content.ts`)
-
-All paths use `process.cwd()` — never `__dirname`.
-
-| Function | Returns |
-|----------|---------|
-| `getLanguages()` / `getLanguage(code)` | Languages that have content |
-| `getGenres(lang)` | Genres with counts for a language |
-| `getWritings(lang, genre?)` | Writings, newest first |
-| `getAllWritings()` | All writings across languages |
-| `getWriting(lang, genre, slug)` | One writing or null |
-| `getTranslations(genre, slug)` | Languages the writing exists in |
-| `getAllGenres()` | Genres across all languages (English labels, total counts) |
-| `groupTranslations(writings)` | One entry per writing (English preferred) + its languages |
-| `getAuthors()` / `getAuthor(id)` | Author files + anyone named in a writing, with their writings |
-
-All route `generateStaticParams` are data-driven, with `dynamicParams = false`.
-
-## Site language (interface i18n)
-
-- Separate from content language. Visitor picks it in Settings (`SettingsMenu`); saved in `localStorage.uiLang`; first visit uses the browser language if a dictionary exists, else English.
-- Dictionaries: `contents/ui/{code}.json`. `_name` = name in the select. Value is a string with `{vars}`, or a plural object `{ "one": …, "other": … }` (Intl.PluralRules categories). Missing keys fall back to `en.json`. Add a language = add a file.
-- Use `<T k="key" n={3} />` in server components, `useI18n().t()` in client components, `<LocaleDate date=…/>` for dates (`components/I18n.tsx`).
-- Static HTML is rendered in English and switches after hydration (no per-language routes). Metadata/SEO stays English.
-- `<html dir>` follows the site language (rtl for ar); content blocks carry their own `lang`/`dir` (`dir="auto"` on authored text).
-
-## Site info (`contents/site.md`)
-
-- **Rule: anything an editor may change lives in `contents/` (Markdown/JSON), never in `src/config.ts`** (that file is developer settings only: URL, analytics, theme colours).
-- `site.md` frontmatter (name, shortName, title, description, tagline, university, universityUrl, keywords, email, instagram, meetingPlace, meetingAddress; body = about text for llms.txt) → `getSite()`. Used for header/footer name, metadata, JSON-LD, Contact page, `/manifest.json` (route handler). Client components get the name as a prop.
-- Contact map: Google Maps embed by address, loaded only after a click (`MapEmbed`, GDPR). Gallery YouTube embeds use youtube-nocookie.
-- Site URL/basePath come from the GitHub Pages workflow (`configure-pages` outputs), so they follow the repo name (`btu-writers-club`).
-
-## SEO / GEO
-
-- Every page: title, description, canonical. Writings: hreflang between translations, OG image `/og/{lang}/{genre}/{slug}.png`.
-- JSON-LD: Organization + WebSite (with SearchAction → `/search/?q=`) in layout; Article on writings; ProfilePage/Person on authors; Event on events; Collection on collections. Use `components/JsonLd`.
-- `<html lang/dir>` is set from the URL by an inline script in layout (one root layout in static export).
-- Paths to files in public/ go through `asset()` (basePath); absolute URLs through `absUrl()` / `absAsset()` in `lib/url.ts`.
-- `npm run check` (runs before every build) validates content: dates, authors, collections, links.
-
-## Navigation
-
-- **Top bar:** logo, search (lg+), settings (theme / font size / site language). No reading-language picker: languages are linked from the home page's languages section and the top of `/posts/`; each writing has "Also in".
-- **Bottom tab bar (below lg):** Home · Authors · **Posts** (raised centre button) · Events · Menu (sheet: search link + the rest of the site menu as 3-column tiles; items already in the bar are left out). Safe-area aware (`viewportFit: 'cover'`).
-- **Footer:** Authors · Collections · Events · Submit · Search.
-- **Left sidebar (lg+, every page):** fixed site menu (`MENU` in `SiteNav.tsx`): Home, Posts, Magazine, Gallery, Collections, Authors, Events · Submit, Contact, Social · FAQ, Help, Terms, Privacy. On mobile the same menu opens from the bottom bar's **Menu** tab.
-- **Language bar (all sizes, `GenreChips`):** sticky above the content on `/{lang}/…` pages only — a language switcher (keeps the genre if the other language has it), then All + genre chips.
-- **Simple text pages** (submit, contact, gallery, magazine, social, faq, help, terms, privacy): `contents/pages/{slug}.md`, each with a 4-line route `src/app/{slug}/page.tsx` using `markdownPage()` from `components/MarkdownPage.tsx`. `/posts/` lists every writing (reuses `HomeFeed`).
-
-## Settings (top-right palette button)
-
-- `SettingsMenu.tsx` popover: **Theme** (System/Light/Dark), **Font size** (Small/Medium/Large → root font-size 15/16/18px, everything is rem), **Language** (site language).
-- `ThemeProvider` holds the theme preference; "system" follows `prefers-color-scheme` live. `useTheme()` → `{ preference, setPreference }`.
-- Stored in localStorage: `theme`, `fontSize`, `uiLang`. The inline script in `layout.tsx` applies all three before paint (keep its font sizes in sync with `FONT_SIZES`).
-
-## Reuse for another club
-
-The code is club-neutral: no club or university names in `src/`. For a new club: edit `contents/site.md`, `contents/languages.json`, `contents/genres.json`, `contents/pages/*.md`, replace `contents/posts|authors|events|collections|gallery|magazine`, swap icons in `public/`. No code changes needed.
-
-## Key Decisions & Why
-
-| Decision | Reason |
-|----------|--------|
-| Static export (`output: 'export'`) | GitHub Pages deployment, no server needed |
-| Content in Markdown files (`contents/posts/{genre}/{slug}/{lang}.md`) | No database, version-controllable; club admin publishes via git |
-| URL `/{lang}/{genre}/{slug}/` | Language-first browsing; translations share genre+slug |
-| Network-first service worker | New writings must appear for returning visitors; cache is offline fallback |
-| `@variant dark` in CSS | Tailwind v4 defaults to media query; class-based needed for JS toggle |
-
-## Running Locally
-
-```bash
-./run.sh          # installs deps if missing, then npm run dev
-# or
-npm install
-npm run dev       # http://localhost:3000
-```
-
-## Building / Deploying
-
-```bash
-npm run build     # outputs static files to out/
-# Deploy out/ to GitHub Pages
-# Set basePath in next.config.ts if deploying to a subdirectory
-```
+- Colours are tokens in `globals.css` that switch with the theme: `page`, `soft`, `ink`, `dim`, `line`, `link`, `fill`, `cloth`, `thread`, plus `leaf`, `gold`, `plum` for code, callouts and right quiz answers only. No `dark:` classes, no raw Tailwind colours. Red is brand and progress, blue is links and controls.
+- Fonts: Hind Siliguri 400/700 (Latin, Bangla) and Hind (Devanagari). Language names in another script use the system font, so they download no web font.
+- No emoji, no card boxes, no entrance animations. `TopicCover` draws covers in code; `Stitch` draws progress.

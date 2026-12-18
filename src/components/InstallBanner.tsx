@@ -1,37 +1,48 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useSelectedLayoutSegments } from 'next/navigation'
+import { useI18n } from './I18n'
+import { asset } from '@/lib/url'
 
+const DISMISSED = 'install_dismissed'
+const POSTS = 2 // posts to open before the message appears
+const wasDismissed = () => { try { return !!localStorage.getItem(DISMISSED) } catch { return false } }
+
+/**
+ * "Install Gorib.tech", for readers who have opened two posts in this visit, and never on a post itself, where it would
+ * cover the text. Closing it is remembered.
+ */
 export default function InstallBanner({ name }: { name: string }) {
-  const [show, setShow] = useState(false)
+  const { t } = useI18n()
+  const [possible, setPossible] = useState(false)
+  const [ready, setReady] = useState(false)
   const [isIos, setIsIos] = useState(false)
-  const [isStandalone, setIsStandalone] = useState(false)
   const [deferredPrompt, setDeferredPrompt] = useState<Event | null>(null)
+  const segments = useSelectedLayoutSegments()
+  const post = segments.length === 3 ? segments.join('/') : '' // {lang}/{topic}/{slug}
+  const opened = useRef(new Set<string>())
 
   useEffect(() => {
-    // Already installed as PWA
-    if (window.matchMedia('(display-mode: standalone)').matches) {
-      setIsStandalone(true)
-      return
-    }
+    if (post) opened.current.add(post)
+    setReady(!post && opened.current.size >= POSTS)
+  }, [post, segments.length])
 
-    // iOS detection (Safari shows "Add to Home Screen" manually)
+  useEffect(() => {
+    if (window.matchMedia('(display-mode: standalone)').matches) return // already installed
+
+    // On iPhones there is no event and no button: the message explains the Share menu
     const ios = /iphone|ipad|ipod/i.test(navigator.userAgent)
     setIsIos(ios)
+    if (ios) setPossible(!wasDismissed())
 
-    // Android/desktop: listen for Chrome's beforeinstallprompt
+    // Android/desktop: Chrome's beforeinstallprompt
     const handler = (e: Event) => {
       e.preventDefault()
       setDeferredPrompt(e)
-      if (!sessionStorage.getItem('install_dismissed')) setShow(true)
+      setPossible(!wasDismissed())
     }
     window.addEventListener('beforeinstallprompt', handler)
-
-    // Show iOS banner if not dismissed
-    if (ios && !sessionStorage.getItem('install_dismissed')) {
-      setShow(true)
-    }
-
     return () => window.removeEventListener('beforeinstallprompt', handler)
   }, [])
 
@@ -42,34 +53,32 @@ export default function InstallBanner({ name }: { name: string }) {
       ;(deferredPrompt as any).prompt()
       setDeferredPrompt(null)
     }
-    setShow(false)
+    setPossible(false)
   }
 
   function handleDismiss() {
-    sessionStorage.setItem('install_dismissed', '1')
-    setShow(false)
+    try { localStorage.setItem(DISMISSED, '1') } catch {}
+    setPossible(false)
   }
 
-  if (!show || isStandalone) return null
+  if (!possible || !ready) return null
 
   return (
-    <div className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-4 left-4 right-4 max-w-sm mx-auto z-40">
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 p-4 flex items-start gap-3">
+    <div className="install-banner no-print fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-4 left-4 right-4 max-w-sm mx-auto z-40">
+      <div className="bg-page rounded-lg shadow-xl border border-line p-4 flex items-start gap-3">
         {/* Icon */}
-        <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shrink-0">
-          <span className="text-white font-bold text-sm">L</span>
-        </div>
+        <img src={asset('/icon-192.png')} alt="" className="h-10 w-10 shrink-0 rounded-lg" />
 
         {/* Text */}
         <div className="flex-1 min-w-0">
-          <p className="font-semibold text-sm text-gray-900 dark:text-white">Install {name}</p>
+          <p className="font-bold text-sm text-ink ">{t('install.title', { name })}</p>
           {isIos && !deferredPrompt ? (
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-              Tap <strong>Share</strong> then <strong>Add to Home Screen</strong> in Safari
+            <p className="text-xs text-dim mt-0.5">
+              {t('install.ios')}
             </p>
           ) : (
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-              Add to your home screen for offline access
+            <p className="text-xs text-dim mt-0.5">
+              {t('install.text')}
             </p>
           )}
         </div>
@@ -79,16 +88,17 @@ export default function InstallBanner({ name }: { name: string }) {
           {!isIos && deferredPrompt && (
             <button
               onClick={handleInstall}
-              className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold transition-colors"
+              className="px-3 py-1.5 bg-fill hover:bg-fill text-white rounded-lg text-xs font-bold transition-colors"
             >
-              Install
+              {t('install.action')}
             </button>
           )}
           <button
             onClick={handleDismiss}
-            className="px-3 py-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 rounded-lg text-xs transition-colors"
+            aria-label={t('nav.close')}
+            className="flex min-h-10 items-center justify-center rounded-md text-dim hover:bg-soft"
           >
-            ✕
+            <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
           </button>
         </div>
       </div>

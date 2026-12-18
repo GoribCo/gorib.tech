@@ -1,5 +1,5 @@
-// Developer configuration only. Everything editors may change (site name, description, university,
-// email, Instagram, meeting place) lives in contents/site.md → getSite() in lib/content.ts.
+// Developer configuration only. Everything editors may change (site name, description,
+// email, social links) lives in contents/site.md → getSite() in lib/content.ts.
 
 const config = {
   // ── Site identity ──────────────────────────────────────────────────────────
@@ -26,11 +26,19 @@ const config = {
     gaId: process.env.NEXT_PUBLIC_GA_ID ?? '',
   },
 
+  // ── Ads (Google AdSense) ───────────────────────────────────────────────────
+  // Off while empty: no Google code loads. Set NEXT_PUBLIC_ADSENSE_CLIENT=ca-pub-… (and NEXT_PUBLIC_ADSENSE_SLOT
+  // for the site's own ad spaces) only after the steps in README → Advertising.
+  ads: {
+    client: process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? '',
+    slot: process.env.NEXT_PUBLIC_ADSENSE_SLOT ?? '',
+  },
+
   // ── Theme ──────────────────────────────────────────────────────────────────
   theme: {
-    colorLight: '#f9fafb',
-    colorDark: '#0f172a',
-    primary: '#4f46e5',
+    colorLight: '#ffffff',
+    colorDark: '#10182b',
+    primary: '#b3203a',
   },
 } as const
 
