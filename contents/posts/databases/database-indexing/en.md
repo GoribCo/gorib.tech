@@ -214,6 +214,24 @@ For searching words inside text, databases have separate full-text search featur
 - In an index on several columns, the order matters: it works best when the query filters on the first columns.
 - Indexes make writes slower and use space. Add them for real queries, and check with `EXPLAIN` that they are used.
 
+## Check yourself
+
+> [!QUESTION] A table has no index on `email`. What does the database do to find one email?
+>
+> It reads every row and compares. This is a full table scan, and its cost grows with the table.
+
+> [!QUESTION] You have an index on `(country, signed_up)`. Which query does it help less: one that filters only on `country`, or one that filters only on `signed_up`?
+>
+> The one that filters only on `signed_up`. The index is sorted by `country` first, so the dates you want are spread over the whole index.
+
+> [!QUESTION] Why not add an index to every column?
+>
+> Each index takes space and must be updated on every write, so writes get slower. Many of those indexes would never be used.
+
+> [!QUESTION] How can you be sure that a query uses your index?
+>
+> Ask for its plan with `EXPLAIN` (`EXPLAIN QUERY PLAN` in SQLite), and look for a search, not a scan.
+
 **Next:** an index makes the database find data faster. Often the faster answer is not to ask the database at all. That is caching, the subject of the next post.
 
 **Read more:** SQLite on [EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html), [the query planner](https://www.sqlite.org/queryplanner.html) and [indexes on expressions](https://www.sqlite.org/expridx.html). PostgreSQL on [index types](https://www.postgresql.org/docs/current/indexes-types.html), [multicolumn indexes](https://www.postgresql.org/docs/current/indexes-multicolumn.html) and [using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html). MySQL on [how MySQL uses indexes](https://dev.mysql.com/doc/refman/8.4/en/mysql-indexes.html) and [multiple-column indexes](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html).

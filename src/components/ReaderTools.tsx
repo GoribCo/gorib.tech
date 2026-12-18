@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from 'react'
 import { useI18n } from './I18n'
+import SaveButton from './SaveButton'
 
 const BAR = 56 // height of the top bar
 const TURN = 24 // how far to scroll before the bar goes or comes back, so a resting thumb does not move it
 
-/** Reading progress bar + share, for post pages. On phones it also hides the top bar while the reader scrolls down (.top-bar in globals.css). */
-export default function ReaderTools({ title, text }: { title: string; text: string }) {
+/** Reading progress bar, share and save, for post pages. On phones it also hides the top bar while the reader scrolls down (.top-bar in globals.css). */
+export default function ReaderTools({ id, title, text }: { id: string; title: string; text: string }) {
   const [progress, setProgress] = useState(0)
   const [copied, setCopied] = useState(false)
   const { t } = useI18n()
@@ -54,8 +55,9 @@ export default function ReaderTools({ title, text }: { title: string; text: stri
       <div aria-hidden className="bar-line fixed inset-x-0 top-[calc(3.5rem+env(safe-area-inset-top))] z-50">
         <div className="stitch text-thread" style={{ width: `${progress * 100}%` }} />
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <button className={btn} onClick={share}>{t(copied ? 'reader.copied' : 'reader.share')}</button>
+        <SaveButton id={id} />
       </div>
     </>
   )

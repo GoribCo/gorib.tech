@@ -1,4 +1,4 @@
-const CACHE = 'gorib-tech-v1'
+const CACHE = 'gorib-tech-v1' // the same name as in src/lib/offline.ts
 
 // Drop caches from older versions.
 self.addEventListener('activate', e => e.waitUntil(

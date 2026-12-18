@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { getAllPosts, getAllSeries, getAllTopics, getLanguages, getSite, getSponsors, groupTranslations } from '@/lib/content'
 import SeriesCard from '@/components/SeriesCard'
+import ContinueReading from '@/components/ContinueReading'
 import PostList from '@/components/PostList'
 import { T } from '@/components/I18n'
 
@@ -19,6 +20,7 @@ export default function HomePage() {
           <h1 className="text-2xl font-bold leading-tight"><T k="site.tagline" /></h1>
           <p className="mt-1 text-dim"><T k="home.intro" name={site.name} /></p>
         </header>
+        <ContinueReading series={series} />
         <h2 className="sr-only"><T k="home.latest" /></h2>
         <PostList feed items={groupTranslations(getAllPosts())} topics={getAllTopics()} languages={getLanguages()} sponsors={getSponsors()} />
       </div>

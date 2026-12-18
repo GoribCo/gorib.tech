@@ -21,7 +21,7 @@ Se escriben con ayuda de IA y una persona los revisa antes de publicarlos.
 
 ## ¿Puedo leer sin conexión a internet?
 
-Las páginas que ya abriste quedan guardadas en tu navegador, así que normalmente puedes volver a abrirlas sin conexión. También puedes instalar el sitio en la pantalla de inicio de tu teléfono.
+Las páginas que ya abriste quedan guardadas en tu navegador, así que normalmente puedes volver a abrirlas sin conexión. Para guardar una serie completa, ábrela y elige **Descargar para leer sin conexión**. También puedes instalar el sitio en la pantalla de inicio de tu teléfono.
 
 ## ¿Puedo cambiar el tamaño del texto o los colores?
 

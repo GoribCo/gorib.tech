@@ -8,7 +8,7 @@ import Markdown from './Markdown'
 import PageHeader, { READING } from './PageHeader'
 
 /** Split Markdown at its `## ` headings: the text before the first one, then one {q, a} per heading. */
-function sections(body: string) {
+export function sections(body: string) {
   const [intro, ...rest] = body.split(/^## /m)
   return { intro, items: rest.map(s => { const [q, ...a] = s.split('\n'); return { q: q.trim(), a: a.join('\n').trim() } }) }
 }

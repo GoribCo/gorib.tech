@@ -112,4 +112,18 @@ Casi. En JavaScript, los números normales son todos de punto flotante, y los en
 - No compares fracciones calculadas con `===`. Comprueba que estén lo bastante cerca.
 - Para el dinero, usa enteros de la unidad más pequeña o un tipo decimal.
 
+## Comprueba lo que aprendiste
+
+> [!QUESTION] ¿Por qué `0.1 + 0.2` no da exactamente `0.3`?
+>
+> La computadora guarda los números en binario, y 0.1 y 0.2 no terminan nunca en binario. Guarda los valores más cercanos que puede, y esos pequeños errores aparecen en la suma.
+
+> [!QUESTION] ¿Cómo debes comprobar si dos fracciones calculadas son iguales?
+>
+> Comprueba que estén lo bastante cerca, no que sean iguales. En Python, usa `math.isclose(a, b)`. En JavaScript, comprueba que la diferencia sea menor que una tolerancia que tú eliges.
+
+> [!QUESTION] Una tienda suma precios como 19.99. ¿Cómo debería guardarlos?
+>
+> Como números enteros de la unidad más pequeña (1999 centavos), o en un tipo decimal como `Decimal` de Python. Así cada centavo es exacto.
+
 **Para leer más:** [la guía de Python sobre los límites del punto flotante](https://docs.python.org/es/3/tutorial/floatingpoint.html) y [MDN sobre los números en JavaScript](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Number).

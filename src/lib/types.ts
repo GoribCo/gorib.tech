@@ -38,6 +38,7 @@ export interface Post {
   minutes: number // reading time
   tags: string[] // tag slugs
   cover: string // optional image (site path or URL)
+  facebook: string // optional link to a Facebook post about it
   content: string
 }
 

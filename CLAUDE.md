@@ -31,7 +31,8 @@ Next.js 16 App Router with `output: 'export'` and `trailingSlash`, React 19, Typ
 - The home page is a feed, with no hero: `PostList feed` shows `PostRow`s in one column, 10 at a time. `/posts/` (in the left menu and the phone's Menu sheet, not in the phone's bottom bar) is the same list, all at once: the newest post large, then a grid of `PostCard`.
 - On post pages below `lg`, the top bar hides on scroll down (`ReaderTools.tsx`, `.top-bar` in `globals.css`). Other pages keep it, because the filter row sticks to it.
 - Topics and languages keep growing: choose them from a menu (`Dropdown`), never from a row of buttons or links.
-- Series: the English file decides stages and parts; `getSeriesOf()` gives a post's places. "Mark as read" is localStorage (`src/lib/readState.ts`).
+- Series: the English file decides stages and parts; `getSeriesOf()` gives a post's places. "Mark as read" and "Save for later" are localStorage (`src/lib/readState.ts`). "Download to read offline" (`src/lib/offline.ts`) writes to the service worker's cache; its name is in both files.
+- No comments: Facebook retired its comment plugin in February 2026. A post can link to a Facebook post (`facebook:`).
 
 ## Design
 

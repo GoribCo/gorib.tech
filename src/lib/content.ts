@@ -132,6 +132,7 @@ function parsePost(lang: string, topic: string, slug: string): Post {
     minutes: readingMinutes(content),
     tags: (Array.isArray(data.tags) ? data.tags : []).map((t: unknown) => slugify(String(t))),
     cover: mediaPath(`posts/${topic}/${slug}`, str(data.cover)),
+    facebook: str(data.facebook),
     content,
   }
 }
@@ -301,6 +302,7 @@ export function getSite() {
     about: content.trim(),
     keywords: (Array.isArray(data.keywords) ? data.keywords : []).map(String),
     email: str(data.email),
+    repository: str(data.repository).replace(/\/+$/, ''),
     links: strMap(data.links),
   }
 }

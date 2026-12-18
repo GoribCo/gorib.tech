@@ -103,5 +103,17 @@
   "ad.label": "Publicidad",
   "ad.earn": "Podemos ganar una comisión si compras con este enlace.",
   "feed.more": "Mostrar más artículos",
-  "feed.allPosts": "Todos los artículos"
+  "feed.allPosts": "Todos los artículos",
+  "menu.glossary": "Glosario",
+  "menu.saved": "Guardados",
+  "saved.save": "Guardar para después",
+  "saved.isSaved": "Guardado",
+  "saved.empty": "Todavía no guardaste nada. Usa «Guardar para después» en cualquier artículo y aparecerá aquí.",
+  "home.continue": "Sigue leyendo",
+  "post.report": "Avisar de un error",
+  "post.facebook": "Comentar en Facebook",
+  "offline.download": "Descargar para leer sin conexión",
+  "offline.busy": "Descargando {n} de {total}…",
+  "offline.done": "Las partes publicadas están guardadas en este dispositivo, así que puedes leerlas sin conexión.",
+  "offline.failed": "La descarga se detuvo. Revisa tu conexión e inténtalo de nuevo."
 }

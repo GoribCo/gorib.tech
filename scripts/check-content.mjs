@@ -39,8 +39,9 @@ const imageProblem = (dir, name) => {
   if (!IMAGE.test(name)) return `must be the name of a picture in ${folder}, e.g. picture.jpg, without spaces (got "${name}")`
   return fs.readdirSync(dir).includes(name) ? '' : `no file ${folder}${name}`
 }
+const FENCES = /^\s*(`{3,}|~{3,}).*\n[\s\S]*?^\s*\1.*$/gm
 // Files named by ![alt](file "title"), outside code
-const imagesIn = text => [...text.replace(/^\s*(`{3,}|~{3,}).*\n[\s\S]*?^\s*\1.*$/gm, '').replace(/`[^`\n]*`/g, '')
+const imagesIn = text => [...text.replace(FENCES, '').replace(/`[^`\n]*`/g, '')
   .matchAll(/!\[[^\]]*\]\(([^)]*)\)/g)].map(m => m[1].trim().replace(/\s+["'].*["']$/, ''))
 const subdirs = dir => (fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name) : [])
 const postsDir = path.join(root, 'posts')
@@ -70,6 +71,16 @@ for (const topic of subdirs(postsDir)) {
       if (bare) warnings.push(`${file}: ${bare} code block(s) without a language, e.g. \`\`\`js (use \`\`\`text for plain text)`)
       if (data.tags && !Array.isArray(data.tags)) errors.push(`${file}: tags must be a list, e.g. [database, performance]`)
       if (!content.trim()) errors.push(`${file}: empty text`)
+      // > [!QUESTION] Question?  then ">" and "> Answer"
+      const questions = content.replace(FENCES, '').split('\n').flatMap((line, i, all) => (/^>\s*\[!QUESTION\]/i.test(line) ? [all.slice(i)] : []))
+      for (const [first, ...rest] of questions) {
+        const end = rest.findIndex(x => !x.startsWith('>'))
+        const quote = end < 0 ? rest : rest.slice(0, end)
+        const gap = quote.findIndex(x => /^>\s*$/.test(x))
+        if (!/\]\s+\S/.test(first) || gap < 0 || !quote.slice(gap).some(x => /^>\s*\S/.test(x)))
+          errors.push(`${file}: "${first.slice(0, 60)}" needs the question on the same line, then a line with only ">", then the answer`)
+      }
+      if (data.facebook && !/^https:\/\/(www\.|m\.)?facebook\.com\/./.test(String(data.facebook))) errors.push(`${file}: facebook must be the link of a Facebook post, https://www.facebook.com/…`)
       for (const name of [...(data.cover ? [String(data.cover)] : []), ...imagesIn(content)]) {
         const problem = imageProblem(path.dirname(full), name)
         if (problem) errors.push(`${file}: picture: ${problem}`)
@@ -172,6 +183,19 @@ for (const id of subdirs(path.join(root, 'sponsors'))) {
   }
 }
 
+// Glossary: the same terms in the same order in every language, so that links such as /glossary/#cache work in all of them
+{
+  const terms = l => {
+    const f = path.join(root, 'pages', 'glossary', `${l}.md`)
+    return fs.existsSync(f) ? [...fs.readFileSync(f, 'utf-8').matchAll(/^## (.+)$/gm)].map(m => m[1].trim()) : null
+  }
+  const en = terms('en') ?? []
+  for (const l of languages) {
+    const own = terms(l)
+    if (own && own.join('\n') !== en.join('\n')) errors.push(`contents/pages/glossary/${l}.md: the terms (##) must be the same as in en.md, in the same order. Different: ${[...en.filter(t => !own.includes(t)), ...own.filter(t => !en.includes(t))].join(', ') || 'the order'}`)
+  }
+}
+
 // Interface text: every key in every language
 const ui = Object.fromEntries(languages.map(l => {
   const f = path.join(root, 'ui', `${l}.json`)
@@ -186,6 +210,7 @@ for (const l of languages) for (const k of ui.en) if (!ui[l].includes(k)) warnin
     const { data } = read(path.join(root, 'site.md'))
     if (!data.name) errors.push(`${file}: missing name`)
     if (!data.description) warnings.push(`${file}: missing description (used by search engines)`)
+    if (data.repository && !/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/.test(data.repository)) errors.push(`${file}: repository must be https://github.com/owner/name`)
     if (data.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) errors.push(`${file}: email looks wrong`)
     for (const [k, v] of Object.entries(data.links ?? {}))
       if (v && !/^https:\/\//.test(v)) errors.push(`${file}: link "${k}" must start with https://`)

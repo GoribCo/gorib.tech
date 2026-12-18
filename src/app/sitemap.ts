@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/series/'),
     entry('/topics/', newest(posts)),
     entry('/posts/', newest(posts)),
+    entry('/glossary/'),
     ...['about', ...(hasContact ? ['contact'] : []), 'faq', 'terms', 'privacy'].map(p => entry(`/${p}/`)),
     entry('/search/'),
     ...getLanguages().flatMap(l => [

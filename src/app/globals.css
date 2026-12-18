@@ -122,6 +122,13 @@
 
   .callout { @apply rounded-md bg-soft px-5 pt-3 pb-4; }
   .prose :is(.callout, blockquote) :not(pre) > code { @apply bg-page; }
+  /* Questions at the end of a post (> [!QUESTION]) */
+  .question { @apply border-b border-line; }
+  .question summary { @apply flex cursor-pointer list-none items-start gap-3 py-3.5 font-bold; }
+  .question summary::-webkit-details-marker { display: none; }
+  h2 + .question { @apply border-t; }
+  .question + :not(.question) { @apply mt-6; }
+
   .callout > p:first-child { margin-bottom: 0.25rem; }
   .callout > :last-child { margin-bottom: 0; }
 

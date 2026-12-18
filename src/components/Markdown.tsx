@@ -28,6 +28,14 @@ const components = (lang: string, sponsor?: Sponsor | null, dir = ''): Component
   aside: ({ node, children }) => node?.properties.dataAd !== undefined
     ? <Ad sponsor={sponsor} lang={lang} className="my-8" />
     : <Callout type={node?.properties.dataCallout as CalloutType} lang={lang}>{children}</Callout>,
+  // > [!QUESTION]: the answer opens on a tap
+  details: ({ children }) => <details className="question accordion group">{children}</details>,
+  summary: ({ children }) => (
+    <summary>
+      <span className="flex-1">{children}</span>
+      <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className="mt-1 shrink-0 text-dim transition-transform group-open:rotate-180"><path d="m6 9 6 6 6-6" /></svg>
+    </summary>
+  ),
   pre: ({ node }) => {
     const code = node?.children[0] as Element
     const source = textOf(code).replace(/\n$/, '')

@@ -9,6 +9,7 @@ keywords: [programming, system design, databases, networking, devops, learn prog
 
 # Empty values are hidden. Without an email or any link, the Contact page is hidden too.
 email: ""
+repository: ""                            # https://github.com/owner/name. "Report a mistake" under each post opens an issue there; without it, an email
 links:                                    # any label: https:// link, e.g. GitHub: "https://github.com/…"
 ---
 

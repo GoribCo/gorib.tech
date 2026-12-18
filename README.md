@@ -42,6 +42,7 @@ date: 2026-12-20              # first published
 updated: 2027-01-15           # optional: last real change
 level: beginner               # beginner | intermediate | advanced
 tags: [database, performance]
+facebook: https://www.facebook.com/…   # optional: your Facebook post about it, for a "Discuss on Facebook" link
 draft: true                   # visible in npm run dev only; remove to publish
 ---
 
@@ -53,6 +54,14 @@ Inside the text you can use:
 - Code with a language and an optional file name: ` ```js title="app.js" `. Use ` ```text ` for plain text.
 - Diagrams: ` ```mermaid title="Caption" ` ([Mermaid syntax](https://mermaid.js.org/intro/)).
 - Callouts: a quote starting with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]`.
+- Questions for the reader, whose answers open on a tap. Put them under a `## Check yourself` heading near the end:
+
+  ```markdown
+  > [!QUESTION] What does a cache do?
+  >
+  > It keeps a copy of data in a faster place.
+  ```
+- Links to the [glossary](contents/pages/glossary/en.md): `[cache](/glossary/#cache)`.
 - Tables, footnotes and task lists (GitHub style).
 - `##` and `###` headings, which build the table of contents.
 - Links to other pages of the site as `/en/databases/caching/`, with the base path added for you.
@@ -123,8 +132,9 @@ The language appears on the site once it has a post.
 
 ## Other content
 
-- `contents/site.md`: site name, description, email and links. With no email and no links, the Contact page is hidden.
+- `contents/site.md`: site name, description, email and links. With no email and no links, the Contact page is hidden. Set `repository` (or `email`) to show "Report a mistake" under each post: it opens a GitHub issue (or an email) with the post filled in.
 - `contents/pages/{slug}/{lang}.md`: About, Contact, FAQ, Terms, Privacy, and the titles of the list pages.
+- `contents/pages/glossary/{lang}.md`: the glossary. Each `## Term` is the same English word, in the same order, in every language; only the explanation is translated.
 - `contents/authors/{id}/{lang}.md`: author pages.
 - `contents/sponsors/{id}/{lang}.md`: your own ads, see [Your own ads](#your-own-ads).
 

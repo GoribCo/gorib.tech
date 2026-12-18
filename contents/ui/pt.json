@@ -103,5 +103,17 @@
   "ad.label": "Publicidade",
   "ad.earn": "Podemos ganhar uma comissão se você comprar por este link.",
   "feed.more": "Mostrar mais artigos",
-  "feed.allPosts": "Todos os artigos"
+  "feed.allPosts": "Todos os artigos",
+  "menu.glossary": "Glossário",
+  "menu.saved": "Salvos",
+  "saved.save": "Salvar para depois",
+  "saved.isSaved": "Salvo",
+  "saved.empty": "Nada salvo ainda. Use “Salvar para depois” em qualquer artigo e ele aparecerá aqui.",
+  "home.continue": "Continue lendo",
+  "post.report": "Avisar sobre um erro",
+  "post.facebook": "Comentar no Facebook",
+  "offline.download": "Baixar para ler sem internet",
+  "offline.busy": "Baixando {n} de {total}…",
+  "offline.done": "As partes publicadas estão salvas neste aparelho, então você pode ler sem internet.",
+  "offline.failed": "O download parou. Verifique sua conexão e tente de novo."
 }

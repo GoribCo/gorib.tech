@@ -103,5 +103,17 @@
   "ad.label": "Advertisement",
   "ad.earn": "We may earn money if you buy through this link.",
   "feed.more": "Show more posts",
-  "feed.allPosts": "All posts"
+  "feed.allPosts": "All posts",
+  "menu.glossary": "Glossary",
+  "menu.saved": "Saved",
+  "saved.save": "Save for later",
+  "saved.isSaved": "Saved",
+  "saved.empty": "Nothing saved yet. Use “Save for later” on any post, and it will be here.",
+  "home.continue": "Continue reading",
+  "post.report": "Report a mistake",
+  "post.facebook": "Discuss on Facebook",
+  "offline.download": "Download to read offline",
+  "offline.busy": "Downloading {n} of {total}…",
+  "offline.done": "The published parts are saved on this device, so you can read them offline.",
+  "offline.failed": "The download stopped. Check your connection and try again."
 }

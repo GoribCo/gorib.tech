@@ -6,6 +6,7 @@ import { renderPost } from '@/components/Markdown'
 import Toc from '@/components/Toc'
 import SeriesBox, { SeriesLines } from '@/components/SeriesBox'
 import PostCard from '@/components/PostCard'
+import SaveButton from '@/components/SaveButton'
 import ReaderTools from '@/components/ReaderTools'
 import Ad from '@/components/Ad'
 import { LocaleDate, T } from '@/components/I18n'
@@ -69,6 +70,9 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
   const [introAd, endAd] = placeSponsors(getSponsors(), [[topic], [topic]], turn, adSpacesOn)
   const { body, headings } = renderPost(w.content, lang, introAd, `posts/${topic}/${slug}`)
   const toc = headings.length > 1
+  // "Report a mistake": a GitHub issue, or an email, with the post filled in. Neither is set: no link.
+  const issue = `${encodeURIComponent(w.title)}&body=${encodeURIComponent(`${absUrl(w.url)}\n\n`)}`
+  const report = site.repository ? `${site.repository}/issues/new?title=${issue}` : site.email && `mailto:${site.email}?subject=${issue}`
 
   return (
     <article>
@@ -110,6 +114,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
             <LocaleDate date={w.date} k="post.published" />
             {w.updated && w.updated !== w.date && <LocaleDate date={w.updated} k="post.updated" />}
             <Link href={`/authors/${w.authorSlug}/`} className="text-link underline underline-offset-4">{w.author}</Link>
+            <SaveButton id={`${topic}/${slug}`} small />
           </p>
           <SeriesLines places={places} lang={lang} />
           {translations.length > 1 && (
@@ -131,9 +136,15 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
         </div>
 
         <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <ReaderTools title={w.title} text={w.description} />
+          <ReaderTools id={`${topic}/${slug}`} title={w.title} text={w.description} />
           {w.tags.map(t => <Link key={t} href={`/tags/${t}/`} className="text-link underline underline-offset-4">#{t}</Link>)}
         </div>
+        {(w.facebook || report) && (
+          <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+            {w.facebook && <a href={w.facebook} target="_blank" rel="noopener" className="text-link underline underline-offset-4"><T k="post.facebook" /></a>}
+            {report && <a href={report} target={site.repository ? '_blank' : undefined} rel="noopener" className="text-link underline underline-offset-4"><T k="post.report" /></a>}
+          </p>
+        )}
 
         <Ad sponsor={endAd} lang={lang} className="mt-10 max-w-2xl" />
 

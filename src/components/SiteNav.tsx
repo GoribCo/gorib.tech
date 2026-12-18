@@ -8,6 +8,7 @@ import SettingsMenu from './SettingsMenu'
 import { TopicIcon } from './TopicCover'
 import { useI18n } from './I18n'
 import { asset } from '@/lib/url'
+import { useSaved } from '@/lib/readState'
 import type { Language, Topic } from '@/lib/types'
 
 // Menus are built at build time from the content folders (see layout.tsx);
@@ -22,6 +23,8 @@ const icons = {
   posts: <><path d="M5 3h10l4 4v14H5z" /><path d="M9 11h6M9 15h6" /></>,
   series: <><circle cx="6" cy="5" r="2.5" /><circle cx="18" cy="12" r="2.5" /><circle cx="6" cy="19" r="2.5" /><path d="M8.5 5H12a3 3 0 0 1 3 3v1M15 15v1a3 3 0 0 1-3 3H8.5" strokeDasharray="2.5 3.5" /></>,
   topics: <><path d="M12 3 16.5 7.5 12 12 7.5 7.5Z" /><circle cx="7" cy="16.5" r="3.5" /><path d="M14 13.5h6.5v6.5H14z" /></>,
+  glossary: <><path d="M5 4a2 2 0 0 1 2-2h12v17H7a2 2 0 0 0-2 2z" /><path d="M5 21a1.5 1.5 0 0 0 1.5 1H19v-3M9.5 14 12 7l2.5 7M10.4 11.8h3.2" /></>,
+  saved: <path d="M6 3h12v18l-6-4.5L6 21z" />,
   search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></>,
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,
   about: <><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8v.01" /></>,
@@ -57,7 +60,7 @@ export function TopNav({ siteName }: { siteName: string }) {
 
 // Fixed site menu (desktop sidebar + mobile "Menu" sheet). Groups are separated by a divider.
 const MENU: [string, keyof typeof icons, string][][] = [
-  [['/', 'home', 'nav.home'], ['/posts/', 'posts', 'menu.posts'], ['/series/', 'series', 'menu.series'], ['/topics/', 'topics', 'menu.topics']],
+  [['/', 'home', 'nav.home'], ['/posts/', 'posts', 'menu.posts'], ['/series/', 'series', 'menu.series'], ['/topics/', 'topics', 'menu.topics'], ['/glossary/', 'glossary', 'menu.glossary'], ['/saved/', 'saved', 'menu.saved']],
   [['/about/', 'about', 'menu.about'], ['/contact/', 'contact', 'menu.contact']],
   [['/faq/', 'faq', 'menu.faq'], ['/terms/', 'terms', 'menu.terms'], ['/privacy/', 'privacy', 'menu.privacy']],
 ]
@@ -75,7 +78,8 @@ function usePostsActive(languages: Language[]) {
 /** `counts`: numbers beside menu items, by address. `contact`: false hides the Contact page while site.md has no email or links. `sheet`: the mobile menu. */
 type MenuProps = { languages: Language[]; counts: Record<string, number>; contact: boolean }
 
-function MenuList({ languages, counts, contact, onPick, sheet }: MenuProps & { onPick?: () => void; sheet?: boolean }) {
+function MenuList({ languages, counts: built, contact, onPick, sheet }: MenuProps & { onPick?: () => void; sheet?: boolean }) {
+  const counts: MenuProps['counts'] = { ...built, '/saved/': useSaved().saved.size }
   const pathname = usePathname()
   const { t, num } = useI18n()
   const postsActive = usePostsActive(languages)

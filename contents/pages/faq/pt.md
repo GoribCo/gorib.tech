@@ -21,7 +21,7 @@ Eles são escritos com ajuda de IA e revisados por uma pessoa antes da publicaç
 
 ## Posso ler sem internet?
 
-As páginas que você já abriu ficam salvas no navegador, então normalmente dá para abri-las de novo sem internet. Você também pode instalar o site na tela inicial do celular.
+As páginas que você já abriu ficam salvas no navegador, então normalmente dá para abri-las de novo sem internet. Para guardar uma série inteira, abra a série e escolha **Baixar para ler sem internet**. Você também pode instalar o site na tela inicial do celular.
 
 ## Posso mudar o tamanho do texto ou as cores?
 

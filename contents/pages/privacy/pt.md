@@ -11,7 +11,8 @@ Essas informações ficam no seu aparelho. Elas não são enviadas para nós.
 
 - **Suas configurações:** tema, tamanho da letra e idioma, se você mudar.
 - **As partes que você marcou como lidas:** uma lista desses artigos, para mostrar seu progresso numa série.
-- **As páginas que você abriu:** ficam salvas para abrir mesmo sem internet.
+- **Os artigos que você salvou para depois:** uma lista desses artigos, para a sua página Salvos.
+- **As páginas que você abriu e as séries que você baixou:** ficam salvas para abrir mesmo sem internet.
 - **A mensagem de instalação:** se você fechar, o navegador lembra disso até você fechar a aba.
 
 Você pode apagar tudo isso limpando os dados do site nas configurações do navegador.

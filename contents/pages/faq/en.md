@@ -21,7 +21,7 @@ They are written with AI help and reviewed by a person before they are published
 
 ## Can I read without an internet connection?
 
-Pages you have already opened are saved in your browser, so you can usually open them again offline. You can also install the site on your phone's home screen.
+Pages you have already opened are saved in your browser, so you can usually open them again offline. To keep a whole series, open it and choose **Download to read offline**. You can also install the site on your phone's home screen.
 
 ## Can I change the text size or the colours?
 

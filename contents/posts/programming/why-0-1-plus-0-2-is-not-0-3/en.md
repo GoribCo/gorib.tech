@@ -112,4 +112,18 @@ Almost. In JavaScript, normal numbers are all floating point, and whole numbers 
 - Do not compare calculated fractions with `===`. Check that they are close enough.
 - For money, use whole numbers of the smallest unit or a decimal type.
 
+## Check yourself
+
+> [!QUESTION] Why does `0.1 + 0.2` not give exactly `0.3`?
+>
+> The computer stores numbers in binary, and 0.1 and 0.2 never end in binary. It stores the closest values it can, and their tiny errors show up in the sum.
+
+> [!QUESTION] How should you check whether two calculated fractions are equal?
+>
+> Check that they are close enough, not equal. In Python, use `math.isclose(a, b)`. In JavaScript, check that the difference is smaller than a tolerance you choose.
+
+> [!QUESTION] A shop adds up prices such as 19.99. How should it store them?
+>
+> As whole numbers of the smallest unit (1999 cents), or in a decimal type such as Python's `Decimal`. Then every cent is exact.
+
 **Read more:** [Python's guide to floating-point limits](https://docs.python.org/3/tutorial/floatingpoint.html) and [MDN on JavaScript numbers](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number).

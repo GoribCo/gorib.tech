@@ -11,7 +11,8 @@ Estos datos se quedan en tu dispositivo. No nos llegan a nosotros.
 
 - **Tus ajustes:** tema, tamaño de letra e idioma, si los cambias.
 - **Las partes que marcaste como leídas:** una lista de esos artículos, para mostrar tu avance en una serie.
-- **Las páginas que abriste:** se guardan para que se puedan abrir sin conexión.
+- **Los artículos que guardaste para después:** una lista de esos artículos, para tu página Guardados.
+- **Las páginas que abriste y las series que descargaste:** se guardan para que se puedan abrir sin conexión.
 - **El mensaje de instalación:** si lo cierras, tu navegador lo recuerda hasta que cierres la pestaña.
 
 Puedes borrar todo esto eliminando los datos del sitio en los ajustes de tu navegador.
