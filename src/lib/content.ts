@@ -159,8 +159,10 @@ export function getPost(lang: string, topic: string, slug: string): Post | null 
   return post.draft && !showDrafts ? null : post
 }
 
-/** False for the address of a post (/{lang}/{topic}/{slug}/) that does not exist or is still a draft. */
-export function postExists(href: string): boolean {
+/** False for the address of a post (/{lang}/{topic}/{slug}/) or series (/series/{slug}/) that does not exist or is still a draft. */
+export function linkExists(href: string): boolean {
+  const series = href.match(/^\/series\/([\w-]+)\/?(?:[?#].*)?$/)?.[1]
+  if (series) return getAllSeries().some(s => s.slug === series)
   const [, lang, topic, slug] = href.match(/^\/(\w+)\/([\w-]+)\/([\w-]+)\/?(?:[?#].*)?$/) ?? []
   return !slug || !allLanguages().some(l => l.code === lang) || !!getPost(lang, topic, slug)
 }

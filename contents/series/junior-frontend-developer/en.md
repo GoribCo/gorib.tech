@@ -11,8 +11,8 @@ stages:
       - post: networking/how-the-web-works
       - post: frontend/html-fundamentals
       - post: frontend/css-fundamentals
-      - planned: "CSS Layout: Flexbox and Grid"
-      - planned: "Responsive Design"
+      - post: frontend/css-layout
+      - post: frontend/responsive-design
   - title: "Everyday tools"
     parts:
       - planned: "The Command Line for Beginners"

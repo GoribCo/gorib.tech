@@ -5,7 +5,7 @@ import { visit } from 'unist-util-visit'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeSlug from 'rehype-slug'
-import { postExists, uiText } from '@/lib/content'
+import { linkExists, uiText } from '@/lib/content'
 import { asset, mediaPath } from '@/lib/url'
 import remarkCallouts, { type CalloutType } from '@/lib/remarkCallouts'
 import Callout from './Callout'
@@ -39,8 +39,8 @@ const components = (lang: string, sponsor?: Sponsor | null, dir = ''): Component
   ...{ 'quiz-set': ({ children }: { children?: React.ReactNode }) => <QuizSet lang={lang}>{children}</QuizSet> },
   // links and images inside the site get the base path; a bare file name is a picture beside the text
   a: ({ node: _, href = '', children, ...rest }) =>
-    // A post that is not published yet: only its name, which becomes a link when the post appears
-    !postExists(href) ? <>{children}</> : href.startsWith('/') ? <Link href={href}>{children}</Link> : <a href={href} {...rest}>{children}</a>,
+    // A post or series that is not published yet: only its name, which becomes a link when the post appears
+    !linkExists(href) ? <>{children}</> : href.startsWith('/') ? <Link href={href}>{children}</Link> : <a href={href} {...rest}>{children}</a>,
   img: ({ node: _, src, alt = '', ...rest }) => <img src={asset(mediaPath(dir, String(src ?? '')))} alt={alt} loading="lazy" {...rest} />,
   table: ({ children }) => <div className="wide overflow-x-auto" tabIndex={0}><table>{children}</table></div>,
   aside: ({ node, children }) => node?.properties.dataAd !== undefined

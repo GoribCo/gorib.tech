@@ -14,7 +14,7 @@ You have a folder with `website`, `website-final`, `website-final-2` and `websit
 
 **GitHub** is something else: a website that stores Git projects online, so that others can see them and work on them with you. Git works without GitHub, on your own computer, with no internet.
 
-We will use a small recipe book instead of code, so you need no programming. You do need a terminal, the window where you type commands.
+We will use a small recipe book instead of code, so you need no programming. You do need a terminal, the window where you type commands. On Windows, use Git Bash, which is installed together with Git. In the examples, lines that start with `$` are what you type (without the `$`), and the other lines are Git's answer.
 
 ## Set up, once
 
@@ -24,7 +24,10 @@ Install Git from [git-scm.com](https://git-scm.com/install/), then tell it who y
 git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
 git config --global init.defaultBranch main
+git config --global pull.rebase false
 ```
+
+The third line names the first branch of new projects `main`, as GitHub does. The fourth tells Git to merge when you and somebody else both have new commits. Without it, `git pull` stops at that moment with an error.
 
 > [!WARNING]
 > When you publish a project, this email address becomes public with it. GitHub can give you a private address to use instead, in your account's email settings.
@@ -39,7 +42,7 @@ cd recipes
 git init
 ```
 
-Now create two files in that folder with any text editor. `README.md` contains the line `# Recipes`, and `soup.txt` contains this:
+Now create two files in that folder with a code editor such as Visual Studio Code, or any editor that saves plain text. `README.md` contains the line `# Recipes`, and `soup.txt` contains this:
 
 ```text title="soup.txt"
 Lentil soup
@@ -77,6 +80,9 @@ $ git commit -m "Add the soup recipe"
 
 A **commit** is a snapshot of your project at one moment, with your name, the time and a message. `8d7aa0d` is the start of its ID. Yours will be different.
 
+> [!TIP]
+> If you forget `-m` and the message, Git opens a text editor inside the terminal, often one called Vim. To get out, press `Esc`, type `:q!` and press Enter. Nothing is committed, and you can try again.
+
 ```mermaid title="The three places a change can be"
 flowchart TD
   A[Your files] -->|git add| B[Staging area:<br/>what the next commit will contain]
@@ -106,6 +112,8 @@ index e9f5cc0..24219b7 100644
 
 A line that starts with `-` was removed, and one with `+` was added. (Our recipe lines start with a dash of their own, which is why you see two.) Git shows a changed line as an old line removed and a new one added.
 
+`git diff` shows only changes that you have **not** added yet. After `git add` it is empty, and `git diff --staged` shows what the next commit will contain. If a long answer fills the window and the terminal seems stuck, press `q` to leave it.
+
 Save it, then look at the history:
 
 ```text
@@ -128,7 +136,15 @@ $ git switch -c add-rice
 Switched to a new branch 'add-rice'
 ```
 
-Create `rice.txt` with a rice recipe, and commit it on this branch:
+Create a second recipe:
+
+```text title="rice.txt"
+Rice
+
+- 1 cup rice
+```
+
+Commit it on this branch:
 
 ```text
 $ git add rice.txt
@@ -138,7 +154,7 @@ $ git commit -m "Add the rice recipe"
  create mode 100644 rice.txt
 ```
 
-Now go back to `main`. The file is gone from the folder, because it does not exist on this branch:
+Now go back to `main`. The file is gone from the folder, because it was never committed on this branch:
 
 ```text
 $ git switch main
@@ -161,9 +177,16 @@ $ git branch -d add-rice
 Deleted branch add-rice (was 61cfe6f).
 ```
 
+Commit your work before you switch branches. Changes that are not committed belong to no branch: Git carries them along to the next one, or refuses to switch if they would be overwritten.
+
 ## When two changes meet: a conflict
 
-Git merges changes in different places by itself. It needs your help when **the same lines** were changed in two ways. Here, one branch added chili to the salt, while `main` added lemon:
+Git merges changes in different places by itself. It needs your help when **the same lines** were changed in two ways. Let us cause a conflict on purpose.
+
+1. Make a branch with `git switch -c spicy`. In `soup.txt`, change `- salt` to `- salt and chili`, and save the change with `git commit -am "Make the soup spicy"`.
+2. Go back with `git switch main`. The soup has only salt again. Change the same line to `- salt and lemon`, and run `git commit -am "Add lemon to the soup"`.
+
+Now merge the two:
 
 ```text
 $ git merge spicy
@@ -213,7 +236,15 @@ If you feel lost in the middle of a merge, `git merge --abort` takes you back to
 git restore soup.txt
 ```
 
-**You committed something wrong.** `git revert` makes a new commit that does the opposite. The history stays complete, so this is safe even when others already have the commit:
+**You added a file by mistake.** This takes it out of the next commit and keeps your change in the file:
+
+```bash
+git restore --staged soup.txt
+```
+
+If you already ran `git add`, you need this command first. `git restore soup.txt` alone then changes nothing, and it does not tell you so.
+
+**You committed something wrong.** `git revert` makes a new commit that does the opposite. The history stays complete, so this is safe even when others already have the commit. Here, the last commit added salt to the rice, and we do not want it:
 
 ```text
 $ git log --oneline -1
@@ -228,17 +259,22 @@ $ git revert --no-edit HEAD
 
 ## Put it on GitHub
 
-Create a free account on [github.com](https://github.com/), then a new, empty repository. GitHub shows you its address. Connect your project to it and send your commits:
+Create a free account on [github.com](https://github.com/), then a new repository. Leave it **empty**: do not let GitHub add a README, a licence or a `.gitignore`, or your first push is rejected. GitHub shows you its address. Connect your project to it and send your commits:
 
 ```bash
 git remote add origin https://github.com/YOUR-NAME/recipes.git
 git push -u origin main
 ```
 
-`origin` is the usual name for the online copy. GitHub asks you to sign in the first time. After that, two commands keep both sides the same:
+`origin` is the usual name for the online copy.
+The first time, you have to sign in. Git for Windows opens your browser for this. On a Mac or Linux, Git may ask for a username and password in the terminal, and **the password of your GitHub account does not work there**. The easiest way is to install [GitHub CLI](https://cli.github.com/) and run `gh auth login` once. It signs you in through the browser.
+
+After that, two commands keep both sides the same:
 
 - `git push` sends your new commits to GitHub.
 - `git pull` brings the commits of others to you.
+
+If a push is rejected with the words `fetch first`, GitHub has commits that you do not have yet. Run `git pull`, then push again.
 
 To copy an existing project to your computer, use `git clone` with its address.
 
@@ -263,7 +299,7 @@ node_modules/
 .env
 ```
 
-Git now ignores them. Make this file **before** your first commit, because it has no effect on files that Git already tracks.
+Git now ignores them. Make this file **before** your first commit, because it has no effect on files that Git already tracks. To stop tracking a file but keep it on your computer, run `git rm --cached .env` and commit.
 
 > [!WARNING]
 > If you push a password or a key to GitHub, deleting it in a new commit is not enough: it is still in the history. Treat it as stolen. [Cancel it and make a new one](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) first.
@@ -280,9 +316,43 @@ Git now ignores them. Make this file **before** your first commit, because it ha
 - `git add` chooses changes, `git commit` saves them, and `git status` tells you where you are.
 - A branch is a safe place to try something. `git merge` brings it back.
 - A conflict is a question, not an error: choose what the lines should say, then commit.
-- `git restore` throws away unsaved changes. `git revert` undoes a commit safely.
+- `git restore` throws away changes that you have not committed. `git revert` undoes a commit safely.
 - GitHub keeps a copy online, and pull requests let people work together.
+
+## Check yourself
+
+> [!QUESTION] You change `soup.txt` and create a new file, `bread.txt`. Then you run `git commit -am "Add bread"`. What is in the commit?
+>
+> - [ ] Both files
+> - [x] Only the change in `soup.txt`
+> - [ ] Only `bread.txt`
+>
+> `-a` adds changed files that Git already knows. A new file needs `git add bread.txt` first. `git status` would show it as untracked.
+
+> [!QUESTION] `git merge` stops with a conflict in one file. What do you do?
+>
+> - [ ] Delete the project and clone it again
+> - [ ] Run `git commit` at once, because Git has already chosen the best version
+> - [x] Edit the file to say what you want, remove the marker lines, then add and commit it
+>
+> Git does not choose for you. It puts both versions in the file and waits for your decision. If you want to stop instead, use `git merge --abort`.
+
+> [!QUESTION] You pushed a commit with a mistake, and your team already has it. What is the safe way to undo it?
+>
+> - [x] `git revert`
+> - [ ] `git restore`
+> - [ ] Delete the commit and push with `--force`
+>
+> `git revert` adds a new commit that does the opposite, so nobody's history breaks. `git restore` only brings back files that you have not committed, and a forced push can destroy the work of others.
+
+> [!QUESTION] You pushed a file with a password to GitHub. What do you do first?
+>
+> - [ ] Add the file to `.gitignore`
+> - [ ] Delete the file in a new commit
+> - [x] Change the password
+>
+> The old commit still contains the password, and somebody may have copied it already. Once it is changed, the copy is worthless. Then you can clean up the repository.
 
 **Next:** this post is part of the path [Become a Junior Frontend Developer](/series/junior-frontend-developer/). If you have not made a web page yet, start with [HTML Fundamentals](/en/frontend/html-fundamentals/), and keep it in Git from the first line.
 
-**Read more:** the free book [Pro Git](https://git-scm.com/book/en/v2), GitHub's [Hello World](https://docs.github.com/en/get-started/start-your-journey/hello-world) guide, and the reference pages for [`git switch`](https://git-scm.com/docs/git-switch), [`git restore`](https://git-scm.com/docs/git-restore) and [`git revert`](https://git-scm.com/docs/git-revert).
+**Read more:** the free book [Pro Git](https://git-scm.com/book/en/v2), GitHub's [Hello World](https://docs.github.com/en/get-started/using-github/hello-world) guide, and the reference pages for [`git switch`](https://git-scm.com/docs/git-switch), [`git restore`](https://git-scm.com/docs/git-restore) and [`git revert`](https://git-scm.com/docs/git-revert).

@@ -70,7 +70,7 @@ Inside the text you can use:
 - Tables, footnotes and task lists (GitHub style).
 - `##` and `###` headings, which build the table of contents.
 - Links to other pages of the site as `/en/databases/caching/`, with the base path added for you.
-  A link to a post that is still a draft shows only its text, and becomes a link when that post is published.
+  A link to a post or series that is still a draft shows only its text, and becomes a link when that is published.
 - Pictures: put the file in the post's folder, beside `en.md`, and write only its name: `![What the picture shows](name.png)`. All languages of the post share the folder, so a picture with text in it can have one file per language, such as `name-bn.png`. `cover: name.jpg` at the top works the same way. `npm run check` stops the build if a picture is missing. Pictures of drafts are not published.
 
 ## Add a series

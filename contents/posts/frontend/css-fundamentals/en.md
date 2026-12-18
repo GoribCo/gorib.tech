@@ -328,6 +328,6 @@ You can also edit values right there and see the effect at once. The changes are
 >
 > `rem` is relative to the font size of the page. Text in `px` ignores the size that the reader has chosen in the browser settings.
 
-**Next:** your page looks good in one column. The next subject is layout: Flexbox and Grid put things side by side and build pages that change with the screen size. MDN's [CSS layout](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout) is a good place to start.
+**Next:** your page looks good in one column. The next part, [CSS Layout: Flexbox and Grid](/en/frontend/css-layout/), puts things side by side and builds a layout that fits any screen.
 
 **Read more:** MDN's [CSS styling basics](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics), [Specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity), [The box model](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model) and [`box-sizing`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing).

@@ -216,6 +216,11 @@ for (const [key, langs] of posts) for (const l of langs)
     if (languages.includes(to) && !posts.has(target)) errors.push(`contents/posts/${key}/${l}.md: links to /${to}/${target}/, but there is no such post`)
     else if (languages.includes(to) && !posts.get(target).includes(to)) warnings.push(`contents/posts/${key}/${l}.md: links to /${to}/${target}/, which has no ${to} version yet, so it is not a link`)
 
+// Links from a post to a series: the series must exist (a draft is fine, as above)
+for (const [key, langs] of posts) for (const l of langs)
+  for (const [, id] of fs.readFileSync(path.join(postsDir, key, `${l}.md`), 'utf-8').replace(FENCES, '').matchAll(/\]\(\/series\/([\w-]+)\/?(?:#[^)]*)?\)/g))
+    if (!fs.existsSync(path.join(root, 'series', id))) errors.push(`contents/posts/${key}/${l}.md: links to /series/${id}/, but there is no such series`)
+
 // Links to the glossary: the word must be there
 {
   const f = path.join(root, 'pages', 'glossary', 'en.md')
