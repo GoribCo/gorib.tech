@@ -4,7 +4,7 @@ import NavProgress from '@/components/NavProgress'
 import './globals.css'
 import ThemeProvider from '@/components/ThemeProvider'
 import { TopNav, SiteMenu, TopicBar, BottomNav } from '@/components/SiteNav'
-import { getAllPosts, getSite, getTopics, getLanguages, getUiDictionaries, groupTranslations } from '@/lib/content'
+import { getAllPosts, getAllSeries, getSite, getTopics, getLanguages, getUiDictionaries, groupTranslations } from '@/lib/content'
 import { I18nProvider } from '@/components/I18n'
 import ServiceWorkerRegistrar from '@/components/ServiceWorkerRegistrar'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
@@ -87,7 +87,7 @@ export default function RootLayout({
 }) {
   const languages = getLanguages()
   const menus = Object.fromEntries(languages.map(l => [l.code, getTopics(l.code)]))
-  const postCount = groupTranslations(getAllPosts()).length
+  const counts = { '/posts/': groupTranslations(getAllPosts()).length, '/series/': getAllSeries().length }
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -143,7 +143,7 @@ export default function RootLayout({
           <TopNav siteName={site.name} />
           {/* Desktop: site menu sidebar left of content. Language and topic bar above content on language pages. */}
           <div className="max-w-7xl mx-auto lg:flex lg:items-start">
-            <SiteMenu languages={languages} postCount={postCount} contact={hasContact} />
+            <SiteMenu languages={languages} counts={counts} contact={hasContact} />
             <div className="flex-1 min-w-0">
               <TopicBar languages={languages} menus={menus} />
               <main className="px-4 sm:px-6 pt-6 pb-12">
@@ -152,7 +152,7 @@ export default function RootLayout({
             </div>
           </div>
           <SiteFooter />
-          <BottomNav languages={languages} postCount={postCount} contact={hasContact} />
+          <BottomNav languages={languages} counts={counts} contact={hasContact} />
           <InstallBanner name={site.name} />
         </I18nProvider>
         </ThemeProvider>

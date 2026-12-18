@@ -72,10 +72,10 @@ function usePostsActive(languages: Language[]) {
   return pathname.startsWith('/posts/') || languages.some(l => l.code === lang)
 }
 
-/** `contact`: false hides the Contact page while site.md has no email or links. `sheet`: the mobile menu. */
-type MenuProps = { languages: Language[]; postCount: number; contact: boolean }
+/** `counts`: numbers beside menu items, by address. `contact`: false hides the Contact page while site.md has no email or links. `sheet`: the mobile menu. */
+type MenuProps = { languages: Language[]; counts: Record<string, number>; contact: boolean }
 
-function MenuList({ languages, postCount, contact, onPick, sheet }: MenuProps & { onPick?: () => void; sheet?: boolean }) {
+function MenuList({ languages, counts, contact, onPick, sheet }: MenuProps & { onPick?: () => void; sheet?: boolean }) {
   const pathname = usePathname()
   const { t, num } = useI18n()
   const postsActive = usePostsActive(languages)
@@ -89,7 +89,7 @@ function MenuList({ languages, postCount, contact, onPick, sheet }: MenuProps & 
           className={`flex min-h-11 items-center gap-3 rounded-md px-3 ${active(href) ? 'bg-soft font-bold' : 'hover:bg-soft'}`}>
           <Icon name={icon} />
           <span className="flex-1 truncate">{t(key)}</span>
-          {!sheet && href === '/posts/' && <span className="font-normal text-dim">{num(postCount)}</span>}
+          {counts[href] > 0 && <span className="font-normal text-dim">{num(counts[href])}</span>}
         </Link>
       ))}
     </div>
