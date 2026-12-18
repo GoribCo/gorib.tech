@@ -149,7 +149,7 @@ A form lets visitors send information. Every field needs a `<label>`, connected 
 - `required` stops the form from being sent while the field is empty.
 - `name` is the name the value is sent under. `action` is where the form is sent, and `method="post"` sends it in the request body (see [How the Web Works](/en/networking/how-the-web-works/)).
 
-The `action` here is only an example address: to receive messages for real, you need a server or a form service.
+The `action` here is only an example address: to receive messages for real, you need a [server](/glossary/#server) or a form service.
 
 ## The whole page
 

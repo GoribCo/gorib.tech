@@ -263,6 +263,7 @@ export function getAllSeries(): Series[] {
       level: levelOf(data.level),
       draft: !!data.draft,
       featured: !!data.featured,
+      goal: str(data.goal),
       cover: str(data.cover),
       text: mapLang(files, f => ({ title: str(f.data.title ?? titleCase(slug)), description: str(f.data.description), body: f.content.trim() })),
       stages,
@@ -283,6 +284,9 @@ export function getSeriesOf(p: { topic: string; slug: string }): SeriesPlace[] {
     return [{ series, part: parts[i], prev: parts.slice(0, i).findLast(x => x.item), next: parts.slice(i + 1).find(x => x.item) }]
   })
 }
+
+/** What a series is for, in the order of the file (SeriesFinder). */
+export const getGoals = () => readJson('goals.json') as Record<string, Localized<string>>
 
 /** English title, for metadata and lists outside the interface. */
 export const seriesTitle = (s: Series) => s.text[pickLang(s.text, 'en')].title

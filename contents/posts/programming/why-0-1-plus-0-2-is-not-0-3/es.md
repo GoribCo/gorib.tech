@@ -14,7 +14,7 @@ console.log(0.1 + 0.2)         // 0.30000000000000004
 console.log(0.1 + 0.2 === 0.3) // false
 ```
 
-No es un error de JavaScript. Python da la misma respuesta, y también la mayoría de los lenguajes cuando usan su tipo normal de números decimales. La razón está en cómo las computadoras guardan las fracciones.
+No es un [error](/glossary/#bug) (bug) de JavaScript. Python da la misma respuesta, y también la mayoría de los lenguajes cuando usan su tipo normal de números decimales. La razón está en cómo las computadoras guardan las fracciones.
 
 ## Algunas fracciones no terminan nunca
 

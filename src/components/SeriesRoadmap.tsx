@@ -5,6 +5,7 @@ import type { Series, SeriesPart } from '@/lib/types'
 import { pickLang } from '@/lib/pickLang'
 import { useRead } from '@/lib/readState'
 import { T, useI18n } from './I18n'
+import Certificate from './Certificate'
 import DownloadSeries from './DownloadSeries'
 import ReadToggle from './ReadToggle'
 import Stitch from './Stitch'
@@ -35,6 +36,8 @@ export function SeriesProgress({ s }: { s: Series }) {
               {next.n === 1 ? <T k="series.start" /> : <T k="series.continue" n={next.n} />}
             </Link>
           : <p className="mt-4 font-bold"><T k="series.done" /></p>}
+        {/* Only for a whole series: not while parts are still planned */}
+        {done === s.total && <Certificate title={s.text[pickLang(s.text, locale)].title} lang={locale} parts={s.total} />}
         <DownloadSeries pages={[`/series/${s.slug}/`, ...published.map(p => versionIn(p, locale)!.url)]} />
       </>}
     </div>

@@ -8,7 +8,7 @@ tags: [api, backend, security, performance]
 draft: true
 ---
 
-One client has a bug and calls your API in a tight loop: a thousand requests a second. Your server slows down for everyone. Or someone tries every password for one account. Or a scraper downloads your whole catalogue in a minute.
+One [client](/glossary/#client) has a [bug](/glossary/#bug) and calls your [API](/glossary/#api) in a tight loop: a thousand requests a second. Your server slows down for everyone. Or someone tries every password for one account. Or a scraper downloads your whole catalogue in a minute.
 
 **Rate limiting** stops this. It counts the requests each client makes and refuses the ones above an agreed limit, so that one client cannot use up the service for all the others.
 
@@ -18,7 +18,7 @@ This post explains the main algorithms, builds a working limiter in Node.js, and
 
 A rate limit is a rule like "each API key may make **100 requests per minute**". It has three parts:
 
-- **Who is counted.** Usually an API key or a logged-in user. For anonymous traffic, often the IP address, which is weaker: many users can share one IP address (an office, a mobile network), and one attacker can use many.
+- **Who is counted.** Usually an API key or a logged-in user. For anonymous traffic, often the [IP address](/glossary/#ip-address), which is weaker: many users can share one IP address (an office, a mobile network), and one attacker can use many.
 - **How many requests.**
 - **In what time window.**
 
@@ -127,7 +127,7 @@ The first five use up the bucket. The next three are refused, and each refusal s
 
 ## Answering a refused request: 429 and Retry-After
 
-HTTP has a status code for this: **`429 Too Many Requests`**, defined in [RFC 6585](https://www.rfc-editor.org/rfc/rfc6585.html). With it, the server may send a **`Retry-After`** header: either a number of seconds to wait, or a date ([RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3)).
+[HTTP](/glossary/#http) has a status code for this: **`429 Too Many Requests`**, defined in [RFC 6585](https://www.rfc-editor.org/rfc/rfc6585.html). With it, the server may send a **`Retry-After`** header: either a number of seconds to wait, or a date ([RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3)).
 
 Here is a small server that gives each API key its own bucket of 3 tokens, refilled at one per second:
 

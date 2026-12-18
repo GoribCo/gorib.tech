@@ -10,7 +10,7 @@ export default function SponsorAd({ sponsor, lang, className = '' }: { sponsor: 
   const code = pickLang(sponsor.text, lang)
   const s = sponsor.text[code]
   return (
-    <aside className={className}>
+    <aside className={`no-print ${className}`}>
       <p className="mb-2 flex flex-wrap gap-x-4 text-sm text-dim"><strong><T k="ad.label" /></strong><span><T k="ad.earn" /></span></p>
       {/* rel="sponsored": Google asks for it on paid links. Without "noreferrer", so the shop sees which site sent the reader. */}
       <a href={s.url} target="_blank" rel="sponsored noopener" lang={code} className="group grid items-center gap-x-6 gap-y-3 text-ink no-underline sm:grid-cols-[2fr_3fr]">

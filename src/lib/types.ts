@@ -81,6 +81,7 @@ export interface Series {
   level: Level | ''
   draft: boolean
   featured: boolean // shown first on the home page
+  goal: string // key in contents/goals.json, '' if none
   cover: string
   text: Localized<{ title: string; description: string; body: string }>
   stages: SeriesStage[] // order from the English file (or the first one)

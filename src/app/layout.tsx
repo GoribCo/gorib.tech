@@ -5,7 +5,7 @@ import './globals.css'
 import ThemeProvider from '@/components/ThemeProvider'
 import { TopNav, SiteMenu, TopicBar, BottomNav } from '@/components/SiteNav'
 import { getAllPosts, getAllSeries, getAllTopics, getSite, getTopics, getLanguages, getUiDictionaries, groupTranslations } from '@/lib/content'
-import { I18nProvider } from '@/components/I18n'
+import { I18nProvider, T } from '@/components/I18n'
 import ServiceWorkerRegistrar from '@/components/ServiceWorkerRegistrar'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
 import AdSenseScript from '@/components/AdSenseScript'
@@ -139,6 +139,7 @@ export default function RootLayout({
               switched on in AdSense first (README → Advertising). */}
           {adsOn && <AdSenseScript />}
           <ServiceWorkerRegistrar />
+          <a href="#main" className="no-print sr-only rounded-md bg-fill px-4 py-2 font-bold text-white focus:not-sr-only focus:fixed focus:start-4 focus:top-2 focus:z-[70] focus:px-4 focus:py-2"><T k="nav.skip" /></a>
           <NavProgress />
           <TopNav siteName={site.name} />
           {/* Desktop: site menu sidebar left of content. Language and topic bar above content on language pages. */}
@@ -146,7 +147,7 @@ export default function RootLayout({
             <SiteMenu languages={languages} counts={counts} contact={hasContact} />
             <div className="flex-1 min-w-0">
               <TopicBar languages={languages} menus={menus} />
-              <main className="px-4 sm:px-6 pt-6 pb-12">
+              <main id="main" tabIndex={-1} className="scroll-mt-20 px-4 sm:px-6 pt-6 pb-12">
                 {children}
               </main>
             </div>

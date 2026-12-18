@@ -25,7 +25,7 @@ flowchart TD
   E --> F[Reports and questions]
 ```
 
-- **Extract:** read the data from where it is: a file, a website's API, another database.
+- **Extract:** read the data from where it is: a file, a website's [API](/glossary/#api), another [database](/glossary/#database).
 - **Transform:** check it, correct it and bring it into one shape.
 - **Load:** save it in a database made for questions.
 

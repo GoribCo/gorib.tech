@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { getAllSeries } from '@/lib/content'
+import { getAllSeries, getGoals } from '@/lib/content'
+import SeriesFinder from '@/components/SeriesFinder'
 import SeriesCard from '@/components/SeriesCard'
 import { T } from '@/components/I18n'
 import { ListHeader, markdownPage } from '@/components/MarkdownPage'
@@ -12,6 +13,8 @@ export default function SeriesListPage() {
   return (
     <div>
       <ListHeader slug="series" />
+      {/* With one or two series, the list below is quicker to read than a question */}
+      {series.filter(s => s.goal && s.items.length).length >= 3 && <SeriesFinder series={series.filter(s => s.items.length)} goals={getGoals()} />}
       {!series.length && <p><T k="series.empty" /></p>}
       <div className="grid gap-x-12 gap-y-6 md:grid-cols-2">{series.map(s => <SeriesCard key={s.slug} s={s} />)}</div>
     </div>

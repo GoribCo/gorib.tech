@@ -4,6 +4,7 @@ description: "From your first web page to your first job, one step at a time."
 level: beginner
 featured: true
 draft: true
+goal: websites
 stages:
   - title: "Web basics"
     parts:

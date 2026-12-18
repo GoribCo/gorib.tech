@@ -14,7 +14,7 @@ An **API gateway** puts one front door in front of all of them. Clients talk onl
 
 ## What it is
 
-An API gateway is a server that sits between clients and your backend services. It receives every request from outside, does the work that all requests need, and forwards each one to the service that handles it.
+An API gateway is a server that sits between clients and your [backend](/glossary/#backend) services. It receives every request from outside, does the work that all requests need, and forwards each one to the service that handles it.
 
 ```mermaid title="Clients talk only to the gateway"
 flowchart TD
@@ -36,7 +36,7 @@ Most of a gateway's jobs are things every service would otherwise do on its own:
 - **Authentication:** check the API key or token once, at the door, and tell the service who the user is.
 - **Rate limiting:** apply the same limits to every service (see [Rate Limiting](/en/backend/rate-limiting/)).
 - **Logging and metrics:** one place that records every request, its status and how long it took.
-- **TLS termination:** handle HTTPS, so services inside the private network can use plain HTTP.
+- **TLS termination:** handle HTTPS, so services inside the private network can use plain [HTTP](/glossary/#http).
 - **Changing requests and responses:** add or remove headers, rename paths, or combine the answers of several services into one response.
 
 A gateway should not contain business rules, such as how a discount is calculated. Those belong in the services. The gateway handles the concerns that are the same for every request.
@@ -185,7 +185,7 @@ location /orders/ {
 
 A gateway is not free:
 
-- **One more network hop.** Every request passes one more server, which adds a little latency.
+- **One more network hop.** Every request passes one more server, which adds a little [latency](/glossary/#latency).
 - **A single point of failure.** If the gateway is down, everything is down. Run more than one copy behind a load balancer.
 - **A bottleneck for teams.** If every change needs an edit to one shared gateway configuration, the gateway team becomes a queue. Let teams own their own routes.
 - **Logic creeping in.** It is tempting to add "just one small rule" to the gateway. After a few years it holds business logic that nobody can find. Keep it to cross-cutting work.

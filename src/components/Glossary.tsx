@@ -8,7 +8,7 @@ import { useI18n } from './I18n'
 type Term = { term: string; text: React.ReactNode }
 
 /** "IP address" → "ip-address". Terms are the same (English) words in every language, so links work in all of them. */
-const idOf = (term: string) => term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+export const idOf = (term: string) => term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 export default function Glossary({ terms }: { terms: Record<string, Term[]> }) {
   const lang = pickLang(terms, useI18n().locale)

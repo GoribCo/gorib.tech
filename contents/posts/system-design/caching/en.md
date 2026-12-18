@@ -8,7 +8,7 @@ tags: [caching, performance, redis, http]
 draft: true
 ---
 
-Your product page reads the same product from the database every time someone opens it. A thousand visitors means a thousand identical queries with a thousand identical answers. The database gets busy, pages get slow, and nothing useful was gained by asking again.
+Your product page reads the same product from the [database](/glossary/#database) every time someone opens it. A thousand visitors means a thousand identical [queries](/glossary/#query) with a thousand identical answers. The database gets busy, pages get slow, and nothing useful was gained by asking again.
 
 A **cache** fixes this by remembering answers. This post explains how a cache works, where caches live, how to stop them from showing old data, and when you should not use one.
 
@@ -36,7 +36,7 @@ flowchart TD
 ```
 
 - **The browser cache** keeps files such as images, styles and scripts on the user's device, so they are not downloaded again.
-- **A CDN** (Content Delivery Network) is a network of servers in many cities. It keeps copies of your files close to users, so a reader in Dhaka does not wait for a server in another continent.
+- **A CDN** (Content Delivery Network) is a network of [servers](/glossary/#server) in many cities. It keeps copies of your files close to users, so a reader in Dhaka does not wait for a server in another continent.
 - **The application's memory** can hold results that are expensive to compute. It is the fastest place, but each server has its own copy, and it is lost when the app restarts.
 - **A shared cache** such as Redis or Memcached runs as a separate service. All your app servers use the same one, so a value cached by one server helps the others too.
 
@@ -228,7 +228,7 @@ Three other `Cache-Control` values are worth knowing:
 
 - **Data that must always be exact and current,** such as an account balance or the last seat on a flight. Showing an old value here is a real error, not just a slow page.
 - **Data that is rarely asked for twice.** If almost every request is a miss, the cache only adds work and memory.
-- **To hide a slow query you could fix.** If a query is slow because a table has no index, add the index first. A cache in front of a broken query still has to run that query on every miss. (See [Database Indexing](/en/databases/database-indexing/).)
+- **To hide a slow query you could fix.** If a query is slow because a table has no [index](/glossary/#index), add the index first. A cache in front of a broken query still has to run that query on every miss. (See [Database Indexing](/en/databases/database-indexing/).)
 - **Before you have a problem.** Every cache is another place where data can be wrong. Add one when you have measured that something is slow or overloaded.
 
 ## Common mistakes

@@ -8,7 +8,7 @@ tags: [web, http, dns, beginners]
 draft: true
 ---
 
-You type `example.com` into the browser, press Enter, and less than a second later a page appears. As a frontend developer, you will spend your days building what appears in that second. When a page is slow, blank or broken, you need to know which step went wrong.
+You type `example.com` into the browser, press Enter, and less than a second later a page appears. As a [frontend](/glossary/#frontend) developer, you will spend your days building what appears in that second. When a page is slow, blank or broken, you need to know which step went wrong.
 
 This post walks through every step, in order, and shows you commands to see each one for yourself.
 
@@ -91,7 +91,7 @@ The methods you will meet first:
 
 - `GET`: give me something. Opening a page or an image is a GET.
 - `POST`: here is some data. Sending a form is usually a POST.
-- `PUT`, `PATCH`, `DELETE`: replace, change or delete something, mostly used by APIs.
+- `PUT`, `PATCH`, `DELETE`: replace, change or delete something, mostly used by [APIs](/glossary/#api).
 
 ### Step 4: the HTTP response
 

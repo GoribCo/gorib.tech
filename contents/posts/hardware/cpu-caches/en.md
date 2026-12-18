@@ -48,7 +48,7 @@ Going by column takes **six to eight times longer**. Count the steps in the code
 
 ## The processor is fast, memory is far away
 
-A modern processor can do several simple operations in a **nanosecond**, a billionth of a second. Getting a number from the main memory (RAM) can take around a hundred nanoseconds. If the processor had to wait for that every time, it would spend most of its life waiting.
+A modern processor can do several simple operations in a **nanosecond**, a billionth of a second. Getting a number from the main memory ([RAM](/glossary/#ram)) can take around a hundred nanoseconds. If the processor had to wait for that every time, it would spend most of its life waiting.
 
 So there is a small, very fast memory inside the processor: the **cache**. It keeps copies of data that was used recently. There are usually several levels, each one larger and slower than the one before:
 
@@ -159,7 +159,7 @@ Clear code comes first. Think about memory order when all of these are true:
 
 1. You have **measured**, and this loop is where the time goes.
 2. It works through a lot of data: at least several megabytes.
-3. You already use a sensible algorithm. A better algorithm usually wins more than a better memory order.
+3. You already use a sensible [algorithm](/glossary/#algorithm). A better algorithm usually wins more than a better memory order.
 
 ## Common mistakes
 

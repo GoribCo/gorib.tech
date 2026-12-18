@@ -122,6 +122,9 @@
 
   .callout { @apply rounded-md bg-soft px-5 pt-3 pb-4; }
   .prose :is(.callout, blockquote) :not(pre) > code { @apply bg-page; }
+  /* The part that is being read aloud (ListenButton) */
+  .reader [data-speaking] { background: var(--soft); box-shadow: 0 0 0 0.4rem var(--soft); border-radius: 0.125rem; }
+
   /* Questions at the end of a post (> [!QUESTION]) */
   .question { @apply border-b border-line; }
   .question summary { @apply flex cursor-pointer list-none items-start gap-3 py-3.5 font-bold; }
@@ -164,6 +167,26 @@
     & .top-bar > div { opacity: 0; }
   }
 }
+
+/* Printing, or saving as a PDF: the text only, in the light colours */
+@media print {
+  html.dark {
+    color-scheme: light;
+    --page: #ffffff; --soft: #eef1f7; --ink: #17203a; --dim: #56607a; --line: #cfd6e4; --link: #1f4b99;
+    --thread: #b3203a; --leaf: #1d6350; --gold: #8a5200; --plum: #7a2f8f;
+  }
+  /* A diagram is already drawn in the dark colours, so it keeps its dark background */
+  html.dark .diagram > [role="img"] { background: #10182b; print-color-adjust: exact; }
+  .no-print, .top-bar, .bar-line, .ad, .quiz, h2:has(+ .quiz), .code button { display: none !important; }
+  .reader > :not(.wide) { max-width: none; }
+  .prose pre { white-space: pre-wrap; }
+  .prose :is(h2, h3) { break-after: avoid; }
+  .prose :is(figure, .callout, tr, img) { break-inside: avoid; }
+  details::details-content { height: auto !important; content-visibility: visible !important; }
+}
+
+/* The listening controls take the place of the install message */
+body:has(.listen-bar) .install-banner { display: none; }
 
 /* Ad space (Ad.tsx): a thin line above the label, and nothing at all when Google has no ad to fill it */
 .ad { border-top: 1px solid var(--color-line); padding-top: 0.75rem; }

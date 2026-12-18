@@ -142,7 +142,7 @@ A **lock** fixes it. Only one thread can hold the lock at a time, and the others
 
 ## Which one is faster?
 
-It depends on what your program spends its time on. This program runs two kinds of task four times each: one only waits, the other keeps the CPU busy.
+It depends on what your program spends its time on. This program runs two kinds of task four times each: one only waits, the other keeps the [CPU](/glossary/#cpu) busy.
 
 ```python title="speed.py"
 import time

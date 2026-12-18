@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import { usePathname } from 'next/navigation'
+import { useSelectedLayoutSegments } from 'next/navigation'
 import Dropdown, { useOtherName } from './Dropdown'
 import SettingsMenu from './SettingsMenu'
 import { TopicIcon } from './TopicCover'
@@ -13,8 +13,14 @@ import type { Language, Topic } from '@/lib/types'
 
 // Menus are built at build time from the content folders (see layout.tsx);
 // these components only pick the current language/topic from the URL.
+/** The address of the page that is shown, such as /en/databases/. Not usePathname(): on "page not found" that is the
+    wrong address the visitor typed, which the static HTML cannot know. */
+function usePath() {
+  const segments = useSelectedLayoutSegments()
+  return segments.length ? `/${segments.join('/')}/` : '/'
+}
 function useSegments() {
-  const [, lang = '', topic = ''] = usePathname().split('/')
+  const [, lang = '', topic = ''] = usePath().split('/')
   return { lang, topic }
 }
 
@@ -70,7 +76,7 @@ const IN_BOTTOM_BAR = ['/', '/series/', '/topics/']
 
 /** Posts is the current item on /posts/ and on every post and topic page (/{lang}/…). */
 function usePostsActive(languages: Language[]) {
-  const pathname = usePathname()
+  const pathname = usePath()
   const { lang } = useSegments()
   return pathname.startsWith('/posts/') || languages.some(l => l.code === lang)
 }
@@ -80,7 +86,7 @@ type MenuProps = { languages: Language[]; counts: Record<string, number>; contac
 
 function MenuList({ languages, counts: built, contact, onPick, sheet }: MenuProps & { onPick?: () => void; sheet?: boolean }) {
   const counts: MenuProps['counts'] = { ...built, '/saved/': useSaved().saved.size }
-  const pathname = usePathname()
+  const pathname = usePath()
   const { t, num } = useI18n()
   const postsActive = usePostsActive(languages)
   const active = (href: string) => (href === '/' ? pathname === '/' : href === '/posts/' ? postsActive : pathname.startsWith(href))
@@ -104,7 +110,7 @@ function MenuList({ languages, counts: built, contact, onPick, sheet }: MenuProp
 export function SiteMenu(props: MenuProps) {
   const { t } = useI18n()
   return (
-    <nav aria-label={t('nav.menu')} className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-56 shrink-0 flex-col overflow-y-auto border-e border-line py-6 pe-3 ps-1 lg:flex">
+    <nav aria-label={t('nav.menu')} className="no-print sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-56 shrink-0 flex-col overflow-y-auto border-e border-line py-6 pe-3 ps-1 lg:flex">
       <MenuList {...props} />
     </nav>
   )
@@ -125,7 +131,7 @@ export function TopicBar({ languages, menus }: { languages: Language[]; menus: R
   const all = `${t('feed.contentTypes')}: ${t('feed.all')}`
   const current = topics.find(g => g.slug === topic)
   return (
-    <div className="relative flex items-center gap-1 border-b border-line px-1 py-1.5 sm:px-3">
+    <div className="no-print relative flex items-center gap-1 border-b border-line px-1 py-1.5 sm:px-3">
       {languages.length > 1 && (
         <Dropdown nav columns={3} label={t('nav.languages')} value={language.nativeName} lang={lang}
           items={languages.map(l => ({ href: hrefIn(l.code), label: l.nativeName, lang: l.code, current: l.code === lang, note: otherName(l) }))} />
@@ -139,7 +145,7 @@ export function TopicBar({ languages, menus }: { languages: Language[]; menus: R
 
 /** Mobile/tablet bottom bar: Home, Series, Topics, Search, Menu (sheet). */
 export function BottomNav(props: MenuProps) {
-  const pathname = usePathname()
+  const pathname = usePath()
   const { lang } = useSegments()
   const [open, setOpen] = useState(false)
   useEffect(() => setOpen(false), [pathname])
@@ -154,7 +160,7 @@ export function BottomNav(props: MenuProps) {
     `flex min-w-0 flex-1 flex-col items-center gap-0.5 pb-1.5 pt-2 text-[13px] leading-tight ${active ? 'font-bold' : 'text-dim'}`
 
   return (
-    <div className="lg:hidden">
+    <div className="no-print lg:hidden">
       {/* Always mounted so the sheet can slide out as well as in; `inert` keeps it out of reach while closed */}
       <button type="button" aria-label={t('nav.close')} tabIndex={-1} aria-hidden={!open} onClick={() => setOpen(false)}
         className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-200 ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`} />

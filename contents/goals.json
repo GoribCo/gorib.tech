@@ -1,0 +1,9 @@
+{
+  "websites": {"en": "Build websites and apps that people use", "bn": "মানুষ ব্যবহার করে এমন ওয়েবসাইট ও অ্যাপ বানাতে", "es": "Crear sitios y apps que la gente usa", "pt": "Criar sites e apps que as pessoas usam", "hi": "ऐसी वेबसाइट और ऐप बनाना जिन्हें लोग इस्तेमाल करें"},
+  "backend": {"en": "Build the part behind an app: servers and databases", "bn": "অ্যাপের পেছনের অংশ বানাতে: সার্ভার ও ডেটাবেস", "es": "Crear lo que hay detrás de una app: servidores y bases de datos", "pt": "Criar o que fica por trás de um app: servidores e bancos de dados", "hi": "ऐप के पीछे का हिस्सा बनाना: सर्वर और डेटाबेस"},
+  "data": {"en": "Work with data", "bn": "ডেটা নিয়ে কাজ করতে", "es": "Trabajar con datos", "pt": "Trabalhar com dados", "hi": "डेटा के साथ काम करना"},
+  "operations": {"en": "Keep systems running, and deploy software", "bn": "সিস্টেম চালু রাখতে ও সফটওয়্যার deploy করতে", "es": "Mantener sistemas en marcha y desplegar software", "pt": "Manter sistemas no ar e fazer deploy de software", "hi": "सिस्टम चालू रखना और सॉफ़्टवेयर deploy करना"},
+  "design": {"en": "Design large systems", "bn": "বড় সিস্টেম ডিজাইন করতে", "es": "Diseñar sistemas grandes", "pt": "Projetar sistemas grandes", "hi": "बड़े सिस्टम डिज़ाइन करना"},
+  "programming": {"en": "Learn to program", "bn": "প্রোগ্রামিং শিখতে", "es": "Aprender a programar", "pt": "Aprender a programar", "hi": "प्रोग्रामिंग सीखना"},
+  "security": {"en": "Protect systems and data", "bn": "সিস্টেম ও ডেটা সুরক্ষিত রাখতে", "es": "Proteger sistemas y datos", "pt": "Proteger sistemas e dados", "hi": "सिस्टम और डेटा की सुरक्षा करना"}
+}

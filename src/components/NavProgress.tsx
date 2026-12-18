@@ -40,7 +40,7 @@ export default function NavProgress() {
 
   if (state === 'idle') return null
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px]">
+    <div aria-hidden className="no-print pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px]">
       <div className={`nav-progress h-full bg-thread ${state}`} />
     </div>
   )

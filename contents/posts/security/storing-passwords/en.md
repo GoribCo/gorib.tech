@@ -8,9 +8,9 @@ tags: [security, passwords, authentication, nodejs]
 draft: true
 ---
 
-You are building a login page. A person types a password, and tomorrow you must be able to tell whether they typed the same one again. The simple way is to save the password in the database and compare.
+You are building a login page. A person types a password, and tomorrow you must be able to tell whether they typed the same one again. The simple way is to save the password in the [database](/glossary/#database) and compare.
 
-Then one day somebody copies your database. It may be a stolen backup, a bug in your code or a former colleague. Now they have every password, and because many people use the same password on several sites, they can try them on email accounts and banks too.
+Then one day somebody copies your database. It may be a stolen backup, a [bug](/glossary/#bug) in your code or a former colleague. Now they have every password, and because many people use the same password on several sites, they can try them on email accounts and banks too.
 
 The goal of this post: store something that lets **you** check a password, but that is of as little use as possible to a thief.
 

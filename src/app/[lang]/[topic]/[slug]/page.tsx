@@ -6,6 +6,7 @@ import { renderPost } from '@/components/Markdown'
 import Toc from '@/components/Toc'
 import SeriesBox, { SeriesLines } from '@/components/SeriesBox'
 import PostCard from '@/components/PostCard'
+import ListenButton from '@/components/ListenButton'
 import SaveButton from '@/components/SaveButton'
 import ReaderTools from '@/components/ReaderTools'
 import Ad from '@/components/Ad'
@@ -115,6 +116,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
             {w.updated && w.updated !== w.date && <LocaleDate date={w.updated} k="post.updated" />}
             <Link href={`/authors/${w.authorSlug}/`} className="text-link underline underline-offset-4">{w.author}</Link>
             <SaveButton id={`${topic}/${slug}`} small />
+            <ListenButton lang={lang} />
           </p>
           <SeriesLines places={places} lang={lang} />
           {translations.length > 1 && (
@@ -135,12 +137,12 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           <div className="prose reader">{body}</div>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <div className="no-print mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
           <ReaderTools id={`${topic}/${slug}`} title={w.title} text={w.description} />
           {w.tags.map(t => <Link key={t} href={`/tags/${t}/`} className="text-link underline underline-offset-4">#{t}</Link>)}
         </div>
         {(w.facebook || report) && (
-          <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+          <p className="no-print mt-4 flex flex-wrap gap-x-5 gap-y-1">
             {w.facebook && <a href={w.facebook} target="_blank" rel="noopener" className="text-link underline underline-offset-4"><T k="post.facebook" /></a>}
             {report && <a href={report} target={site.repository ? '_blank' : undefined} rel="noopener" className="text-link underline underline-offset-4"><T k="post.report" /></a>}
           </p>
@@ -151,7 +153,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
         {places.length > 0 && <SeriesBox places={places} lang={lang} id={`${topic}/${slug}`} />}
 
         {(prev || next) && (
-          <nav aria-label={g?.label ?? topic} className="mt-10 grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
+          <nav aria-label={g?.label ?? topic} className="no-print mt-10 grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
             {prev ? (
               <Link href={prev.url} className="group">
                 <span className="block text-dim"><T k="post.previous" /></span>
@@ -169,7 +171,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
       </div>
 
       {related.length > 0 && (
-        <section className="mt-14">
+        <section className="no-print mt-14">
           <h2 className="mb-5 text-2xl font-bold"><T k="post.readNext" /></h2>
           <div className="grid gap-x-7 gap-y-6 sm:grid-cols-2 sm:gap-y-10 xl:grid-cols-3">
             {related.map(i => <PostCard key={i.post.url} item={i} lang={lang} compact />)}

@@ -8,7 +8,7 @@ tags: [database, performance, sql]
 draft: true
 ---
 
-Your app finds a user by email in no time while the table has a thousand rows. A year later the table has a million rows, and the same query takes long enough for people to notice. Nothing in the code changed. The database simply has much more to read.
+Your app finds a user by email in no time while the table has a thousand rows. A year later the table has a million rows, and the same [query](/glossary/#query) takes long enough for people to notice. Nothing in the code changed. The database simply has much more to read.
 
 An **index** is usually the fix. This post explains what an index is, how it finds a row so quickly, how to check that your database uses it, and when an index is the wrong answer.
 

@@ -38,7 +38,7 @@ function Neighbour({ part, lang, dir }: { part?: SeriesPart; lang: string; dir: 
  */
 export default function SeriesBox({ places, lang, id }: { places: SeriesPlace[]; lang: string; id: string }) {
   return (
-    <section aria-label={places.map(p => p.series.text[pickLang(p.series.text, lang)].title).join(', ')} className="mt-10 border-t border-line pt-5">
+    <section aria-label={places.map(p => p.series.text[pickLang(p.series.text, lang)].title).join(', ')} className="no-print mt-10 border-t border-line pt-5">
       <ReadToggle id={id} />
       {places.map(pl => (
         <div key={pl.series.slug} className="mt-6">

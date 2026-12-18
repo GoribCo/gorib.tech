@@ -16,6 +16,8 @@ const slugify = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').r
 
 const languages = JSON.parse(fs.readFileSync(path.join(root, 'languages.json'), 'utf-8')).languages.map(l => l.code)
 const topics = Object.keys(JSON.parse(fs.readFileSync(path.join(root, 'topics.json'), 'utf-8')))
+const goalNames = JSON.parse(fs.readFileSync(path.join(root, 'goals.json'), 'utf-8'))
+const goals = Object.keys(goalNames)
 const LEVELS = ['beginner', 'intermediate', 'advanced']
 const posts = new Map() // topic/slug -> langs
 const drafts = new Map() // topic/slug -> true when its English (or first) version is a draft
@@ -83,6 +85,7 @@ for (const topic of subdirs(postsDir)) {
         const options = quote.filter(x => /^>\s*[-*] \[[ xX]\]\s+\S/.test(x))
         if (options.length) {
           const right = options.filter(x => /^>\s*[-*] \[[xX]\]/.test(x)).length
+          if (options.some(x => /\]\(/.test(x.replace(/^>\s*[-*] \[.\]/, '')))) errors.push(`${file}: "${first.slice(0, 60)}" has a link in an option; an option is a button, so put the link in the reason`)
           if (options.length < 2 || right !== 1) errors.push(`${file}: "${first.slice(0, 60)}" needs at least two options and exactly one marked [x] (has ${options.length}, ${right} marked)`)
           const after = quote.slice(quote.lastIndexOf(options.at(-1)) + 1)
           if (!/^>\s*$/.test(after[0] ?? '') || !after.some(x => /^>\s*\S/.test(x))) errors.push(`${file}: "${first.slice(0, 60)}" needs a line with only ">" after the options, then the reason`)
@@ -136,6 +139,7 @@ for (const id of subdirs(path.join(root, 'series'))) {
   const file = `contents/series/${id}/${main}.md`
   const { data } = read(path.join(root, 'series', id, `${main}.md`))
   if (data.level && !LEVELS.includes(data.level)) errors.push(`${file}: level must be ${LEVELS.join(', ')} (got "${data.level}")`)
+  if (data.goal && !goals.includes(String(data.goal))) errors.push(`${file}: goal "${data.goal}" is not in goals.json (${goals.join(', ')})`)
   const stages = Array.isArray(data.stages) ? data.stages : []
   if (!stages.length) warnings.push(`${file}: no stages yet`)
   const seen = new Set()
@@ -191,6 +195,8 @@ for (const id of subdirs(path.join(root, 'sponsors'))) {
   }
 }
 
+for (const g of goals) for (const l of languages) if (!goalNames[g][l]) warnings.push(`contents/goals.json: "${g}" has no ${l} text`)
+
 // Glossary: the same terms in the same order in every language, so that links such as /glossary/#cache work in all of them
 {
   const terms = l => {
@@ -202,6 +208,15 @@ for (const id of subdirs(path.join(root, 'sponsors'))) {
     const own = terms(l)
     if (own && own.join('\n') !== en.join('\n')) errors.push(`contents/pages/glossary/${l}.md: the terms (##) must be the same as in en.md, in the same order. Different: ${[...en.filter(t => !own.includes(t)), ...own.filter(t => !en.includes(t))].join(', ') || 'the order'}`)
   }
+}
+
+// Links to the glossary: the word must be there
+{
+  const f = path.join(root, 'pages', 'glossary', 'en.md')
+  const ids = fs.existsSync(f) ? [...fs.readFileSync(f, 'utf-8').matchAll(/^## (.+)$/gm)].map(m => m[1].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')) : []
+  for (const [key, langs] of posts) for (const l of langs)
+    for (const [, id] of fs.readFileSync(path.join(postsDir, key, `${l}.md`), 'utf-8').matchAll(/\/glossary\/#([^)\s"]*)/g))
+      if (!ids.includes(id)) errors.push(`contents/posts/${key}/${l}.md: no "${id}" in the glossary (/glossary/#${id})`)
 }
 
 // Interface text: every key in every language

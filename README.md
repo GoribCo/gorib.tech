@@ -82,6 +82,7 @@ title: "Become a Junior Frontend Developer"
 description: "From your first web page to your first job."
 level: beginner
 featured: true                # optional: shown first on the home page
+goal: websites                # optional: a key of contents/goals.json, for "Where do I start?"
 draft: true                   # optional
 stages:
   - title: "The basics"
@@ -139,6 +140,7 @@ The language appears on the site once it has a post.
 
 - `contents/site.md`: site name, description, email and links. With no email and no links, the Contact page is hidden. Set `repository` (or `email`) to show "Report a mistake" under each post: it opens a GitHub issue (or an email) with the post filled in.
 - `contents/pages/{slug}/{lang}.md`: About, Contact, FAQ, Terms, Privacy, and the titles of the list pages.
+- `contents/goals.json`: the answers to "What do you want to do?" on the Series page. The question appears once three published series have a `goal`.
 - `contents/pages/glossary/{lang}.md`: the glossary. Each `## Term` is the same English word, in the same order, in every language; only the explanation is translated.
 - `contents/authors/{id}/{lang}.md`: author pages.
 - `contents/sponsors/{id}/{lang}.md`: your own ads, see [Your own ads](#your-own-ads).

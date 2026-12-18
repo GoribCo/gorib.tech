@@ -8,7 +8,7 @@ tags: [ai, machine-learning, llm, python]
 draft: true
 ---
 
-You ask a chatbot a question, and it answers in clear sentences, word by word. It can write a poem, explain a bug and translate a letter. The next moment it gives you a book title that does not exist, and sounds just as sure.
+You ask a chatbot a question, and it answers in clear sentences, word by word. It can write a poem, explain a [bug](/glossary/#bug) and translate a letter. The next moment it gives you a book title that does not exist, and sounds just as sure.
 
 Both come from the same simple idea. A chatbot is built on a **language model**, and a language model does one thing: it looks at the text so far and **predicts what comes next**.
 
