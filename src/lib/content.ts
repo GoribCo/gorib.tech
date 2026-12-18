@@ -159,6 +159,12 @@ export function getPost(lang: string, topic: string, slug: string): Post | null 
   return post.draft && !showDrafts ? null : post
 }
 
+/** False for the address of a post (/{lang}/{topic}/{slug}/) that does not exist or is still a draft. */
+export function postExists(href: string): boolean {
+  const [, lang, topic, slug] = href.match(/^\/(\w+)\/([\w-]+)\/([\w-]+)\/?(?:[?#].*)?$/) ?? []
+  return !slug || !allLanguages().some(l => l.code === lang) || !!getPost(lang, topic, slug)
+}
+
 /** Every language this topic/slug exists in (including the current one). */
 export function getTranslations(topic: string, slug: string): Language[] {
   return getLanguages().filter(l => getPost(l.code, topic, slug))

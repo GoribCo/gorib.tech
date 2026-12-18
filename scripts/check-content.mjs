@@ -210,6 +210,12 @@ for (const g of goals) for (const l of languages) if (!goalNames[g][l]) warnings
   }
 }
 
+// Links from one post to another. To a draft is fine: until it is published, the site shows only the text of the link
+for (const [key, langs] of posts) for (const l of langs)
+  for (const [, to, target] of fs.readFileSync(path.join(postsDir, key, `${l}.md`), 'utf-8').replace(FENCES, '').matchAll(/\]\(\/(\w+)\/([\w-]+\/[\w-]+)\/?(?:#[^)]*)?\)/g))
+    if (languages.includes(to) && !posts.has(target)) errors.push(`contents/posts/${key}/${l}.md: links to /${to}/${target}/, but there is no such post`)
+    else if (languages.includes(to) && !posts.get(target).includes(to)) warnings.push(`contents/posts/${key}/${l}.md: links to /${to}/${target}/, which has no ${to} version yet, so it is not a link`)
+
 // Links to the glossary: the word must be there
 {
   const f = path.join(root, 'pages', 'glossary', 'en.md')

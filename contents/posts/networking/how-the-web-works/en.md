@@ -8,7 +8,7 @@ tags: [web, http, dns, beginners]
 draft: true
 ---
 
-You type `example.com` into the browser, press Enter, and less than a second later a page appears. As a [frontend](/glossary/#frontend) developer, you will spend your days building what appears in that second. When a page is slow, blank or broken, you need to know which step went wrong.
+You type `example.com` into the browser, press Enter, and less than a second later a page appears. If you build websites, the [frontend](/glossary/#frontend) is what appears in that second. When a page is slow, blank or broken, you need to know which step went wrong.
 
 This post walks through every step, in order, and shows you commands to see each one for yourself.
 
@@ -73,7 +73,7 @@ A domain can have several addresses, which lets the owner spread visitors over s
 With the IP address, the browser opens a connection to the server. On top of that connection it sets up **TLS** (Transport Layer Security), the "S" in HTTPS:
 
 - The server proves who it is with a **certificate**, a digital document signed by an organisation that browsers trust.
-- Both sides agree on keys, so everything sent after this is **encrypted**: someone on the same Wi-Fi or at your internet provider cannot read or change it.
+- Both sides agree on keys, so everything sent after this is **encrypted**: someone on the same Wi-Fi or at your internet provider cannot read or change it. They can usually still see which site you visit, but not which page or what you send.
 
 If the certificate is wrong or expired, the browser shows a full-page warning instead of the site.
 
@@ -117,9 +117,9 @@ alt-svc: h3=":443"; ma=86400
 
 - `HTTP/2 200`: the version of HTTP used, and the status code. `200` means OK.
 - `content-type`: what the body is. Here, an HTML page.
-- `age` and `cf-cache-status: HIT`: this copy came from a cache close to you, not from the original server. (See [Caching](/en/system-design/caching/) to learn how that works.)
+- `age` and `cf-cache-status: HIT`: this copy came from a cache close to you, not from the original server. How that works is the subject of [Caching](/en/system-design/caching/).
 
-Your output will be different in the details: dates, cache values and server names change.
+Your output will be different in the details: dates, cache values and server names change. In the older Windows PowerShell, type `curl.exe` instead of `curl`, because there `curl` is the name of [another command](https://learn.microsoft.com/en-us/windows/curl/).
 
 The status codes you will see most, grouped by their first digit:
 
@@ -154,11 +154,11 @@ The HTML that came back is only text. The browser now:
 4. **Runs the JavaScript**, which can change the DOM.
 5. **Lays out and paints** the page: it calculates where every box goes and draws the pixels.
 
-A single page often needs dozens of requests. This is why large images and many scripts make pages slow, which you will learn to fix later in this roadmap.
+A single page often needs dozens of requests. This is why large images and many scripts make pages slow.
 
 ## See it in your own browser
 
-Every browser has **developer tools** (DevTools). Open them with `F12`, or `Cmd + Option + I` on a Mac, and choose the **Network** tab. Then reload the page.
+Every browser has **developer tools** (DevTools). Open them with `F12`, or `Cmd + Option + I` on a Mac, and choose the **Network** tab. Then reload the page. In Safari, first turn on [Show features for web developers](https://developer.apple.com/documentation/safari-developer-tools/enabling-developer-features) under **Settings → Advanced**.
 
 You will see one row for every request: the HTML first, then the CSS, scripts and images. Click a row to see its request and response headers, the status code, and a **Timing** section that shows how long DNS, connecting, TLS and waiting for the server took. This is the same journey as above, measured on a real page.
 
@@ -208,6 +208,8 @@ GET /
 GET /about
 ```
 
+If you open the page in a browser, you will probably also see `GET /favicon.ico`. The browser asks for the small icon in its tab by itself.
+
 Every website you visit works the same way: a program receives a method and a path and decides what to send back. Real servers are bigger, but not different in kind.
 
 ## Common misunderstandings
@@ -226,6 +228,40 @@ Every website you visit works the same way: a program receives a method and a pa
 - The browser builds the DOM from HTML, fetches the other files, applies the CSS, runs the JavaScript and paints the page.
 - The Network tab in DevTools shows all of this for any page.
 
-**Next:** you now know how a page travels to the browser. In [HTML Fundamentals](/en/frontend/html-fundamentals/) you write your first page.
+## Check yourself
+
+> [!QUESTION] What does DNS do when you open `example.com`?
+>
+> - [ ] It encrypts the connection to the server
+> - [x] It finds the IP address for the name
+> - [ ] It downloads the page and keeps a copy
+>
+> Computers find each other by IP address, and people prefer names. DNS translates one into the other before the browser can connect.
+
+> [!QUESTION] You open a page on the Wi-Fi of a café, and its address starts with `https`. What can someone on the same Wi-Fi see?
+>
+> - [ ] Everything, because the Wi-Fi is shared
+> - [ ] Nothing at all, not even which site you visit
+> - [x] Usually which site you visit, but not what you read or send there
+>
+> TLS encrypts the request and the response. The name of the site is usually still visible while the connection is being set up.
+
+> [!QUESTION] A page appears without any styling. In the Network tab, the HTML has status `200` and `style.css` has status `404`. What is the likely cause?
+>
+> - [x] The page asks for the CSS file at the wrong address
+> - [ ] The server is down
+> - [ ] The browser could not find the server's IP address
+>
+> The server answered both requests, so DNS and the server work. `404` means that there is nothing at the path that was asked for.
+
+> [!QUESTION] You open `https://example.com/blog?lang=en#comments`. Which part never reaches the server?
+>
+> - [ ] `/blog`
+> - [ ] `?lang=en`
+> - [x] `#comments`
+>
+> The path and the query are part of the request. The browser keeps the fragment for itself and uses it to scroll to a place in the page.
+
+**Next:** you now know how a page travels to the browser. The next step is to write one yourself: [HTML Fundamentals](/en/frontend/html-fundamentals/).
 
 **Read more:** MDN's [How the web works](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works), [What is a URL?](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL), [Overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview), [HTTP response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status) and [How browsers work](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work).
