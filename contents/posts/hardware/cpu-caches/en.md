@@ -134,7 +134,7 @@ by column:   ↓                      ↓                      ↓ each number i
 ```
 
 - **By row:** one wait brings 32 numbers, and the next 31 are already there. The processor also notices that you are going straight ahead and fetches the following lines before you ask. This is called **prefetching**.
-- **By column:** each step jumps over a whole row, 8,192 numbers or 32 KB. Every number is in another line, so you fetch 128 bytes and use 4 of them. By the time the next column needs that line, it may already have been replaced.
+- **By column:** each step jumps over a whole row, 8,192 numbers or 32 KB. Every number is in another line, so you fetch 128 bytes and use 4 of them. By the time the next column needs that line, it may already have been replaced. Such large steps also make it harder for the processor to find out where a piece of memory really is, which costs extra time.
 
 There are names for the two habits that make a cache work:
 
@@ -175,6 +175,40 @@ Clear code comes first. Think about memory order when all of these are true:
 - Going through data in the order it is stored can be many times faster.
 - Arrays and compact data use the cache well. Scattered objects do not.
 - Measure first, and only then optimise.
+
+## Check yourself
+
+> [!QUESTION] Two loops add up the same grid, one by row and one by column. Why is one much slower?
+>
+> - [ ] It does more additions
+> - [x] It jumps through memory, so it waits for a new cache line at nearly every step
+> - [ ] JavaScript does not compile it
+>
+> Both do the same calculations. Only the order is different. Neighbours arrive together in one cache line, and the slow loop uses just one number of each.
+
+> [!QUESTION] What does the processor fetch when your program needs one number of 4 bytes from main memory?
+>
+> - [ ] Exactly 4 bytes
+> - [ ] The whole list
+> - [x] A block of 64 or 128 bytes around it
+>
+> That block is a cache line. It is the reason why data next to it is nearly free afterwards.
+
+> [!QUESTION] Your test shows no difference between a good and a bad memory order. What may be the reason?
+>
+> - [x] The test data is so small that it fits into the cache
+> - [ ] The cache was switched off
+> - [ ] The computer has too much memory
+>
+> If everything is in the cache, the order hardly matters. Test with as much data as the real program has.
+
+> [!QUESTION] A web page is slow because it waits for five database queries. Should you change the memory order of your loops?
+>
+> - [ ] Yes, it always helps
+> - [x] No, the time is lost somewhere else
+> - [ ] Only on computers with a small cache
+>
+> One query takes as long as many thousands of trips to main memory. Measure first, and repair the part where the time goes.
 
 **Next:** the same idea, keeping a copy close to where it is needed, also makes websites fast: [Caching](/en/system-design/caching/).
 

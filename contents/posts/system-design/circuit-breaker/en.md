@@ -47,7 +47,7 @@ This JavaScript class wraps any async function. After 3 failures in a row it ope
 // A circuit breaker with three states:
 //   closed    - calls go through; failures are counted
 //   open      - calls are refused at once, without calling the service
-//   half-open - after a pause, one trial call decides: closed again, or open again
+//   half-open - one trial call is running; it decides: closed again, or open again
 export class CircuitBreaker {
   constructor(call, { failureThreshold = 3, openSeconds = 10 } = {}) {
     this.call = call
@@ -60,28 +60,42 @@ export class CircuitBreaker {
 
   // `now` is passed in (in seconds) so that the example is easy to follow
   async fire(now) {
-    if (this.state === 'open') {
-      if (now - this.openedAt < this.openSeconds) {
-        throw new Error('circuit open: not calling the service')
-      }
-      this.state = 'half-open' // time for one trial call
+    const resting = this.state === 'open' && now - this.openedAt < this.openSeconds
+    if (resting || this.state === 'half-open') {
+      throw new Error('circuit open: not calling the service')
     }
+    if (this.state === 'open') this.state = 'half-open' // this call is the trial
+    const isTrial = this.state === 'half-open'
+
     try {
       const result = await this.call()
-      this.state = 'closed'
-      this.failures = 0
+      if (isTrial || this.state === 'closed') this.close()
       return result
     } catch (error) {
-      this.failures += 1
-      if (this.state === 'half-open' || this.failures >= this.failureThreshold) {
-        this.state = 'open'
-        this.openedAt = now
-      }
+      if (isTrial || this.state === 'closed') this.countFailure(isTrial, now)
       throw error
+    }
+  }
+
+  close() {
+    this.state = 'closed'
+    this.failures = 0
+  }
+
+  countFailure(isTrial, now) {
+    this.failures += 1
+    if (isTrial || this.failures >= this.failureThreshold) {
+      this.state = 'open'
+      this.openedAt = now
     }
   }
 }
 ```
+
+Two lines are easy to get wrong, because many requests run at the same time:
+
+- While the trial call is running, **all other calls are still refused**. Without this check, every request that arrives in that moment would go through, and the weak service would get the full load at once.
+- A call that started **before** the breaker opened can finish late. Its result no longer counts, so one late success does not close the breaker.
 
 To see it work, here is a pretend payment service that is down for the first 15 seconds. The demo sends requests at chosen times and counts how often the service was really called:
 
@@ -162,7 +176,7 @@ Things to decide:
 Retrying a failed call is often right: many failures are brief. But retries and breakers must work together:
 
 - Retries multiply traffic. If every caller retries three times, a struggling service gets four times the load at the worst moment.
-- Put the retry **inside** the breaker's view, so that repeated failures open the circuit and stop the retries.
+- Send **every attempt through the breaker**, so that each failed retry is counted. And when the breaker says "open", stop retrying: more attempts cannot help until the waiting time is over.
 - Wait longer between each retry (for example 1, 2, 4 seconds) and add some randomness, so that many callers do not retry at the same moment.
 
 ## Libraries
@@ -178,7 +192,7 @@ For the history and background of the pattern, Martin Fowler's article [CircuitB
 
 ## Common mistakes
 
-- **No timeout.** The breaker waits forever on a hung call and never trips.
+- **No timeout.** The breaker waits forever on a hung call and never trips. If the trial call hangs, it even stays half-open and refuses everybody.
 - **Counting the client's mistakes.** If `400 Bad Request` counts as a failure, one buggy client can open the breaker for everyone.
 - **One breaker for everything.** Use one breaker per dependency (and sometimes per endpoint), so a failing payment service does not block calls to the stock service.
 - **No fallback.** The breaker makes the error fast, but users still need a clear message or a useful substitute.
@@ -190,6 +204,40 @@ For the history and background of the pattern, Martin Fowler's article [CircuitB
 - A circuit breaker stops calling a failing service for a while and fails fast instead.
 - It has three states: closed (normal), open (refuse at once) and half-open (one trial call).
 - Pair it with timeouts, a fallback and careful retries, and use a library in production.
+
+## Check yourself
+
+> [!QUESTION] The circuit is open. What happens to a new request?
+>
+> - [ ] It waits until the service is back
+> - [x] It gets an error at once, and the service is not called
+> - [ ] It is sent to the service, but with a shorter timeout
+>
+> Failing fast is the point: nothing piles up at the caller, and the weak service can recover. A fallback can then give the user something useful.
+
+> [!QUESTION] Why does the half-open state let only one call through?
+>
+> - [x] To test the service without giving it the full load again
+> - [ ] Because a service can answer only one call at a time
+> - [ ] To give one user priority
+>
+> A service that has just come back is easily knocked over again. One trial call is enough to find out whether it works. (Some libraries allow a small number.)
+
+> [!QUESTION] Which answer should normally **not** count as a failure?
+>
+> - [ ] A timeout
+> - [ ] `503 Service Unavailable`
+> - [x] `404 Not Found`
+>
+> With a 404, the service is healthy and has answered correctly: the thing does not exist. If it counted, one client with wrong addresses could open the breaker for everybody.
+
+> [!QUESTION] Calls to a service have no timeout. What does that mean for the breaker?
+>
+> - [ ] Nothing, the breaker notices slow calls by itself
+> - [x] Calls that hang never count as failures, so it does not open
+> - [ ] It opens too early
+>
+> Our breaker learns about a failure only when a call ends with an error. A hanging call does not end. The timeout turns it into an error that can be counted.
 
 This post ends a small set on making systems fast and safe: [Database Indexing](/en/databases/database-indexing/), [Caching](/en/system-design/caching/), [Rate Limiting](/en/backend/rate-limiting/), [API Gateway](/en/system-design/api-gateway/) and this one.
 

@@ -85,6 +85,7 @@ Look at what happened:
 
 - **It learned from examples.** In the text, "sat" is always followed by "on", so the probability is 1.0. Nobody wrote that rule.
 - **It writes sentences that were never in the text,** such as "the cat sat on the cat saw the dog".
+- **Two sentences just stop.** Our program ends after 12 words, whether the sentence is complete or not. Real models have a limit for the length of an answer too.
 - **It has no idea what is true.** "The dog ate the cat" is possible because each step was likely. The model does not know what a dog is.
 
 Our model looks back only **one word**. That is why its sentences lose their way. To continue "She grew up in Brazil, so she speaks fluent…", you need a word from much earlier.
@@ -116,7 +117,7 @@ The amount of text a model can look at in one go is its **context window**. What
 1. **Pre-training.** The model reads a huge amount of text. Again and again it guesses the next token, compares it with the real one, and its parameters are changed a little so that the next guess is better.
 2. **Fine-tuning.** After step 1 the model can continue a text, but it is not yet a helpful assistant. So it is trained further with examples of good answers, and with feedback on which of its answers are better.
 
-When training is over, the parameters no longer change. The model does not learn from your conversation while you talk. It seems to remember what you said because the whole conversation is sent to it again with every message.
+When training is over, the parameters no longer change. The model does not learn from your conversation while you talk. It seems to remember what you said because the whole conversation is sent to it again with every message. Some services also save notes about you and add them to the text. That is a feature of the service around the model. The model itself stays the same.
 
 ## Temperature: safe or surprising
 
@@ -170,6 +171,40 @@ So:
 - Large models use tokens, billions of parameters and attention, which lets them use the whole context.
 - Temperature controls how random the choice is.
 - The model aims for likely text, not for true text, so check important facts.
+
+## Check yourself
+
+> [!QUESTION] What does a language model do at each step?
+>
+> - [ ] It looks up the answer in a database
+> - [x] It predicts which piece of text is likely to come next
+> - [ ] It follows grammar rules that experts have written
+>
+> It adds the chosen piece to the text and predicts again. Everything that a chatbot writes is made this way, one token at a time.
+
+> [!QUESTION] A chatbot names a book that does not exist, and sounds certain. Why?
+>
+> - [ ] Somebody put the false title into its database
+> - [ ] The temperature was set to 0
+> - [x] It writes likely text, and nothing in the basic steps checks whether it is true
+>
+> A title that fits the author and the subject is likely text. The tone says nothing about whether it is right, so check what matters.
+
+> [!QUESTION] What changes when you raise the temperature?
+>
+> - [x] Less likely words are chosen more often
+> - [ ] The model learns faster
+> - [ ] The answers become more accurate
+>
+> The scores of the model stay the same. Only the choice becomes more adventurous, which gives more variety and also more nonsense.
+
+> [!QUESTION] You want the main points of a contract. What gives the most reliable answer?
+>
+> - [ ] Ask the model what such contracts usually say
+> - [x] Give it the text, ask for a summary, and compare it with the original
+> - [ ] Ask three times and take the longest answer
+>
+> With the text in front of it, the model does not have to fill gaps with likely words. It can still make mistakes, so check the important points. And find out first whether you may give the text to this service.
 
 **Next:** every model starts with data that somebody collected and cleaned. [Your First Data Pipeline](/en/data-engineering/first-data-pipeline/) shows how that work is done.
 

@@ -246,6 +246,40 @@ Three other `Cache-Control` values are worth knowing:
 - Give every entry an expiry time, and remove copies when the data changes.
 - Do not cache data that must always be current, and do not use a cache to hide a problem you can fix.
 
+## Check yourself
+
+> [!QUESTION] The cache is emptied by accident. What happens?
+>
+> - [ ] The data is lost
+> - [x] Pages are slower for a while, and the cache fills up again
+> - [ ] The application shows old data
+>
+> A cache holds only copies. The originals are in the database. But be careful with very busy systems: the database suddenly gets all the work.
+
+> [!QUESTION] The price of a product was changed, and the shop still shows the old one. What should have happened?
+>
+> - [ ] The cache should have been larger
+> - [ ] The database should have been faster
+> - [x] The copy should have been removed when the price changed
+>
+> Remove the copy whenever the original changes. An expiry time is the safety net for the places where somebody forgets that.
+
+> [!QUESTION] Which header fits a page with a customer's personal data?
+>
+> - [x] `Cache-Control: private`
+> - [ ] `Cache-Control: public, max-age=3600`
+> - [ ] None, because browsers know this by themselves
+>
+> `private` keeps it out of shared caches such as a CDN. With `public`, the next visitor might see somebody else's data. For very sensitive pages, use `no-store`.
+
+> [!QUESTION] A query takes three seconds because an index is missing. What do you do first?
+>
+> - [ ] Cache the result for a day
+> - [x] Add the index
+> - [ ] Put a CDN in front of the database
+>
+> With a cache, every miss still takes three seconds, and the data gets older. Repair the cause first. Maybe you then need no cache at all.
+
 **Next:** a cache protects your database from repeated work. [Rate limiting](/en/backend/rate-limiting/) protects your whole service from too many requests.
 
 **Read more:** MDN on [HTTP caching](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching), [`Cache-Control`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control) and [`ETag`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/ETag). The HTTP caching standard, [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111.html). Redis on [key expiry](https://redis.io/docs/latest/commands/expire/) and [eviction policies](https://redis.io/docs/latest/develop/reference/eviction/).

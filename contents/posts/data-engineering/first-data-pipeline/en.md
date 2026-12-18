@@ -54,7 +54,7 @@ import sqlite3
 from datetime import date
 
 def extract(path):
-    with open(path, newline="", encoding="utf-8") as f:
+    with open(path, newline="", encoding="utf-8-sig") as f:
         yield from csv.DictReader(f)
 
 def transform(rows):
@@ -67,7 +67,7 @@ def transform(rows):
                 "product": row["product"].strip().capitalize(),
                 "total": int(row["price"]) * int(row["quantity"]),
             })
-        except ValueError as error:
+        except (ValueError, TypeError, AttributeError) as error:  # wrong or missing value
             bad.append((row["order_id"], str(error)))
     return good, bad
 
@@ -108,7 +108,8 @@ Each line at the end shows a product, its number of orders and its total. The th
 Some details are worth a closer look:
 
 - **`extract` uses `yield`**, so it reads one row at a time. For a file much larger than your memory, you would also load the rows in small groups instead of collecting them all in a list first.
-- **`transform` does not stop at a bad row.** It puts the row aside with the reason. One wrong price should not block the other orders, and it should not disappear silently either.
+- **`utf-8-sig`** also reads files that Excel has saved as "CSV UTF-8". Those begin with an invisible mark, and with plain `utf-8` the first column would get a strange name and not be found.
+- **`transform` does not stop at a bad row.** It puts the row aside with the reason. That includes rows that are too short: their missing values are `None`, which causes a `TypeError` and not a `ValueError`. If a whole **column** is missing, though, the program stops with a `KeyError`. That is right, because then the file is not what we expect. One wrong price should not block the other orders, and it should not disappear silently either.
 - **`with db:`** makes the load a **transaction**: all rows are saved, or none. If the computer is switched off halfway, you do not end up with half a day of orders.
 
 ## Safe to run twice
@@ -130,7 +131,7 @@ Pipelines fail. The network goes down, a disk is full, somebody stops the progra
 Two things make ours safe:
 
 1. **Every order has a key,** `order_id`, and the database allows each one only once.
-2. **`ON CONFLICT … DO UPDATE`** says what to do when an order is already there: replace its values. This is called an **upsert**, from "update" and "insert". It also means that a corrected file corrects the database.
+2. **`ON CONFLICT … DO UPDATE`** says what to do when an order is already there: replace its values. This is called an **upsert**, from "update" and "insert". It also means that a corrected file corrects the database. (It does not remove anything: an order that is missing from the new file stays in the table.)
 
 If your data has no natural key, there is another common way: delete everything for one day, then load that day again, both in one transaction.
 
@@ -167,6 +168,40 @@ Bigger teams often write the transform step in SQL, with tools such as [dbt](htt
 - Load in a transaction, so that you never have half the data.
 - Make it idempotent: a key for every row and an upsert, so that a second run changes nothing.
 - Start with a simple script on a schedule, and add tools when you need them.
+
+## Check yourself
+
+> [!QUESTION] A pipeline stops halfway, and you start it again. What should be true at the end?
+>
+> - [ ] The orders that were already loaded are there twice
+> - [x] The table looks as if it had run once without a problem
+> - [ ] The table is empty, and you must begin by hand
+>
+> That is what idempotent means. With a key for each order and an upsert, a second run replaces rows and does not add them again.
+
+> [!QUESTION] One of 10,000 orders has the price `abc`. What should the pipeline do?
+>
+> - [ ] Stop, and load nothing
+> - [ ] Use 0 as the price
+> - [x] Put it aside with the reason, load the others, and report it
+>
+> One bad row should not block the rest, and it should not disappear. A price of 0 would look correct and make the totals wrong.
+
+> [!QUESTION] Why is the load done in one transaction?
+>
+> - [x] So that after a crash there is either everything or nothing
+> - [ ] So that the file is read faster
+> - [ ] So that nobody else can read the database
+>
+> Half a day of orders looks like a bad day for the shop. With a transaction, such a state never becomes visible.
+
+> [!QUESTION] The nightly run reports "loaded 0 orders" and no error. What would have helped most?
+>
+> - [ ] A faster database
+> - [x] A check that raises an alarm when there are far fewer rows than usual
+> - [ ] Running the pipeline twice
+>
+> For the program, an empty file is no mistake. Only a check on the data itself notices that something is wrong.
 
 **Next:** your table now grows every day, and one day the questions become slow. [Database Indexing](/en/databases/database-indexing/) makes them fast again.
 

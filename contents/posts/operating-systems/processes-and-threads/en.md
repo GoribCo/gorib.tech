@@ -73,9 +73,12 @@ main, after the process: ['thread']
 
 The thread runs in the same process, 98865, so the main program sees its message. The new process has another number and **its own** `messages` list. Its message never reaches the main program.
 
+> [!NOTE]
+> On Linux with Python 3.13 or older, the line of the process shows `['thread', 'process']`. There, a new process starts as a **copy** of the old one, with the list as it was at that moment. It is still a copy: the main program does not see the new message.
+
 ## Who runs when: the scheduler
 
-A processor has a small number of **cores**, often 4 to 16 in a laptop. Each core runs one thread at a time. Your computer has hundreds or thousands of threads, so how do they all run?
+A processor has a small number of **cores**, often 4 to 16 in a laptop. Each core runs one thread at a time (some cores can take two). Your computer has hundreds or thousands of threads, so how do they all run?
 
 The operating system's **scheduler** gives each thread a very short turn on a core, then stops it, saves where it was and lets another one run. Changing from one thread to another is a **context switch**. It happens so often that everything seems to run at once.
 
@@ -124,7 +127,7 @@ without a lock: 3
 with a lock:    100
 ```
 
-Without a lock, the result should be 100, but it is 3. Many threads read the same number before any of them wrote the new one back:
+Without a lock, the result should be 100, but here it is 3. You may get another small number. Many threads read the same number before any of them wrote the new one back:
 
 ```mermaid title="Two threads lose one update"
 flowchart TD
@@ -175,17 +178,17 @@ On a laptop with an Apple M1 processor (8 cores) and Python 3.12:
 
 ```text
 wait
-  one by one:  2.02 s
-  4 threads:   0.50 s
-  4 processes: 0.64 s
+  one by one:  2.01 s
+  4 threads:   0.51 s
+  4 processes: 0.65 s
 calculate
-  one by one:  2.26 s
-  4 threads:   2.30 s
-  4 processes: 1.18 s
+  one by one:  2.21 s
+  4 threads:   2.20 s
+  4 processes: 0.73 s
 ```
 
 - **Waiting:** threads are four times faster, because all four wait at the same time. Processes work too, but starting them takes longer.
-- **Calculating:** threads do not help at all. Processes do, because they run on different cores. They are not four times faster, since starting them and sharing out the work also costs time.
+- **Calculating:** threads do not help at all. Processes do, because they run on different cores. They are about three times faster here, and not four, since starting them and sharing out the work also costs time.
 
 > [!NOTE]
 > Threads not helping with calculations is special to some languages. Standard Python has a **global interpreter lock** (GIL) that lets only one thread run Python code at a time. In Java, Go, C++ or Rust, threads do run calculations in parallel. Python has also had a [separate build without the GIL](https://docs.python.org/3/howto/free-threading-python.html) since version 3.13.
@@ -219,6 +222,40 @@ And sometimes the answer is neither. If your program is already fast enough, one
 - The scheduler gives threads short turns on the cores. Waiting threads use no core.
 - Shared data needs a lock, or updates get lost.
 - Use threads for work that waits, and processes for heavy Python calculations or isolation.
+
+## Check yourself
+
+> [!QUESTION] Two threads of one program change the same list. What is true?
+>
+> - [x] Both work on the same list, so they can get in each other's way
+> - [ ] Each has its own copy of the list
+> - [ ] The operating system puts their changes in the right order
+>
+> Threads share the memory of their process. That makes sharing easy, and it is why changes to shared data need a lock.
+
+> [!QUESTION] A Python program downloads 50 web pages. What speeds it up most simply?
+>
+> - [ ] 50 processes, because processes are always faster
+> - [x] A pool with a few threads
+> - [ ] A faster processor
+>
+> Nearly all the time is spent waiting for the network. Threads can wait at the same time, and they start quickly. The processor has little to do.
+
+> [!QUESTION] A race condition never showed up in your tests. Does that mean that it is not there?
+>
+> - [ ] Yes, tests would find it
+> - [ ] Yes, if the tests ran on a fast computer
+> - [x] No, it may depend on rare timing
+>
+> The result depends on who is faster at that moment. It can go well a million times, and fail on a busy server. Look for shared data without a lock.
+
+> [!QUESTION] A web page crashes, and the other tabs of the browser go on working. Why?
+>
+> - [ ] Each page runs in its own thread
+> - [x] Pages run in separate processes, with separate memory
+> - [ ] The browser restarts quickly enough
+>
+> If one process crashes, the operating system cleans up after it, and the others are not affected. A crash in one thread can take its whole process with it.
 
 **Next:** threads wait for the network, but the processor itself waits too, for memory. [Why Memory Order Matters](/en/hardware/cpu-caches/) shows how much time that costs.
 

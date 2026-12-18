@@ -129,6 +129,25 @@ Two details in the code are easy to miss:
 - **`maxmem`:** these settings need about 128 MB of memory for each hash, which is more than Node.js allows by default. Plan for that on a small server: ten logins at the same moment need more than 1 GB.
 - **`timingSafeEqual`:** a normal comparison stops at the first difference, so the time it takes can give away a little information. This function always takes the same time.
 
+## When the account does not exist
+
+There is one more small leak, and it is in the login itself. If nobody has registered with an email address, there is no hash to check, so the simple code answers at once. For an existing account, it takes a third of a second. A stranger with a stopwatch can find out who has an account, even if the message is always the same.
+
+So do the same work in both cases, with a stored hash that belongs to nobody:
+
+```js title="login.mjs"
+import { randomBytes } from 'node:crypto'
+import { checkPassword, hashPassword } from './passwords.mjs'
+
+const nobody = await hashPassword(randomBytes(32).toString('hex'))
+
+export async function login(email, password, findUser) {
+  const user = await findUser(email)
+  const ok = await checkPassword(password, user?.passwordHash ?? nobody)
+  return user && ok ? user : null
+}
+```
+
 ## Which function and which settings?
 
 The [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) is the usual reference. In December 2026 it recommends, in this order:
@@ -158,7 +177,7 @@ Slow hashing protects you when the database is stolen. It does not stop somebody
 
 Many sites still ask for a capital letter, a number and a symbol, and a new password every three months. The current [guidelines from NIST](https://pages.nist.gov/800-63-4/sp800-63b.html), the United States standards institute, say the opposite:
 
-- **Ask for length:** at least 15 characters when the password is the only check, or at least 8 when there is a second factor.
+- **Ask for length:** at least 15 characters when the password is the only check, or at least 8 when there is a second factor. Allow long ones too, with at least 64 characters.
 - **Do not demand** a mix of character types.
 - **Do not force regular changes.** Ask for a new password only when there is a sign that the old one was stolen.
 - **Refuse common and leaked passwords.** [Pwned Passwords](https://haveibeenpwned.com/Passwords) is a free list of passwords found in known leaks.
@@ -179,6 +198,40 @@ Many sites still ask for a capital letter, a number and a symbol, and a new pass
 - Use a slow function made for passwords: Argon2id, or scrypt if you do not have it.
 - Store the settings with the hash, so that you can raise them later.
 - Limit login attempts, and prefer long passwords to complicated ones.
+
+## Check yourself
+
+> [!QUESTION] Why is SHA-256 the wrong choice for passwords, although it is a good hash function?
+>
+> - [ ] It can be calculated backwards
+> - [x] It is so fast that a thief can try very many guesses
+> - [ ] It gives the same result for all passwords
+>
+> Nobody has to reverse a hash to find a weak password. They guess and compare. A slow function makes every guess expensive.
+
+> [!QUESTION] Where do you store the salt?
+>
+> - [x] Next to the hash, in the same record
+> - [ ] Nowhere, it is calculated again at login
+> - [ ] In a secret place, because it must not be known
+>
+> You need it at each login, and it is not a secret. Its job is to make every hash different, so that each user must be attacked separately.
+
+> [!QUESTION] A site sends you your old password by email. What does that tell you?
+>
+> - [ ] Its support is especially good
+> - [ ] It uses a modern hash function
+> - [x] It stores passwords in a form that can be read
+>
+> From a hash, nobody can get the password back, the site included. Do not use that password anywhere else, and be careful with this site.
+
+> [!QUESTION] You want to raise the cost settings. What happens to the users you already have?
+>
+> - [ ] Calculate all hashes again tonight
+> - [x] Hash each password again when that person next logs in
+> - [ ] Nothing can be done, so keep the old settings
+>
+> You do not have the passwords, so you cannot recalculate. At login you have one for a moment, and can store it with the new settings.
 
 **Next:** stop people from guessing on your login page with [Rate Limiting](/en/backend/rate-limiting/).
 

@@ -63,6 +63,7 @@ The gateway checks the API key, finds the route, and forwards the request:
 
 ```js title="gateway.mjs"
 import { createServer, request } from 'node:http'
+import { pipeline } from 'node:stream'
 
 // Path prefix -> service address. Clients only ever see the gateway.
 const routes = {
@@ -86,8 +87,9 @@ createServer((req, res) => {
   }
 
   // 2. Routing by the start of the path
-  const { pathname } = new URL(req.url, 'http://gateway') // the path without ?query
-  const prefix = Object.keys(routes).find(p => pathname === p || pathname.startsWith(p + '/'))
+  const url = URL.parse('http://gateway' + req.url) // null if it makes no sense
+  const path = url?.pathname ?? '' // without ?query
+  const prefix = Object.keys(routes).find(p => path === p || path.startsWith(p + '/'))
   if (!prefix) {
     res.writeHead(404, { 'Content-Type': 'application/json' })
     res.end(JSON.stringify({ error: 'No such route' }))
@@ -95,15 +97,16 @@ createServer((req, res) => {
   }
 
   // 3. Forward the request, with the user's id instead of the key
-  const target = new URL(req.url, routes[prefix])
+  const target = new URL(path + url.search, routes[prefix])
   const headers = { ...req.headers, 'x-user-id': userId }
   delete headers['x-api-key']
   const upstream = request(target, { method: req.method, headers }, upstreamRes => {
     res.writeHead(upstreamRes.statusCode, upstreamRes.headers)
-    upstreamRes.pipe(res)
+    pipeline(upstreamRes, res, () => {}) // if the service stops halfway, end the answer too
     log(upstreamRes.statusCode)
   })
   upstream.on('error', () => {
+    if (res.headersSent) return res.destroy() // too late for an error message
     res.writeHead(502, { 'Content-Type': 'application/json' })
     res.end(JSON.stringify({ error: 'Service unavailable' }))
     log(502)
@@ -112,11 +115,12 @@ createServer((req, res) => {
 }).listen(8080, () => console.log('Gateway on http://localhost:8080'))
 ```
 
-Three details matter here:
+Four details matter here:
 
-- The route is matched on the **path without the query string**, so `/orders?status=open` still goes to the orders service. (An early version of this example matched the whole URL and missed it.)
-- `pathname.startsWith(p + '/')` makes sure `/users` does not also match a path like `/usersettings`.
-- The gateway **removes the API key** and sends `x-user-id` instead. The services never see the client's secret; they only learn who the user is. They must then accept this header only from the gateway, for example by not being reachable from outside the private network.
+- The route is matched on the **path without the query string**, so `/orders?status=open` still goes to the orders service.
+- `path.startsWith(p + '/')` makes sure `/users` does not also match a path like `/usersettings`.
+- **The client must never choose the host.** The target is built from our own `routes` and the path that we have checked. It is tempting to write `new URL(req.url, routes[prefix])`. But then a request for `//evil.example/users/7` goes to `evil.example`, a server that the client picked. In the same way, somebody could reach machines in your private network. This attack is called **server-side request forgery** (SSRF).
+- The gateway **removes the API key** and sends `x-user-id` instead. The services never see the client's secret; they only learn who the user is. If a client sends its own `x-user-id`, the gateway overwrites it. The services must then accept this header only from the gateway, for example by not being reachable from outside the private network.
 
 ## Trying it
 
@@ -168,7 +172,7 @@ You would not run the code above in production. It has no timeouts, no TLS and n
 
 - **NGINX**, a web server and reverse proxy. Its [`proxy_pass`](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass) directive forwards requests, and modules add rate limiting and authentication.
 - **[Kong Gateway](https://developer.konghq.com/gateway/)**, built on NGINX, with plugins for authentication, rate limiting and logging.
-- **Managed cloud gateways:** [Amazon API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html), [Azure API Management](https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts) and [Google Cloud API Gateway](https://cloud.google.com/api-gateway/docs/about-api-gateway). The provider runs the servers; you write configuration.
+- **Managed cloud gateways:** [Amazon API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html), [Azure API Management](https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts) and [Google Cloud API Gateway](https://docs.cloud.google.com/api-gateway/docs/about-api-gateway). The provider runs the servers; you write configuration.
 
 In NGINX, the routing part of our example looks like this:
 
@@ -204,6 +208,40 @@ If you have **one application** behind a load balancer, you do not need an API g
 - It adds a hop and a single point of failure: run several copies, and keep business logic out of it.
 - With one application, you probably do not need one yet.
 
+## Check yourself
+
+> [!QUESTION] What is a good job for an API gateway?
+>
+> - [ ] Calculating the discount for regular customers
+> - [x] Checking the API key of every request
+> - [ ] Storing the orders
+>
+> Every service needs that check, so it fits at the common door. Discounts and orders are business logic and belong in a service.
+
+> [!QUESTION] The services trust the header `x-user-id`. What must be true for that to be safe?
+>
+> - [ ] The header has a name that nobody can guess
+> - [ ] The client sends it over HTTPS
+> - [x] The services can be reached only through the gateway
+>
+> Anybody who reaches a service directly can write any user into that header. A private network, or a signed token, prevents this.
+
+> [!QUESTION] All requests go through one gateway. What is the risk, and what helps?
+>
+> - [x] If it fails, everything is down, so run several copies
+> - [ ] It becomes slower each day, so restart it at night
+> - [ ] There is none, because a gateway is simple
+>
+> It is a single point of failure. Several copies behind a load balancer keep the door open when one of them stops.
+
+> [!QUESTION] You have one application and one website that uses it. Do you need an API gateway?
+>
+> - [ ] Yes, every API needs one
+> - [x] Probably not, a reverse proxy or the application itself is enough
+> - [ ] Only if the application is written in Node.js
+>
+> A gateway pays off with several services or several kinds of clients. Here it would add a step to every request and solve nothing.
+
 **Next:** the gateway answered `502` when a service was down. But what if a service is not down, only very slow, and every request waits for it? A [circuit breaker](/en/system-design/circuit-breaker/) stops one slow service from dragging the whole system down.
 
-**Read more:** [NGINX proxy module](https://nginx.org/en/docs/http/ngx_http_proxy_module.html), [Kong Gateway](https://developer.konghq.com/gateway/), [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html), [Azure API Management key concepts](https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts), [About Google Cloud API Gateway](https://cloud.google.com/api-gateway/docs/about-api-gateway), and [Backends for Frontends](https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends).
+**Read more:** [NGINX proxy module](https://nginx.org/en/docs/http/ngx_http_proxy_module.html), [Kong Gateway](https://developer.konghq.com/gateway/), [What is Amazon API Gateway?](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html), [Azure API Management key concepts](https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts), [About Google Cloud API Gateway](https://docs.cloud.google.com/api-gateway/docs/about-api-gateway), and [Backends for Frontends](https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends).

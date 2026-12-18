@@ -135,10 +135,15 @@ Here is a small server that gives each API key its own bucket of 3 tokens, refil
 import { createServer } from 'node:http'
 import { TokenBucket } from './token-bucket.mjs'
 
+const apiKeys = new Set(['alice', 'bob']) // in real life: from a database
 const buckets = new Map() // one bucket per client
 
 createServer((req, res) => {
-  const client = req.headers['x-api-key'] ?? 'anonymous'
+  const client = req.headers['x-api-key']
+  if (!apiKeys.has(client)) {
+    res.writeHead(401, { 'Content-Type': 'text/plain' })
+    return res.end('Unknown API key\n')
+  }
   if (!buckets.has(client)) buckets.set(client, new TokenBucket(3, 1))
   const result = buckets.get(client).take(performance.now() / 1000)
 
@@ -180,13 +185,17 @@ Too many requests. Try again later.
 
 A request with another key, `bob`, still gets `200`: each client has its own bucket, so Alice's loop does not block Bob.
 
+The check of the key comes first for a reason. If the server made a bucket for **any** text in the header, a client could invent a new key for each request and would never reach the limit. The list of buckets would also grow until the memory is full. If you count by IP address, where you cannot know the values beforehand, remove buckets that have not been used for a while.
+
+(In real life, keys are long random values and not names.)
+
 Many APIs also send headers that tell the client its limit and how much is left, so a well-written client can slow down before it is refused. Names vary between APIs (for example `X-RateLimit-Limit` and `X-RateLimit-Remaining`), so document the ones you use.
 
 ## Where to put the limit
 
 - **In the application,** as above. Easy to start with, and you can use anything you know about the request, such as the user's plan.
 - **In a reverse proxy or load balancer** such as NGINX, before the request reaches your code. Refused requests then cost your application nothing.
-- **In an API gateway,** the single entry point in front of several services. Every service gets the same limits without each one writing its own. (This is the subject of the next post.)
+- **In an API gateway,** the single entry point in front of several services. Every service gets the same limits without each one writing its own. (The post on the [API gateway](/en/system-design/api-gateway/) shows how.)
 
 ### More than one server
 
@@ -208,6 +217,40 @@ The usual fix is to keep the counters in a shared store such as **Redis**, which
 - Fixed window is simple but allows double bursts at the edge; sliding window fixes that; the token bucket allows short bursts and caps the average; the leaky bucket smooths output.
 - Answer with `429 Too Many Requests` and a `Retry-After` header.
 - With several servers, keep the counters in a shared store and update them atomically.
+
+## Check yourself
+
+> [!QUESTION] The limit is 100 requests per minute, with a fixed window. How many requests can a client send within two seconds?
+>
+> - [ ] 100
+> - [x] 200
+> - [ ] As many as it wants
+>
+> 100 just before the minute changes and 100 just after. Both windows are within the limit. A sliding window or a token bucket avoids this.
+
+> [!QUESTION] A token bucket holds 10 tokens and gets 2 back per second. It is empty. What can the client do after three seconds?
+>
+> - [x] Send 6 requests at once
+> - [ ] Send 10 requests at once
+> - [ ] Nothing, until the bucket is full again
+>
+> Three seconds bring back 6 tokens, and each request takes one. The size of the bucket only limits how many can be saved up.
+
+> [!QUESTION] You have three servers, and each keeps its own counters in memory. The limit is 100. What is the real limit?
+>
+> - [ ] 100, because the servers share the client
+> - [ ] 33, because the limit is divided
+> - [x] Up to 300, because each server counts for itself
+>
+> No server knows about the requests at the others. A shared store such as Redis gives them one common count.
+
+> [!QUESTION] Your program gets a `429` with `Retry-After: 30`. What should it do?
+>
+> - [ ] Try again at once, and quickly, until it works
+> - [x] Wait at least 30 seconds, then try again
+> - [ ] Use another API key
+>
+> The server has said when it makes sense. Trying earlier only brings more refusals and more load.
 
 **Next:** rate limits, authentication and routing are often handled in one place in front of all your services: an [API gateway](/en/system-design/api-gateway/).
 

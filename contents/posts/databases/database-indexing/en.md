@@ -248,6 +248,6 @@ For searching words inside text, databases have separate full-text search featur
 >
 > In SQLite the command is `EXPLAIN QUERY PLAN`. Look for a search, not a scan.
 
-**Next:** an index makes the database find data faster. Often the faster answer is not to ask the database at all. That is caching, the subject of the next post.
+**Next:** an index makes the database find data faster. Often the faster answer is not to ask the database at all. That is [caching](/en/system-design/caching/).
 
 **Read more:** SQLite on [EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html), [the query planner](https://www.sqlite.org/queryplanner.html) and [indexes on expressions](https://www.sqlite.org/expridx.html). PostgreSQL on [index types](https://www.postgresql.org/docs/current/indexes-types.html), [multicolumn indexes](https://www.postgresql.org/docs/current/indexes-multicolumn.html) and [using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html). MySQL on [how MySQL uses indexes](https://dev.mysql.com/doc/refman/8.4/en/mysql-indexes.html) and [multiple-column indexes](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html).
