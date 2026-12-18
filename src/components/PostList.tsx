@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import PostCard from './PostCard'
 import PostRow from './PostRow'
@@ -116,7 +117,7 @@ export default function PostList({ items, topics, languages, sponsors, feed = fa
 
       <div className={feed ? '' : 'grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3'}>
         {shown.slice(0, limit).flatMap((i, n, list) => [
-          feed ? <PostRow key={i.post.url} item={i} lang={lang || undefined} /> 
+          feed ? <PostRow key={i.post.url} item={i} lang={lang || undefined} />
             : <PostCard key={i.post.url} item={i} lang={lang || undefined} description featured={n === 0} />,
           (n + 1 - lead) % AD_EVERY === 0 && n >= AD_EVERY - 1 && n < list.length - 1
             && <Ad key={`ad-${n}`} sponsor={ads[(n + 1 - lead) / AD_EVERY - 1]} lang={lang || locale} className={feed ? 'border-b border-line py-6' : 'col-span-full max-w-3xl'} />,
@@ -126,6 +127,9 @@ export default function PostList({ items, topics, languages, sponsors, feed = fa
         <button type="button" onClick={() => setLimit(limit + PAGE)} className="mt-6 min-h-10 w-full rounded-md border border-line px-3 py-1.5 font-bold transition-colors hover:border-link">
           {t('feed.more')}
         </button>
+      )}
+      {feed && shown.length > 0 && (
+        <p className="mt-6"><Link href="/posts/" className="text-link underline underline-offset-4 decoration-1 hover:decoration-2">{t('feed.allPosts')}</Link></p>
       )}
       {!shown.length && (
         <div className={feed ? 'mt-6' : ''}>

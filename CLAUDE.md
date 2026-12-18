@@ -28,7 +28,7 @@ Next.js 16 App Router with `output: 'export'` and `trailingSlash`, React 19, Typ
 - Pictures of posts and own ads lie beside their text in `contents/` and are named there by file name only. `mediaPath()` turns that into `/media/…`, which `src/app/media/` serves from `getMedia()` (no drafts). `public/` is only for icons and the like.
 - Paths to files in `public/` go through `asset()`, absolute URLs through `absUrl()` (`src/lib/url.ts`), so the GitHub Pages base path works.
 - Posts have one address per language (`/{lang}/{topic}/{slug}/`). Every other page has one address: its HTML is English and the browser switches to the visitor's language. Interface text: `<T k="…" />` or `useI18n().t()`, from `contents/ui/{lang}.json`. Content in several languages: `<Local v={{ en, bn, … }} />`.
-- The home page is a feed, with no hero: `PostList feed` shows `PostRow`s in one column, 10 at a time. `/posts/` is the same list, all at once: the newest post large, then a grid of `PostCard`.
+- The home page is a feed, with no hero: `PostList feed` shows `PostRow`s in one column, 10 at a time. `/posts/` (in the left menu and the phone's Menu sheet, not in the phone's bottom bar) is the same list, all at once: the newest post large, then a grid of `PostCard`.
 - Topics and languages keep growing: choose them from a menu (`Dropdown`), never from a row of buttons or links.
 - Series: the English file decides stages and parts; `getSeriesOf()` gives a post's places. "Mark as read" is localStorage (`src/lib/readState.ts`).
 

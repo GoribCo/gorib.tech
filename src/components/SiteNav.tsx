@@ -63,9 +63,9 @@ const MENU: [string, keyof typeof icons, string][][] = [
 ]
 
 // Already in the mobile bottom bar, so left out of the Menu sheet
-const IN_BOTTOM_BAR = ['/', '/posts/', '/series/']
+const IN_BOTTOM_BAR = ['/', '/series/', '/topics/']
 
-/** Posts is the site's main section: /posts/ and every /{lang}/… page. */
+/** Posts is the current item on /posts/ and on every post and topic page (/{lang}/…). */
 function usePostsActive(languages: Language[]) {
   const pathname = usePathname()
   const { lang } = useSegments()
@@ -133,7 +133,7 @@ export function TopicBar({ languages, menus }: { languages: Language[]; menus: R
   )
 }
 
-/** Mobile/tablet bottom bar: Home, Series, Posts (raised centre), Search, Menu (sheet). */
+/** Mobile/tablet bottom bar: Home, Series, Topics, Search, Menu (sheet). */
 export function BottomNav(props: MenuProps) {
   const pathname = usePathname()
   const { lang } = useSegments()
@@ -145,7 +145,6 @@ export function BottomNav(props: MenuProps) {
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
   }, [open])
-  const postsActive = usePostsActive(props.languages)
   const { t } = useI18n()
   const tab = (active: boolean) =>
     `flex min-w-0 flex-1 flex-col items-center gap-0.5 pb-1.5 pt-2 text-[13px] leading-tight ${active ? 'font-bold' : 'text-dim'}`
@@ -162,13 +161,10 @@ export function BottomNav(props: MenuProps) {
       </div>
 
       <nav aria-label={t('nav.menu')} className="fixed inset-x-0 bottom-0 z-50 flex border-t border-line bg-page pb-[env(safe-area-inset-bottom)]">
-        <Link href="/" className={tab(pathname === '/' && !open)}><Icon name="home" size={24} />{t('nav.home')}</Link>
-        <Link href="/series/" className={tab(lang === 'series' && !open)}><Icon name="series" size={24} />{t('menu.series')}</Link>
-        <Link href="/posts/" aria-current={postsActive ? 'page' : undefined} className={`${tab(postsActive && !open)} !pt-0`}>
-          <span className="-mt-4 flex h-12 w-12 items-center justify-center rounded-lg bg-cloth text-white ring-4 ring-page"><Icon name="posts" size={26} /></span>
-          {t('menu.posts')}
-        </Link>
-        <Link href="/search/" className={tab(lang === 'search' && !open)}><Icon name="search" size={24} />{t('nav.search')}</Link>
+        {([['/', 'home', 'nav.home', pathname === '/'], ['/series/', 'series', 'menu.series', lang === 'series'], ['/topics/', 'topics', 'menu.topics', lang === 'topics'],
+          ['/search/', 'search', 'nav.search', lang === 'search']] as const).map(([href, icon, key, active]) => (
+          <Link key={href} href={href} aria-current={active ? 'page' : undefined} className={tab(active && !open)}><Icon name={icon} size={24} />{t(key)}</Link>
+        ))}
         <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open} className={tab(open)}><Icon name="menu" size={24} />{t('nav.menu')}</button>
       </nav>
     </div>

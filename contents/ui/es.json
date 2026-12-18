@@ -102,5 +102,6 @@
   "search.none": "Sin resultados. Prueba con una palabra más corta o distinta.",
   "ad.label": "Publicidad",
   "ad.earn": "Podemos ganar una comisión si compras con este enlace.",
-  "feed.more": "Mostrar más artículos"
+  "feed.more": "Mostrar más artículos",
+  "feed.allPosts": "Todos los artículos"
 }
