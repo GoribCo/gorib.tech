@@ -171,8 +171,8 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
       {related.length > 0 && (
         <section className="mt-14">
           <h2 className="mb-5 text-2xl font-bold"><T k="post.readNext" /></h2>
-          <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
-            {related.map(i => <PostCard key={i.post.url} item={i} lang={lang} />)}
+          <div className="grid gap-x-7 gap-y-6 sm:grid-cols-2 sm:gap-y-10 xl:grid-cols-3">
+            {related.map(i => <PostCard key={i.post.url} item={i} lang={lang} compact />)}
           </div>
         </section>
       )}
