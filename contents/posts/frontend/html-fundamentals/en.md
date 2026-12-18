@@ -10,7 +10,7 @@ draft: true
 
 Every page on the web, from a personal blog to a large online shop, starts as an HTML file. **HTML** (HyperText Markup Language) describes what is on a page and what each part is: this is a heading, this is a paragraph, this is a link, this is a form.
 
-HTML does not decide how things look. That is the job of CSS, in the next post. HTML gives the page its **structure and meaning**, which browsers, search engines and screen readers (programs that read pages aloud for blind users) all depend on.
+HTML does not decide how things look. That is the job of another language, CSS. HTML gives the page its **structure and meaning**, which browsers, search engines and screen readers (programs that read pages aloud for blind users) all depend on.
 
 In this post you build a small profile page, one piece at a time. All you need is a text editor, such as the free [Visual Studio Code](https://code.visualstudio.com/), and a browser.
 
@@ -67,11 +67,11 @@ Each line has a job:
 - `<head>` holds information **about** the page, which is not shown in the page itself.
 - `<meta charset="utf-8">` makes the browser read the file as UTF-8, so letters from every language display correctly.
 - `<meta name="viewport" ...>` makes the page fit phone screens instead of showing a tiny desktop page.
-- `<title>` is the text in the browser tab and in search results.
+- `<title>` is the text in the browser tab, and usually the title in search results.
 - `<body>` holds everything visible.
 - `<!-- ... -->` is a **comment**: notes for people, ignored by the browser.
 
-Save the file and open it in your browser (double-click it, or drag it into a browser window). The page is empty, but the tab shows your title.
+Save the file and open it in your browser (double-click it, or drag it into a browser window). The page is empty, but the tab shows your title. If you see the code instead of an empty page, check the file name: some editors, such as Notepad, can save it as `index.html.txt`.
 
 ## Headings and paragraphs
 
@@ -99,7 +99,7 @@ An image needs `src` (the file) and `alt` (a text description):
 <img src="photo.jpg" alt="Your Name smiling, in front of a bookshelf" width="160" height="160">
 ```
 
-The `alt` text is read aloud to people who cannot see the image, and shown if the image fails to load. Describe what matters in the image. If an image is only decoration, write `alt=""` (empty), so screen readers skip it. Setting `width` and `height` lets the browser keep space for the image before it loads, so the text does not jump.
+The `alt` text is read aloud to people who cannot see the image, and shown if the image fails to load. Describe what matters in the image. If an image is only decoration, write `alt=""` (empty), so screen readers skip it. Setting `width` and `height` lets the browser keep space for the image before it loads, so the text does not jump. Use the same proportions as the photo, because the browser stretches it to exactly this size.
 
 ## Lists
 
@@ -126,7 +126,7 @@ You could build the whole page from `<div>` elements, which mean nothing in part
 | `<article>` | A piece that makes sense on its own: a blog post, a product, a project. |
 | `<footer>` | The end of the page or of a section: copyright, contact links. |
 
-Screen readers announce these areas and let users jump to them, and search engines use them to understand the page. They cost nothing: they are just better names.
+Screen readers let users jump straight to areas such as `<nav>` and `<main>`, and search engines can use these elements to understand the page. They cost nothing: they are just better names.
 
 ## Forms
 
@@ -146,10 +146,10 @@ A form lets visitors send information. Every field needs a `<label>`, connected 
 
 - The `label` is read aloud when the field gets focus, and clicking the label puts the cursor in the field.
 - `type="email"` makes phones show a keyboard with `@`, and the browser checks that the value looks like an email address.
-- `required` stops the form from being sent while the field is empty.
+- `required` stops the form from being sent while the field is empty. It needs no value: an attribute like this is on when it is there, and off when it is not.
 - `name` is the name the value is sent under. `action` is where the form is sent, and `method="post"` sends it in the request body (see [How the Web Works](/en/networking/how-the-web-works/)).
 
-The `action` here is only an example address: to receive messages for real, you need a [server](/glossary/#server) or a form service.
+The `action` here is only an example address, so pressing the button leads to an error or an empty page. To receive messages for real, you need a [server](/glossary/#server) or a form service.
 
 ## The whole page
 
@@ -214,11 +214,13 @@ Put everything together. This is the complete `index.html`:
 </html>
 ```
 
-Put any photo next to it, named `photo.jpg`, and change the text to your own. The `<link rel="stylesheet" href="style.css">` line points to a file you create in the next post; until then the browser simply ignores it.
+Put a square photo next to it, named `photo.jpg`, and change the text to your own. For a photo of another shape, change `width` and `height` to fit, or it will look squashed. The recipe link is only an example too: put the address of one of your own pages there.
+
+The `<link rel="stylesheet" href="style.css">` line points to a CSS file that does not exist yet. The browser shows the page without it.
 
 Open the page. It looks plain, with black text, blue links and a bulleted menu. That is expected: the structure is done, and CSS comes next.
 
-![The profile page with HTML only: black text on white, a bulleted list of links, and the form fields on one line](page.png)
+![The profile page with HTML only: black text on white, a bulleted list of links, and the form labels and fields running into each other](page.png)
 
 ## Check your page
 
@@ -236,7 +238,7 @@ For details, consult guidance on providing text alternatives for images.
 - **Building everything from `div`s.** It looks the same, but screen readers and search engines lose the structure. Use semantic elements where they fit, and `div` only for grouping that has no meaning.
 - **Choosing headings by size.** An `<h4>` because it "looks right" breaks the outline of the page. Choose the level by structure; change the size with CSS.
 - **Missing or useless `alt` text.** `alt="image"` or `alt="photo.jpg"` tells the listener nothing.
-- **Fields without labels.** A placeholder inside the field is not a label: it disappears when you start typing, and many screen readers do not read it as one.
+- **Fields without labels.** A placeholder inside the field is not a label: it disappears when you start typing, so people can no longer check what the field was for.
 - **A link that acts as a button, or a button that acts as a link.** A link (`<a>`) goes somewhere. A button (`<button>`) does something, such as sending a form or opening a menu. Using the right one gives keyboard and screen reader support for free.
 - **Forgetting the `viewport` line.** Without it, phones show the page zoomed out and tiny.
 
@@ -248,6 +250,40 @@ For details, consult guidance on providing text alternatives for images.
 - Use semantic elements such as `header`, `nav`, `main`, `section`, `article` and `footer`.
 - Give every form field a `label`, and check your page with the validator.
 
-**Next:** your page has structure but no style. In [CSS Fundamentals](/en/frontend/css-fundamentals/) you turn this same page into something you would be happy to show.
+## Check yourself
+
+> [!QUESTION] The title of a small section looks too big with `<h2>`. What should you do?
+>
+> - [ ] Use `<h4>`, because it is smaller
+> - [ ] Use a `<p>` with `<strong>` inside
+> - [x] Keep the `<h2>` and change its size with CSS
+>
+> The level says where the section belongs in the page, and screen reader users move around by it. The size is only looks, and that is the job of CSS.
+
+> [!QUESTION] An image on your page is only decoration. What should its `alt` be?
+>
+> - [x] `alt=""`, so that screen readers skip it
+> - [ ] `alt="decoration"`, so that people know what it is
+> - [ ] No `alt` at all, because it says nothing important
+>
+> An empty `alt` says clearly that there is nothing to miss. Without any `alt`, a screen reader may read the file name aloud instead.
+
+> [!QUESTION] What connects a `<label>` to its `<input>`?
+>
+> - [ ] They are next to each other in the file
+> - [x] The `for` of the label is the same as the `id` of the input
+> - [ ] The `for` of the label is the same as the `name` of the input
+>
+> The `name` is for sending the form. The connection is made by `for` and `id`, and then clicking the label also puts the cursor in the field.
+
+> [!QUESTION] You want something that opens a menu on the same page. Which element fits best?
+>
+> - [ ] `<a>`
+> - [ ] `<div>`
+> - [x] `<button>`
+>
+> A link goes somewhere, and a button does something. A `<div>` has no meaning, and it cannot be reached with the keyboard by itself.
+
+**Next:** your page has structure but no style. The next step is to turn this same page into something you would be happy to show: [CSS Fundamentals](/en/frontend/css-fundamentals/).
 
 **Read more:** MDN's [Structuring content with HTML](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content), the [HTML elements reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements), and the W3C's [image alt decision tree](https://www.w3.org/WAI/tutorials/images/decision-tree/).
