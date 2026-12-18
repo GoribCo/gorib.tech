@@ -100,5 +100,6 @@
   "feed.rss": "Feed RSS",
   "topics.languages": "Ler em",
   "search.none": "Nenhum resultado. Tente uma palavra mais curta ou diferente.",
-  "ad.label": "Publicidade"
+  "ad.label": "Publicidade",
+  "feed.more": "Mostrar mais artigos"
 }

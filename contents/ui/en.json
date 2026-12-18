@@ -100,5 +100,6 @@
   "feed.rss": "RSS feed",
   "topics.languages": "Read in",
   "search.none": "No results. Try a shorter or different word.",
-  "ad.label": "Advertisement"
+  "ad.label": "Advertisement",
+  "feed.more": "Show more posts"
 }
