@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react'
 import PostCard from './PostCard'
 import PostRow from './PostRow'
+import Dropdown, { useOtherName } from './Dropdown'
+import { TopicIcon } from './TopicCover'
 import Ad from './Ad'
 import { useI18n } from './I18n'
 import type { Language, Level, PostItem, Topic } from '@/lib/types'
@@ -14,7 +16,8 @@ const PAGE = 10 // posts the home feed shows at first, and adds with "Show more"
 /**
  * Every post with topic, level and language filters. They combine and are kept in the address (?topic=&level=&lang=),
  * so a filtered list can be shared or reloaded. Posts show the filtered language, else the visitor's site language.
- * `feed`: one column, a few posts at a time (home page). Otherwise a grid with all of them (/posts/).
+ * `feed`: one column, a few posts at a time (home page).
+ * Otherwise the newest post large, then a grid with all the others (/posts/).
  */
 export default function PostList({ items, topics, languages, feed = false }: { items: PostItem[]; topics: Topic[]; languages: Language[]; feed?: boolean }) {
   const [topic, setTopic] = useState('')
@@ -22,6 +25,7 @@ export default function PostList({ items, topics, languages, feed = false }: { i
   const [level, setLevel] = useState('')
   const [limit, setLimit] = useState(feed ? PAGE : Infinity)
   const { locale, t, num } = useI18n()
+  const otherName = useOtherName()
 
   // Filters ⇄ address bar
   const [synced, setSynced] = useState(false) // state, so the address is written only after the filters read from it are in place
@@ -51,31 +55,38 @@ export default function PostList({ items, topics, languages, feed = false }: { i
   // A new filter starts at the top of its own list
   const choose = (set: (v: string) => void) => (v: string) => { set(v); if (feed) setLimit(PAGE) }
 
-  const select = (label: string, value: string, set: (v: string) => void, options: { id: string; label: string; n: number; lang?: string }[], className = '') => (
-    <select aria-label={label} value={value} onChange={e => choose(set)(e.target.value)} className={`min-h-10 min-w-0 rounded-md border bg-page px-2 hover:border-link ${value ? 'border-link font-bold' : 'border-line'} ${className}`}>
-      {options.map(o => <option key={o.id} value={o.id} lang={o.lang}>{o.id ? o.label : `${label}: ${o.label}`} ({num(o.n)})</option>)}
-    </select>
-  )
+  type Option = { id: string; label: string; n: number; lang?: string; note?: string; icon?: React.ReactNode }
+  /** A filter menu. The first option is "All". */
+  const menu = (label: string, value: string, set: (v: string) => void, options: Option[], columns: 2 | 3, className = '') => {
+    const current = options.find(o => o.id === value) ?? options[0]
+    return (
+      <Dropdown columns={columns} label={label} active={!!value} lang={current.lang} className={className}
+        value={`${value ? current.label : `${label}: ${current.label}`} (${num(current.n)})`}
+        items={options.map(o => ({ label: o.label, lang: o.lang, note: o.note, icon: o.icon, count: num(o.n), current: o === current, onSelect: () => choose(set)(o.id) }))} />
+    )
+  }
+
+  const name = (g: Topic) => g.names?.[locale] ?? g.label
 
   const clear = () => { setTopic(''); setLang(''); setLevel(''); if (feed) setLimit(PAGE) }
 
   return (
     <section>
       <div className={feed ? 'border-b border-line pb-5' : 'mb-8'}>
-        {/* Menus, not a button for each topic: this stays one row however many topics there are (two on phones) */}
-        <div className="grid grid-cols-2 gap-2 sm:flex">
-          {select(t('feed.contentTypes'), topic, setTopic, [
+        {/* Menus, not a button for each choice: this stays one row however many there are (two on phones) */}
+        <div className="relative grid grid-cols-2 gap-2 sm:flex">
+          {menu(t('feed.contentTypes'), topic, setTopic, [
             { id: '', label: t('feed.all'), n: match('', lang).length },
-            ...topics.map(g => ({ id: g.slug, label: g.names?.[locale] ?? g.label, n: match(g.slug, lang).length })),
-          ], 'col-span-2')}
-          {levels.length > 1 && select(t('feed.levels'), level, setLevel, [
+            ...topics.map(g => ({ id: g.slug, label: name(g), n: match(g.slug, lang).length, icon: <TopicIcon {...g} /> })),
+          ], 3, 'col-span-2')}
+          {levels.length > 1 && menu(t('feed.levels'), level, setLevel, [
             { id: '', label: t('feed.all'), n: match(topic, lang, '').length },
             ...levels.map(lv => ({ id: lv, label: t(`level.${lv}`), n: match(topic, lang, lv).length })),
-          ])}
-          {languages.length > 1 && select(t('nav.languages'), lang, setLang, [
+          ], 2)}
+          {languages.length > 1 && menu(t('nav.languages'), lang, setLang, [
             { id: '', label: t('feed.all'), n: match(topic, '').length },
-            ...languages.map(l => ({ id: l.code, label: l.nativeName, lang: l.code, n: match(topic, l.code).length })),
-          ])}
+            ...languages.map(l => ({ id: l.code, label: l.nativeName, lang: l.code, note: otherName(l), n: match(topic, l.code).length })),
+          ], 3)}
           {(topic || level || lang) && shown.length > 0 && (
             <button type="button" onClick={clear} className="col-span-2 min-h-10 px-2 text-start text-link underline underline-offset-4">{t('feed.clear')}</button>
           )}
@@ -84,8 +95,10 @@ export default function PostList({ items, topics, languages, feed = false }: { i
 
       <div className={feed ? '' : 'grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3'}>
         {shown.slice(0, limit).flatMap((i, n, list) => [
-          feed ? <PostRow key={i.post.url} item={i} lang={lang || undefined} /> : <PostCard key={i.post.url} item={i} lang={lang || undefined} />,
-          (n + 1) % AD_EVERY === 0 && n < list.length - 1 && <Ad key={`ad-${n}`} className={feed ? 'border-b border-line py-6' : 'col-span-full'} />,
+          feed ? <PostRow key={i.post.url} item={i} lang={lang || undefined} /> 
+            : <PostCard key={i.post.url} item={i} lang={lang || undefined} description featured={n === 0} />,
+          // In the grid the large first post is extra, so that an ad never leaves a row half empty
+          (feed ? n + 1 : n) % AD_EVERY === 0 && n > 0 && n < list.length - 1 && <Ad key={`ad-${n}`} className={feed ? 'border-b border-line py-6' : 'col-span-full'} />,
         ])}
       </div>
       {shown.length > limit && (

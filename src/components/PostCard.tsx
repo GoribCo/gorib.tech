@@ -8,25 +8,26 @@ import { T, useI18n } from './I18n'
 
 /**
  * A post in a list. Shows the version in `lang` if given (pages and filters for one language),
- * otherwise in the visitor's site language. `featured`: wide layout.
+ * otherwise in the visitor's site language. `description`: two lines of it under the title.
+ * `featured`: large, across the whole grid.
  */
-export default function PostCard({ item, lang, featured = false }: { item: PostItem; lang?: string; featured?: boolean }) {
+export default function PostCard({ item, lang, description = false, featured = false }: { item: PostItem; lang?: string; description?: boolean; featured?: boolean }) {
   const { locale, languageName } = useI18n()
   const p = item.versions.find(v => v.lang === (lang ?? locale)) ?? item.post
   const others = item.versions.filter(v => v.lang !== p.lang)
   return (
-    <article lang={p.lang} className={`group relative ${featured ? 'grid items-center gap-x-8 md:grid-cols-2' : ''}`}>
+    <article lang={p.lang} className={`group relative ${featured ? 'col-span-full grid items-center gap-x-8 md:grid-cols-2' : ''}`}>
       <div className="aspect-video overflow-hidden rounded-md">
         {p.cover
           ? <img src={asset(p.cover)} alt="" loading="lazy" className="h-full w-full object-cover" />
           : <TopicCover shape={p.shape} color={p.color} />}
       </div>
       <div>
-        <h3 className={`mt-3.5 font-bold leading-snug underline-offset-4 group-hover:underline ${featured ? 'text-2xl sm:text-3xl' : 'text-xl'}`}>
+        <h3 className={`font-bold leading-snug underline-offset-4 group-hover:underline ${featured ? 'mt-3.5 text-2xl sm:text-3xl md:mt-0' : 'mt-3.5 text-xl'}`}>
           {/* Stretched link: the whole card opens the post */}
           <Link href={p.url} className="after:absolute after:inset-0 after:content-['']">{p.title}</Link>
         </h3>
-        {featured && <p className="mt-2 line-clamp-3 text-dim">{p.description}</p>}
+        {(featured || description) && p.description && <p className={featured ? 'mt-2 line-clamp-3' : 'mt-1.5 line-clamp-2'}>{p.description}</p>}
         <p className="mt-1.5 flex flex-wrap gap-x-4 text-dim">
           {p.draft && <strong className="text-thread"><T k="card.draft" /></strong>}
           <span>{p.topicLabel}</span>
