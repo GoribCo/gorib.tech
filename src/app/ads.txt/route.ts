@@ -8,6 +8,6 @@ export const dynamic = 'force-static'
  */
 export function GET() {
   const pub = config.ads.client.replace(/^ca-/, '')
-  const body = pub ? `google.com, ${pub}, DIRECT, f08c47fec0942fa0\n` : '# This site shows no ads.\n'
+  const body = pub ? `google.com, ${pub}, DIRECT, f08c47fec0942fa0\n` : '# No ad network sells ads on this site.\n'
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
 }

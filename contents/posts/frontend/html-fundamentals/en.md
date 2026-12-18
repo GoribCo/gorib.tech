@@ -218,7 +218,7 @@ Put any photo next to it, named `photo.jpg`, and change the text to your own. Th
 
 Open the page. It looks plain, with black text, blue links and a bulleted menu. That is expected: the structure is done, and CSS comes next.
 
-![The profile page with HTML only: black text on white, a bulleted list of links, and the form fields on one line](/images/css-fundamentals/before.png)
+![The profile page with HTML only: black text on white, a bulleted list of links, and the form fields on one line](page.png)
 
 ## Check your page
 

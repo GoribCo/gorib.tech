@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getSite, getTopics, getLanguage, getLanguages, getNeighbours, getRelated, getTranslations, getPost, getPosts, getSeriesOf } from '@/lib/content'
+import { getSite, getTopics, getLanguage, getLanguages, getNeighbours, getRelated, getTranslations, getPost, getPosts, getSeriesOf, getSponsors } from '@/lib/content'
 import { renderPost } from '@/components/Markdown'
 import Toc from '@/components/Toc'
 import SeriesBox, { SeriesLines } from '@/components/SeriesBox'
@@ -10,6 +10,8 @@ import ReaderTools from '@/components/ReaderTools'
 import Ad from '@/components/Ad'
 import { LocaleDate, T } from '@/components/I18n'
 import JsonLd from '@/components/JsonLd'
+import { adSpacesOn } from '@/lib/ads'
+import { placeSponsors } from '@/lib/sponsors'
 import { absAsset, absUrl, asset } from '@/lib/url'
 import { READING } from '@/components/PageHeader'
 import { breadcrumbs } from '@/lib/breadcrumbs'
@@ -62,7 +64,10 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
   const places = getSeriesOf(w)
   const { prev, next } = places.length ? {} : getNeighbours(w)
   const related = getRelated(w)
-  const { body, headings } = renderPost(w.content, lang)
+  // Own ads after the introduction and after the text; which one comes first differs from post to post
+  const turn = [...slug].reduce((n, c) => n + c.charCodeAt(0), 0)
+  const [introAd, endAd] = placeSponsors(getSponsors(), [[topic], [topic]], turn, adSpacesOn)
+  const { body, headings } = renderPost(w.content, lang, introAd, `posts/${topic}/${slug}`)
   const toc = headings.length > 1
 
   return (
@@ -130,7 +135,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           {w.tags.map(t => <Link key={t} href={`/tags/${t}/`} className="text-link underline underline-offset-4">#{t}</Link>)}
         </div>
 
-        <Ad className="mt-10" />
+        <Ad sponsor={endAd} lang={lang} className="mt-10 max-w-2xl" />
 
         {places.length > 0 && <SeriesBox places={places} lang={lang} id={`${topic}/${slug}`} />}
 

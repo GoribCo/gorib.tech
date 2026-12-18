@@ -55,7 +55,8 @@ Inside the text you can use:
 - Callouts: a quote starting with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]`.
 - Tables, footnotes and task lists (GitHub style).
 - `##` and `###` headings, which build the table of contents.
-- Links to other pages of the site as `/en/databases/caching/`, and images saved in `public/` as `/name.png`.
+- Links to other pages of the site as `/en/databases/caching/`, with the base path added for you.
+- Pictures: put the file in the post's folder, beside `en.md`, and write only its name: `![What the picture shows](name.png)`. All languages of the post share the folder, so a picture with text in it can have one file per language, such as `name-bn.png`. `cover: name.jpg` at the top works the same way. `npm run check` stops the build if a picture is missing. Pictures of drafts are not published.
 
 ## Add a series
 
@@ -125,6 +126,7 @@ The language appears on the site once it has a post.
 - `contents/site.md`: site name, description, email and links. With no email and no links, the Contact page is hidden.
 - `contents/pages/{slug}/{lang}.md`: About, Contact, FAQ, Terms, Privacy, and the titles of the list pages.
 - `contents/authors/{id}/{lang}.md`: author pages.
+- `contents/sponsors/{id}/{lang}.md`: your own ads, see [Your own ads](#your-own-ads).
 
 ## Deploy
 
@@ -165,7 +167,41 @@ The site has no analytics, and the Privacy page says so. Before setting `NEXT_PU
 
 ## Advertising
 
-Ads from Google AdSense are built in and **off**. While `NEXT_PUBLIC_ADSENSE_CLIENT` is empty, no Google code loads, `/ads.txt` says the site shows no ads, and the Privacy page says there is no advertising.
+There are two kinds of ads, and they share the same spaces: [your own](#your-own-ads) and [Google's](#google-adsense). In each space, one of your ads comes first if it matches the topic; otherwise Google fills the space.
+
+**Ad spaces:** the post list (home page and `/posts/`) has one after every 6 posts (`AD_EVERY` in `src/components/PostList.tsx`). A post has one after its introduction and one after the text. Other pages have none. Each space is labelled "Advertisement".
+
+### Your own ads
+
+For pictures that link to a shop or an affiliate programme. Create the folder `contents/sponsors/{id}/` with `en.md` and the picture in it (16:9, for example 1200 × 675; other shapes are shown whole, with space around them):
+
+```markdown
+---
+title: "Learn Python the easy way"
+description: "One or two short sentences."
+image: picture.jpg            # a file in the same folder
+url: https://shop.example/book?ref=your-id
+topics: [programming, ai]     # optional, see below
+until: 2027-03-31             # optional: the last day
+draft: true                   # optional: shown only in npm run dev
+---
+```
+
+- **Languages:** add `bn.md`, `es.md`, `pt.md` and `hi.md` with their own `title` and `description`. Each can have its own `image` and `url`, for example for a shop in that country; without them it uses the English ones. `topics`, `until` and `draft` count only in `en.md`.
+- **With `topics`:** the ad appears only beside those topics, before Google's ads. In the post list, the six posts above the space decide.
+- **Without `topics`:** the ad can appear anywhere, but only while Google's ads are off.
+- **Several ads for a topic** take turns. An ad appears at most once on a page.
+- **To remove an ad,** delete its folder and publish again. After `until` it disappears by itself.
+
+`npm run check` stops the build if a published ad lacks a language, its picture or a full `https://` link.
+
+The link has `rel="sponsored"`, as Google asks for paid links, and each ad says that the site may earn money from it. Read the rules of your affiliate programme too: some allow only their own pictures or require an exact sentence (put it in `description`). Clicks are counted in your affiliate account, not on this site.
+
+`contents/sponsors/example/` is a draft to copy.
+
+### Google AdSense
+
+Ads from Google AdSense are built in and **off**. While `NEXT_PUBLIC_ADSENSE_CLIENT` is empty, no Google code loads, `/ads.txt` names no ad network, and the Privacy page does not mention Google's ads.
 
 AdSense needs two things first: a domain of your own (it does not accept a `github.io` address, and it reads `ads.txt` only at the root of a domain; see [Use a custom domain](#use-a-custom-domain)), and published posts for Google to review.
 
@@ -181,8 +217,8 @@ To switch ads on:
 
 What changes with ads on:
 
-- **Ad spaces:** the post list (home page and `/posts/`) has one after every 6 posts (`AD_EVERY` in `src/components/PostList.tsx`). A post has one after its introduction and one after the text. Other pages have none. Each space is labelled "Advertisement" and disappears when Google has no ad for it.
-- **Privacy page:** text between `<!-- if ads -->` and `<!-- end -->` is shown, and text between `<!-- if no ads -->` and `<!-- end -->` is hidden. Keep both parts in every language; `npm run check` fails otherwise.
+- **Ad spaces:** Google fills those that none of your own ads takes. A space disappears when Google has no ad for it.
+- **Privacy page:** the text between `<!-- if google ads -->` and `<!-- end -->` is shown. In the same way, `<!-- if own ads -->` is for your own ads and `<!-- if no ads -->` for a site with neither. Keep all three in every language; `npm run check` fails otherwise.
 - **Service worker:** it stores only the site's own files, never ads.
 
 Ads do not fill on `localhost`, so a local test only shows that the spaces and the Google script are in the page.

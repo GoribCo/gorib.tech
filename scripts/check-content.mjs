@@ -9,7 +9,7 @@ const errors = []
 const warnings = []
 const read = f => matter(fs.readFileSync(f, 'utf-8'))
 // Check the raw text: YAML silently rolls invalid dates over (2026-13-45 → 2027-02-14)
-const rawDate = f => (fs.readFileSync(f, 'utf-8').match(/^date:\s*["']?([^"'\s]+)/m) ?? [])[1] ?? ''
+const rawDate = (f, key = 'date') => (fs.readFileSync(f, 'utf-8').match(new RegExp(`^${key}:\\s*["']?([^"'\\s]+)`, 'm')) ?? [])[1] ?? ''
 const validDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(new Date(s)) && new Date(s).toISOString().slice(0, 10) === s
 const mdFiles = dir => (fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.md')) : [])
 const slugify = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '')
@@ -31,6 +31,17 @@ function unlabelledFences(text) {
   }
   return n
 }
+// A picture lies beside the text that shows it. Returns what is wrong with its name, or ''.
+// readdir, not existsSync: a Mac ignores upper and lower case in names, the build server does not
+const IMAGE = /^[\w.-]+\.(jpe?g|png|webp|avif|gif|svg)$/i
+const imageProblem = (dir, name) => {
+  const folder = `${path.relative(process.cwd(), dir)}/`
+  if (!IMAGE.test(name)) return `must be the name of a picture in ${folder}, e.g. picture.jpg, without spaces (got "${name}")`
+  return fs.readdirSync(dir).includes(name) ? '' : `no file ${folder}${name}`
+}
+// Files named by ![alt](file "title"), outside code
+const imagesIn = text => [...text.replace(/^\s*(`{3,}|~{3,}).*\n[\s\S]*?^\s*\1.*$/gm, '').replace(/`[^`\n]*`/g, '')
+  .matchAll(/!\[[^\]]*\]\(([^)]*)\)/g)].map(m => m[1].trim().replace(/\s+["'].*["']$/, ''))
 const subdirs = dir => (fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name) : [])
 const postsDir = path.join(root, 'posts')
 const authors = new Set(subdirs(path.join(root, 'authors')))
@@ -41,6 +52,7 @@ for (const topic of subdirs(postsDir)) {
   for (const slug of subdirs(path.join(postsDir, topic))) {
     const files = mdFiles(path.join(postsDir, topic, slug))
     if (!files.length) warnings.push(`contents/posts/${topic}/${slug}/: no {lang}.md files`)
+    const used = new Set()
     for (const f of files) {
       const lang = f.slice(0, -3)
       const file = `contents/posts/${topic}/${slug}/${f}`
@@ -58,10 +70,17 @@ for (const topic of subdirs(postsDir)) {
       if (bare) warnings.push(`${file}: ${bare} code block(s) without a language, e.g. \`\`\`js (use \`\`\`text for plain text)`)
       if (data.tags && !Array.isArray(data.tags)) errors.push(`${file}: tags must be a list, e.g. [database, performance]`)
       if (!content.trim()) errors.push(`${file}: empty text`)
+      for (const name of [...(data.cover ? [String(data.cover)] : []), ...imagesIn(content)]) {
+        const problem = imageProblem(path.dirname(full), name)
+        if (problem) errors.push(`${file}: picture: ${problem}`)
+        used.add(name)
+      }
       const key = `${topic}/${slug}`
       posts.set(key, [...(posts.get(key) ?? []), lang])
       if (lang === 'en' || !drafts.has(key)) drafts.set(key, !!data.draft)
     }
+    for (const f of fs.readdirSync(path.join(postsDir, topic, slug)))
+      if (IMAGE.test(f) && !used.has(f)) warnings.push(`contents/posts/${topic}/${slug}/${f}: no language of the post shows this picture`)
   }
 }
 
@@ -120,6 +139,39 @@ for (const id of subdirs(path.join(root, 'series'))) {
   }
 }
 
+// The site's own ads: contents/sponsors/{id}/{lang}.md. The English file decides draft, topics and until.
+for (const f of mdFiles(path.join(root, 'sponsors'))) errors.push(`contents/sponsors/${f}: must be in a folder, e.g. contents/sponsors/${f.slice(0, -3)}/en.md`)
+for (const id of subdirs(path.join(root, 'sponsors'))) {
+  const dir = path.join(root, 'sponsors', id)
+  const langs = mdFiles(dir).map(f => f.slice(0, -3))
+  for (const l of langs.filter(l => !languages.includes(l))) errors.push(`contents/sponsors/${id}/${l}.md: "${l}" is not in languages.json`)
+  if (!langs.includes('en')) { errors.push(`contents/sponsors/${id}/: no en.md`); continue }
+  const main = read(path.join(dir, 'en.md')).data
+  const missing = languages.filter(l => !langs.includes(l))
+  // An ad is short, so a published one must be in every language
+  if (missing.length) (main.draft ? warnings : errors).push(`contents/sponsors/${id}/: no ${missing.join(', ')} version`)
+  for (const l of langs.filter(l => languages.includes(l))) {
+    const file = `contents/sponsors/${id}/${l}.md`
+    const { data } = read(path.join(dir, `${l}.md`))
+    const image = String(data.image ?? main.image ?? '')
+    const url = String(data.url ?? main.url ?? '')
+    if (!data.title) errors.push(`${file}: missing title`)
+    if (!/^https:\/\//.test(url) || !URL.canParse(url)) errors.push(`${file}: url must be a full link that starts with https:// (got "${url}")`)
+    else if (!main.draft && /(^|\.)example\.com$/.test(new URL(url).hostname)) errors.push(`${file}: url is still the example link`)
+    // Only a file beside the text: a picture from another site would tell that site about every reader, which the Privacy page rules out.
+    const problem = imageProblem(dir, image)
+    if (problem) errors.push(`${file}: image: ${problem}`)
+    if (l !== 'en') for (const k of ['draft', 'topics', 'until']) if (k in data) warnings.push(`${file}: "${k}" counts only in en.md`)
+  }
+  if (main.topics !== undefined && !Array.isArray(main.topics)) errors.push(`contents/sponsors/${id}/en.md: topics must be a list, e.g. [databases, backend]`)
+  else for (const t of main.topics ?? []) if (!topics.includes(t)) errors.push(`contents/sponsors/${id}/en.md: topic "${t}" is not in topics.json`)
+  if ('until' in main) {
+    const d = rawDate(path.join(dir, 'en.md'), 'until')
+    if (!validDate(d)) errors.push(`contents/sponsors/${id}/en.md: until must be a real YYYY-MM-DD date (got "${d}")`)
+    else if (d < new Date().toISOString().slice(0, 10)) warnings.push(`contents/sponsors/${id}/: ended on ${d}, so it is not shown`)
+  }
+}
+
 // Interface text: every key in every language
 const ui = Object.fromEntries(languages.map(l => {
   const f = path.join(root, 'ui', `${l}.json`)
@@ -149,14 +201,14 @@ for (const f of ['.env.production.local', '.env.local', '.env.production', '.env
   if (slot && !/^\d+$/.test(slot)) errors.push(`NEXT_PUBLIC_ADSENSE_SLOT: "${slot}" should be the ad unit's number, as AdSense shows it`)
   if (slot && !client) warnings.push('NEXT_PUBLIC_ADSENSE_SLOT is set without NEXT_PUBLIC_ADSENSE_CLIENT, so no ads are shown')
 }
-// Text pages can differ with ads on and off: <!-- if ads -->…<!-- end --> and <!-- if no ads -->…<!-- end -->
+// Text pages can differ by kind of ad: <!-- if google ads -->, <!-- if own ads --> or <!-- if no ads -->, then …<!-- end -->
 for (const id of subdirs(path.join(root, 'pages'))) for (const f of mdFiles(path.join(root, 'pages', id))) {
   const file = `contents/pages/${id}/${f}`
   const text = fs.readFileSync(path.join(root, 'pages', id, f), 'utf-8')
-  const opens = (text.match(/<!-- if (no )?ads -->/g) ?? []).length
-  if (opens !== (text.match(/<!-- end -->/g) ?? []).length) errors.push(`${file}: every "<!-- if ads -->" or "<!-- if no ads -->" needs its own "<!-- end -->"`)
-  if (id === 'privacy') for (const tag of ['<!-- if ads -->', '<!-- if no ads -->'])
-    if (!text.includes(tag)) errors.push(`${file}: no "${tag} … <!-- end -->" section. The Privacy page must say what happens with ads on and with ads off`)
+  const opens = (text.match(/<!-- if (google|own|no) ads -->/g) ?? []).length
+  if (opens !== (text.match(/<!-- end -->/g) ?? []).length) errors.push(`${file}: every "<!-- if google ads -->", "<!-- if own ads -->" or "<!-- if no ads -->" needs its own "<!-- end -->"`)
+  if (id === 'privacy') for (const tag of ['<!-- if google ads -->', '<!-- if own ads -->', '<!-- if no ads -->'])
+    if (!text.includes(tag)) errors.push(`${file}: no "${tag} … <!-- end -->" section. The Privacy page must describe each kind of ad, and no ads`)
 }
 
 warnings.forEach(w => console.warn(`⚠️  ${w}`))

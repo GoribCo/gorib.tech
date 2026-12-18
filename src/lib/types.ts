@@ -37,7 +37,7 @@ export interface Post {
   description: string
   minutes: number // reading time
   tags: string[] // tag slugs
-  cover: string // optional image (URL or path under public/)
+  cover: string // optional image (site path or URL)
   content: string
 }
 

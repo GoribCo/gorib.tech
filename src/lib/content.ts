@@ -3,6 +3,8 @@ import path from 'path'
 import matter from 'gray-matter'
 import { adBlocks } from './ads'
 import { pickLang } from './pickLang'
+import { mediaPath } from './url'
+import type { Sponsor } from './sponsors'
 import type { Author, CardPost, Language, Level, Localized, Post, PostItem, Series, SeriesPart, SeriesStage, Topic } from './types'
 
 // Every content item is a folder with one file per language:
@@ -129,7 +131,7 @@ function parsePost(lang: string, topic: string, slug: string): Post {
     description: str(data.description),
     minutes: readingMinutes(content),
     tags: (Array.isArray(data.tags) ? data.tags : []).map((t: unknown) => slugify(String(t))),
-    cover: str(data.cover),
+    cover: mediaPath(`posts/${topic}/${slug}`, str(data.cover)),
     content,
   }
 }
@@ -306,8 +308,44 @@ export function getSite() {
 /** contents/pages/{slug}/{lang}.md, e.g. the FAQ. */
 export function getPage(slug: string): Localized<{ title: string; description: string; body: string }> | null {
   const files = readItem('pages', slug)
-  return files && mapLang(files, ({ data, content }) => ({ title: str(data.title ?? titleCase(slug)), description: str(data.description), body: adBlocks(content.trim()) }))
+  return files && mapLang(files, ({ data, content }) => ({ title: str(data.title ?? titleCase(slug)), description: str(data.description), body: adBlocks(content.trim(), getSponsors().length > 0) }))
 }
+
+/**
+ * The site's own ads, A–Z by folder, without drafts and ads past their last day. The English file decides draft, topics
+ * and until; the other languages bring their own title, description, picture and link (or use the English ones).
+ */
+export function getSponsors(): Sponsor[] {
+  const today = new Date().toISOString().slice(0, 10)
+  return subdirs(path.join(contentDir, 'sponsors')).sort().flatMap(id => {
+    const files = readItem('sponsors', id)
+    if (!files) return []
+    const { data } = files[pickLang(files, 'en')]
+    const until = ymd(data.until)
+    if ((data.draft && !showDrafts) || (until && until < today)) return []
+    return [{
+      id,
+      topics: (Array.isArray(data.topics) ? data.topics : []).map(String),
+      until,
+      text: mapLang(files, f => ({
+        title: str(f.data.title), description: str(f.data.description),
+        image: mediaPath(`sponsors/${id}`, str(f.data.image ?? data.image)), url: str(f.data.url ?? data.url),
+      })),
+    }]
+  })
+}
+
+/** Pictures in contents/ that the site serves (app/media), as paths inside contents/: those beside a post, and those the ads use. */
+export function getMedia(): string[] {
+  const posts = new Set(getAllPosts().map(p => `posts/${keyOf(p)}`))
+  return [...new Set([
+    ...[...posts].flatMap(dir => fs.readdirSync(path.join(contentDir, dir)).filter(f => /\.(jpe?g|png|webp|avif|gif|svg)$/i.test(f)).map(f => `${dir}/${f}`)),
+    ...getSponsors().flatMap(s => Object.values(s.text).map(t => t.image.replace('/media/', ''))),
+  ])]
+}
+
+/** `file`: one of getMedia(). */
+export const readMedia = (file: string) => fs.readFileSync(path.join(contentDir, file))
 
 type Dict = Record<string, string | Record<string, string>>
 

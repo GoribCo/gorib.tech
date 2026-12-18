@@ -254,9 +254,9 @@ A few lines deserve a closer look:
 
 Reload the page in the browser. Before and after, on a phone-sized screen:
 
-![Before: the page with HTML only, in the browser's default style](/images/css-fundamentals/before.png)
+![Before: the page with HTML only, in the browser's default style](before.png)
 
-![After: the same page with style.css, with a soft background, larger readable text, a row of menu links, a round photo and the project in a bordered box](/images/css-fundamentals/after.png)
+![After: the same page with style.css, with a soft background, larger readable text, a row of menu links, a round photo and the project in a bordered box](after.png)
 
 The HTML did not change at all. Only the stylesheet is new.
 

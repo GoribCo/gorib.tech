@@ -13,7 +13,7 @@ Free tech blog ("gorib" = "poor" in Bengali; always write the name with ".tech")
 - `draft: true` (post or series): visible in `npm run dev`, absent from builds, feeds, sitemap and search.
 - `npm run check` (`scripts/check-content.mjs`) runs before every build. Add a rule there when a new content mistake becomes possible.
 - No analytics. Before setting `NEXT_PUBLIC_GA_ID`, update the Privacy page in every language and add a consent prompt. Anything new that is stored in the browser also goes on the Privacy page.
-- Ads (Google AdSense) are off until `NEXT_PUBLIC_ADSENSE_CLIENT` is set (README → Advertising). Ad spaces come only from `src/components/Ad.tsx`. The Privacy page keeps both an `<!-- if ads -->` and an `<!-- if no ads -->` part in every language.
+- Ads (README → Advertising) come only from `src/components/Ad.tsx`: the site's own (`contents/sponsors/`, placed by `placeSponsors()`) first when the topic matches, otherwise Google AdSense, which is off until `NEXT_PUBLIC_ADSENSE_CLIENT` is set. The Privacy page keeps `<!-- if google ads -->`, `<!-- if own ads -->` and `<!-- if no ads -->` parts in every language.
 - Never push to the `origin` of the old project. Commit only when asked.
 
 ## Stack
@@ -25,6 +25,7 @@ Next.js 16 App Router with `output: 'export'` and `trailingSlash`, React 19, Typ
 - `src/lib/content.ts`: every loader. Use `process.cwd()`, never `__dirname`.
 - `src/components/Markdown.tsx`: all Markdown. `renderPost()` also returns the headings for the table of contents.
 - Routes are built from data (`generateStaticParams`, `dynamicParams = false`). Wrap params that can be empty in `orPlaceholder()`: a static export fails on a route with no pages.
+- Pictures of posts and own ads lie beside their text in `contents/` and are named there by file name only. `mediaPath()` turns that into `/media/…`, which `src/app/media/` serves from `getMedia()` (no drafts). `public/` is only for icons and the like.
 - Paths to files in `public/` go through `asset()`, absolute URLs through `absUrl()` (`src/lib/url.ts`), so the GitHub Pages base path works.
 - Posts have one address per language (`/{lang}/{topic}/{slug}/`). Every other page has one address: its HTML is English and the browser switches to the visitor's language. Interface text: `<T k="…" />` or `useI18n().t()`, from `contents/ui/{lang}.json`. Content in several languages: `<Local v={{ en, bn, … }} />`.
 - The home page is a feed, with no hero: `PostList feed` shows `PostRow`s in one column, 10 at a time. `/posts/` is the same list, all at once: the newest post large, then a grid of `PostCard`.

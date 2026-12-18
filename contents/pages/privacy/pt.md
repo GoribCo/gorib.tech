@@ -18,11 +18,13 @@ Você pode apagar tudo isso limpando os dados do site nas configurações do nav
 
 ## Análise de uso e publicidade
 
+Este site não usa ferramentas de análise de uso.
+
 <!-- if no ads -->
-Este site não usa ferramentas de análise de uso nem publicidade.
+Também não mostra publicidade.
 <!-- end -->
-<!-- if ads -->
-Este site não usa ferramentas de análise de uso. Ele mostra anúncios do **Google AdSense**, que ajudam a mantê-lo gratuito.
+<!-- if google ads -->
+Ele mostra anúncios do **Google AdSense**, que ajudam a mantê-lo gratuito.
 
 - Fornecedores terceiros, incluindo o Google, usam cookies para mostrar anúncios com base nas suas visitas anteriores a este site e a outros sites.
 - Os cookies de publicidade permitem que o Google e seus parceiros mostrem anúncios com base nas suas visitas a este site e a outros sites da internet.
@@ -31,6 +33,10 @@ Este site não usa ferramentas de análise de uso. Ele mostra anúncios do **Goo
 - No Espaço Econômico Europeu, no Reino Unido e na Suíça, a mensagem de consentimento do Google pede primeiro a sua escolha.
 
 Esses cookies são colocados pelo Google e seus parceiros, não por este site. Leia [como o Google usa as informações dos sites que mostram seus anúncios](https://policies.google.com/technologies/partner-sites).
+
+<!-- end -->
+<!-- if own ads -->
+Alguns anúncios são escolhidos por nós. Eles levam a lojas e serviços, e se você comprar algo por um desses links, podemos ganhar uma comissão. Esses anúncios não salvam nada no seu navegador, e não contamos quem os vê nem quem clica. Quando você clica em um deles, a loja pode ver que você veio deste site e pode usar os próprios cookies.
 <!-- end -->
 
 ## Hospedagem

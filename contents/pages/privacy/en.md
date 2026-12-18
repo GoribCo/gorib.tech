@@ -18,11 +18,13 @@ You can remove all of this by clearing the site's data in your browser settings.
 
 ## Analytics and advertising
 
+This site does not use analytics.
+
 <!-- if no ads -->
-This site does not use analytics or advertising.
+It shows no advertising.
 <!-- end -->
-<!-- if ads -->
-This site does not use analytics. It shows ads from **Google AdSense**, which help keep it free.
+<!-- if google ads -->
+It shows ads from **Google AdSense**, which help keep it free.
 
 - Third-party vendors, including Google, use cookies to show ads based on your earlier visits to this site and to other websites.
 - Google's use of advertising cookies lets it and its partners show you ads based on your visits to this site and other sites on the internet.
@@ -31,6 +33,10 @@ This site does not use analytics. It shows ads from **Google AdSense**, which he
 - In the European Economic Area, the UK and Switzerland, Google's consent message asks for your choice first.
 
 These cookies are set by Google and its partners, not by this site. Read [how Google uses information from sites that show its ads](https://policies.google.com/technologies/partner-sites).
+
+<!-- end -->
+<!-- if own ads -->
+We choose some ads ourselves. They link to shops and services, and if you buy something through such a link, we may earn money from it. These ads save nothing in your browser, and we do not count who sees or clicks them. When you click one, the shop can see that you came from this site, and it may use its own cookies.
 <!-- end -->
 
 ## Hosting

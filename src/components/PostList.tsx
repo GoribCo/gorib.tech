@@ -7,6 +7,8 @@ import Dropdown, { useOtherName } from './Dropdown'
 import { TopicIcon } from './TopicCover'
 import Ad from './Ad'
 import { useI18n } from './I18n'
+import { adSpacesOn } from '@/lib/ads'
+import { placeSponsors, type Sponsor } from '@/lib/sponsors'
 import type { Language, Level, PostItem, Topic } from '@/lib/types'
 
 const LEVELS: Level[] = ['beginner', 'intermediate', 'advanced']
@@ -19,7 +21,9 @@ const PAGE = 10 // posts the home feed shows at first, and adds with "Show more"
  * `feed`: one column, a few posts at a time (home page).
  * Otherwise the newest post large, then a grid with all the others (/posts/).
  */
-export default function PostList({ items, topics, languages, feed = false }: { items: PostItem[]; topics: Topic[]; languages: Language[]; feed?: boolean }) {
+export default function PostList({ items, topics, languages, sponsors, feed = false }: {
+  items: PostItem[]; topics: Topic[]; languages: Language[]; sponsors: Sponsor[]; feed?: boolean
+}) {
   const [topic, setTopic] = useState('')
   const [lang, setLang] = useState('')
   const [level, setLevel] = useState('')
@@ -28,6 +32,7 @@ export default function PostList({ items, topics, languages, feed = false }: { i
   const otherName = useOtherName()
 
   // Filters ⇄ address bar
+  const [day, setDay] = useState(0) // own ads take turns by day; 0 until the page has loaded, as in the static HTML
   const [synced, setSynced] = useState(false) // state, so the address is written only after the filters read from it are in place
   useEffect(() => {
     const q = new URLSearchParams(location.search)
@@ -36,6 +41,7 @@ export default function PostList({ items, topics, languages, feed = false }: { i
     setLang(pick(q.get('lang'), v => languages.some(l => l.code === v)))
     setLevel(pick(q.get('level'), v => items.some(i => i.post.level === v)))
     setSynced(true)
+    setDay(Math.floor(Date.now() / 864e5))
   }, []) // eslint-disable-line react-hooks/exhaustive-deps -- read once on arrival
   useEffect(() => {
     if (!synced) return
@@ -71,6 +77,13 @@ export default function PostList({ items, topics, languages, feed = false }: { i
     )
   }
 
+  // In the grid the large first post is extra, so that an ad never leaves a row half empty
+  const lead = feed ? 0 : 1
+  // Own ads follow the topics of the six posts above the space
+  const spaces = Array.from({ length: Math.floor((shown.length - lead) / AD_EVERY) }, (_, k) =>
+    shown.slice(lead + k * AD_EVERY, lead + (k + 1) * AD_EVERY).map(i => i.post.topic))
+  const ads = placeSponsors(sponsors, spaces, day, adSpacesOn)
+
   const name = (g: Topic) => g.names?.[locale] ?? g.label
 
   const clear = () => { setTopic(''); setLang(''); setLevel(''); restart() }
@@ -105,8 +118,8 @@ export default function PostList({ items, topics, languages, feed = false }: { i
         {shown.slice(0, limit).flatMap((i, n, list) => [
           feed ? <PostRow key={i.post.url} item={i} lang={lang || undefined} /> 
             : <PostCard key={i.post.url} item={i} lang={lang || undefined} description featured={n === 0} />,
-          // In the grid the large first post is extra, so that an ad never leaves a row half empty
-          (feed ? n + 1 : n) % AD_EVERY === 0 && n > 0 && n < list.length - 1 && <Ad key={`ad-${n}`} className={feed ? 'border-b border-line py-6' : 'col-span-full'} />,
+          (n + 1 - lead) % AD_EVERY === 0 && n >= AD_EVERY - 1 && n < list.length - 1
+            && <Ad key={`ad-${n}`} sponsor={ads[(n + 1 - lead) / AD_EVERY - 1]} lang={lang || locale} className={feed ? 'border-b border-line py-6' : 'col-span-full max-w-3xl'} />,
         ])}
       </div>
       {shown.length > limit && (

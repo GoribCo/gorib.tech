@@ -1,17 +1,27 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import config from '@/config'
 import { adSpacesOn } from '@/lib/ads'
+import type { Sponsor } from '@/lib/sponsors'
+import SponsorAd from './SponsorAd'
 import { T } from './I18n'
 
 declare global { interface Window { adsbygoogle?: unknown[] } }
+
+/** One ad space: the site's own ad if `placeSponsors()` chose one, otherwise Google's. */
+export default function Ad({ sponsor, lang, className = '' }: { sponsor?: Sponsor | null; lang: string; className?: string }) {
+  // The pages are built once, so the last day of an ad is checked again in the browser
+  const [over, setOver] = useState(false)
+  useEffect(() => setOver(!!sponsor?.until && new Date().toLocaleDateString('en-CA') > sponsor.until), [sponsor])
+  return sponsor && !over ? <SponsorAd sponsor={sponsor} lang={lang} className={className} /> : <GoogleAd className={className} />
+}
 
 /**
  * One AdSense unit, labelled "Advertisement". Renders nothing until NEXT_PUBLIC_ADSENSE_CLIENT and
  * NEXT_PUBLIC_ADSENSE_SLOT are set, and hides itself when Google has no ad to show (globals.css: .ad).
  */
-export default function Ad({ className = '' }: { className?: string }) {
+function GoogleAd({ className }: { className: string }) {
   const ins = useRef<HTMLModElement>(null)
   useEffect(() => {
     // Ask Google to fill this unit once (React may run effects twice in development)
