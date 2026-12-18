@@ -19,11 +19,12 @@ export function useOtherName() {
 /**
  * A button with the current choice that opens all of them. Links are always in the HTML, for search engines.
  * `nav`: page links in the bar above the content. Otherwise a filter on this page.
+ * `short`: the text of the button on phones.
  * `columns`: a panel with columns (on phones always 2). Without it, a plain list.
  * On small screens the panel is as wide as the nearest `relative` parent; on wider ones it opens under its button.
  */
-export default function Dropdown({ label, value, lang, items, nav = false, columns, active = false, className = '' }: {
-  label: string; value: string; lang?: string; items: Item[]; nav?: boolean; columns?: 2 | 3; active?: boolean; className?: string
+export default function Dropdown({ label, value, short = value, lang, items, nav = false, columns, active = false }: {
+  label: string; value: string; short?: string; lang?: string; items: Item[]; nav?: boolean; columns?: 2 | 3; active?: boolean
 }) {
   const { locale } = useI18n()
   const [open, setOpen] = useState(false)
@@ -57,13 +58,13 @@ export default function Dropdown({ label, value, lang, items, nav = false, colum
     ? `inset-x-4 sm:inset-x-auto sm:start-0 ${columns ? 'sm:w-[30rem]' : 'sm:w-64'}`
     : `inset-x-0 xl:inset-x-auto xl:start-0 ${columns === 3 ? 'xl:w-[34rem]' : 'xl:w-80'}`
   return (
-    <Box ref={ref} aria-label={nav ? label : undefined} className={`min-w-0 ${nav ? 'sm:relative' : 'xl:relative'} ${className}`}>
+    <Box ref={ref} aria-label={nav ? label : undefined} className={`min-w-0 ${nav ? 'sm:relative' : 'flex-1 sm:flex-none xl:relative'}`}>
       <button ref={button} type="button" aria-expanded={open} aria-label={value.startsWith(label) ? value : `${label}: ${value}`} onClick={() => setOpen(o => !o)}
         className={`flex min-h-10 max-w-full items-center gap-1.5 rounded-md ${look}`}>
-        <span lang={lang} className={`truncate ${nav || active ? 'font-bold' : ''}`}>{value}</span>
+        <span lang={lang} className={`truncate ${nav || active ? 'font-bold' : ''}`}><span className="sm:hidden">{short}</span><span className="max-sm:hidden">{value}</span></span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0"><path d="m6 9 6 6 6-6" /></svg>
       </button>
-      <ul hidden={!open} className={`absolute z-30 mt-1 max-h-[60dvh] overflow-y-auto rounded-md border border-line bg-page p-1.5 shadow-lg ${place} ${open && columns ? `grid grid-cols-2 gap-1.5 ${columns === 3 ? 'sm:grid-cols-3' : ''}` : ''}`}>
+      <ul hidden={!open} className={`absolute z-30 mt-1 max-h-[min(60dvh,100dvh-13rem)] overflow-y-auto rounded-md border border-line bg-page p-1.5 shadow-lg ${place} ${open && columns ? `grid grid-cols-2 gap-1.5 ${columns === 3 ? 'sm:grid-cols-3' : ''}` : ''}`}>
         {items.map(i => {
           const className = `flex w-full items-center gap-2 rounded px-2 text-start sm:gap-2.5 sm:px-3 hover:bg-soft ${columns ? 'h-full min-h-11 border py-1.5 leading-snug' : 'min-h-10'} ${i.current ? 'border-link bg-soft font-bold' : 'border-transparent'}`
           const content = (

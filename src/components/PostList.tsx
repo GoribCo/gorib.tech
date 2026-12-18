@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import PostCard from './PostCard'
 import PostRow from './PostRow'
 import Dropdown, { useOtherName } from './Dropdown'
@@ -52,15 +52,20 @@ export default function PostList({ items, topics, languages, feed = false }: { i
   const shown = match(topic, lang)
   const levels = LEVELS.filter(lv => items.some(i => i.post.level === lv))
 
-  // A new filter starts at the top of its own list
-  const choose = (set: (v: string) => void) => (v: string) => { set(v); if (feed) setLimit(PAGE) }
+  // The menus stay on screen, so a filter can change far down the list: go back to where the list starts
+  const top = useRef<HTMLElement>(null)
+  const restart = () => {
+    if (feed) setLimit(PAGE)
+    if (top.current!.getBoundingClientRect().top < 0) top.current!.scrollIntoView()
+  }
+  const choose = (set: (v: string) => void) => (v: string) => { set(v); restart() }
 
   type Option = { id: string; label: string; n: number; lang?: string; note?: string; icon?: React.ReactNode }
   /** A filter menu. The first option is "All". */
-  const menu = (label: string, value: string, set: (v: string) => void, options: Option[], columns: 2 | 3, className = '') => {
+  const menu = (label: string, value: string, set: (v: string) => void, options: Option[], columns: 2 | 3) => {
     const current = options.find(o => o.id === value) ?? options[0]
     return (
-      <Dropdown columns={columns} label={label} active={!!value} lang={current.lang} className={className}
+      <Dropdown columns={columns} label={label} active={!!value} lang={current.lang} short={value ? current.label : label}
         value={`${value ? current.label : `${label}: ${current.label}`} (${num(current.n)})`}
         items={options.map(o => ({ label: o.label, lang: o.lang, note: o.note, icon: o.icon, count: num(o.n), current: o === current, onSelect: () => choose(set)(o.id) }))} />
     )
@@ -68,17 +73,17 @@ export default function PostList({ items, topics, languages, feed = false }: { i
 
   const name = (g: Topic) => g.names?.[locale] ?? g.label
 
-  const clear = () => { setTopic(''); setLang(''); setLevel(''); if (feed) setLimit(PAGE) }
+  const clear = () => { setTopic(''); setLang(''); setLevel(''); restart() }
 
   return (
-    <section>
-      <div className={feed ? 'border-b border-line pb-5' : 'mb-8'}>
-        {/* Menus, not a button for each choice: this stays one row however many there are (two on phones) */}
-        <div className="relative grid grid-cols-2 gap-2 sm:flex">
+    <section ref={top} className="scroll-mt-[calc(3.5rem+env(safe-area-inset-top))]">
+      {/* Menus, not a button for each choice: one row under the top bar, however many there are */}
+      <div className={`sticky top-[calc(3.5rem+env(safe-area-inset-top))] z-20 border-b border-line bg-page py-2.5 ${feed ? '' : 'mb-8'}`}>
+        <div className="relative flex gap-2">
           {menu(t('feed.contentTypes'), topic, setTopic, [
             { id: '', label: t('feed.all'), n: match('', lang).length },
             ...topics.map(g => ({ id: g.slug, label: name(g), n: match(g.slug, lang).length, icon: <TopicIcon {...g} /> })),
-          ], 3, 'col-span-2')}
+          ], 3)}
           {levels.length > 1 && menu(t('feed.levels'), level, setLevel, [
             { id: '', label: t('feed.all'), n: match(topic, lang, '').length },
             ...levels.map(lv => ({ id: lv, label: t(`level.${lv}`), n: match(topic, lang, lv).length })),
@@ -88,7 +93,10 @@ export default function PostList({ items, topics, languages, feed = false }: { i
             ...languages.map(l => ({ id: l.code, label: l.nativeName, lang: l.code, note: otherName(l), n: match(topic, l.code).length })),
           ], 3)}
           {(topic || level || lang) && shown.length > 0 && (
-            <button type="button" onClick={clear} className="col-span-2 min-h-10 px-2 text-start text-link underline underline-offset-4">{t('feed.clear')}</button>
+            <button type="button" onClick={clear} className="min-h-10 shrink-0 px-2 text-link underline underline-offset-4">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden className="sm:hidden"><path d="M6 6l12 12M18 6 6 18" /></svg>
+              <span className="max-sm:sr-only">{t('feed.clear')}</span>
+            </button>
           )}
         </div>
       </div>
