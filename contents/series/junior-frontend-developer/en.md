@@ -15,33 +15,33 @@ stages:
       - post: frontend/responsive-design
   - title: "Everyday tools"
     parts:
-      - planned: "The Command Line for Beginners"
+      - post: operating-systems/command-line-basics
       - post: cloud-devops/git-and-github
-      - planned: "Browser DevTools"
+      - post: frontend/browser-devtools
   - title: "JavaScript"
     parts:
-      - planned: "JavaScript Basics"
-      - planned: "The DOM and Events"
-      - planned: "Fetching Data: Promises and async/await"
-      - planned: "Modules and npm"
+      - post: programming/javascript-basics
+      - post: frontend/dom-and-events
+      - post: frontend/fetching-data
+      - post: programming/modules-and-npm
   - title: "Quality"
     parts:
-      - planned: "Accessibility Basics"
-      - planned: "Web Performance Basics"
-      - planned: "Testing Your Code"
+      - post: frontend/accessibility-basics
+      - post: frontend/web-performance-basics
+      - post: programming/testing-your-code
   - title: "A framework"
     parts:
-      - planned: "TypeScript Basics"
-      - planned: "React Fundamentals"
-      - planned: "State and Data in React"
-      - planned: "Build Tools: Vite"
+      - post: programming/typescript-basics
+      - post: frontend/react-fundamentals
+      - post: frontend/react-state-and-data
+      - post: frontend/build-tools-vite
   - title: "Getting the job"
     parts:
-      - planned: "Build a Portfolio Project"
-      - planned: "Publish Your Site for Free (GitHub Pages)"
-      - planned: "Your CV and GitHub Profile"
-      - planned: "The Junior Frontend Interview"
-      - planned: "Your First Weeks at Work"
+      - post: career/build-a-portfolio-project
+      - post: cloud-devops/publish-your-site-github-pages
+      - post: career/cv-and-github-profile
+      - post: career/junior-frontend-interview
+      - post: career/first-weeks-at-work
 ---
 
 **Who it is for:** anyone who wants a first job as a frontend developer, the person who builds the part of a website or app that people see and use. You do not need any programming experience.

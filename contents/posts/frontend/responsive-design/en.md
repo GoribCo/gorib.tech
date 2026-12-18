@@ -320,6 +320,6 @@ And on a wide screen, with the menu on the right and three projects in a row:
 >
 > Two dots for each pixel means 600 dots for 300 pixels, and 400 is too few for a sharp picture. This assumes that `sizes` gives the right width.
 
-**Next:** your page now has good HTML, a clean layout, and works on every screen. Before you write more code, learn to keep it safe and share it: [Git and GitHub](/en/cloud-devops/git-and-github/).
+**Next:** your page now has good HTML, a clean layout, and works on every screen. Before you write more code, get to know the tools that developers use every day, starting with [The Command Line for Beginners](/en/operating-systems/command-line-basics/).
 
 **Read more:** MDN's guides to [responsive design](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design), [media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using) and [responsive images](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images). When you want to go further, look at [container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries), which ask about the size of a box instead of the window.
