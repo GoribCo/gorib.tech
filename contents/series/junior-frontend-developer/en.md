@@ -15,7 +15,7 @@ stages:
   - title: "Everyday tools"
     parts:
       - planned: "The Command Line for Beginners"
-      - planned: "Git and GitHub"
+      - post: cloud-devops/git-and-github
       - planned: "Browser DevTools"
   - title: "JavaScript"
     parts:
