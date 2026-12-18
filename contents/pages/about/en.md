@@ -22,6 +22,6 @@ Everything is free to read. There are no accounts and no paid sections. Pages ar
 
 ## How posts are written
 
-Posts are written with the help of AI and reviewed by a person before they are published. Where possible, the code examples are run first, and facts that can change link to official documentation.
+Posts are written with the help of AI, and not all of them have been reviewed by a person yet. Where possible, the code examples are run first, and facts that can change link to official documentation.
 
 Mistakes can still get through. If something matters for your work, check the linked sources as well.

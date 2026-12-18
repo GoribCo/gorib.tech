@@ -17,7 +17,7 @@ Procure os artigos marcados como **iniciante**. Quando houver uma [série](/seri
 
 ## Os artigos são escritos por IA?
 
-Eles são escritos com ajuda de IA e revisados por uma pessoa antes da publicação.
+Eles são escritos com ajuda de IA, e nem todos foram revisados por uma pessoa ainda.
 
 ## Posso ler sem internet?
 

@@ -50,7 +50,7 @@ Every post exists in English (`en`), Bangla (`bn`), Spanish (`es`), Portuguese o
 
 ## Honesty
 
-The About page says that posts are written with AI help and reviewed by a person. Keep it true: nothing is published without that review.
+The About, FAQ and Gorib.tech author pages say that posts are written with AI help and that not all of them have been reviewed by a person yet. Keep it true: once a person has reviewed every published post, change that sentence in all five languages.
 
 ## Before a post is published
 

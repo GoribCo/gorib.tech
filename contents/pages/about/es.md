@@ -22,6 +22,6 @@ Todo se puede leer gratis. No hay cuentas ni secciones de pago. Las páginas son
 
 ## Cómo se escriben los artículos
 
-Los artículos se escriben con ayuda de IA y una persona los revisa antes de publicarlos. Siempre que se puede, los ejemplos de código se ejecutan antes, y los datos que pueden cambiar enlazan a la documentación oficial.
+Los artículos se escriben con ayuda de IA, y todavía no todos han sido revisados por una persona. Siempre que se puede, los ejemplos de código se ejecutan antes, y los datos que pueden cambiar enlazan a la documentación oficial.
 
 Aun así, pueden colarse errores. Si algo es importante para tu trabajo, revisa también las fuentes enlazadas.

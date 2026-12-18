@@ -17,7 +17,7 @@ Look for posts marked **beginner**. When a [series](/series/) covers the role yo
 
 ## Are the posts written by AI?
 
-They are written with AI help and reviewed by a person before they are published.
+They are written with AI help, and not all of them have been reviewed by a person yet.
 
 ## Can I read without an internet connection?
 

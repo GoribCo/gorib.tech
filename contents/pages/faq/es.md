@@ -17,7 +17,7 @@ Busca los artículos marcados como **principiante**. Cuando haya una [serie](/se
 
 ## ¿Los artículos los escribe una IA?
 
-Se escriben con ayuda de IA y una persona los revisa antes de publicarlos.
+Se escriben con ayuda de IA, y todavía no todos han sido revisados por una persona.
 
 ## ¿Puedo leer sin conexión a internet?
 

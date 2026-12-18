@@ -22,6 +22,6 @@ Tudo é gratuito. Não há cadastro nem áreas pagas. As páginas são leves, po
 
 ## Como os artigos são escritos
 
-Os artigos são escritos com ajuda de IA e revisados por uma pessoa antes da publicação. Sempre que possível, os exemplos de código são executados antes, e as informações que podem mudar têm link para a documentação oficial.
+Os artigos são escritos com ajuda de IA, e nem todos foram revisados por uma pessoa ainda. Sempre que possível, os exemplos de código são executados antes, e as informações que podem mudar têm link para a documentação oficial.
 
 Mesmo assim, alguns erros podem passar. Se algo for importante para o seu trabalho, confira também as fontes indicadas.
