@@ -103,7 +103,8 @@
   .prose th { @apply border-b-2 border-line px-3 py-2 text-start font-bold; }
   .prose td { @apply border-b border-line px-3 py-2 align-top; }
 
-  .prose img { @apply rounded-md; }
+  /* A thin line, so screenshots with a white page do not melt into the post */
+  .prose img { @apply rounded-md border border-line; }
 
   /* Code block: file name or language and the copy button above the code */
   .prose .code { @apply rounded-md bg-soft; }
