@@ -4,7 +4,7 @@ import NavProgress from '@/components/NavProgress'
 import './globals.css'
 import ThemeProvider from '@/components/ThemeProvider'
 import { TopNav, SiteMenu, TopicBar, BottomNav } from '@/components/SiteNav'
-import { getAllPosts, getAllSeries, getSite, getTopics, getLanguages, getUiDictionaries, groupTranslations } from '@/lib/content'
+import { getAllPosts, getAllSeries, getAllTopics, getSite, getTopics, getLanguages, getUiDictionaries, groupTranslations } from '@/lib/content'
 import { I18nProvider } from '@/components/I18n'
 import ServiceWorkerRegistrar from '@/components/ServiceWorkerRegistrar'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
@@ -87,7 +87,7 @@ export default function RootLayout({
 }) {
   const languages = getLanguages()
   const menus = Object.fromEntries(languages.map(l => [l.code, getTopics(l.code)]))
-  const counts = { '/posts/': groupTranslations(getAllPosts()).length, '/series/': getAllSeries().length }
+  const counts = { '/posts/': groupTranslations(getAllPosts()).length, '/series/': getAllSeries().length, '/topics/': getAllTopics().length }
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
