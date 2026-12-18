@@ -181,7 +181,7 @@ To switch ads on:
 
 What changes with ads on:
 
-- **Ad spaces:** the post list (home page and `/posts/`) has one after every 6 posts (`AD_EVERY` in `src/components/PostFeed.tsx`). A post has one after its introduction and one after the text. Other pages have none. Each space is labelled "Advertisement" and disappears when Google has no ad for it.
+- **Ad spaces:** the post list (home page and `/posts/`) has one after every 6 posts (`AD_EVERY` in `src/components/PostList.tsx`). A post has one after its introduction and one after the text. Other pages have none. Each space is labelled "Advertisement" and disappears when Google has no ad for it.
 - **Privacy page:** text between `<!-- if ads -->` and `<!-- end -->` is shown, and text between `<!-- if no ads -->` and `<!-- end -->` is hidden. Keep both parts in every language; `npm run check` fails otherwise.
 - **Service worker:** it stores only the site's own files, never ads.
 

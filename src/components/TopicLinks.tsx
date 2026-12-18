@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import type { Topic } from '@/lib/types'
 import { TopicIcon } from './TopicCover'
-import { chip } from './PostFeed'
+import { chip } from './PostList'
 import { useI18n } from './I18n'
 
 /** Topics as links to the filtered post list. */

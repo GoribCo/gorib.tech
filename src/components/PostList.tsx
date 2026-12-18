@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import PostCard from './PostCard'
-import FeedPost from './FeedPost'
+import PostRow from './PostRow'
 import Ad from './Ad'
 import { TopicIcon } from './TopicCover'
 import { useI18n } from './I18n'
@@ -21,7 +21,7 @@ export const chip = (on: boolean) =>
  * so a filtered list can be shared or reloaded. Posts show the filtered language, else the visitor's site language.
  * `feed`: one column, a few posts at a time (home page). Otherwise a grid with all of them (/posts/).
  */
-export default function PostFeed({ items, topics, languages, feed = false }: { items: PostItem[]; topics: Topic[]; languages: Language[]; feed?: boolean }) {
+export default function PostList({ items, topics, languages, feed = false }: { items: PostItem[]; topics: Topic[]; languages: Language[]; feed?: boolean }) {
   const [topic, setTopic] = useState('')
   const [lang, setLang] = useState('')
   const [level, setLevel] = useState('')
@@ -87,7 +87,7 @@ export default function PostFeed({ items, topics, languages, feed = false }: { i
 
       <div className={feed ? '' : 'grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3'}>
         {shown.slice(0, limit).flatMap((i, n, list) => [
-          feed ? <FeedPost key={i.post.url} item={i} lang={lang || undefined} /> : <PostCard key={i.post.url} item={i} lang={lang || undefined} />,
+          feed ? <PostRow key={i.post.url} item={i} lang={lang || undefined} /> : <PostCard key={i.post.url} item={i} lang={lang || undefined} />,
           (n + 1) % AD_EVERY === 0 && n < list.length - 1 && <Ad key={`ad-${n}`} className={feed ? 'border-b border-line py-6' : 'col-span-full'} />,
         ])}
       </div>

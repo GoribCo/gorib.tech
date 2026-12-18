@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { getAllPosts, getAllTopics, getLanguages, groupTranslations } from '@/lib/content'
-import PostFeed from '@/components/PostFeed'
+import PostList from '@/components/PostList'
 import { ListHeader, markdownPage } from '@/components/MarkdownPage'
 
 export const dynamic = 'force-static'
@@ -10,7 +10,7 @@ export default function PostsPage() {
   return (
     <div>
       <ListHeader slug="posts" />
-      <PostFeed items={groupTranslations(getAllPosts())} topics={getAllTopics()} languages={getLanguages()} />
+      <PostList items={groupTranslations(getAllPosts())} topics={getAllTopics()} languages={getLanguages()} />
     </div>
   )
 }

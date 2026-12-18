@@ -6,8 +6,8 @@ import { asset } from '@/lib/url'
 import { TopicIcon } from './TopicCover'
 import { LocaleDate, T, useI18n } from './I18n'
 
-/** A post in the home feed: one entry of the timeline, under the one before it. Lists elsewhere use PostCard. */
-export default function FeedPost({ item, lang }: { item: PostItem; lang?: string }) {
+/** One post as a full-width row of the home feed. Grids use PostCard. */
+export default function PostRow({ item, lang }: { item: PostItem; lang?: string }) {
   const { locale, languageName } = useI18n()
   const p = item.versions.find(v => v.lang === (lang ?? locale)) ?? item.post
   const others = item.versions.filter(v => v.lang !== p.lang)

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { getAllPosts, getAllSeries, getAllTopics, getLanguages, getSite, groupTranslations } from '@/lib/content'
 import SeriesCard from '@/components/SeriesCard'
-import PostFeed from '@/components/PostFeed'
+import PostList from '@/components/PostList'
 import { T } from '@/components/I18n'
 
 const site = getSite()
@@ -20,7 +20,7 @@ export default function HomePage() {
           <p className="mt-1 text-dim"><T k="home.intro" name={site.name} /></p>
         </header>
         <h2 className="sr-only"><T k="home.latest" /></h2>
-        <PostFeed feed items={groupTranslations(getAllPosts())} topics={getAllTopics()} languages={getLanguages()} />
+        <PostList feed items={groupTranslations(getAllPosts())} topics={getAllTopics()} languages={getLanguages()} />
       </div>
 
       {series.length > 0 && (
