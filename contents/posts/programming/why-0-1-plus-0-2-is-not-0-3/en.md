@@ -116,13 +116,25 @@ Almost. In JavaScript, normal numbers are all floating point, and whole numbers 
 
 > [!QUESTION] Why does `0.1 + 0.2` not give exactly `0.3`?
 >
+> - [ ] JavaScript and Python have a bug in addition
+> - [x] 0.1 and 0.2 cannot be stored exactly in binary
+> - [ ] The result is rounded for display, but the stored value is exactly 0.3
+>
 > The computer stores numbers in binary, and 0.1 and 0.2 never end in binary. It stores the closest values it can, and their tiny errors show up in the sum.
 
 > [!QUESTION] How should you check whether two calculated fractions are equal?
 >
+> - [ ] Compare them with `==` or `===`
+> - [ ] Turn both into text and compare the text
+> - [x] Check that the difference is very small
+>
 > Check that they are close enough, not equal. In Python, use `math.isclose(a, b)`. In JavaScript, check that the difference is smaller than a tolerance you choose.
 
 > [!QUESTION] A shop adds up prices such as 19.99. How should it store them?
+>
+> - [x] As 1999 cents, a whole number
+> - [ ] As 19.99 in a normal number, rounded after each addition
+> - [ ] As 19.99 in a normal number, because two decimals are always exact
 >
 > As whole numbers of the smallest unit (1999 cents), or in a decimal type such as Python's `Decimal`. Then every cent is exact.
 

@@ -127,7 +127,7 @@
   .question summary { @apply flex cursor-pointer list-none items-start gap-3 py-3.5 font-bold; }
   .question summary::-webkit-details-marker { display: none; }
   h2 + .question { @apply border-t; }
-  .question + :not(.question) { @apply mt-6; }
+  .question + :not(.question), .quiz + * { @apply mt-6; }
 
   .callout > p:first-child { margin-bottom: 0.25rem; }
   .callout > :last-child { margin-bottom: 0; }

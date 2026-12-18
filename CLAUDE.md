@@ -38,6 +38,6 @@ Next.js 16 App Router with `output: 'export'` and `trailingSlash`, React 19, Typ
 
 Nakshi kantha (Bengali stitched quilts): the running stitch is the only decoration, and red stitches mean reading progress.
 
-- Colours are tokens in `globals.css` that switch with the theme: `page`, `soft`, `ink`, `dim`, `line`, `link`, `fill`, `cloth`, `thread`, plus `leaf`, `gold`, `plum` for code and callouts only. No `dark:` classes, no raw Tailwind colours. Red is brand and progress, blue is links and controls.
+- Colours are tokens in `globals.css` that switch with the theme: `page`, `soft`, `ink`, `dim`, `line`, `link`, `fill`, `cloth`, `thread`, plus `leaf`, `gold`, `plum` for code, callouts and right quiz answers only. No `dark:` classes, no raw Tailwind colours. Red is brand and progress, blue is links and controls.
 - Fonts: Hind Siliguri 400/700 (Latin, Bangla) and Hind (Devanagari). Language names in another script use the system font, so they download no web font.
 - No emoji, no card boxes, no entrance animations. `TopicCover` draws covers in code; `Stitch` draws progress.

@@ -54,13 +54,18 @@ Inside the text you can use:
 - Code with a language and an optional file name: ` ```js title="app.js" `. Use ` ```text ` for plain text.
 - Diagrams: ` ```mermaid title="Caption" ` ([Mermaid syntax](https://mermaid.js.org/intro/)).
 - Callouts: a quote starting with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]`.
-- Questions for the reader, whose answers open on a tap. Put them under a `## Check yourself` heading near the end:
+- Multiple-choice questions, under a `## Check yourself` heading near the end. Mark the right option with `[x]`; the text below the options is shown after the reader answers. Questions that follow each other get one score.
 
   ```markdown
-  > [!QUESTION] What does a cache do?
+  > [!QUESTION] How should a shop store a price such as 19.99?
   >
-  > It keeps a copy of data in a faster place.
+  > - [ ] As text
+  > - [x] As 1999 cents, a whole number
+  >
+  > Whole numbers are exact, so no cent is lost.
   ```
+
+  Without options, the question opens its answer on a tap.
 - Links to the [glossary](contents/pages/glossary/en.md): `[cache](/glossary/#cache)`.
 - Tables, footnotes and task lists (GitHub style).
 - `##` and `###` headings, which build the table of contents.

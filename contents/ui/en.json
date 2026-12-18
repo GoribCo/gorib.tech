@@ -115,5 +115,11 @@
   "offline.download": "Download to read offline",
   "offline.busy": "Downloading {n} of {total}…",
   "offline.done": "The published parts are saved on this device, so you can read them offline.",
-  "offline.failed": "The download stopped. Check your connection and try again."
+  "offline.failed": "The download stopped. Check your connection and try again.",
+  "quiz.right": "Correct.",
+  "quiz.wrong": "Not quite.",
+  "quiz.rightAnswer": "Correct answer",
+  "quiz.yourAnswer": "Your answer, not correct",
+  "quiz.score": "{n} of {total} correct",
+  "quiz.again": "Try again"
 }

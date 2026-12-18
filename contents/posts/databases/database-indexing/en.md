@@ -218,19 +218,35 @@ For searching words inside text, databases have separate full-text search featur
 
 > [!QUESTION] A table has no index on `email`. What does the database do to find one email?
 >
-> It reads every row and compares. This is a full table scan, and its cost grows with the table.
-
-> [!QUESTION] You have an index on `(country, signed_up)`. Which query does it help less: one that filters only on `country`, or one that filters only on `signed_up`?
+> - [ ] It looks in the primary key, which contains every column
+> - [ ] It sorts the table by email, then searches
+> - [x] It reads every row and compares
 >
-> The one that filters only on `signed_up`. The index is sorted by `country` first, so the dates you want are spread over the whole index.
+> Without an index, the rows are in no useful order for this question. This is a full table scan, and its cost grows with the table.
 
-> [!QUESTION] Why not add an index to every column?
+> [!QUESTION] You have an index on `(country, signed_up)`. Which filter does it help least?
 >
-> Each index takes space and must be updated on every write, so writes get slower. Many of those indexes would never be used.
+> - [ ] Only `country`
+> - [x] Only `signed_up`
+> - [ ] `country` and `signed_up` together
+>
+> The index is sorted by `country` first, so the dates you want are spread over the whole index.
+
+> [!QUESTION] Why should you not add an index to every column?
+>
+> - [x] Every write has to update each index, so writes get slower
+> - [ ] A table can have only one index
+> - [ ] Queries give wrong results when there are too many indexes
+>
+> Each index is extra data that must stay up to date, and it takes space too. Many of those indexes would never be used.
 
 > [!QUESTION] How can you be sure that a query uses your index?
 >
-> Ask for its plan with `EXPLAIN` (`EXPLAIN QUERY PLAN` in SQLite), and look for a search, not a scan.
+> - [ ] Create the index and trust that the database uses it
+> - [x] Look at the query's plan with `EXPLAIN`
+> - [ ] Read the table from the beginning and count the rows
+>
+> In SQLite the command is `EXPLAIN QUERY PLAN`. Look for a search, not a scan.
 
 **Next:** an index makes the database find data faster. Often the faster answer is not to ask the database at all. That is caching, the subject of the next post.
 

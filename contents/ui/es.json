@@ -115,5 +115,11 @@
   "offline.download": "Descargar para leer sin conexión",
   "offline.busy": "Descargando {n} de {total}…",
   "offline.done": "Las partes publicadas están guardadas en este dispositivo, así que puedes leerlas sin conexión.",
-  "offline.failed": "La descarga se detuvo. Revisa tu conexión e inténtalo de nuevo."
+  "offline.failed": "La descarga se detuvo. Revisa tu conexión e inténtalo de nuevo.",
+  "quiz.right": "Correcto.",
+  "quiz.wrong": "No es correcto.",
+  "quiz.rightAnswer": "Respuesta correcta",
+  "quiz.yourAnswer": "Tu respuesta, incorrecta",
+  "quiz.score": "{n} de {total} correctas",
+  "quiz.again": "Intentar de nuevo"
 }

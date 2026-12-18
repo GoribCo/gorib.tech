@@ -71,7 +71,7 @@ for (const topic of subdirs(postsDir)) {
       if (bare) warnings.push(`${file}: ${bare} code block(s) without a language, e.g. \`\`\`js (use \`\`\`text for plain text)`)
       if (data.tags && !Array.isArray(data.tags)) errors.push(`${file}: tags must be a list, e.g. [database, performance]`)
       if (!content.trim()) errors.push(`${file}: empty text`)
-      // > [!QUESTION] Question?  then ">" and "> Answer"
+      // > [!QUESTION] Question?  then ">" and "> Answer", with or without options in between
       const questions = content.replace(FENCES, '').split('\n').flatMap((line, i, all) => (/^>\s*\[!QUESTION\]/i.test(line) ? [all.slice(i)] : []))
       for (const [first, ...rest] of questions) {
         const end = rest.findIndex(x => !x.startsWith('>'))
@@ -79,6 +79,14 @@ for (const topic of subdirs(postsDir)) {
         const gap = quote.findIndex(x => /^>\s*$/.test(x))
         if (!/\]\s+\S/.test(first) || gap < 0 || !quote.slice(gap).some(x => /^>\s*\S/.test(x)))
           errors.push(`${file}: "${first.slice(0, 60)}" needs the question on the same line, then a line with only ">", then the answer`)
+        // With options: "> - [ ] wrong" and "> - [x] right", then the reason
+        const options = quote.filter(x => /^>\s*[-*] \[[ xX]\]\s+\S/.test(x))
+        if (options.length) {
+          const right = options.filter(x => /^>\s*[-*] \[[xX]\]/.test(x)).length
+          if (options.length < 2 || right !== 1) errors.push(`${file}: "${first.slice(0, 60)}" needs at least two options and exactly one marked [x] (has ${options.length}, ${right} marked)`)
+          const after = quote.slice(quote.lastIndexOf(options.at(-1)) + 1)
+          if (!/^>\s*$/.test(after[0] ?? '') || !after.some(x => /^>\s*\S/.test(x))) errors.push(`${file}: "${first.slice(0, 60)}" needs a line with only ">" after the options, then the reason`)
+        }
       }
       if (data.facebook && !/^https:\/\/(www\.|m\.)?facebook\.com\/./.test(String(data.facebook))) errors.push(`${file}: facebook must be the link of a Facebook post, https://www.facebook.com/…`)
       for (const name of [...(data.cover ? [String(data.cover)] : []), ...imagesIn(content)]) {

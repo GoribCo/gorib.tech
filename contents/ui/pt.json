@@ -115,5 +115,11 @@
   "offline.download": "Baixar para ler sem internet",
   "offline.busy": "Baixando {n} de {total}…",
   "offline.done": "As partes publicadas estão salvas neste aparelho, então você pode ler sem internet.",
-  "offline.failed": "O download parou. Verifique sua conexão e tente de novo."
+  "offline.failed": "O download parou. Verifique sua conexão e tente de novo.",
+  "quiz.right": "Correto.",
+  "quiz.wrong": "Não é isso.",
+  "quiz.rightAnswer": "Resposta correta",
+  "quiz.yourAnswer": "Sua resposta, incorreta",
+  "quiz.score": "{n} de {total} corretas",
+  "quiz.again": "Tentar de novo"
 }

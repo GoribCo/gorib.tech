@@ -116,13 +116,25 @@ Quase. No JavaScript, os números normais são todos de ponto flutuante, e os in
 
 > [!QUESTION] Por que `0.1 + 0.2` não dá exatamente `0.3`?
 >
+> - [ ] JavaScript e Python têm um bug na soma
+> - [x] 0.1 e 0.2 não podem ser guardados com exatidão em binário
+> - [ ] O resultado é arredondado ao ser mostrado, mas o valor guardado é exatamente 0.3
+>
 > O computador guarda os números em binário, e 0.1 e 0.2 nunca terminam em binário. Ele guarda os valores mais próximos que consegue, e esses pequenos erros aparecem na soma.
 
 > [!QUESTION] Como verificar se duas frações calculadas são iguais?
 >
+> - [ ] Comparar com `==` ou `===`
+> - [ ] Transformar as duas em texto e comparar o texto
+> - [x] Verificar se a diferença é muito pequena
+>
 > Verifique se elas estão próximas o bastante, não se são iguais. Em Python, use `math.isclose(a, b)`. Em JavaScript, verifique se a diferença é menor que uma tolerância que você escolhe.
 
 > [!QUESTION] Uma loja soma preços como 19.99. Como ela deveria guardá-los?
+>
+> - [x] Como 1999 centavos, um número inteiro
+> - [ ] Como 19.99 em um número normal, arredondando depois de cada soma
+> - [ ] Como 19.99 em um número normal, porque duas casas decimais são sempre exatas
 >
 > Como números inteiros da menor unidade (1999 centavos), ou em um tipo decimal como o `Decimal` do Python. Assim cada centavo fica exato.
 

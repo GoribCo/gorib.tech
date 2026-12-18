@@ -1,3 +1,4 @@
+import { Children, isValidElement } from 'react'
 import Link from 'next/link'
 import type { Element, Root, RootContent } from 'hast'
 import { visit } from 'unist-util-visit'
@@ -11,6 +12,7 @@ import Callout from './Callout'
 import CodeBlock from './CodeBlock'
 import Mermaid from './Mermaid'
 import Ad from './Ad'
+import Quiz, { type Question } from './Quiz'
 import { adSpacesOn } from '@/lib/ads'
 import type { Sponsor } from '@/lib/sponsors'
 
@@ -19,7 +21,22 @@ export interface Heading { id: string; text: string; level: 2 | 3 }
 const textOf = (n: RootContent): string => ('value' in n ? n.value : 'children' in n ? n.children.map(textOf).join('') : '')
 const hasLink = (n: Element): boolean => n.children.some(c => c.type === 'element' && (c.tagName === 'a' || hasLink(c)))
 
+type El = React.ReactElement<{ children?: React.ReactNode; 'data-right'?: string }>
+const elements = (children: React.ReactNode) => Children.toArray(children).filter(c => isValidElement(c)) as El[]
+
+/** <quiz-set> from lib/remarkCallouts.ts → Quiz. In each question: the question, the options, then the reason. */
+function QuizSet({ children, lang }: { children?: React.ReactNode; lang: string }) {
+  const questions = elements(children).map((q): Question => {
+    const [question, options, ...why] = elements(q.props.children)
+    return { question: question.props.children, options: elements(options.props.children).map(o => ({ right: 'data-right' in o.props, text: o.props.children })), why }
+  })
+  const label = (k: string) => uiText(lang, `quiz.${k}`)
+  return <Quiz lang={lang} questions={questions} labels={{ right: label('right'), wrong: label('wrong'), rightAnswer: label('rightAnswer'), yourAnswer: label('yourAnswer'), score: label('score'), again: label('again') }} />
+}
+
 const components = (lang: string, sponsor?: Sponsor | null, dir = ''): Components => ({
+  // Not HTML tags, so the Components type does not know them
+  ...{ 'quiz-set': ({ children }: { children?: React.ReactNode }) => <QuizSet lang={lang}>{children}</QuizSet> },
   // links and images inside the site get the base path; a bare file name is a picture beside the text
   a: ({ node: _, href = '', children, ...rest }) =>
     href.startsWith('/') ? <Link href={href}>{children}</Link> : <a href={href} {...rest}>{children}</a>,
@@ -28,7 +45,7 @@ const components = (lang: string, sponsor?: Sponsor | null, dir = ''): Component
   aside: ({ node, children }) => node?.properties.dataAd !== undefined
     ? <Ad sponsor={sponsor} lang={lang} className="my-8" />
     : <Callout type={node?.properties.dataCallout as CalloutType} lang={lang}>{children}</Callout>,
-  // > [!QUESTION]: the answer opens on a tap
+  // > [!QUESTION] without options: the answer opens on a tap
   details: ({ children }) => <details className="question accordion group">{children}</details>,
   summary: ({ children }) => (
     <summary>

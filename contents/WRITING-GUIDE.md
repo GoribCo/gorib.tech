@@ -11,7 +11,7 @@ Learners anywhere, from complete beginners to experienced engineers. Many read i
 - **Start with the problem the reader has.** Then the idea in simple words, then how it works, then the details.
 - **Include what helps this subject:** a diagram, runnable code, a real example, trade-offs, common mistakes, and when **not** to use it. Do not force every post into the same headings.
 - **Length follows the subject.** No filler, no long introductions, no repeated summaries in the middle.
-- **Add 3 to 5 questions after the summary** (`## Check yourself`, format in the README). Ask about the ideas, not about small details, and answer each in one to three sentences from the post.
+- **Add 3 to 5 multiple-choice questions after the summary** (`## Check yourself`, format in the README), each with 3 or 4 options. Ask about the ideas, not about small details. Wrong options are mistakes that people really make, and about as long as the right one. Change the place of the right option from question to question. The reason below takes one to three sentences and makes sense after a right or a wrong answer.
 - **Link a basic term to the [glossary](pages/glossary/en.md)** the first time, when the post does not explain it itself.
 - **End with a short summary and a useful next post.** Link the next post if it exists; otherwise name what to read next.
 - **Set the level honestly:** `beginner` (no background needed), `intermediate` (knows the basics of the field), `advanced` (works with it daily).
