@@ -31,7 +31,7 @@ function QuizSet({ children, lang }: { children?: React.ReactNode; lang: string 
     return { question: question.props.children, options: elements(options.props.children).map(o => ({ right: 'data-right' in o.props, text: o.props.children })), why }
   })
   const label = (k: string) => uiText(lang, `quiz.${k}`)
-  return <Quiz lang={lang} questions={questions} labels={{ right: label('right'), wrong: label('wrong'), rightAnswer: label('rightAnswer'), yourAnswer: label('yourAnswer'), score: label('score'), again: label('again') }} />
+  return <Quiz lang={lang} questions={questions} labels={{ right: label('right'), wrong: label('wrong'), rightAnswer: label('rightAnswer'), yourAnswer: label('yourAnswer'), question: label('question'), score: label('score'), next: label('next'), again: label('again') }} />
 }
 
 const components = (lang: string, sponsor?: Sponsor | null, dir = ''): Components => ({

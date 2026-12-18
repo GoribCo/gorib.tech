@@ -121,5 +121,7 @@
   "quiz.rightAnswer": "सही उत्तर",
   "quiz.yourAnswer": "आपका उत्तर, सही नहीं",
   "quiz.score": "{total} में से {n} सही",
-  "quiz.again": "फिर से कोशिश करें"
+  "quiz.again": "फिर से कोशिश करें",
+  "quiz.question": "{total} में से सवाल {n}",
+  "quiz.next": "अगला सवाल"
 }

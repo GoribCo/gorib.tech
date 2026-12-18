@@ -117,5 +117,7 @@
   "quiz.rightAnswer": "সঠিক উত্তর",
   "quiz.yourAnswer": "আপনার উত্তর, ঠিক নয়",
   "quiz.score": "{total}টির মধ্যে {n}টি ঠিক",
-  "quiz.again": "আবার চেষ্টা করুন"
+  "quiz.again": "আবার চেষ্টা করুন",
+  "quiz.question": "{total}টির মধ্যে {n} নম্বর প্রশ্ন",
+  "quiz.next": "পরের প্রশ্ন"
 }

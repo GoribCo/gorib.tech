@@ -54,7 +54,7 @@ Inside the text you can use:
 - Code with a language and an optional file name: ` ```js title="app.js" `. Use ` ```text ` for plain text.
 - Diagrams: ` ```mermaid title="Caption" ` ([Mermaid syntax](https://mermaid.js.org/intro/)).
 - Callouts: a quote starting with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]`.
-- Multiple-choice questions, under a `## Check yourself` heading near the end. Mark the right option with `[x]`; the text below the options is shown after the reader answers. Questions that follow each other get one score.
+- Multiple-choice questions, under a `## Check yourself` heading near the end. Mark the right option with `[x]`; the text below the options is shown after the reader answers. Questions that follow each other are shown one at a time, with one score at the end.
 
   ```markdown
   > [!QUESTION] How should a shop store a price such as 19.99?

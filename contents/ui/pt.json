@@ -121,5 +121,7 @@
   "quiz.rightAnswer": "Resposta correta",
   "quiz.yourAnswer": "Sua resposta, incorreta",
   "quiz.score": "{n} de {total} corretas",
-  "quiz.again": "Tentar de novo"
+  "quiz.again": "Tentar de novo",
+  "quiz.question": "Pergunta {n} de {total}",
+  "quiz.next": "Próxima pergunta"
 }
