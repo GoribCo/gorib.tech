@@ -1,9 +1,10 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import SettingsMenu from './SettingsMenu'
+import { TopicIcon } from './TopicCover'
 import { useI18n } from './I18n'
 import { asset } from '@/lib/url'
 import type { Language, Topic } from '@/lib/types'
@@ -104,30 +105,75 @@ export function SiteMenu(props: MenuProps) {
   )
 }
 
+type NavItem = { href: string; label: string; lang?: string; icon?: React.ReactNode; current: boolean }
+
+/** A button with the current choice that opens the list of all of them. The links are always in the HTML, for search engines. */
+function NavDropdown({ label, value, lang, items }: { label: string; value: string; lang?: string; items: NavItem[] }) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef<HTMLElement>(null)
+  const pathname = usePathname()
+  useEffect(() => setOpen(false), [pathname])
+  useEffect(() => {
+    if (!open) return
+    const outside = (e: Event) => !ref.current?.contains(e.target as Node) && setOpen(false)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      ref.current?.querySelector('button')?.focus()
+    }
+    document.addEventListener('mousedown', outside)
+    document.addEventListener('focusin', outside)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', outside)
+      document.removeEventListener('focusin', outside)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+  return (
+    <nav ref={ref} aria-label={label} className="min-w-0 sm:relative">
+      <button type="button" aria-expanded={open} aria-label={`${label}: ${value}`} onClick={() => setOpen(o => !o)}
+        className={`flex min-h-10 max-w-full items-center gap-1.5 rounded-md px-3 hover:bg-soft ${open ? 'bg-soft' : ''}`}>
+        <span lang={lang} className="truncate font-bold">{value}</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+      {/* Phones: as wide as the bar. Wider screens: under its button. */}
+      <ul hidden={!open} className="absolute inset-x-4 top-full z-30 mt-1 max-h-[60dvh] overflow-y-auto rounded-md border border-line bg-page p-1.5 shadow-lg sm:inset-x-auto sm:start-0 sm:w-64">
+        {items.map(i => (
+          <li key={i.href}>
+            <Link href={i.href} lang={i.lang} aria-current={i.current ? 'true' : undefined} onClick={() => setOpen(false)}
+              className={`flex min-h-10 items-center gap-2.5 rounded px-3 hover:bg-soft ${i.current ? 'bg-soft font-bold' : ''}`}>
+              {i.icon}{i.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
 /**
- * Bar above the content on /{lang}/… pages: the reading languages, then the topics of the current one.
- * Switching the language keeps the topic when the other language has it.
+ * Bar above the content on /{lang}/… pages: the reading language and the topic, each a menu, so the bar stays
+ * the same size however many there are. Switching the language keeps the topic when the other language has it.
  */
 export function TopicBar({ languages, menus }: { languages: Language[]; menus: Record<string, Topic[]> }) {
   const { lang, topic } = useSegments()
   const { t } = useI18n()
-  if (!languages.some(l => l.code === lang)) return null
+  const language = languages.find(l => l.code === lang)
+  if (!language) return null
+  const topics = menus[lang] ?? []
   const hrefIn = (code: string) => (topic && menus[code]?.some(g => g.slug === topic) ? `/${code}/${topic}/` : `/${code}/`)
-  const item = (on: boolean) => `shrink-0 whitespace-nowrap py-3 ${on ? 'font-bold' : 'text-dim hover:text-ink'}`
+  const all = `${t('feed.contentTypes')}: ${t('feed.all')}`
+  const current = topics.find(g => g.slug === topic)
   return (
-    <div className="flex gap-5 overflow-x-auto border-b border-line px-4 [scrollbar-width:none] sm:px-6">
+    <div className="relative flex items-center gap-1 border-b border-line px-1 py-1.5 sm:px-3">
       {languages.length > 1 && (
-        <nav aria-label={t('nav.languages')} className="flex gap-5 border-e border-line pe-5">
-          {languages.map(l => (
-            <Link key={l.code} href={hrefIn(l.code)} lang={l.code} aria-current={l.code === lang ? 'true' : undefined} className={item(l.code === lang)}>{l.nativeName}</Link>
-          ))}
-        </nav>
+        <NavDropdown label={t('nav.languages')} value={language.nativeName} lang={lang}
+          items={languages.map(l => ({ href: hrefIn(l.code), label: l.nativeName, lang: l.code, current: l.code === lang }))} />
       )}
-      <nav aria-label={t('feed.contentTypes')} lang={lang} className="flex gap-5">
-        {(menus[lang] ?? []).map(g => (
-          <Link key={g.slug} href={`/${lang}/${g.slug}/`} aria-current={g.slug === topic ? 'page' : undefined} className={item(g.slug === topic)}>{g.label}</Link>
-        ))}
-      </nav>
+      <NavDropdown label={t('feed.contentTypes')} value={current?.label ?? all} lang={current && lang}
+        items={[{ href: `/${lang}/`, label: all, current: !topic },
+          ...topics.map(g => ({ href: `/${lang}/${g.slug}/`, label: g.label, lang, icon: <TopicIcon {...g} />, current: g.slug === topic }))]} />
     </div>
   )
 }
