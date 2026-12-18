@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [html, web, accessibility, beginners]
-draft: true
 ---
 
 Every page on the web, from a personal blog to a large online shop, starts as an HTML file. **HTML** (HyperText Markup Language) describes what is on a page and what each part is: this is a heading, this is a paragraph, this is a link, this is a form.

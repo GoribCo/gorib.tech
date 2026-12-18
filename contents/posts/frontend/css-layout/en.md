@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [css, layout, web, beginners]
-draft: true
 ---
 
 You can style text, colours and boxes. But everything on your page still stands in one long column, even on a wide screen with plenty of empty space. How do you put a photo beside a text, or three projects in a row?

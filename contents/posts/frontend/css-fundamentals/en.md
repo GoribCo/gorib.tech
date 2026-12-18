@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [css, web, beginners]
-draft: true
 ---
 
 In [HTML Fundamentals](/en/frontend/html-fundamentals/) you built a profile page. It has a good structure, but it looks like a document from 1995: black text, blue underlined links, a bulleted menu, form labels and fields running into each other.

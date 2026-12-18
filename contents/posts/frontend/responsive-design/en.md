@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [css, responsive, web, beginners]
-draft: true
 ---
 
 Your page looks good on your laptop. Then a friend opens it on a phone and sees tiny text, has to scroll sideways, and taps the wrong link because the links are too close together.

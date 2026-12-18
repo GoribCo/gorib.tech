@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-18
 level: beginner
 tags: [web, http, dns, beginners]
-draft: true
 ---
 
 You type `example.com` into the browser, press Enter, and less than a second later a page appears. If you build websites, the [frontend](/glossary/#frontend) is what appears in that second. When a page is slow, blank or broken, you need to know which step went wrong.
