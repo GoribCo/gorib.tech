@@ -15,7 +15,7 @@ export default function CopyButton() {
   }
   return (
     <button onClick={copy} className="ms-auto min-h-10 shrink-0 px-4 text-link underline-offset-4 hover:underline">
-      <span aria-live="polite">{t(copied ? 'code.copied' : 'code.copy')}</span>
+      <span aria-live="polite"><span key={String(copied)} className={copied ? 'rise inline-block' : ''}>{t(copied ? 'code.copied' : 'code.copy')}</span></span>
     </button>
   )
 }

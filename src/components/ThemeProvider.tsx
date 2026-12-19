@@ -1,6 +1,8 @@
 'use client'
 
 import { createContext, useContext, useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { crossFade } from '@/lib/motion'
 
 export type ThemePreference = 'system' | 'light' | 'dark'
 
@@ -31,7 +33,7 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
   }, [preference])
 
   const setPreference = (p: ThemePreference) => {
-    setPref(p)
+    crossFade(() => flushSync(() => setPref(p)))
     try { p === 'system' ? localStorage.removeItem('theme') : localStorage.setItem('theme', p) } catch {}
   }
 

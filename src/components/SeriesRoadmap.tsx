@@ -67,9 +67,12 @@ export default function SeriesRoadmap({ s }: { s: Series }) {
                 return (
                   <li key={p.n} className="relative grid grid-cols-[2.75rem_1fr] gap-x-4 pb-7 last:pb-0">
                     {j < stage.parts.length - 1 && (
-                      <span aria-hidden className={`stitch-v absolute start-[1.25rem] top-12 bottom-1 ${done ? 'text-thread' : 'text-line'}`} />
+                      <span aria-hidden className="absolute start-[1.25rem] top-12 bottom-1">
+                        <span className="stitch-v block h-full text-line" />
+                        <span className={`stitch-v sew absolute inset-x-0 top-0 text-thread ${done ? 'h-full' : 'h-0'}`} />
+                      </span>
                     )}
-                    <span aria-hidden className={`flex size-11 items-center justify-center rounded-full border-2 font-bold
+                    <span aria-hidden className={`flex size-11 items-center justify-center rounded-full border-2 font-bold transition-colors duration-300
                       ${done ? 'border-thread bg-thread text-page' : v ? 'border-line' : 'border-dashed border-line text-dim'}`}>
                       {num(p.n)}
                     </span>

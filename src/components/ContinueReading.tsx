@@ -20,7 +20,7 @@ export default function ContinueReading({ series }: { series: Series[] }) {
     const post = next.item!.versions.find(v => v.lang === locale) ?? next.item!.post
     const lang = pickLang(s.text, locale)
     return (
-      <Link href={post.url} className="group mb-6 block rounded-md bg-soft px-5 py-4">
+      <Link href={post.url} className="rise press group mb-6 block rounded-md bg-soft px-5 py-4">
         <span className="block font-bold text-thread"><T k="home.continue" /></span>
         <span lang={post.lang} className="mt-1 block text-lg font-bold leading-snug underline-offset-4 group-hover:underline">{post.title}</span>
         <span className="mt-1 flex flex-wrap gap-x-3 text-dim"><span lang={lang}>{s.text[lang].title}</span><span><T k="series.part" n={next.n} total={s.total} /></span></span>

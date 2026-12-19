@@ -13,7 +13,7 @@ export default function SeriesCard({ s }: { s: Series }) {
   const { read } = useRead()
   const done = s.items.filter(i => read.has(`${i.post.topic}/${i.post.slug}`)).length
   return (
-    <Link href={`/series/${s.slug}/`} lang={lang} className="group block py-2">
+    <Link href={`/series/${s.slug}/`} lang={lang} className="press group block py-2">
       <h3 className="text-xl font-bold leading-snug underline-offset-4 group-hover:underline">{title}</h3>
       {description && <p className="mt-1 line-clamp-2 text-dim">{description}</p>}
       <p className="mt-1 flex flex-wrap gap-x-4 text-dim">

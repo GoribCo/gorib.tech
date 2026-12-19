@@ -116,7 +116,7 @@ export default function ListenButton({ lang }: { lang: string }) {
       </button>
       {state !== 'off' && (
         <div role="region" aria-label={t('listen.start')} lang={locale}
-          className="listen-bar no-print fixed inset-x-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-sm items-center gap-2 rounded-lg border border-line bg-page p-2 shadow-xl lg:bottom-4">
+          className="listen-bar slide-up no-print fixed inset-x-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-sm items-center gap-2 rounded-lg border border-line bg-page p-2 shadow-xl lg:bottom-4">
           <button type="button" onClick={state === 'playing' ? pause : play} className="min-h-10 flex-1 rounded-md bg-fill px-3 font-bold text-white">{t(state === 'playing' ? 'listen.pause' : 'listen.resume')}</button>
           <button type="button" onClick={changeRate} aria-label={`${t('listen.speed')}: ${rate}×`} className={button}>{rate.toLocaleString(locale)}×</button>
           <button type="button" onClick={stop} className={button}>{t('listen.stop')}</button>

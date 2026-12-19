@@ -63,7 +63,7 @@ export default function SettingsMenu() {
 
       {open && (
         <div role="dialog" aria-label={t('settings.title')}
-          className="absolute end-0 top-full z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] space-y-4 rounded-lg bg-soft p-4 shadow-2xl ring-1 ring-line ">
+          className="pop absolute end-0 top-full z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] space-y-4 rounded-lg bg-soft p-4 shadow-2xl ring-1 ring-line ">
           <fieldset>
             <legend className={label}>{t('settings.theme')}</legend>
             <div className="grid grid-cols-3 gap-2">

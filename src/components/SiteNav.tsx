@@ -96,7 +96,7 @@ function MenuList({ languages, counts: built, contact, onPick, sheet }: MenuProp
     <div key={i} className={`flex flex-col gap-1 ${i ? 'mt-3 border-t border-line pt-3' : ''}`}>
       {group.map(([href, icon, key]) => (
         <Link key={href} href={href} onClick={onPick} aria-current={active(href) ? 'page' : undefined}
-          className={`flex min-h-11 items-center gap-3 rounded-md px-3 ${active(href) ? 'bg-soft font-bold' : 'hover:bg-soft'}`}>
+          className={`flex min-h-11 items-center gap-3 rounded-md px-3 transition-colors ${active(href) ? 'bg-soft font-bold' : 'hover:bg-soft'}`}>
           <Icon name={icon} />
           <span className="flex-1 truncate">{t(key)}</span>
           {counts[href] > 0 && <span className="font-normal text-dim">{num(counts[href])}</span>}
@@ -157,7 +157,7 @@ export function BottomNav(props: MenuProps) {
   }, [open])
   const { t } = useI18n()
   const tab = (active: boolean) =>
-    `flex min-w-0 flex-1 flex-col items-center gap-0.5 pb-1.5 pt-2 text-[13px] leading-tight ${active ? 'font-bold' : 'text-dim'}`
+    `tab flex min-w-0 flex-1 flex-col items-center gap-0.5 pb-1.5 pt-2 text-[13px] leading-tight ${active ? 'font-bold' : 'text-dim'}`
 
   return (
     <div className="no-print lg:hidden">

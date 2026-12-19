@@ -12,7 +12,7 @@ export default function PostRow({ item, lang }: { item: PostItem; lang?: string 
   const p = item.versions.find(v => v.lang === (lang ?? locale)) ?? item.post
   const others = item.versions.filter(v => v.lang !== p.lang)
   return (
-    <article lang={p.lang} className="group relative border-b border-line py-6">
+    <article lang={p.lang} className="reveal press group relative border-b border-line py-6">
       <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-dim">
         <span className="flex items-center gap-2 font-bold text-ink"><TopicIcon shape={p.shape} color={p.color} />{p.topicLabel}</span>
         <LocaleDate date={p.date} />

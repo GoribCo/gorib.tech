@@ -39,7 +39,8 @@ export default function Quiz({ questions, labels, lang }: { questions: Question[
           <Stitch done={picks.length} total={questions.length} />
         </div>
       )}
-      <div role="group" aria-labelledby={id}>
+      {/* The key makes each question a new element, which rises into place */}
+      <div key={at} role="group" aria-labelledby={id} className={at || picks.length ? 'rise' : ''}>
         <p ref={title} id={id} tabIndex={-1} className="scroll-mt-24 font-bold">{question}</p>
         <div className="grid gap-2">
           {options.map((o, j) => {
@@ -51,7 +52,7 @@ export default function Quiz({ questions, labels, lang }: { questions: Question[
                   mark === 'right' ? 'border-leaf bg-soft font-bold' : mark === 'wrong' ? 'border-ink bg-soft' : done ? 'border-line text-dim' : 'border-line hover:border-link'} ${done ? 'cursor-default' : ''}`}>
                 <span className="min-w-0 flex-1">{o.text}</span>
                 {mark && <>
-                  <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={`mt-1 shrink-0 ${mark === 'right' ? 'text-leaf' : ''}`}><path d={MARK[mark]} /></svg>
+                  <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={`draw mt-1 shrink-0 ${mark === 'right' ? 'text-leaf' : ''}`}><path pathLength={1} d={MARK[mark]} /></svg>
                   <span className="sr-only">{mark === 'right' ? labels.rightAnswer : labels.yourAnswer}</span>
                 </>}
               </button>
@@ -60,7 +61,7 @@ export default function Quiz({ questions, labels, lang }: { questions: Question[
         </div>
       </div>
       <div role="status">
-        {done && <div className="mt-3 [&>p:last-child]:mb-0"><p className="mb-1! font-bold">{options[pick].right ? labels.right : labels.wrong}</p>{why}</div>}
+        {done && <div className="rise mt-3 [&>p:last-child]:mb-0"><p className="mb-1! font-bold">{options[pick].right ? labels.right : labels.wrong}</p>{why}</div>}
         {done && last && questions.length > 1 && <p className="mt-4 mb-0! text-lg font-bold">{fill(labels.score, right)}</p>}
       </div>
       {done && (last

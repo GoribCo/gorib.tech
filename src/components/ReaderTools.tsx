@@ -56,7 +56,7 @@ export default function ReaderTools({ id, title, text }: { id: string; title: st
         <div className="stitch text-thread" style={{ width: `${progress * 100}%` }} />
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <button className={btn} onClick={share}>{t(copied ? 'reader.copied' : 'reader.share')}</button>
+        <button className={btn} onClick={share}><span key={String(copied)} className={copied ? 'rise inline-block' : ''}>{t(copied ? 'reader.copied' : 'reader.share')}</span></button>
         <SaveButton id={id} />
       </div>
     </>

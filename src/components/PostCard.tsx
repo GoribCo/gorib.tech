@@ -16,7 +16,7 @@ export default function PostCard({ item, lang, description = false, featured = f
   const p = item.versions.find(v => v.lang === (lang ?? locale)) ?? item.post
   const others = item.versions.filter(v => v.lang !== p.lang)
   return (
-    <article lang={p.lang} className={`group relative ${featured ? 'col-span-full grid items-center gap-x-8 md:grid-cols-2' : ''} ${compact ? 'max-sm:grid max-sm:grid-cols-[6.5rem_minmax(0,1fr)] max-sm:items-start max-sm:gap-x-4' : ''}`}>
+    <article lang={p.lang} className={`reveal press group relative ${featured ? 'col-span-full grid items-center gap-x-8 md:grid-cols-2' : ''} ${compact ? 'max-sm:grid max-sm:grid-cols-[6.5rem_minmax(0,1fr)] max-sm:items-start max-sm:gap-x-4' : ''}`}>
       <div className={`aspect-video overflow-hidden rounded-md ${compact ? 'max-sm:mt-1' : ''}`}>
         {p.cover
           ? <img src={asset(p.cover)} alt="" loading="lazy" className="h-full w-full object-cover" />

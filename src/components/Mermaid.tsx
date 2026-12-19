@@ -62,7 +62,7 @@ export default function Mermaid({ source, title }: { source: string; title?: str
   return (
     <figure className="wide diagram">
       {svg ? (
-        <div role="img" aria-label={title ?? source} tabIndex={0} className="overflow-x-auto"
+        <div role="img" aria-label={title ?? source} tabIndex={0} className="fade-in overflow-x-auto"
           style={{ '--w': `${width}px` } as React.CSSProperties} dangerouslySetInnerHTML={{ __html: svg }} />
       ) : (
         <>

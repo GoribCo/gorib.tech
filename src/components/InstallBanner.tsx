@@ -64,7 +64,7 @@ export default function InstallBanner({ name }: { name: string }) {
   if (!possible || !ready) return null
 
   return (
-    <div className="install-banner no-print fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-4 left-4 right-4 max-w-sm mx-auto z-40">
+    <div className="install-banner slide-up no-print fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] lg:bottom-4 left-4 right-4 max-w-sm mx-auto z-40">
       <div className="bg-page rounded-lg shadow-xl border border-line p-4 flex items-start gap-3">
         {/* Icon */}
         <img src={asset('/icon-192.png')} alt="" className="h-10 w-10 shrink-0 rounded-lg" />

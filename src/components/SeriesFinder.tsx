@@ -30,17 +30,17 @@ export default function SeriesFinder({ series, goals }: { series: Series[]; goal
           <button key={id} type="button" lang={pickLang(names, locale)} aria-pressed={goal === id} onClick={() => { setGoal(id); setLevel('') }} className={option(goal === id)}>{names[pickLang(names, locale)]}</button>
         ))}
       </div>
-      {ask && <>
+      {ask && <div key={goal} className="rise">
         <p id="finder-level" className="mb-3 mt-6"><T k="finder.level" /></p>
         <div role="group" aria-labelledby="finder-level" className="grid gap-2 sm:grid-cols-3">
           {levels.map(l => <button key={l} type="button" aria-pressed={level === l} onClick={() => setLevel(l)} className={option(level === l)}><T k={`finder.${l}`} /></button>)}
         </div>
-      </>}
+      </div>}
       <div role="status">
-        {found.length > 0 && <>
+        {found.length > 0 && <div key={`${goal} ${level}`} className="rise">
           <p className="mb-2 mt-6 font-bold text-thread"><T k="finder.result" /></p>
           {found.map(s => <SeriesCard key={s.slug} s={s} />)}
-        </>}
+        </div>}
       </div>
     </section>
   )

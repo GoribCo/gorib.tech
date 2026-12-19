@@ -1,17 +1,25 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
+import { riseIn } from '@/lib/motion'
 
 /**
  * Thin bar at the very top while the next page loads (the App Router has no navigation events):
  * starts on a click on an internal link to another page, finishes when the pathname changes.
  * It only becomes visible after ~150 ms, so instant (prefetched) navigations don't flash it.
+ * The new page then rises into place. Not the first one: its text should be there at once. Nor one opened at a #heading.
  */
 export default function NavProgress() {
   const pathname = usePathname()
   const [state, setState] = useState<'idle' | 'loading' | 'done'>('idle')
   const started = useRef(0)
+  const shown = useRef(pathname)
+  useLayoutEffect(() => {
+    if (shown.current === pathname) return
+    shown.current = pathname
+    if (!location.hash) riseIn(document.getElementById('main'))
+  }, [pathname])
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {

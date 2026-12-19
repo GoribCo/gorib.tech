@@ -23,7 +23,7 @@ export default function Toc({ headings }: { headings: Heading[] }) {
       {headings.map(h => (
         <li key={h.id} className={h.level === 3 ? 'ps-4' : ''}>
           <a href={`#${h.id}`} aria-current={current === h.id ? 'location' : undefined}
-            className="block py-1.5 leading-snug text-dim underline-offset-4 hover:text-link hover:underline aria-[current]:font-bold aria-[current]:text-ink">
+            className="block py-1.5 leading-snug text-dim underline-offset-4 transition-colors hover:text-link hover:underline aria-[current]:font-bold aria-[current]:text-ink">
             {h.text}
           </a>
         </li>

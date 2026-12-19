@@ -89,7 +89,7 @@ export default function RootLayout({
   const menus = Object.fromEntries(languages.map(l => [l.code, getTopics(l.code)]))
   const counts = { '/posts/': groupTranslations(getAllPosts()).length, '/series/': getAllSeries().length, '/topics/': getAllTopics().length }
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="manifest" href={asset('/manifest.json')} />
         {/* One RSS feed per language: /{lang}/feed.xml */}

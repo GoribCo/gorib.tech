@@ -18,7 +18,7 @@ export default function Glossary({ terms }: { terms: Record<string, Term[]> }) {
     const go = () => {
       const id = location.hash.slice(1)
       setTarget(id)
-      if (id) document.getElementById(id)?.scrollIntoView()
+      if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
     }
     go()
     addEventListener('hashchange', go)
@@ -29,7 +29,7 @@ export default function Glossary({ terms }: { terms: Record<string, Term[]> }) {
       {terms[lang]?.map(({ term, text }) => {
         const id = idOf(term)
         return (
-          <div key={id} id={id} className={`scroll-mt-20 py-4 ${target === id ? '-mx-4 rounded-md bg-soft px-4' : ''}`}>
+          <div key={id} id={id} className={`scroll-mt-20 py-4 transition-colors duration-500 ${target === id ? '-mx-4 rounded-md bg-soft px-4' : ''}`}>
             <dt className="text-lg font-bold"><a href={`#${id}`} lang="en" className="underline-offset-4 hover:underline">{term}</a></dt>
             <dd className="prose mt-1 [&>p:last-child]:mb-0">{text}</dd>
           </div>

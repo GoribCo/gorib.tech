@@ -62,9 +62,9 @@ export default function Dropdown({ label, value, short = value, lang, items, nav
       <button ref={button} type="button" aria-expanded={open} aria-label={value.startsWith(label) ? value : `${label}: ${value}`} onClick={() => setOpen(o => !o)}
         className={`flex min-h-10 max-w-full items-center gap-1.5 rounded-md ${look}`}>
         <span lang={lang} className={`truncate ${nav || active ? 'font-bold' : ''}`}><span className="sm:hidden">{short}</span><span className="max-sm:hidden">{value}</span></span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0"><path d="m6 9 6 6 6-6" /></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={`shrink-0 transition-transform ${open ? 'rotate-180' : ''}`}><path d="m6 9 6 6 6-6" /></svg>
       </button>
-      <ul hidden={!open} className={`absolute z-30 mt-1 max-h-[min(60dvh,100dvh-13rem)] overflow-y-auto rounded-md border border-line bg-page p-1.5 shadow-lg ${place} ${open && columns ? `grid grid-cols-2 gap-1.5 ${columns === 3 ? 'sm:grid-cols-3' : ''}` : ''}`}>
+      <ul hidden={!open} className={`pop absolute z-30 mt-1 max-h-[min(60dvh,100dvh-13rem)] overflow-y-auto rounded-md border border-line bg-page p-1.5 shadow-lg ${place} ${open && columns ? `grid grid-cols-2 gap-1.5 ${columns === 3 ? 'sm:grid-cols-3' : ''}` : ''}`}>
         {items.map(i => {
           const className = `flex w-full items-center gap-2 rounded px-2 text-start sm:gap-2.5 sm:px-3 hover:bg-soft ${columns ? 'h-full min-h-11 border py-1.5 leading-snug' : 'min-h-10'} ${i.current ? 'border-link bg-soft font-bold' : 'border-transparent'}`
           const content = (

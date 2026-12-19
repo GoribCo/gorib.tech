@@ -23,7 +23,7 @@ export default function TopicsPage() {
         {topics.map(g => {
           const langs = languages.filter(l => getPosts(l.code, g.slug).length)
           return (
-            <li key={g.slug} className="group relative">
+            <li key={g.slug} className="reveal press group relative">
               <div className="aspect-[3/1] overflow-hidden rounded-md"><TopicCover shape={g.shape} color={g.color} /></div>
               <h2 className="mt-3 text-xl font-bold underline-offset-4 group-hover:underline">
                 {/* Stretched link: the whole item opens the topic's posts */}

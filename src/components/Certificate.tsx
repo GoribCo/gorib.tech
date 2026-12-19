@@ -92,7 +92,7 @@ export default function Certificate({ title, lang, parts }: { title: string; lan
   }, 'image/png')
 
   return (
-    <section aria-labelledby="cert" className="mt-8 border-y border-line py-6">
+    <section aria-labelledby="cert" className="rise mt-8 border-y border-line py-6">
       <h2 id="cert" className="text-xl font-bold">{t('cert.title')}</h2>
       <form onSubmit={e => { e.preventDefault(); save() }} className="mt-3">
         <label htmlFor="cert-name" className="block">{t('cert.name')}</label>

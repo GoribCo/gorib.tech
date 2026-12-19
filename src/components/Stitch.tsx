@@ -3,7 +3,8 @@ export default function Stitch({ done = 0, total = 1, className = '' }: { done?:
   return (
     <span aria-hidden className={`relative block ${className}`}>
       <span className="stitch block text-line" />
-      {done > 0 && <span className="stitch absolute inset-y-0 start-0 text-thread" style={{ width: `${(done / total) * 100}%` }} />}
+      {/* Always there, so that the red thread can sew its way to the new length */}
+      <span className="stitch sew absolute inset-y-0 start-0 text-thread" style={{ width: `${(done / total) * 100}%` }} />
     </span>
   )
 }

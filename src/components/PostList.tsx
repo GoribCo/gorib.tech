@@ -8,6 +8,7 @@ import Dropdown, { useOtherName } from './Dropdown'
 import { TopicIcon } from './TopicCover'
 import Ad from './Ad'
 import { useI18n } from './I18n'
+import { riseIn } from '@/lib/motion'
 import { adSpacesOn } from '@/lib/ads'
 import { placeSponsors, type Sponsor } from '@/lib/sponsors'
 import type { Language, Level, PostItem, Topic } from '@/lib/types'
@@ -61,9 +62,11 @@ export default function PostList({ items, topics, languages, sponsors, feed = fa
 
   // The menus stay on screen, so a filter can change far down the list: go back to where the list starts
   const top = useRef<HTMLElement>(null)
+  const list = useRef<HTMLDivElement>(null)
   const restart = () => {
+    riseIn(list.current)
     if (feed) setLimit(PAGE)
-    if (top.current!.getBoundingClientRect().top < 0) top.current!.scrollIntoView()
+    if (top.current!.getBoundingClientRect().top < 0) top.current!.scrollIntoView({ behavior: 'instant' })
   }
   const choose = (set: (v: string) => void) => (v: string) => { set(v); restart() }
 
@@ -115,7 +118,7 @@ export default function PostList({ items, topics, languages, sponsors, feed = fa
         </div>
       </div>
 
-      <div className={feed ? '' : 'grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3'}>
+      <div ref={list} className={feed ? '' : 'grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3'}>
         {shown.slice(0, limit).flatMap((i, n, list) => [
           feed ? <PostRow key={i.post.url} item={i} lang={lang || undefined} />
             : <PostCard key={i.post.url} item={i} lang={lang || undefined} description featured={n === 0} />,
