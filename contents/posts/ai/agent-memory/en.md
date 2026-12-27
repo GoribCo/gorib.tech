@@ -1,11 +1,10 @@
 ---
 title: "Memory for AI Agents"
-description: "The model forgets everything after each conversation. Three kinds of memory, a simple file that beats many vector databases, and why forgetting is the more important function."
+description: "The model forgets everything after each conversation. Three kinds of memory, a simple file that beats many vector databases, and why forgetting matters more."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [ai, agents, memory, context]
-draft: true
 ---
 
 On Monday, you tell your assistant: "I'm allergic to nuts." On Thursday, it suggests a walnut cake.

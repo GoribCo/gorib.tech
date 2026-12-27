@@ -1,11 +1,10 @@
 ---
 title: "Profiling: Measure Before You Optimise"
-description: "Your feeling about what is slow is usually wrong. Let the program tell you, repair the largest part, measure again. From 1.3 seconds to 26 milliseconds in two changes."
+description: "Your feeling about what is slow is usually wrong. Let the program tell you, repair the largest part, measure again: from 1.3 seconds to 26 milliseconds."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [performance, profiling, nodejs, debugging]
-draft: true
 ---
 
 A report takes 1.3 seconds. "That is the loop," says one. "JavaScript is slow," says another. "We should rewrite it in Rust," says the third. All three are guessing.

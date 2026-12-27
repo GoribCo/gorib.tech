@@ -1,11 +1,10 @@
 ---
 title: "Evaluate a RAG System"
-description: "The answer is wrong. Was the right place not found, or was it found and misread? How to measure both parts separately, why you need a baseline, and what 60 questions showed us."
+description: "The answer is wrong. Was the right place not found, or was it misread? How to measure both parts separately, why you need a baseline, and what we saw."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [ai, rag, evaluation, testing]
-draft: true
 ---
 
 Your assistant with sources answers 70 % of the questions correctly. The team discusses: a larger model? Another vector database? A better prompt? Everybody has an opinion, and after three weeks you have tried everything, and are at 72 %.

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [cdn, caching, performance, system-design]
-draft: true
 ---
 
 Your server is in Frankfurt. In Berlin, your page opens at once. In Dhaka and São Paulo it takes much longer, although it is the same page from the same server. You make the server stronger. Nothing changes.

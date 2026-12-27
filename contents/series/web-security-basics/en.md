@@ -3,7 +3,6 @@ title: "Web Security Basics"
 description: "How websites are attacked, and how to protect the ones you build."
 level: beginner
 goal: security
-draft: true
 stages:
   - title: "How the web works, and where it breaks"
     parts:

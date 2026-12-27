@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [ai, agents, python, tools]
-draft: true
 ---
 
 You install a framework for agents. There are chains, graphs, nodes, crews. After two hours, the example runs. Then something goes wrong, and you search through six layers for the place where the model is actually asked.

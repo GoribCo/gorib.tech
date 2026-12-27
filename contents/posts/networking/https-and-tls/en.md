@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [https, tls, security, networking]
-draft: true
 ---
 
 You sit in a café and sign in to your bank. Your password goes through the café's Wi-Fi, then through several computers of companies you have never heard of. Why can none of them read it?

@@ -1,11 +1,10 @@
 ---
 title: "Kubernetes Basics: Pods, Deployments and Services"
-description: "You say what should run, and Kubernetes keeps it that way. Start a cluster on your computer, delete a running program on purpose, and release without a single failed request."
+description: "You say what should run, and Kubernetes keeps it that way. Start a cluster on your computer, delete a running program, and release without failed requests."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [devops, kubernetes, containers, deployment]
-draft: true
 ---
 
 Your container runs on one server. Then it crashes at night, and nobody starts it again. Or the server needs an update. Or one server is no longer enough, and you copy commands to three machines and forget something on the second.

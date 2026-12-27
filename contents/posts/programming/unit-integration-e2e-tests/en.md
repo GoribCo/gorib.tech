@@ -1,11 +1,10 @@
 ---
 title: "Unit, Integration and End-to-End Tests: What to Test Where"
-description: "Many quick tests for the rules, some for the connections, few for the whole. How to choose, how to avoid tests that annoy, and what to do with one that fails now and then."
+description: "Many quick tests for the rules, some for the connections, few for the whole. How to choose, avoid tests that annoy, and handle one that fails at random."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [testing, quality, programming, ci]
-draft: true
 ---
 
 400 tests, all green. You release. Nobody can sign in any more, because the server and the page call a field by different names. Each half was tested. The connection was not.

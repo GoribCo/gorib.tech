@@ -1,11 +1,10 @@
 ---
 title: "API Versioning: Change an API Without Breaking Its Users"
-description: "An app on somebody's phone still sends requests from two years ago. Learn which changes are harmless, how to make the others in steps, and how to say goodbye to an old version."
+description: "An app on somebody's phone still sends requests from two years ago. Which changes are harmless, how to make the others in steps, and how to retire a version."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [api, versioning, backend, rest]
-draft: true
 ---
 
 You rename a field. In your own web page, you change it too, and everything works. The next morning, 40 emails arrive: the app no longer opens. The version on people's phones is from last year, and it still looks for the old name.

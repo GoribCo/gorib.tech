@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [nodejs, http, backend, beginners]
-draft: true
 ---
 
 A normal program starts, does its work and ends. A server is different. It starts and then waits, perhaps for months, and answers everybody who asks, also those who send nonsense. How do you write a program like that?

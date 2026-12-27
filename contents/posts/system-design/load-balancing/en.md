@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [load-balancing, system-design, nodejs, availability]
-draft: true
 ---
 
 Your app has become popular, and the server is too slow in the evening. You could rent a larger one. That works until there is no larger one, and until the day when this single machine fails and everything is gone.

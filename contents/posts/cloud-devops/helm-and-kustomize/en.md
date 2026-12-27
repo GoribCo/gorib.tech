@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [devops, kubernetes, helm, kustomize]
-draft: true
 ---
 
 `shop-test.yaml` and `shop-prod.yaml`, each 120 lines, and only four of them differ. Somebody adds a readiness probe to one and forgets the other. Two months later, production fails, and test was always fine.

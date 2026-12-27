@@ -1,11 +1,10 @@
 ---
 title: "Connection Pools: Share Database Connections"
-description: "Opening a connection costs far more than a small query. Measure it, find a good size for the pool, and recognise the leak that brings everything to a standstill."
+description: "Opening a connection costs far more than a small query. Measure it, find a good size for the pool, and recognise the leak that stops everything."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [databases, postgresql, performance, nodejs]
-draft: true
 ---
 
 Your app is fast, the queries are fast, and yet requests pile up on a busy evening. In the log: `timeout exceeded when trying to connect`. The database is bored at 10 % load.

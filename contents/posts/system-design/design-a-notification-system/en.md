@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [system-design, notifications, queues, interview]
-draft: true
 ---
 
 At first, there is one line: `sendEmail(user, 'Your parcel is on its way')`. Then come push messages. Then SMS for the login. Then marketing. After a year, 14 places in the code send something, a customer gets three messages about the same parcel, one of them at 3 in the morning, and nobody knows why.

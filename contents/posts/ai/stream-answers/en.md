@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [ai, llm, streaming, fastapi]
-draft: true
 ---
 
 You ask your app a question. Nothing happens. After six seconds, a whole paragraph suddenly appears. In between, you have already clicked three times.

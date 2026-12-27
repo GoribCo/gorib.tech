@@ -1,11 +1,10 @@
 ---
 title: "How a Computer Runs Your Program"
-description: "What happens between the text that you write and the result on the screen: processor, memory, compiler and interpreter, with a tiny computer that you can run yourself."
+description: "What happens between the text you write and the result on the screen: processor, memory, compiler and interpreter, with a tiny computer you can run."
 author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [programming, computers, beginners]
-draft: true
 ---
 
 You type a few words, press Enter, and the computer does what you asked. But a computer does not understand words. It does not even know what a number is, in the way that you do. So who reads your program, and what happens to it?

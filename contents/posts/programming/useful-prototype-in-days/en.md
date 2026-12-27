@@ -1,11 +1,10 @@
 ---
 title: "Build a Useful Prototype in Days"
-description: "On Friday, somebody should do real work with it. What you leave out, what you must never leave out, and how a prototype does not become the production system by accident."
+description: "On Friday, somebody should do real work with it. What to leave out, what never to leave out, and how a prototype does not become production by accident."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [programming, fde, prototype, ai]
-draft: true
 ---
 
 Two teams get the same task. Team A shows a beautiful interface after two weeks. All the buttons are there, and the data are invented. "Great! When can we have it?" – "In four months." Team B shows an ugly page with one input field on day 4. But a real clerk processes ten of **her own** cases with it, and says: "This one's wrong. And this one. But these eight … can I keep it?"

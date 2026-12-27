@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [cloud, security, iam, costs]
-draft: true
 ---
 
 Somebody follows a tutorial, starts a few machines, and forgets them. Somebody else uploads their project to GitHub, with a key in it. A program finds it, often within minutes, and starts large machines to calculate cryptocurrency. In both cases, the bill at the end of the month is a shock.

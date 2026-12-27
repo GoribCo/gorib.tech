@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [security, ethics, career, beginners]
-draft: true
 ---
 
 You have learned that one should change the number in an address and see what happens. On the page of your doctor, there is `?patient=1041`. Only to see whether it is safe, you type 1042. And there is a stranger's file.

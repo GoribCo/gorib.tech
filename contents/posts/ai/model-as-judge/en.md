@@ -1,11 +1,10 @@
 ---
 title: "Use a Model as a Judge, Carefully"
-description: "Nobody can read 500 answers after every change. A second model can, but it makes mistakes of its own. How to write a judge, and how to test it, with a test in which our judge missed half of the wrong answers."
+description: "Nobody can read 500 answers after every change. A second model can, but it makes mistakes too. How to write a judge, and how to test the judge itself."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [ai, evaluation, testing]
-draft: true
 ---
 
 Your evaluation set has 300 cases. Code can check whether the JSON is valid. But "Does the answer agree with our return rules?" cannot be checked with an `if`. Reading 300 answers by hand takes a day, after every change.

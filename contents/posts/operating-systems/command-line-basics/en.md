@@ -1,6 +1,6 @@
 ---
 title: "The Command Line for Beginners"
-description: "Stop being afraid of the black window. Learn to move around your computer, make, copy and delete files, read error messages, and stop a program that will not end."
+description: "Stop being afraid of the black window. Learn to move around your computer, make, copy and delete files, read errors, and stop a program that will not end."
 author: gorib-tech
 date: 2026-12-18
 level: beginner

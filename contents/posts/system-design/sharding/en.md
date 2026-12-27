@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [system-design, databases, sharding, scaling]
-draft: true
 ---
 
 Your database has the largest machine that you can rent. The reads already go to [replicas](/en/databases/replication/). And still it is at its limit, because every **write** has to go to the one primary, and every replica has to repeat it.

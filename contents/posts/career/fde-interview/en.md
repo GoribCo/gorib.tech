@@ -1,11 +1,10 @@
 ---
 title: "The Forward Deployed Engineer Interview: What to Expect"
-description: "Five conversations, and in only two of them do you write code. What comes in each round, which stories you need, how to recognise a bad offer, and a plan for three weeks."
+description: "Five conversations, and in only two do you write code. What comes in each round, which stories you need, how to spot a bad offer, and a three-week plan."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, fde, interview, job-search]
-draft: true
 ---
 
 You have practised 150 algorithm tasks. The first conversation: "Tell me about a time when a user didn't want what you had built." The second: "Here is a CSV with 40,000 rows and a vague question. An hour." The third: "I'm the head of the warehouse, and I think your project is nonsense. Convince me."

@@ -1,11 +1,10 @@
 ---
 title: "Design a Ride-Hailing App"
-description: "20,000 moving cars, and a passenger who needs the nearest one now. Divide the map into cells, keep what is fleeting apart from what counts, and never give away one driver twice."
+description: "20,000 moving cars, and a passenger who needs the nearest one now. Divide the map into cells, and never give away one driver twice."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [system-design, geo, real-time, interview]
-draft: true
 ---
 
 It is raining. 500 people want a car at the same moment, and all of them want the nearest one. The cars are moving. The position that you know is already four seconds old. And if two passengers are promised the same driver, one of them is standing in the rain.

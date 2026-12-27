@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [memory, performance, javascript, garbage-collection]
-draft: true
 ---
 
 Your server runs perfectly. For three days. Then it gets slower, and on the fourth, it dies: `JavaScript heap out of memory`. After a restart, all is well again. For three days.

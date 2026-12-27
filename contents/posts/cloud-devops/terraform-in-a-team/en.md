@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [devops, terraform, infrastructure-as-code, teamwork]
-draft: true
 ---
 
 You tidy up and rename a module from `shop` to `store`. Only the name, nothing else. The plan says:

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [data-engineering, data-modelling, sql, data-warehouse]
-draft: true
 ---
 
 The turnover for Dhaka in February was 500. That is what the report said. In March, you look again: for February, it now says 0. Nobody has cancelled anything. But Amina has **moved** to Sylhet, and your table with customers contains only today's address. So all her old orders have moved with her.

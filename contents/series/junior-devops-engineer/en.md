@@ -3,7 +3,6 @@ title: "Become a Junior DevOps Engineer"
 description: "From the command line to an app that is tested, deployed and watched automatically."
 level: beginner
 goal: operations
-draft: true
 stages:
   - title: "Foundations"
     parts:

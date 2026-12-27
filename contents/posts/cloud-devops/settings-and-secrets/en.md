@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [security, configuration, devops, beginners]
-draft: true
 ---
 
 You push your project to GitHub so that others can see it. In one file there is a line with the key of a paid service. Programs search public code for such keys all day long, and they are fast. The next thing you hear about it may be a bill.

@@ -1,11 +1,10 @@
 ---
 title: "Give a Demo That Leads to a Decision"
-description: "'Very interesting, thank you!' is the worst thing that can be said after a demo. How to build one so that at the end somebody says yes, no or by when, and what to do if everything crashes."
+description: "'Very interesting, thank you!' is the worst end of a demo. How to build one that ends with a yes, a no or a date, and what to do if everything crashes."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, fde, communication, presentation]
-draft: true
 ---
 
 The demo runs perfectly. You click through eleven functions. At the end: "Very interesting, thank you! We'll be in touch." Nobody gets in touch.

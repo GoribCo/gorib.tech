@@ -1,11 +1,10 @@
 ---
 title: "Run GPU and AI Workloads"
-description: "The GPU costs as much as twenty ordinary servers, and does nothing for 80 % of the time. How to calculate which one you need, how to share it, and why starting a model takes minutes instead of seconds."
+description: "A GPU costs as much as twenty servers and often does nothing. How to calculate which one you need, how to share it, and why starting a model takes minutes."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [ai, gpu, kubernetes, operations]
-draft: true
 ---
 
 The team has got a GPU server. On the dashboard: "GPU utilisation 95 %". Great! Until somebody calculates that it answers three requests a second and could answer forty. The number was right. It only says that **something** was running, and not whether it was sensible.

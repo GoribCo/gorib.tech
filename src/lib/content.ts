@@ -5,7 +5,7 @@ import { adBlocks } from './ads'
 import { pickLang } from './pickLang'
 import { mediaPath } from './url'
 import type { Sponsor } from './sponsors'
-import type { Author, CardPost, Language, Level, Localized, Post, PostItem, Series, SeriesPart, SeriesStage, Topic } from './types'
+import type { Author, CardPost, Language, Level, Localized, Post, PostItem, Series, SeriesPart, SeriesStage, SeriesSummary, Topic } from './types'
 
 // Every content item is a folder with one file per language:
 //   contents/posts/{topic}/{slug}/{lang}.md, contents/{series,authors,pages}/{id}/{lang}.md
@@ -16,7 +16,22 @@ const postFile = (lang: string, topic: string, slug: string) => path.join(postsD
 /** Drafts (`draft: true`) show up in `npm run dev` only, never in a build. */
 const showDrafts = process.env.NODE_ENV !== 'production'
 
-const readJson = (file: string) => JSON.parse(fs.readFileSync(path.join(contentDir, file), 'utf-8'))
+/**
+ * Remembers the results of a loader during a build: every page needs all posts, and reading them again for each page
+ * took over a minute per page with 400 posts. Not in `npm run dev`, where a changed file must show at once. Callers get the same
+ * arrays and objects, so they must not change them (`toSorted()`, not `sort()`).
+ */
+function remember<A extends (string | undefined)[], R>(load: (...args: A) => R): (...args: A) => R {
+  if (showDrafts) return load
+  const results = new Map<string, R>()
+  return (...args) => {
+    const key = args.join('\n')
+    if (!results.has(key)) results.set(key, load(...args))
+    return results.get(key)!
+  }
+}
+
+const readJson = remember((file: string) => JSON.parse(fs.readFileSync(path.join(contentDir, file), 'utf-8')))
 const readMd = (file: string) => matter(fs.readFileSync(file, 'utf-8'))
 
 const subdirs = (dir: string) =>
@@ -41,10 +56,10 @@ const strMap = (v: unknown) =>
 const allLanguages = () => readJson('languages.json').languages as Language[]
 
 /** contents/{dir}/{id}/{lang}.md → parsed files by language (known languages only), or null. */
-function readItem(dir: string, id: string): Localized<ReturnType<typeof readMd>> | null {
+const readItem = remember((dir: string, id: string): Localized<ReturnType<typeof readMd>> | null => {
   const files = allLanguages().map(l => [l.code, path.join(contentDir, dir, id, `${l.code}.md`)]).filter(([, f]) => fs.existsSync(f))
   return files.length ? Object.fromEntries(files.map(([code, f]) => [code, readMd(f)])) : null
-}
+})
 
 const mapLang = <A, B>(v: Localized<A>, fn: (a: A) => B): Localized<B> =>
   Object.fromEntries(Object.entries(v).map(([k, a]) => [k, fn(a)]))
@@ -52,9 +67,9 @@ const mapLang = <A, B>(v: Localized<A>, fn: (a: A) => B): Localized<B> =>
 // ── Languages and topics ────────────────────────────────────────────────
 
 /** Languages from languages.json that have at least one post, in file order. */
-export function getLanguages(): Language[] {
+export const getLanguages = remember((): Language[] => {
   return allLanguages().filter(l => getPosts(l.code).length > 0)
-}
+})
 
 export function getLanguage(code: string): Language | undefined {
   return getLanguages().find(l => l.code === code)
@@ -67,7 +82,7 @@ const topicLabel = (slug: string, lang: string) => {
 }
 
 /** Topics that have posts in `lang`, ordered as in topics.json, unknown folders last. */
-export function getTopics(lang: string): Topic[] {
+export const getTopics = remember((lang: string): Topic[] => {
   const meta = topicMeta()
   const order = Object.keys(meta)
   const rank = (slug: string) => (order.includes(slug) ? order.indexOf(slug) : order.length)
@@ -82,17 +97,17 @@ export function getTopics(lang: string): Topic[] {
     }))
     .filter(g => g.count > 0)
     .sort((a, b) => rank(a.slug) - rank(b.slug) || a.slug.localeCompare(b.slug))
-}
+})
 
 /** Every topic across all languages (English labels); `count` = posts, translations counted once. */
-export function getAllTopics(): Topic[] {
-  const items = groupTranslations(getAllPosts())
+export const getAllTopics = remember((): Topic[] => {
+  const items = getAllItems()
   const all = new Map(getLanguages().flatMap(l => getTopics(l.code)).map(t => [t.slug, t]))
   const order = Object.keys(topicMeta())
   return [...all.values()]
     .map(t => ({ ...t, label: topicLabel(t.slug, 'en'), count: items.filter(i => i.post.topic === t.slug).length }))
     .sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug))
-}
+})
 
 // ── Posts ───────────────────────────────────────────────────────────────
 
@@ -109,7 +124,7 @@ const readingMinutes = (content: string) => {
   return Math.max(1, Math.round((prose + (words(content) - prose) / 3) / 200))
 }
 
-function parsePost(lang: string, topic: string, slug: string): Post {
+const parsePost = remember((lang: string, topic: string, slug: string): Post => {
   const { data, content } = readMd(postFile(lang, topic, slug))
   const authorSlug = slugify(String(data.author ?? 'Anonymous'))
   const author = readItem('authors', authorSlug)
@@ -135,23 +150,23 @@ function parsePost(lang: string, topic: string, slug: string): Post {
     facebook: str(data.facebook),
     content,
   }
-}
+})
 
 /** Posts in a language (optionally one topic), newest first. */
-export function getPosts(lang: string, topic?: string): Post[] {
+export const getPosts = remember((lang: string, topic?: string): Post[] => {
   return (topic ? [topic] : subdirs(postsDir))
     .flatMap(g => subdirs(path.join(postsDir, g))
       .filter(s => fs.existsSync(postFile(lang, g, s)))
       .map(s => parsePost(lang, g, s)))
     .filter(p => showDrafts || !p.draft)
     .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title))
-}
+})
 
-export function getAllPosts(): Post[] {
+export const getAllPosts = remember((): Post[] => {
   return getLanguages()
     .flatMap(l => getPosts(l.code))
     .sort((a, b) => b.date.localeCompare(a.date))
-}
+})
 
 export function getPost(lang: string, topic: string, slug: string): Post | null {
   if (!fs.existsSync(postFile(lang, topic, slug))) return null
@@ -182,10 +197,13 @@ export function groupTranslations(posts: Post[]): PostItem[] {
   return [...groups.values()].map(versions => ({ post: versions.find(p => p.lang === 'en') ?? versions[0], versions }))
 }
 
+/** Every post, translations merged, newest first. */
+export const getAllItems = remember(() => groupTranslations(getAllPosts()))
+
 /** Other posts to read next: shared tags first, then same topic. */
 export function getRelated(p: Post, limit = 3): PostItem[] {
   const score = (o: CardPost) => o.tags.filter(t => p.tags.includes(t)).length * 2 + (o.topic === p.topic ? 1 : 0)
-  return groupTranslations(getAllPosts())
+  return getAllItems()
     .filter(i => keyOf(i.post) !== keyOf(p))
     .map(i => ({ i, s: score(i.post) }))
     .filter(x => x.s > 0)
@@ -202,11 +220,11 @@ export function getNeighbours(p: Post): { prev?: Post; next?: Post } {
 }
 
 /** All tags with their posts (translations merged), A–Z. */
-export function getTags(): { slug: string; items: PostItem[] }[] {
-  const grouped = groupTranslations(getAllPosts())
+export const getTags = remember((): { slug: string; items: PostItem[] }[] => {
+  const grouped = getAllItems()
   const slugs = [...new Set(grouped.flatMap(i => i.post.tags))].sort()
   return slugs.map(slug => ({ slug, items: grouped.filter(i => i.post.tags.includes(slug)) }))
-}
+})
 
 /** Too few posts to be a useful search result: the tag's page works, but is kept out of search engines and the sitemap. */
 export const isThinTag = (t: { items: PostItem[] }) => t.items.length < 3
@@ -214,7 +232,7 @@ export const isThinTag = (t: { items: PostItem[] }) => t.items.length < 3
 // ── Authors ─────────────────────────────────────────────────────────────
 
 /** Everyone with a folder in contents/authors/ plus anyone named in a post's `author` without one. */
-export function getAuthors(): Author[] {
+export const getAuthors = remember((): Author[] => {
   const posts = getAllPosts()
   const slugs = new Set([...subdirs(path.join(contentDir, 'authors')), ...posts.map(p => p.authorSlug)])
   return [...slugs].map(slug => {
@@ -233,7 +251,7 @@ export function getAuthors(): Author[] {
       posts: own,
     }
   }).sort((a, b) => a.name.localeCompare(b.name))
-}
+})
 
 export function getAuthor(slug: string): Author | undefined {
   return getAuthors().find(a => a.slug === slug)
@@ -252,8 +270,8 @@ const texts = (files: Localized<unknown>, get: (lang: string) => unknown): Local
  * The English file decides order, level and draft; other languages bring their own titles and text, with the same
  * stages and parts in the same order (stage titles, planned titles).
  */
-export function getAllSeries(): Series[] {
-  const byKey = new Map(groupTranslations(getAllPosts()).map(i => [keyOf(i.post), i]))
+export const getAllSeries = remember((): Series[] => {
+  const byKey = new Map(getAllItems().map(i => [keyOf(i.post), i]))
   return subdirs(path.join(contentDir, 'series')).flatMap(slug => {
     const files = readItem('series', slug)
     if (!files) return []
@@ -282,7 +300,13 @@ export function getAllSeries(): Series[] {
       items: stages.flatMap(s => s.parts).flatMap(p => p.item ?? []),
     }]
   }).sort((a, b) => seriesTitle(a).localeCompare(seriesTitle(b)))
-}
+})
+
+export const summaryOf = (s: Series): SeriesSummary => ({
+  slug: s.slug, level: s.level, goal: s.goal, total: s.total,
+  text: mapLang(s.text, ({ title, description }) => ({ title, description })),
+  published: s.items.map(i => keyOf(i.post)),
+})
 
 export interface SeriesPlace { series: Series; part: SeriesPart; prev?: SeriesPart; next?: SeriesPart }
 
@@ -368,14 +392,14 @@ export const readMedia = (file: string) => fs.readFileSync(path.join(contentDir,
 type Dict = Record<string, string | Record<string, string>>
 
 /** Interface dictionaries: contents/ui/{code}.json, in the order of languages.json (others after). */
-export function getUiDictionaries(): Record<string, Dict> {
+export const getUiDictionaries = remember((): Record<string, Dict> => {
   const dir = path.join(contentDir, 'ui')
   const order = allLanguages().map(l => l.code)
   const rank = (c: string) => (order.includes(c) ? order.indexOf(c) : order.length)
   const codes = fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5))
     .sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))
   return Object.fromEntries(codes.map(c => [c, JSON.parse(fs.readFileSync(path.join(dir, `${c}.json`), 'utf-8'))]))
-}
+})
 
 /** Interface text in a fixed language, for metadata of /{lang}/… pages. (Pages themselves use <T>.) */
 export function uiText(lang: string, key: string, vars: Record<string, string> = {}): string {

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [programming, codebase, debugging, career]
-draft: true
 ---
 
 First week in a new job. The project has 200,000 lines, and your task says: "The discount is wrong for business customers." You open the main folder. 47 subfolders. Where do you begin to read?

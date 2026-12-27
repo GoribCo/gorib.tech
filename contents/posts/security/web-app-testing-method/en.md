@@ -1,11 +1,10 @@
 ---
 title: "A Method for Testing a Web App"
-description: "Clicking around finds the obvious. A method finds the rest: permission, map, table of roles, one kind of weakness after another, and notes that prove what you did."
+description: "Clicking around finds the obvious. A method finds the rest: permission, a map, a table of roles, one kind of weakness at a time, and notes as proof."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [security, testing, pentest, owasp]
-draft: true
 ---
 
 You are to test an app for weaknesses. You type `'` into the search. Nothing. You type `<script>` into the name. Nothing. After an hour of trying at random, you say: "Looks good." And if somebody asks what you have **not** looked at, you have no answer.

@@ -1,11 +1,10 @@
 ---
 title: "Lead Without Authority: Decisions Across Teams"
-description: "You know what would be right, but the other teams do not report to you. How to win people over before the meeting, how a decision really gets made, and what to do if you lose."
+description: "You know what is right, but the other teams do not report to you. How to win people over before the meeting, how decisions get made, and how to lose well."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [career, leadership, teamwork, communication]
-draft: true
 ---
 
 You have prepared for two weeks. The analysis is right, the diagrams are beautiful, and the solution saves everybody work. In the meeting, you present it to four teams. Everybody nods. Three months later, exactly one team has done something: yours.

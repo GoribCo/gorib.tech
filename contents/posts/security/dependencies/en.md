@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [security, npm, dependencies, supply-chain]
-draft: true
 ---
 
 You install one package. npm answers: `added 42 packages`. You know one of them. Behind the other 41 there are people you have never heard of, and their code runs with all the rights of your app, and on your computer.

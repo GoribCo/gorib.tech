@@ -1,11 +1,10 @@
 ---
 title: "Post-Training: How Models Learn to Follow Instructions"
-description: "A model fresh from training answers a question with three more questions. What makes it an assistant, why models flatter, and what a reward has to do with cheating in tests: with a small calculation."
+description: "A freshly trained model answers a question with more questions. What turns it into an assistant, why models flatter, and how rewards lead to cheating."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [ai, post-training, rlhf, llm]
-draft: true
 ---
 
 You ask a freshly trained model: "What is the capital of Peru?" It answers: "What is the capital of Chile? What is the capital of Bolivia?" It is not broken. It has learned to **continue** texts, and on the internet, such a line is often followed by the next quiz question.

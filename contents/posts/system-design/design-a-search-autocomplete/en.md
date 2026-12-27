@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [system-design, search, data-structures, interview]
-draft: true
 ---
 
 You type "cof", and there it is already: "coffee table". It seems like magic, and it has a hard limit: whoever types quickly needs about 150 ms for the next letter. If your suggestions come later, they are for a word that is no longer there.

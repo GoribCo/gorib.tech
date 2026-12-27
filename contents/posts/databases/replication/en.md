@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [database, replication, postgresql, system-design]
-draft: true
 ---
 
 You have three app servers, and one of them can fail without anybody noticing. But all three ask **one** database. If its disk breaks tonight, your whole app is down, and perhaps your data is gone.

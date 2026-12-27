@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [career, interview, data-engineering, sql]
-draft: true
 ---
 
 You have an invitation. Now you read lists with "150 questions for data engineers" and feel that you know nothing.

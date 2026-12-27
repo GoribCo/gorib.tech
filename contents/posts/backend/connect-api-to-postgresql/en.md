@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [nodejs, postgresql, api, backend]
-draft: true
 ---
 
 Your API stores notes in a list in memory. You restart the server, and all notes are gone. If you start it twice to serve more people, each copy has different notes.

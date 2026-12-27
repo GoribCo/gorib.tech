@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [bash, linux, automation, command-line]
-draft: true
 ---
 
 Every Friday you type the same five commands: pack the folder, give it a name with the date, copy it, delete the oldest. One Friday you are tired, and delete the newest.

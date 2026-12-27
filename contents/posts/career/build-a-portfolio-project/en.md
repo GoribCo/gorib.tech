@@ -1,6 +1,6 @@
 ---
 title: "Build a Portfolio Project That You Can Talk About"
-description: "Choose a project that is small enough to finish, plan it, build it in slices, and present it so that somebody who hires understands in two minutes what you can do."
+description: "Choose a project small enough to finish, plan it, build it in slices, and present it so that an employer sees in two minutes what you can do."
 author: gorib-tech
 date: 2026-12-18
 level: beginner

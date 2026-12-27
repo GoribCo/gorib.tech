@@ -1,11 +1,10 @@
 ---
 title: "How Compilers, Interpreters and JITs Run Your Code"
-description: "Why the same function gets six times faster while it runs, why it can become slow again, and what happens between your text and the processor. With experiments in Node.js and Python."
+description: "Why a function gets six times faster while it runs, why it can become slow again, and what happens between your text and the processor. With experiments."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [programming, performance, compilers, javascript]
-draft: true
 ---
 
 You measure a function: 0.75 ms. You measure it again: 0.12 ms. Nothing has changed, not the code and not the data. Which number is right?

@@ -1,11 +1,10 @@
 ---
 title: "Refactoring: Improve Old Code Safely"
-description: "Change the structure and not the behaviour. Pin down what the code does today, go in small steps, and let 100,000 random cases find the difference that you overlooked."
+description: "Change the structure and not the behaviour. Pin down what the code does today, go in small steps, and let 100,000 random cases find what you overlooked."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [refactoring, testing, clean-code, javascript]
-draft: true
 ---
 
 You open a file, and find this:

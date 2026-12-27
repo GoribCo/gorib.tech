@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [backend, domain-modelling, design, javascript]
-draft: true
 ---
 
 In the database of a course provider, there is a course with 12 seats and 13 bookings. How did the thirteenth get in? In the web form, there is a check. But the import from a spreadsheet does not know it.

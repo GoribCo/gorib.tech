@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [devops, prometheus, grafana, monitoring]
-draft: true
 ---
 
 The dashboard has 48 charts. All of them are green, and the customers are complaining. You scroll, and scroll, and do not know which of the 48 you should be looking at.

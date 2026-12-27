@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [ai, llm, evaluation, testing]
-draft: true
 ---
 
 You change a sentence in the prompt. You try it, the answer looks good, and you publish it. A week later, somebody complains: something that used to work no longer does.

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [storage, system-design, cloud, nodejs]
-draft: true
 ---
 
 People can upload a profile picture in your app. You save it in a folder beside the code, and it works. Then you release a new version, and all pictures are gone. Or you start a second server, and every other visitor sees a broken picture.

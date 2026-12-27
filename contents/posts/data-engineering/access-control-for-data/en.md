@@ -1,11 +1,10 @@
 ---
 title: "Access Control for Data: Rows, Columns and Roles"
-description: "'Can I have access to the customer table?' How to say yes without giving everything away: roles instead of people, hidden columns, filtered rows, and the ways around it that almost everybody forgets."
+description: "'Can I have access to the customer table?' Say yes without giving everything away: roles, hidden columns, filtered rows, and the ways around them."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [data-engineering, security, access-control, governance]
-draft: true
 ---
 
 An analyst for Bangladesh needs the turnover of her country. She gets read access to `sales`. In it are all countries, all names, all email addresses, and since last month also the health notes from the pharmacy business, because somebody added a column.

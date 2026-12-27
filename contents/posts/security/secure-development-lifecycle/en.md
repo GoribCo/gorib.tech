@@ -1,11 +1,10 @@
 ---
 title: "A Secure Development Lifecycle with NIST SSDF"
-description: "Two days before the release, a penetration test finds 14 holes. The date stays, the holes too. How security gets into every step of building, with little effort in each, and what a US standard has to do with your pipeline."
+description: "Two days before the release, a test finds 14 holes. How security gets into every step of building, with little effort in each, and what a US standard asks."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [security, sdlc, process, standards]
-draft: true
 ---
 
 Two days before the release, the report of the security test arrives: 14 findings, three of them serious. One is in the design, and would take three weeks. The date has been announced. So it is released "with a known risk", and the repair goes on a list. You know the list.

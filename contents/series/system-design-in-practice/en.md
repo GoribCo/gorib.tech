@@ -3,7 +3,6 @@ title: "System Design in Practice"
 description: "Design systems that grow, stay correct and survive failures, and explain your choices."
 level: intermediate
 goal: design
-draft: true
 stages:
   - title: "A method"
     parts:

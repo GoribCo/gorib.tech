@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [programming, objects, design, javascript]
-draft: true
 ---
 
 You have a class `Report`. Then `PdfReport` comes. Then `EmailedPdfReport`. Then somebody wants a CSV report by email, and a PDF that is only saved. Now there are seven classes, all of them contain a little of the others, and nobody dares to change `Report`.

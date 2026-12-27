@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [security, oauth, authentication, openid-connect]
-draft: true
 ---
 
 A website prints photos. Yours are with another service. How does the printer get them?

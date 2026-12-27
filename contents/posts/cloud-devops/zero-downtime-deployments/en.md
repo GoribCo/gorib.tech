@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [deployment, postgresql, migrations, devops]
-draft: true
 ---
 
 Every release at 3 in the morning, with a page "We will be right back". Some teams still live like this. It is not only unpleasant. It also means that they release rarely, and therefore each time a lot at once, which goes wrong more often.

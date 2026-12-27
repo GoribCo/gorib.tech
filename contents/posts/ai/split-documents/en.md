@@ -1,11 +1,10 @@
 ---
 title: "Split Documents for Search"
-description: "Before a search by meaning can find anything, texts are cut into pieces. We compared five ways with 995 questions. The result surprised us, and shows why you should measure it yourself."
+description: "Before a search by meaning works, texts are cut into pieces. We compared five ways with 995 questions, and the result shows why you should measure too."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [ai, rag, search, embeddings]
-draft: true
 ---
 
 Your assistant is supposed to answer questions from the handbook. In the handbook, it says clearly: "Broken lids are covered for two years." The assistant says that it knows nothing about it.

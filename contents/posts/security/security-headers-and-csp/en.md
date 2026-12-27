@@ -1,11 +1,10 @@
 ---
 title: "Security Headers and Content Security Policy"
-description: "A few lines in the answer of your server tell the browser what to refuse. Set them up with one package, and introduce a Content Security Policy without breaking your page."
+description: "A few lines in your server's answer tell the browser what to refuse. Set them up with one package, and add a Content Security Policy without breaking pages."
 author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [security, csp, http, nodejs]
-draft: true
 ---
 
 You have escaped all texts, checked all uploads, and still: somewhere there is one place that you have overlooked. A foreign script gets into your page. What now?

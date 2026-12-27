@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [docker, containers, devops, beginners]
-draft: true
 ---
 
 "It works on my computer." On your colleague's laptop, the same app does not start. They have another version of Node.js, a different operating system, and no PostgreSQL. You write a page with instructions. Half a year later, half of it is wrong.

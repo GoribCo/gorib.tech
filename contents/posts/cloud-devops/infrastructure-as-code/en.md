@@ -1,11 +1,10 @@
 ---
 title: "Infrastructure as Code with Terraform and OpenTofu"
-description: "Describe servers in a file, see what will change before it happens, and remove everything with one command. Try it on your own computer, without a cloud account."
+description: "Describe servers in a file, see changes before they happen, and remove everything with one command. Try it on your own computer, without a cloud account."
 author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [terraform, opentofu, infrastructure, devops]
-draft: true
 ---
 
 Two years ago, somebody clicked a server together: a machine, three firewall rules, a storage. They have left the company. Now you need the same thing a second time, and nobody knows which boxes were ticked.

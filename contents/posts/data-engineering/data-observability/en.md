@@ -1,11 +1,10 @@
 ---
 title: "Data Observability: Freshness, Volume and Schema"
-description: "Every job is green and the report is still from Tuesday. The five signals that show whether data are healthy, with a small program and queries you can use tomorrow."
+description: "Every job is green and the report is still from Tuesday. Five signals that show whether data are healthy, with a small program and ready queries."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [data-engineering, observability, data-quality, monitoring]
-draft: true
 ---
 
 "The dashboard still shows Tuesday." The message comes from the sales team, on Thursday. You look: all jobs are green. The job ran, found no new file, and ended successfully.

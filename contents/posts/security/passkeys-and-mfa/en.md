@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [authentication, passkeys, mfa, security]
-draft: true
 ---
 
 Your password has 20 characters and is stored nowhere else. Then you get an email from "your bank", click, and type it into a page that looks exactly right. Now somebody has it, and its length was of no use.

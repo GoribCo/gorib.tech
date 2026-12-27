@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [algorithms, sorting, search, beginners]
-draft: true
 ---
 
 You look for a word in a printed dictionary. You do not begin on page 1. You open it in the middle, see that your word comes later, and forget the whole first half. After a few such jumps, you are there.

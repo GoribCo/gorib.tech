@@ -1,11 +1,10 @@
 ---
 title: "Coordinated Disclosure and Bug Bounties"
-description: "You find a hole in somebody else's software. Whom do you tell, how long do you wait, and what may you never do? And the other side: how a company makes it easy to be told."
+description: "You find a hole in somebody else's software. Whom do you tell, how long do you wait, and what may you never do? And how a company makes reporting easy."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [security, disclosure, bug-bounty, career]
-draft: true
 ---
 
 You are using a library, and notice something odd: with a certain input, it hands out data that it should not. You check it twice, on your own computer. It is real. The library is used by thousands of companies.

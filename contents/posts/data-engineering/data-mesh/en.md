@@ -1,11 +1,10 @@
 ---
 title: "Data Mesh: What It Solves and What It Costs"
-description: "The central data team is a bottleneck, so every team should offer its data itself. When that works, which four things belong together, and why most companies only need half of it."
+description: "The central data team is a bottleneck, so every team should offer its own data. When that works, which four things belong together, and who needs only half."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [data-engineering, data-mesh, organisation, architecture]
-draft: true
 ---
 
 The data team has six people. Twelve teams want something from them. The queue is four months long. If something in the shop changes, the pipeline breaks, and the six have to find out what "status 7" means, although the people who invented it are sitting two floors below.

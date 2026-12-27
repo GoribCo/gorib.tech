@@ -1,11 +1,10 @@
 ---
 title: "Workflow or Agent: How to Choose"
-description: "Not everything that uses AI needs an agent. Five simple patterns that solve most tasks, four questions before you build an agent, and what the freedom really costs."
+description: "Not everything that uses AI needs an agent. Five simple patterns that solve most tasks, four questions before you build one, and what the freedom costs."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [ai, agents, workflow, architecture]
-draft: true
 ---
 
 "We're building an agent that answers support emails." After three months, the agent does: read the email, find the category, look up the order, write an answer. Always these four steps, always in this order. Sometimes it forgets one. Sometimes it takes nine.

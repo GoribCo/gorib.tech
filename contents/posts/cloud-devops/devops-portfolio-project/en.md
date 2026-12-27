@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [project, career, devops, docker]
-draft: true
 ---
 
 How do you show that you can run software, if nobody has ever let you do it? A list of tools on your CV does not help. A small app that is really online, is tested and released by itself, and comes back after a failure does.

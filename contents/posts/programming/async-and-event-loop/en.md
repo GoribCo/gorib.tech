@@ -1,11 +1,10 @@
 ---
 title: "Async Programming and the Event Loop"
-description: "One thread serves thousands of visitors, because it never waits. What await really does, why one slow loop stops everybody, and how to do ten things at once but not ten thousand."
+description: "One thread serves thousands of visitors, because it never waits. What await really does, why one slow loop stops everybody, and how to limit parallel work."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [async, javascript, nodejs, concurrency]
-draft: true
 ---
 
 What does this print?

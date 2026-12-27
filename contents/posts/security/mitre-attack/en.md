@@ -1,11 +1,10 @@
 ---
 title: "MITRE ATT&CK: Know How Attackers Work"
-description: "Attackers have habits. A free map lists them, with 15 goals and hundreds of ways. How to read it, how to compare it with your own defence in an afternoon, and why 100 % coverage is a bad goal."
+description: "Attackers have habits, and a free map lists them. How to read MITRE ATT&CK, compare it with your own defence in an afternoon, and why not to aim for 100 %."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [security, detection, attack, threat-intelligence]
-draft: true
 ---
 
 "Are we protected against hackers?" asks the manager. How do you answer? You have a firewall, antivirus software, a second factor. But against **what** does each help? And what is not covered by any of them?

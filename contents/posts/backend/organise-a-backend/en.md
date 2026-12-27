@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [backend, architecture, nodejs, testing]
-draft: true
 ---
 
 Your first API had one file. It was clear. Now there are 900 lines: SQL in the middle of a route, a rule about cancelling in three places, and nobody dares to change anything.

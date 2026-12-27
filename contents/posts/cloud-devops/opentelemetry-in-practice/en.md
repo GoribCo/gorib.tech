@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [devops, opentelemetry, tracing, observability]
-draft: true
 ---
 
 "The order takes three seconds." Three services are involved, plus a database. Every team looks at its own part and says: "With us, everything is fast." All of them are right, and it still takes three seconds.

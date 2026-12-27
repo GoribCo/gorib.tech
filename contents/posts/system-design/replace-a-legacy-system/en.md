@@ -1,11 +1,10 @@
 ---
 title: "Move Off a Legacy System Step by Step"
-description: "Rewriting everything sounds clean, and usually ends badly. How to replace an old system piece by piece while it runs, how to prove that the new one does the same, and why switching off is the most important step."
+description: "Rewriting everything usually ends badly. Replace an old system piece by piece while it runs, prove that the new one does the same, and switch the old one off."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [architecture, legacy, migration, system-design]
-draft: true
 ---
 
 The old system is 14 years old. Nobody from back then still works there. The tests take a night, or there are none. Every new wish takes months. Somebody says the sentence that every developer has said once: "It would be quicker to write it new."

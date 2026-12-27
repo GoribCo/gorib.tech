@@ -1,11 +1,10 @@
 ---
 title: "Security Laws for Software Products"
-description: "Until now, insecure software was the customer's bad luck. That is changing: updates, a list of ingredients and reports within 24 hours are becoming a duty. What applies when, and what your team can do for it today."
+description: "Updates, a list of ingredients and reports within 24 hours are becoming a duty for software. What applies when, and what your team can do for it today."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [security, law, compliance, software]
-draft: true
 ---
 
 A company in Dhaka makes an app that controls air conditioners. It is sold in Germany too. In November, somebody finds a hole that is already being exploited. Under the new European rules, there are **24 hours** for the first report. The team asks: "Report? To whom? We only make the app."

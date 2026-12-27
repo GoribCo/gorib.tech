@@ -1,11 +1,10 @@
 ---
 title: "Formal Methods: A Gentle Introduction with TLA+"
-description: "Two clicks on 'Pay', and the balance is negative. A model of 25 lines finds the order in which this happens, by trying out all of them. What TLA+ is, how to read it, and when it is worth it."
+description: "Two clicks on 'Pay', and the balance is negative. A 25-line model finds out how, by trying every order. What TLA+ is, how to read it, and when it pays off."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [programming, correctness, concurrency, design]
-draft: true
 ---
 
 There are mistakes that no test finds. Not because the tests are bad, but because the mistake only happens in **one** particular order: A reads, B reads, A writes, B writes. In the test, A is always faster. In production, once in 100,000 cases, it is not.

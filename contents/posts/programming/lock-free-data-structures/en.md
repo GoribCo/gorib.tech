@@ -1,11 +1,10 @@
 ---
 title: "Lock-Free Data Structures: When They Are Worth It"
-description: "Three times faster than a lock, and a hundred times easier to get wrong. How a lock-free queue works in 25 lines, what the ABA problem is, and why the right answer is usually: take a finished one."
+description: "Three times faster than a lock, and far easier to get wrong. A lock-free queue in 25 lines, the ABA problem, and why you should usually take a finished one."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [programming, concurrency, performance, cpp]
-draft: true
 ---
 
 In the profile, it says: 30 % of the time, threads are waiting for a lock. Somebody has read an article: "Let's build a lock-free queue!" It takes a week, all the tests are green. Three months later, one message in ten million disappears, only on some servers, and nobody can reproduce it.

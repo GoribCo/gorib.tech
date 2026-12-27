@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [system-design, architecture, planning, interview]
-draft: true
 ---
 
 "We need something for booking appointments. Can you design it by Thursday?"

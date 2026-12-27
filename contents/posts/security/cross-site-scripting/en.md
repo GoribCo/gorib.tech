@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [security, xss, javascript, frontend]
-draft: true
 ---
 
 Your shop has comments. Somebody writes one, and since then, a strange window opens for every visitor. The comment was not a text. It was a program, and your page has given it to everybody.

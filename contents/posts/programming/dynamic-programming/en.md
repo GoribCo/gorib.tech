@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [algorithms, dynamic-programming, recursion, interview]
-draft: true
 ---
 
 A machine gives change with coins of 1, 3 and 4. You are owed 6. How does it manage with as few coins as possible?

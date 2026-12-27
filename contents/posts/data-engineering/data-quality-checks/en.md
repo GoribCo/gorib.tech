@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [data-engineering, data-quality, sql, python]
-draft: true
 ---
 
 All the lights are green. The pipeline ran in four minutes, without an error. At nine, the boss asks why the sales have halved. They have not. One of the shops sent an empty file, and the pipeline loaded it: zero rows, successfully.

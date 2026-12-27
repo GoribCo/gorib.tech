@@ -2,7 +2,7 @@
 
 Updated 27 December 2026.
 
-Gorib.tech gets 22 new series: seven roles, each at three levels, and one extra role, Forward Deployed Engineer. All 22 roadmaps exist in English as drafts. They need 362 new posts and reuse 22 that are already published. All 362 are now written in English, as drafts, and wait for review. After that come the translations.
+Gorib.tech gets 22 new series: seven roles, each at three levels, and one extra role, Forward Deployed Engineer. All 22 roadmaps exist in English. They need 362 new posts and reuse 22 that are already published. All 362 are written in English and were marked as published on 27 December 2026, before a full review by a person. Translations are not planned for now.
 
 The parts of each series are in its own file in `contents/series/`, not here, so there is only one list to keep up to date.
 
@@ -14,43 +14,43 @@ The parts of each series are in its own file in `contents/series/`, not here, so
 
 | # | Series | Parts | Already published | New posts | Roadmap | Posts |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [Become a Junior Backend Developer](../contents/series/junior-backend-developer/en.md) | 33 | 14 | 19 | English draft | All 19 drafted |
-| 2 | [System Design from Zero](../contents/series/system-design-from-zero/en.md) | 19 | 4 | 15 | English draft | All 15 drafted |
-| 3 | [Learn to Program](../contents/series/learn-to-program/en.md) | 21 | 6 | 14 | English draft | All 14 drafted |
-| 4 | [Become a Junior Data Engineer](../contents/series/junior-data-engineer/en.md) | 24 | 6 | 14 | English draft | All 14 drafted |
-| 5 | [Become a Junior DevOps Engineer](../contents/series/junior-devops-engineer/en.md) | 25 | 5 | 16 | English draft | All 16 drafted |
-| 6 | [Web Security Basics](../contents/series/web-security-basics/en.md) | 19 | 3 | 12 | English draft | All 12 drafted |
-| 7 | [Become a Junior AI Engineer](../contents/series/junior-ai-engineer/en.md) | 24 | 4 | 16 | English draft | All 16 drafted |
+| 1 | [Become a Junior Backend Developer](../contents/series/junior-backend-developer/en.md) | 33 | 14 | 19 | Published | All 19 published |
+| 2 | [System Design from Zero](../contents/series/system-design-from-zero/en.md) | 19 | 4 | 15 | Published | All 15 published |
+| 3 | [Learn to Program](../contents/series/learn-to-program/en.md) | 21 | 6 | 14 | Published | All 14 published |
+| 4 | [Become a Junior Data Engineer](../contents/series/junior-data-engineer/en.md) | 24 | 6 | 14 | Published | All 14 published |
+| 5 | [Become a Junior DevOps Engineer](../contents/series/junior-devops-engineer/en.md) | 25 | 5 | 16 | Published | All 16 published |
+| 6 | [Web Security Basics](../contents/series/web-security-basics/en.md) | 19 | 3 | 12 | Published | All 12 published |
+| 7 | [Become a Junior AI Engineer](../contents/series/junior-ai-engineer/en.md) | 24 | 4 | 16 | Published | All 16 published |
 
 ### Mid level
 
 | # | Series | Parts | Already published | New posts | Roadmap | Posts |
 | --- | --- | --- | --- | --- | --- | --- |
-| 8 | [Become a Mid-Level Backend Developer](../contents/series/mid-level-backend-developer/en.md) | 28 | 1 | 24 | English draft | All 24 drafted |
-| 9 | [System Design in Practice](../contents/series/system-design-in-practice/en.md) | 22 | 2 | 16 | English draft | All 16 drafted |
-| 10 | [Become a Better Programmer](../contents/series/become-a-better-programmer/en.md) | 21 | 2 | 17 | English draft | All 17 drafted |
-| 11 | [Become a Mid-Level Data Engineer](../contents/series/mid-level-data-engineer/en.md) | 19 | 0 | 18 | English draft | All 18 drafted |
-| 12 | [Become a Mid-Level DevOps Engineer](../contents/series/mid-level-devops-engineer/en.md) | 20 | 0 | 18 | English draft | All 18 drafted |
-| 13 | [Become an Application Security Engineer](../contents/series/application-security-engineer/en.md) | 20 | 0 | 15 | English draft | All 15 drafted |
-| 14 | [Become a Mid-Level AI Engineer](../contents/series/mid-level-ai-engineer/en.md) | 20 | 0 | 19 | English draft | All 19 drafted |
+| 8 | [Become a Mid-Level Backend Developer](../contents/series/mid-level-backend-developer/en.md) | 28 | 1 | 24 | Published | All 24 published |
+| 9 | [System Design in Practice](../contents/series/system-design-in-practice/en.md) | 22 | 2 | 16 | Published | All 16 published |
+| 10 | [Become a Better Programmer](../contents/series/become-a-better-programmer/en.md) | 21 | 2 | 17 | Published | All 17 published |
+| 11 | [Become a Mid-Level Data Engineer](../contents/series/mid-level-data-engineer/en.md) | 19 | 0 | 18 | Published | All 18 published |
+| 12 | [Become a Mid-Level DevOps Engineer](../contents/series/mid-level-devops-engineer/en.md) | 20 | 0 | 18 | Published | All 18 published |
+| 13 | [Become an Application Security Engineer](../contents/series/application-security-engineer/en.md) | 20 | 0 | 15 | Published | All 15 published |
+| 14 | [Become a Mid-Level AI Engineer](../contents/series/mid-level-ai-engineer/en.md) | 20 | 0 | 19 | Published | All 19 published |
 
 ### Senior or architect
 
 | # | Series | Parts | Already published | New posts | Roadmap | Posts |
 | --- | --- | --- | --- | --- | --- | --- |
-| 15 | [Become a Senior Backend Engineer or Architect](../contents/series/senior-backend-engineer/en.md) | 24 | 1 | 17 | English draft | All 17 drafted |
-| 16 | [Become a Software Architect](../contents/series/software-architect/en.md) | 24 | 0 | 13 | English draft | All 13 drafted |
-| 17 | [Become a Senior Software Engineer](../contents/series/senior-software-engineer/en.md) | 18 | 1 | 16 | English draft | All 16 drafted |
-| 18 | [Become a Senior Data Engineer or Data Architect](../contents/series/senior-data-engineer/en.md) | 20 | 0 | 16 | English draft | All 16 drafted |
-| 19 | [Become a Senior SRE or Platform Architect](../contents/series/senior-sre-platform-engineer/en.md) | 21 | 0 | 14 | English draft | All 14 drafted |
-| 20 | [Become a Security Architect](../contents/series/security-architect/en.md) | 19 | 0 | 17 | English draft | All 17 drafted |
-| 21 | [Become a Senior AI Engineer or AI Architect](../contents/series/senior-ai-engineer/en.md) | 21 | 0 | 16 | English draft | All 16 drafted |
+| 15 | [Become a Senior Backend Engineer or Architect](../contents/series/senior-backend-engineer/en.md) | 24 | 1 | 17 | Published | All 17 published |
+| 16 | [Become a Software Architect](../contents/series/software-architect/en.md) | 24 | 0 | 13 | Published | All 13 published |
+| 17 | [Become a Senior Software Engineer](../contents/series/senior-software-engineer/en.md) | 18 | 1 | 16 | Published | All 16 published |
+| 18 | [Become a Senior Data Engineer or Data Architect](../contents/series/senior-data-engineer/en.md) | 20 | 0 | 16 | Published | All 16 published |
+| 19 | [Become a Senior SRE or Platform Architect](../contents/series/senior-sre-platform-engineer/en.md) | 21 | 0 | 14 | Published | All 14 published |
+| 20 | [Become a Security Architect](../contents/series/security-architect/en.md) | 19 | 0 | 17 | Published | All 17 published |
+| 21 | [Become a Senior AI Engineer or AI Architect](../contents/series/senior-ai-engineer/en.md) | 21 | 0 | 16 | Published | All 16 published |
 
 ### Extra role
 
 | # | Series | Parts | Already published | New posts | Roadmap | Posts |
 | --- | --- | --- | --- | --- | --- | --- |
-| 22 | [Become a Forward Deployed Engineer (FDE)](../contents/series/forward-deployed-engineer/en.md) | 36 | 3 | 20 | English draft | All 20 drafted |
+| 22 | [Become a Forward Deployed Engineer (FDE)](../contents/series/forward-deployed-engineer/en.md) | 36 | 3 | 20 | Published | All 20 published |
 
 It is at mid level, and shares parts with the junior, mid-level and senior series. It is last only because it was added last.
 

@@ -3,7 +3,6 @@ title: "Become a Security Architect"
 description: "Design protection for a whole organisation, and decide which risks matter most."
 level: advanced
 goal: security
-draft: true
 stages:
   - title: "Risk first"
     parts:

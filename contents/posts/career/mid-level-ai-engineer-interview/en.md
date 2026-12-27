@@ -1,11 +1,10 @@
 ---
 title: "The Mid-Level AI Engineer Interview: What to Expect"
-description: "At this level, nobody asks what a token is. They ask how you know that something works, what broke, and what you decided against. Typical questions, short answers, and a design task step by step."
+description: "They ask how you know that something works, what broke, and what you decided against. Typical questions, short answers, and a design task step by step."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, interview, ai, agents]
-draft: true
 ---
 
 In an interview for beginners, you may explain what RAG is. At the middle level, this is taken for granted. The question is now: "Your RAG answers 70 % correctly. The boss wants 90 %. What do you do on Monday morning?"

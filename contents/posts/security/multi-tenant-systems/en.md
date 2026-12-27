@@ -1,11 +1,10 @@
 ---
 title: "Secure Multi-Tenant Systems"
-description: "One forgotten WHERE, and customer A sees the invoices of customer B. How to build so that a forgotten filter returns nothing instead of everything, and where else customers meet in one system."
+description: "One forgotten WHERE, and customer A sees the invoices of B. Build so that a forgotten filter returns nothing, and learn where else customers meet."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [security, architecture, databases, saas]
-draft: true
 ---
 
 An app for accounting, 300 companies as customers, one database. A developer writes a new report and forgets `WHERE tenant_id = …`. The tests are green, because in the test database there is only one company. On Monday, a customer opens the report and sees the turnover of 299 others.

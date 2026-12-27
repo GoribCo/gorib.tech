@@ -1,11 +1,10 @@
 ---
 title: "Unsafe Deserialization and Parser Bugs"
-description: "Loading a file should not run a program. With some formats, it does. Also: one JSON key that makes everybody an admin, a file that grows a thousandfold, and a pattern that stops the server."
+description: "Loading a file should not run a program, but with some formats it does. Also: a JSON key that makes everybody an admin, and a pattern that stops the server."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [security, deserialization, python, javascript]
-draft: true
 ---
 
 You save an object into a file, and load it again later. It cannot get more harmless. Until somebody else provides the file:

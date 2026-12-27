@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [security, sql, postgresql, backend]
-draft: true
 ---
 
 A shop has a search field. Somebody types a strange line with an apostrophe into it, and the page shows a list of customers with their password hashes. No password was guessed, and no server was broken into. The shop's own code handed out the data.

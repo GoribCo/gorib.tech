@@ -1,11 +1,10 @@
 ---
 title: "Estimate Work Honestly"
-description: "The sum of the most likely values is 17 days, and the chance of being done by then is under 5 %. Why estimates are almost always too low, how to give a range that holds, and what to say if somebody demands a date."
+description: "Why estimates are almost always too low, how to give a range that holds, and what to say when somebody demands a date. With a small calculation."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [career, planning, communication, teamwork]
-draft: true
 ---
 
 "How long will it take?"

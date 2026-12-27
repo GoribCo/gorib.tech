@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [databases, postgresql, performance, indexing]
-draft: true
 ---
 
 The page with a customer's orders gets slower every month. Somebody suggests a bigger server, somebody else a cache. Before you do either, ask the one who knows: **the database**.

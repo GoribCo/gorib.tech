@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [python, pandas, polars, data-engineering]
-draft: true
 ---
 
 You have a file with orders. In a spreadsheet, you would add a column, filter, and make a summary. The next day you get a new file, and do it all again.

@@ -1,11 +1,10 @@
 ---
 title: "Customer Discovery: Ask Before You Build"
-description: "'Would you use this?' – 'Yes, great idea!' Then nobody uses it. How to ask so that people cannot be polite, which seven questions work almost always, and when you should be silent."
+description: "'Would you use this?' 'Yes, great idea!' Then nobody uses it. How to ask so that people cannot just be polite, and seven questions that almost always work."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, fde, customers, interviews]
-draft: true
 ---
 
 You describe your idea: "An assistant that automatically writes your weekly report. Would you use that?" The head of department: "Yes, that would be super!" You build for four weeks. Then it turns out: she never writes the report herself. A colleague does it in ten minutes, and nobody reads it.

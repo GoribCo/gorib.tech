@@ -1,11 +1,10 @@
 ---
 title: "Buy, Host or Train: Choose a Model Strategy"
-description: "Call an API, run an open model yourself, or train one? The calculation that is usually forgotten, the reasons that really count, and how to stay able to change your mind."
+description: "Call an API, run an open model yourself, or train one? The calculation that is usually forgotten, the reasons that count, and how to stay able to switch."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [ai, architecture, costs, strategy]
-draft: true
 ---
 
 "We pay 9,000 a month for the API. A graphics card costs 2 an hour, so 1,460 a month. Why don't we run the model ourselves?" The calculation is quickly made, and it is wrong. The card is idle at night, a second one is needed in case the first fails, and somebody has to look after it, at weekends too.

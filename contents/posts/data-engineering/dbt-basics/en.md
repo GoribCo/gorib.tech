@@ -1,11 +1,10 @@
 ---
 title: "Transform Data with dbt: Models, Tests and Documentation"
-description: "Forty SQL files that must run in the right order, and nobody knows which. dbt finds the order by itself, tests the results and draws the map. With a complete small project."
+description: "Forty SQL files must run in the right order, and nobody knows which. dbt finds the order, tests the results and draws the map. With a small project."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [data-engineering, dbt, sql, testing]
-draft: true
 ---
 
 You have twelve SQL files. `sales_final.sql` needs `orders_clean.sql`, which needs `customers_v2.sql`. The order is written in a comment that is two years old. Yesterday, somebody renamed a column, and since then, a number in the report for the management has been wrong. Nobody noticed. The query ran, after all.

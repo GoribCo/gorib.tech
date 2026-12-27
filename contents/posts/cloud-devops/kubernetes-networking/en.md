@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [devops, kubernetes, networking, security]
-draft: true
 ---
 
 The shop calls `http://payments`, and it works. Why? Nobody has entered an address anywhere. From the internet, on the other hand, nobody reaches the shop. And what is worse: every pod in the cluster can talk to the database, even the small test tool from last year.

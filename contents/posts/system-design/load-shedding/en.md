@@ -1,11 +1,10 @@
 ---
 title: "Load Shedding and Backpressure"
-description: "At 20 % too much load, a service without a limit does not do 100 % of the work, but 10 %. Why that is, how to refuse in time, what to refuse first, and how to slow the sender down. With a simulation."
+description: "At 20 % too much load, a service without a limit does only 10 % of the work. How to refuse in time, what to refuse first, and how to slow the sender down."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [reliability, performance, distributed-systems, system-design]
-draft: true
 ---
 
 A service manages 100 requests per second. Because of an advert, 120 come. What do you expect? That 100 are answered, and 20 have to wait?

@@ -1,11 +1,10 @@
 ---
 title: "Delivery Guarantees: At Least Once, At Most Once, Exactly Once"
-description: "Between 'done' and 'noted that it is done', a process can die. Why this gap cannot be closed, what 'exactly once' really means in Kafka and elsewhere, and how to get correct results all the same."
+description: "Between 'done' and 'noted that it is done', a process can die. What 'exactly once' really means in Kafka and elsewhere, and how to get correct results."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [messaging, distributed-systems, kafka, system-design]
-draft: true
 ---
 
 A service reads "Order paid" from a queue and books 100 points for the customer. Every few weeks, somebody has too many points, and somebody else too few. No error in the logs. In the settings of the broker, it says "exactly once".

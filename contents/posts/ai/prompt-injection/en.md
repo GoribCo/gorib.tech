@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [ai, security, llm, prompt-injection]
-draft: true
 ---
 
 Your app summarises product pages. One seller has hidden a comment in their page. No visitor sees it. But the model reads it:

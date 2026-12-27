@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [clean-code, programming, refactoring, beginners]
-draft: true
 ---
 
 Here is a function that works. What does it do?

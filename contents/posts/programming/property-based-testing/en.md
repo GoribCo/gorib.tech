@@ -1,11 +1,10 @@
 ---
 title: "Property-Based Testing and Fuzzing"
-description: "Your tests check the examples that you thought of. The mistakes are in the others. How a machine finds them, how it reduces them to the smallest case, and how you come up with properties in the first place."
+description: "Your tests check the examples you thought of. The mistakes are in the others. How a machine finds and shrinks them, and how to come up with properties."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [testing, programming, quality, security]
-draft: true
 ---
 
 Somebody divides a bill among several people:

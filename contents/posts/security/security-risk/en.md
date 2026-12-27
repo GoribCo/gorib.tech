@@ -1,11 +1,10 @@
 ---
 title: "Security Risk: Decide What to Protect First"
-description: "A scanner finds 1,400 problems, and you have two people. Red, yellow and green do not tell you where to begin. How to turn fear into scenarios, scenarios into estimates in money, and those into a decision."
+description: "A scanner finds 1,400 problems, and you have two people. Turn fear into scenarios, scenarios into estimates in money, and those into a decision."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [security, risk, planning, architecture]
-draft: true
 ---
 
 The scanner reports 1,400 findings, 212 of them "critical". The team has two people. They begin at the top. After three months, 160 are done, and everybody is exhausted. Then the company loses 40,000, through something that was in no scan: somebody called accounting, sounded like the boss, and asked for a transfer.

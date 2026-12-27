@@ -1,11 +1,10 @@
 ---
 title: "Architecture Decision Records: Write Down Why"
-description: "The code shows what was built. Nobody can see why, and what was rejected. One page per decision, next to the code: what belongs on it, a complete example, and how it stays alive."
+description: "The code shows what was built, but not why, or what was rejected. One page per decision, next to the code: what belongs on it, with a complete example."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [architecture, documentation, teamwork, decisions]
-draft: true
 ---
 
 A new colleague looks at the code: "Why do we have our own queue in PostgreSQL? Everybody uses a real broker for that!" Nobody answers. Two of those who were there then have left. The third believes that it had "something to do with backups".

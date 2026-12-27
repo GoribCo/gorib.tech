@@ -1,6 +1,6 @@
 ---
 title: "Your First Weeks at Work as a Developer"
-description: "What happens in the first weeks of a developer job: reading a large code base, your first change, asking good questions, code review, and what to do when you break something."
+description: "The first weeks of a developer job: reading a large code base, your first change, good questions, code review, and what to do when you break something."
 author: gorib-tech
 date: 2026-12-18
 level: beginner

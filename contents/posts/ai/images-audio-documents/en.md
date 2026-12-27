@@ -1,11 +1,10 @@
 ---
 title: "Images, Audio and Documents as Input"
-description: "Models can read photos, scans and recordings. How this works, what it costs, what they get wrong without noticing, and how you check the result before it lands in your books."
+description: "Models can read photos, scans and recordings. How this works, what it costs, what they get wrong without noticing, and how you check the result."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [ai, vision, documents, audio]
-draft: true
 ---
 
 Every month, somebody types 300 receipts into a table. Shop, date, amount. Since models can look at pictures, this seems to be solved: photo in, table out.

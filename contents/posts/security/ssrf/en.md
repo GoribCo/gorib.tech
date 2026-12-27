@@ -1,11 +1,10 @@
 ---
 title: "Server-Side Request Forgery (SSRF)"
-description: "Your server fetches a picture from an address that a user gives it. The address points to your own inner network. Why simple filters fail, and a function that really checks."
+description: "Your server fetches a picture from a user's address, and it points into your own network. Why simple filters fail, and a function that really checks."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [security, ssrf, nodejs, cloud]
-draft: true
 ---
 
 A practical function: the user pastes a link, and your app shows a preview with a title and a picture. For this, your **server** fetches the page.

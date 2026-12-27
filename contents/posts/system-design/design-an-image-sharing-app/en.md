@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [system-design, storage, queues, interview]
-draft: true
 ---
 
 People post pictures, follow each other, and see a page with the newest pictures of everybody they follow. You have used such an app. Could you design one?

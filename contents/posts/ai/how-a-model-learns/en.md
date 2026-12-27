@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [machine-learning, python, scikit-learn, overfitting]
-draft: true
 ---
 
 A pupil learns all the answers of last year's exam by heart. On these questions, they get full marks. In the real exam there are other questions, and they fail.

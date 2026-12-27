@@ -1,11 +1,10 @@
 ---
 title: "The Security Architect Interview"
-description: "'Here is our system. What worries you?' Whoever begins with encryption has often already lost. The rounds, a complete example, and how to show that you can say yes as well as no."
+description: "'Here is our system. What worries you?' Do not begin with encryption. The rounds, a complete example, and how to show that you can say yes as well as no."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [career, interview, security, architecture]
-draft: true
 ---
 
 On the board is a drawing: an app, an API, a database, a payment provider. "What worries you?" The candidate begins: "Is TLS 1.3 switched on? Is the database encrypted? Is there a WAF? Do you use a SIEM?" All good questions. After five minutes, the other person asks: "And what of that would you do **first**, if you had one person and one month?" Silence.

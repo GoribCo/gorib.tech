@@ -1,6 +1,6 @@
 ---
 title: "CSS Fundamentals: Style Your First Web Page"
-description: "Learn CSS by styling a real page: rules and selectors, the cascade and specificity, the box model, units and colours, and how to find out why a rule does not work."
+description: "Learn CSS by styling a real page: selectors, the cascade and specificity, the box model, units and colours, and how to find out why a rule does not work."
 author: gorib-tech
 date: 2026-12-18
 level: beginner

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [system-design, caching, performance, reliability]
-draft: true
 ---
 
 Your start page is cached for 60 seconds. It takes the database 200 ms to put it together. For months, everything is fine. Then an article goes round the world, 2,500 people per second come, and once a minute your database collapses for a moment. Always at the same second.

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [data-modelling, sql, postgresql, database]
-draft: true
 ---
 
 You organise workshops and keep the sign-ups in one list:

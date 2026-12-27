@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [devops, career, beginners]
-draft: true
 ---
 
 The developers have finished a new version. They hand it over to the people who run the servers. On Friday evening it goes online, and something breaks. The developers say: "It works on our side." The others say: "The servers are fine." Both are right, and the shop is still down.

@@ -1,11 +1,10 @@
 ---
 title: "The Senior Data Engineer Interview"
-description: "'Design a data platform for a food delivery service.' The best candidates do not draw anything for the first five minutes. What is different at this level, with a complete example and the questions that go deep."
+description: "'Design a data platform for a food delivery service.' What is different at senior level, a complete example, and the questions that go deep."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [career, interview, data-engineering, senior]
-draft: true
 ---
 
 "Design a data platform for a food delivery service." The candidate goes to the board and draws: Kafka, Flink, Iceberg, Spark, a feature store. After three minutes it is full. "Good. And **who** needs this?" Silence.

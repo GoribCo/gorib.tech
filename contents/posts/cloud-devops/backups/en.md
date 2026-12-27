@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [backups, postgresql, reliability, devops]
-draft: true
 ---
 
 The backup has been running for two years, every night, and the log says "done". Then somebody deletes the wrong table. You take the newest file, and it is empty. All of them are: since a change of the password, the program could not read anything any more.

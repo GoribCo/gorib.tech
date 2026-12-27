@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [files, nodejs, json, beginners]
-draft: true
 ---
 
 So far, your programs have a bad memory. They calculate something, show it, end, and everything is forgotten. The next time you start them, they begin from zero.

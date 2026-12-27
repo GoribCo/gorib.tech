@@ -1,11 +1,10 @@
 ---
 title: "Deploy in a Customer's Cloud or Private Network"
-description: "It runs on your laptop. The customer's servers have no internet, a proxy with its own certificate, and updates only on Tuesdays. What to ask beforehand, and how to build a package that arrives."
+description: "No internet, a proxy with its own certificate, updates only on Tuesdays. What to ask before you deploy at a customer, and how to build a package that arrives."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [cloud, deployment, fde, containers]
-draft: true
 ---
 
 `docker pull` … and nothing happens. The server at the customer's has no access to the internet. You copy the image by USB stick, after two days for the approval. It starts, and crashes: it wants to load a language model from the internet. Then: "certificate not trusted". And then the news that changes are only allowed on Tuesdays between 20:00 and 22:00. It is Wednesday.

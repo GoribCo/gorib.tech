@@ -1,11 +1,10 @@
 ---
 title: "Validating Input: Never Trust a Request"
-description: "Check everything that a client sends before you use it: types, limits and unknown fields. First see what goes wrong without checks, then write the rules in one place."
+description: "Check everything a client sends before you use it: types, limits and unknown fields. See what goes wrong without checks, then keep the rules in one place."
 author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [validation, api, security, backend]
-draft: true
 ---
 
 People sign up for your workshop on a web page. The page has a form that checks every field, so your server only gets good data. Or does it?

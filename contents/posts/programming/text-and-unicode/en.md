@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [unicode, text, javascript, beginners]
-draft: true
 ---
 
 Your form allows names with up to 10 letters. It works, until somebody writes their name in Bangla and is told that it is too long, although any reader would count far fewer than ten. Another person cannot find their own account, although they typed exactly what they see on the screen. And in an email, `José` has become `JosÃ©`.

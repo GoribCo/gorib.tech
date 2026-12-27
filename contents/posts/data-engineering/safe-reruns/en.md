@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [data-engineering, idempotency, sql, python]
-draft: true
 ---
 
 At three in the night, the pipeline stops. Half of the orders have been loaded, or perhaps two thirds. You could find out exactly, delete the right rows by hand and load the rest. Or you press "again" and go back to bed.

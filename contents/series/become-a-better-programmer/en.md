@@ -3,7 +3,6 @@ title: "Become a Better Programmer"
 description: "Write code that other people can read, test and change."
 level: intermediate
 goal: programming
-draft: true
 stages:
   - title: "Types and structure"
     parts:

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [performance, load-testing, backend, k6]
-draft: true
 ---
 
 On Monday at 10, ticket sales open. Usually you have 5 visitors at the same time. How many can your server manage? 50? 5,000? If you do not know, you will find out on Monday at 10.

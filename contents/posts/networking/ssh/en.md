@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [ssh, linux, security, networking]
-draft: true
 ---
 
 You have rented a server. It stands in another country, and it has no screen. How do you get in, without somebody reading your password on the way? And how do you keep out all the others? As soon as a server is on the internet, strangers try names and passwords, day and night.

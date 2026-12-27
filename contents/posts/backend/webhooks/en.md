@@ -1,11 +1,10 @@
 ---
 title: "Webhooks: Send and Receive Events"
-description: "Instead of asking every minute, let yourself be called. Receive webhooks so that nobody can forge them and nothing gets lost, and send them so that others trust you."
+description: "Instead of asking every minute, let yourself be called. Receive webhooks that nobody can forge or lose, and send webhooks that others can trust."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [webhooks, api, security, backend]
-draft: true
 ---
 
 Your shop needs to know when a payment has gone through. You could ask the payment service every ten seconds: "Paid yet?" That is 8,640 questions a day for one order, and the answer is nearly always no.

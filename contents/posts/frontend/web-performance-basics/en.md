@@ -1,6 +1,6 @@
 ---
 title: "Web Performance Basics: Make Your Page Fast"
-description: "We make a page that needs 36 seconds on a slow phone show its picture in just over one second, and measure every step. Learn what makes pages slow and what to repair first."
+description: "We take a page that needs 36 seconds on a slow phone and show its picture in just over one, measuring every step. Learn what is slow and what to fix first."
 author: gorib-tech
 date: 2026-12-18
 level: beginner

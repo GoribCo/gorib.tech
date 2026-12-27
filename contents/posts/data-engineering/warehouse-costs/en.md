@@ -1,11 +1,10 @@
 ---
 title: "Control the Cost of a Data Warehouse"
-description: "The bill has doubled and nobody knows why. How warehouses charge, how to find the expensive ten queries, and the measures that save the most with the least work."
+description: "The bill has doubled and nobody knows why. How warehouses charge, how to find the ten expensive queries, and what saves the most with the least work."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [data-engineering, data-warehouse, costs, cloud]
-draft: true
 ---
 
 Last month, the warehouse cost twice as much as in the month before. The number of customers has grown by 5 %. The question from above is short: "Why?"

@@ -1,11 +1,10 @@
 ---
 title: "Route Requests Between Models"
-description: "Easy questions to the small model, difficult ones to the large one: it sounds obvious and often goes wrong. Calculated with four strategies, and why the check matters more than the model."
+description: "Easy questions to the small model, hard ones to the large one: it often goes wrong. Four strategies calculated, and why the check matters most."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [ai, architecture, costs, reliability]
-draft: true
 ---
 
 "What are your opening hours?" goes to the strongest model on the market, costs 2 cents and takes four seconds. "Compare these two contracts" goes to the same one, and there it is worth it. Seven out of ten requests are of the first kind. So a small model for the easy ones: 80 % saved!

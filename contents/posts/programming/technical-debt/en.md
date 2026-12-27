@@ -1,11 +1,10 @@
 ---
 title: "Technical Debt: Measure It, Explain It, Pay It"
-description: "'We have to tidy up' convinces nobody. How to find the debts that really cost interest, how to express them in days and money, and how to pay them back without stopping everything."
+description: "'We have to tidy up' convinces nobody. Find the debts that really cost interest, express them in days and money, and pay them back without stopping work."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [programming, maintenance, leadership, refactoring]
-draft: true
 ---
 
 "We need three months to pay back technical debt." Management hears: "We want to work for three months without anything coming out." The answer is no. In a year, everything takes twice as long, and nobody understands why.

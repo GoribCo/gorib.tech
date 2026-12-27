@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [project, nodejs, command-line, beginners]
-draft: true
 ---
 
 You know the parts: functions, lists, files, tests. But a program that you use yourself every day feels different from an exercise. So let us build one. At the end, you type this in any folder:

@@ -1,6 +1,6 @@
 ---
 title: "Modules and npm: Split Your Code and Use What Others Wrote"
-description: "Split one long script into modules with import and export, run JavaScript with Node.js, install your first package with npm, and understand package.json and node_modules."
+description: "Split a long script into modules with import and export, run JavaScript with Node.js, install an npm package, and understand package.json and node_modules."
 author: gorib-tech
 date: 2026-12-18
 level: beginner

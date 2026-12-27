@@ -1,6 +1,6 @@
 ---
 title: "Publish Your Site for Free with GitHub Pages"
-description: "Put your page online: a plain HTML site in a few clicks, and a Vite or React project that publishes itself after every push. With the reasons for the white page and the 404."
+description: "Put your page online: plain HTML in a few clicks, or a Vite or React project that publishes itself after every push. And how to fix a white page or a 404."
 author: gorib-tech
 date: 2026-12-18
 level: beginner

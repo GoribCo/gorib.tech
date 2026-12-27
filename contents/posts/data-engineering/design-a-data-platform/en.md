@@ -1,11 +1,10 @@
 ---
 title: "Design a Data Platform from Requirements"
-description: "Most data platforms begin with a list of tools. Begin with five decisions that people want to make instead. How to turn them into numbers, a simple first version, and a plan for growth."
+description: "Do not begin with a list of tools, but with five decisions people want to make. Turn them into numbers, a simple first version, and a plan for growth."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [data-engineering, architecture, planning, platform]
-draft: true
 ---
 
 "We need a data platform." Three months later there is a streaming system, a lakehouse, an orchestrator, a catalogue and a bill. And the head of sales still copies numbers out of an export into a spreadsheet every Monday, because the platform does not have the one table they need.

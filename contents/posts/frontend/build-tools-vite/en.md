@@ -1,6 +1,6 @@
 ---
 title: "Build Tools: What Vite Does with Your Code"
-description: "Why do modern projects need a build step? See what Vite does while you develop and when you build, how 26 MB of a package become 2 kB, and where settings and secrets belong."
+description: "Why modern projects need a build step: what Vite does while you develop and build, how 26 MB become 2 kB, and where settings and secrets belong."
 author: gorib-tech
 date: 2026-12-18
 level: beginner

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, fde, communication, customers]
-draft: true
 ---
 
 Monday: "Could we also have an export?" – "Sure." Wednesday: "And in Spanish?" – "Should be possible." Friday: "Could it be done by the trade fair?" – "We'll try." Four weeks later, nothing is finished, you work until midnight, and the customer is disappointed. You were never unfriendly. You just never said no.

@@ -1,6 +1,6 @@
 ---
 title: "Your First Data Pipeline: Extract, Transform, Load"
-description: "Build a small data pipeline in Python that cleans messy orders and loads them into a database, and learn the one property every pipeline needs: it must be safe to run twice."
+description: "Build a small Python pipeline that cleans messy orders and loads them into a database, and learn what every pipeline needs: it must be safe to run twice."
 author: gorib-tech
 date: 2026-12-18
 level: beginner

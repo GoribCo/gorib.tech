@@ -1,11 +1,10 @@
 ---
 title: "Mentoring: Help Others Grow"
-description: "If you solve every problem yourself, the team is exactly as fast as you are. How to help without taking over, which questions make others think, and how to notice that you are no longer needed."
+description: "If you solve every problem yourself, the team is only as fast as you are. How to help without taking over, and which questions make others think."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [career, mentoring, leadership, teamwork]
-draft: true
 ---
 
 A new colleague asks: "Why is this test failing?" You see it at once. You take the keyboard, change two lines, and it is green. Four minutes, everybody is happy.

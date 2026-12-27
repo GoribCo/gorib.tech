@@ -1,11 +1,10 @@
 ---
 title: "Golden Paths: Make the Safe Way the Easy Way"
-description: "A rule in the wiki says: scan every image, set limits, no passwords in the code. Hardly anybody follows it. A template that already does all this is used by everybody. How to build one, and how to keep 60 copies of it up to date."
+description: "Hardly anybody follows a rule in the wiki, but everybody uses a good template. How to build one, and how to keep 60 copies of it up to date."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [cloud-devops, platform-engineering, templates, developer-experience]
-draft: true
 ---
 
 In the wiki, there are 34 rules for new services. Limits, health checks, scanned images, no root, logs as JSON, an alarm. Good rules, all of them. Of the last ten services, none keeps all of them, and nobody did it with bad intentions. Whoever has to deliver on Thursday copies the pipeline of the neighbours, gaps included.

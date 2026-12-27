@@ -1,11 +1,10 @@
 ---
 title: "Service Mesh: When You Need One and When You Do Not"
-description: "Encryption, retries and measurements between services, without a line of code in them. How a mesh works with and without sidecars, what it costs, and the simpler solutions that you should try first."
+description: "Encryption, retries and measurements between services, without code in them. How a mesh works, what it costs, and simpler solutions to try first."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [kubernetes, networking, microservices, platform]
-draft: true
 ---
 
 You have twelve services in five languages. Security wants all connections between them to be encrypted. Operations wants to know which service calls which, and how often it fails. And every team has built its own retries, each a little differently, and two of them wrongly.

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [programming, problem-solving, beginners]
-draft: true
 ---
 
 Many people learn the words of a programming language and then sit in front of an empty file. They know what `if` means, but not what to write. The missing part is not a word. It is the way from "I want this" to "do this, then that".

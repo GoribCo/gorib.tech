@@ -1,11 +1,10 @@
 ---
 title: "Identity Architecture: People, Services and AI Agents"
-description: "For every employee, there are dozens of keys belonging to programs, and nobody knows whom they belong to. How to build one login for people, short-lived proof for services, and rights for agents that act for somebody."
+description: "Dozens of keys belong to programs, and nobody knows whose they are. One login for people, short-lived proof for services, and rights for agents."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [security, identity, architecture, access-control]
-draft: true
 ---
 
 Jonas left the company in March. His account was locked on the same day, very well done. In September, somebody finds out that the nightly export still runs with a key that Jonas created two years ago. It may read everything. It is in three pipelines, in a text file on a server and in an old chat.

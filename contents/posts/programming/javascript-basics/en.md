@@ -1,6 +1,6 @@
 ---
 title: "JavaScript Basics: Your First Real Programs"
-description: "Learn the part of JavaScript that you use every day: variables, text and numbers, decisions, functions, lists and objects, with a small program that adds up your expenses."
+description: "Learn the JavaScript you use every day: variables, text and numbers, decisions, functions, lists and objects, with a small program that adds up expenses."
 author: gorib-tech
 date: 2026-12-18
 level: beginner

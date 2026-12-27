@@ -3,7 +3,6 @@ title: "Become a Mid-Level Backend Developer"
 description: "Build services that stay correct and fast when many people use them."
 level: intermediate
 goal: backend
-draft: true
 stages:
   - title: "Code that can grow"
     parts:

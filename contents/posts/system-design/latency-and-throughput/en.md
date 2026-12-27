@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [performance, latency, system-design, beginners]
-draft: true
 ---
 
 "Our server is fast, it handles a thousand requests per second." "It is terribly slow, I wait three seconds for a page." Both can be true, at the same time, about the same server.

@@ -1,11 +1,10 @@
 ---
 title: "Healthy On-Call for a Whole Organisation"
-description: "Four people carry the nights for twelve teams. Two have already resigned. How large a rota has to be, how many alarms are too many, and how whoever builds something also feels what they have built."
+description: "Four people carry the nights for twelve teams. How large an on-call rota has to be, how many alarms are too many, and why builders should share the load."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [cloud-devops, sre, on-call, leadership]
-draft: true
 ---
 
 At 3:12, the phone rings: "Disk 81 % full." It is not urgent. But now you are awake. At 4:40, again. In the morning, you sit in a meeting, somebody asks why you are so quiet, and your partner at home asks how long this will go on.

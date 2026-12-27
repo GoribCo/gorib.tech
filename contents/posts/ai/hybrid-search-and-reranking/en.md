@@ -1,11 +1,10 @@
 ---
 title: "Hybrid Search and Reranking"
-description: "Search by meaning finds synonyms, and misses error codes. Search by words does the opposite. How to join both in ten lines, what a second sorting brings, and what it costs. Measured with 995 questions."
+description: "Search by meaning misses error codes, search by words misses synonyms. Join both in ten lines, and see what reranking brings, measured with 995 questions."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [ai, rag, search, embeddings]
-draft: true
 ---
 
 A customer types: "E-47 on the display". Your search by meaning returns three texts about displays and one about screens. The page on which "Error E-47: water tank empty" is written comes in place 23.

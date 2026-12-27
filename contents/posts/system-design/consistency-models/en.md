@@ -1,11 +1,10 @@
 ---
 title: "Consistency Models: What Readers Can Expect to See"
-description: "You save a comment, reload the page, and it is gone. Five promises between 'always the newest' and 'some time or other', and how to keep the ones that people notice."
+description: "You save a comment, reload the page, and it is gone. Five promises between 'always the newest' and 'some time', and how to keep those people notice."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [system-design, distributed-systems, databases, consistency]
-draft: true
 ---
 
 You write a comment and click "Send". The page reloads. Your comment is not there. You write it again. Now there are two.

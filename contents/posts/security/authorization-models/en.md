@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [security, authorization, backend, architecture]
-draft: true
 ---
 
 At the beginning, there is `isAdmin`. Then the accounting department needs access to invoices, but not to users. Then a customer wants to share a document with one colleague, only for reading. And then somebody asks: "Who can see this contract?", and nobody knows, because the answer is spread over 60 `if`s.

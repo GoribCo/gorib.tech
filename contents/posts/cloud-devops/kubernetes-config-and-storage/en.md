@@ -1,11 +1,10 @@
 ---
 title: "Configuration, Storage and Secrets in Kubernetes"
-description: "The same image in test and production, passwords that are not in Git, and data that survive when the pod does not. What a Secret really protects, and why a change did not arrive."
+description: "One image for test and production, passwords outside Git, and data that survive the pod. What a Secret really protects, and why a change did not arrive."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [devops, kubernetes, configuration, secrets]
-draft: true
 ---
 
 You change the greeting text in the ConfigMap. `kubectl apply`, done. The app shows the old one. You wait five minutes. Still the old one. You start to doubt yourself.

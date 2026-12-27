@@ -1,11 +1,10 @@
 ---
 title: "Modular Monolith or Microservices: How to Choose"
-description: "Splitting a system does not make it simpler. It moves the difficulty into the network. What you gain, what you pay, how to build clear borders in one program, and the signs that a part should really leave."
+description: "Splitting a system moves the difficulty into the network. What you gain, what you pay, how to build clear borders in one program, and when to split."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [architecture, microservices, backend, system-design]
-draft: true
 ---
 
 The code has grown for five years. A change to the invoices breaks the search. A release takes two days of coordination. Somebody says: "We need microservices." A year later, there are 30 services, and one change to the invoices needs releases in four of them, in the right order. It has not become better. It has become **slower, and distributed**.

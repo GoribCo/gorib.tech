@@ -1,11 +1,10 @@
 ---
 title: "Tail Latency: Why the Slowest Requests Matter"
-description: "One server is slow in 1 of 100 cases. If a page asks 100 servers, more than half of all visitors wait. A simulation, the causes, and what helps: a second try, less fan-out and deadlines."
+description: "One server is slow in 1 of 100 cases. If a page asks 100 servers, most visitors wait. A simulation, the causes, and what helps against it."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [performance, latency, distributed-systems, system-design]
-draft: true
 ---
 
 The dashboard says: average response time 20 ms. The customers say: "The page is slow." Both are right.

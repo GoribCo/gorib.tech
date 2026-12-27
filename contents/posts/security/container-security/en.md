@@ -1,11 +1,10 @@
 ---
 title: "Container Security Basics"
-description: "A container is not a small computer but a process on yours. Which settings lock it in, how an image without a shell has no known holes, and rules that nobody can forget."
+description: "A container is not a small computer but a process on yours. Which settings lock it in, how a small image avoids known holes, and rules nobody can forget."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [security, containers, kubernetes, devops]
-draft: true
 ---
 
 "It runs in a container, so it is isolated." This sentence is half true, and the wrong half is dangerous.

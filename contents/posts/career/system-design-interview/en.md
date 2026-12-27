@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, interview, system-design, communication]
-draft: true
 ---
 
 "Design a news feed." Then silence. A whiteboard, 45 minutes, and somebody who is looking at you in a friendly way.

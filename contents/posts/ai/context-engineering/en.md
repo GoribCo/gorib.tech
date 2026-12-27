@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [ai, context, prompts, agents]
-draft: true
 ---
 
 Your agent works well for ten minutes. Then it starts to forget things. It looks for a file that it has already read. It ignores a rule from the beginning. You make the rule bolder, with three exclamation marks. It does not help.

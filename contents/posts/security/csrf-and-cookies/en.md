@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [security, csrf, cookies, nodejs]
-draft: true
 ---
 
 Amina is signed in to your app. In another tab, she opens a page with funny cat pictures. A second later, the email address of her account in your app has changed. She clicked on nothing.

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [system-design, distributed-systems, databases, consistency]
-draft: true
 ---
 
 Two bank machines in two cities. Both know the balance of your account: 100 euros. Then the line between them is cut. You stand at machine A and want 100 euros. At the same moment, your partner stands at machine B and wants the same.

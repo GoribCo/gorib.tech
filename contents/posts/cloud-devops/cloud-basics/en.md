@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [cloud, aws, networking, beginners]
-draft: true
 ---
 
 You open the page of a cloud provider for the first time. There are more than two hundred products, with names that say nothing. Where is the thing that runs your app?

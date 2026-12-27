@@ -1,11 +1,10 @@
 ---
 title: "Feature Stores and Training Data"
-description: "In the test, the model was brilliant. In reality, it was useless. It had seen the future during training. How to build training data that is honest, and when a feature store is worth it."
+description: "In the test, the model was brilliant. In reality, useless: it had seen the future. How to build honest training data, and when a feature store is worth it."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [data-engineering, machine-learning, feature-store, data-quality]
-draft: true
 ---
 
 A bank trains a model: who will not pay back their loan? In the test, it is right 97 % of the time. Champagne. In use, it is hardly better than guessing.

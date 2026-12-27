@@ -3,7 +3,6 @@ title: "Become a Mid-Level AI Engineer"
 description: "Build AI agents and search that work in production, and prove it with tests."
 level: intermediate
 goal: ai
-draft: true
 stages:
   - title: "Quality you can measure"
     parts:

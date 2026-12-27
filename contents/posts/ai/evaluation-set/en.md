@@ -1,11 +1,10 @@
 ---
 title: "Build an Evaluation Set from Real Cases"
-description: "'It feels better' is not a result. How to turn real conversations into a set of test cases, how many you need, and how to tell progress from luck, with a script of 20 lines."
+description: "'It feels better' is not a result. Turn real conversations into test cases, learn how many you need, and tell progress from luck with a 20-line script."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [ai, evaluation, testing]
-draft: true
 ---
 
 You have changed a sentence in the prompt. You try three questions, and the answers look better. You release it. A week later, somebody complains about something that used to work.

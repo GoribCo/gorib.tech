@@ -1,6 +1,6 @@
 ---
 title: "Circuit Breaker: Stop One Failing Service from Taking Down the Rest"
-description: "How a slow or failing service can bring down a whole system, how the circuit breaker pattern prevents it with three states, a working example, and the libraries to use."
+description: "How one slow or failing service can bring down a whole system, how a circuit breaker prevents it with three states, a working example, and libraries to use."
 author: gorib-tech
 date: 2026-12-18
 level: intermediate

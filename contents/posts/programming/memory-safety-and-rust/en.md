@@ -1,11 +1,10 @@
 ---
 title: "Memory Safety and Why Languages Like Rust Exist"
-description: "A harmless-looking program prints an empty line instead of a name, and nobody complains. What memory errors are, why they cause so many security holes, and how Rust makes them impossible while compiling."
+description: "A harmless-looking program prints an empty line, and nobody complains. What memory errors are, why they cause security holes, and how Rust prevents them."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [programming, rust, security, cpp]
-draft: true
 ---
 
 Look at this program for a moment. Do you find the mistake?

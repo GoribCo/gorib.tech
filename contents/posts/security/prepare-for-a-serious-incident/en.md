@@ -1,11 +1,10 @@
 ---
 title: "Prepare for a Serious Incident"
-description: "Somebody is in your network, and is possibly reading along in the chat. What is different from an ordinary failure, what has to be decided beforehand, and which seven things must be ready in a folder."
+description: "Somebody is in your network, and may be reading the chat. What differs from an ordinary failure, what to decide beforehand, and seven things to have ready."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [security, incident-response, planning, leadership]
-draft: true
 ---
 
 Tuesday, 16:40. A server that has nothing to do with the outside is sending data to an unknown address. Somebody writes in the general chat: "I think we've been hacked???" In the next ten minutes, three people restart servers, one deletes a suspicious file, one informs a customer, and nobody writes anything down. The attacker, who is reading the chat, creates two more ways in.

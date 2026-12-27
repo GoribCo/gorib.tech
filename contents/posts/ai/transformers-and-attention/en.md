@@ -1,11 +1,10 @@
 ---
 title: "Transformers and Attention in Depth"
-description: "How does a model know what 'it' refers to? Attention calculated with 30 lines of NumPy, what a layer really does, and why long texts are expensive: with exactly the knowledge you need for decisions."
+description: "How does a model know what 'it' refers to? Attention in 30 lines of NumPy, what a layer really does, and why long texts are expensive."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [ai, transformers, attention, llm]
-draft: true
 ---
 
 "The cat drank because it …" You know at once: *it* is the cat. For a computer, "it" is number 433, and "cat" is number 9,059. How does something of "cat" get into "it"?

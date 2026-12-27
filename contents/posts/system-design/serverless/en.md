@@ -1,11 +1,10 @@
 ---
 title: "Serverless: Where It Fits"
-description: "Only a function, no server, and a bill per call. What you really give up, why the database suddenly has 800 connections, and a calculation that shows when a normal server is cheaper."
+description: "Only a function, no server, and a bill per call. What you give up, why the database suddenly has 800 connections, and when a normal server is cheaper."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [cloud, serverless, architecture, costs]
-draft: true
 ---
 
 You write a function, upload it, and it runs. No server, no updates, no cluster. If nobody comes, it costs nothing. If 10,000 come, there are 10,000 of them. It sounds as if operation had been abolished.

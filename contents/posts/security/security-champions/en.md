@@ -1,11 +1,10 @@
 ---
 title: "Security Champions: Grow Security in Every Team"
-description: "Two security people, 90 developers. Nobody can look at everything. How volunteers in each team take over a part of it, what they need for that, and why most programmes fall asleep after half a year."
+description: "Two security people, 90 developers. How volunteers in each team take over a part of the work, what they need, and why most programmes fall asleep."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [security, teamwork, leadership, culture]
-draft: true
 ---
 
 Two people are responsible for security. There are 90 developers in twelve teams. Every week, 200 pull requests. The two become what they never wanted to be: a department that says no at the end, and that people avoid. "Better don't ask, otherwise it takes three weeks."

@@ -1,6 +1,6 @@
 ---
 title: "The Junior Frontend Interview: What to Expect"
-description: "How interviews for a first frontend job usually go, with typical questions and good answers, a small coding task solved aloud, and the questions that you should ask."
+description: "How interviews for a first frontend job usually go: typical questions with good answers, a small coding task solved aloud, and questions you should ask."
 author: gorib-tech
 date: 2026-12-18
 level: beginner

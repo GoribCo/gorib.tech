@@ -1,11 +1,10 @@
 ---
 title: "Master Data: One Customer, Many Systems"
-description: "The shop knows Maria Gonzales, support knows María González, and the invoice goes to M. Gonzalez. How to recognise the same person, when a machine may decide it, and why joining wrongly is worse than not joining."
+description: "Maria Gonzales, María González, M. Gonzalez: one person or three? How to match records, when a machine may decide, and why joining wrongly is worse."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [data-engineering, master-data, data-quality, architecture]
-draft: true
 ---
 
 Maria Gonzales orders in the shop. She calls support, where they write her down as "María González". The invoice goes to "M. Gonzalez". For the company, there are three customers. She gets the welcome discount twice, a letter to her old address, and when she asks for her data to be deleted, somebody finds two of the three.

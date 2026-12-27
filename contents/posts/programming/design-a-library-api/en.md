@@ -1,11 +1,10 @@
 ---
 title: "Design a Library API That People Can Use"
-description: "Somebody uses your function wrongly. Is it their fault? How to design from the call instead of from the code, what makes misuse impossible, and why every small convenience is a promise for years."
+description: "Somebody uses your function wrongly. Is it their fault? Design from the call, make misuse impossible, and see why every convenience is a lasting promise."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [programming, api-design, libraries, design]
-draft: true
 ---
 
 ```ts

@@ -1,11 +1,10 @@
 ---
 title: "OWASP ASVS: Turn Security into Requirements"
-description: "'The app must be secure' cannot be built and cannot be tested. A free list of 345 checkable sentences can. How to pick the ones that matter and put them into tickets and tests."
+description: "'The app must be secure' cannot be tested. A free list of 345 checkable sentences can. How to pick the ones that matter and put them into tickets and tests."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [security, owasp, requirements, testing]
-draft: true
 ---
 
 In the contract, it says: "The application must be secure." The customer means something by it, the developers something else, and the tester a third thing. At the end, there is a quarrel, because nobody can say whether the sentence has been fulfilled.

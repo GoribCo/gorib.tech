@@ -1,11 +1,10 @@
 ---
 title: "Login, Sessions and Tokens"
-description: "HTTP forgets who you are after every request. Build a login that remembers with a safe cookie and a session in the database, and learn when a token such as a JWT fits better."
+description: "HTTP forgets who you are after every request. Build a login with a safe cookie and a session in the database, and learn when a token such as a JWT fits."
 author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [security, authentication, sessions, backend]
-draft: true
 ---
 
 Amina signs in to your app. Her password is right. A second later she opens her notes, and the server has no idea who she is. Each [HTTP](/glossary/#http) request stands alone, and the login was a different request.

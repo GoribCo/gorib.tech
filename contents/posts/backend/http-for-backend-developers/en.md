@@ -1,11 +1,10 @@
 ---
 title: "HTTP for Backend Developers: Methods, Status Codes and Headers"
-description: "See what really travels between a client and your server, choose the right method and status code, and learn why sending the same request twice can be a problem."
+description: "See what travels between a client and your server, choose the right method and status code, and learn why sending a request twice can be a problem."
 author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [http, api, backend, beginners]
-draft: true
 ---
 
 An app sends an order to your server. The phone loses its connection, so the app sends the order again. Does the customer now get one parcel or two? And if something was wrong with the order, how does the app find out what?

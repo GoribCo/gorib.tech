@@ -3,7 +3,6 @@ title: "Become a Junior Data Engineer"
 description: "From SQL and Python to a data pipeline that runs every day."
 level: beginner
 goal: data
-draft: true
 stages:
   - title: "The basics"
     parts:

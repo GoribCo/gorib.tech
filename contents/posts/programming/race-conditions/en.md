@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [concurrency, async, threads, reliability]
-draft: true
 ---
 
 An account with 100. Two withdrawals of 80, at the same time:

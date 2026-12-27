@@ -1,11 +1,10 @@
 ---
 title: "Pass a Customer's Security Review"
-description: "A spreadsheet with 214 questions, date: Friday. How to answer honestly without losing the contract, what a 'no' has to look like, and which folder saves you the work the next time."
+description: "A spreadsheet with 214 questions, due on Friday. How to answer honestly without losing the contract, how to write a 'no', and how to save work next time."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [security, fde, compliance, customers]
-draft: true
 ---
 
 The project is agreed, everybody wants to start. Then an email arrives from "Vendor Risk Management": a spreadsheet with 214 questions. "Do you encrypt data at rest? Do you have a tested business continuity plan? Please attach evidence." Date: Friday.

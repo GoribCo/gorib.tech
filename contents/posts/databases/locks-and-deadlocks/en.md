@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [databases, postgresql, concurrency, transactions]
-draft: true
 ---
 
 Tom transfers money from A to B. At the same moment, Amina transfers from B to A. Tom holds A and waits for B. Amina holds B and waits for A. Neither will ever let go.

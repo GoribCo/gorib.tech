@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [career, interview, ai, llm]
-draft: true
 ---
 
 The job is young, and the adverts are confusing. One wants "five years of experience with language models". Another means a data scientist, and a third somebody who adds a chat window to a page.

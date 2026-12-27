@@ -1,6 +1,6 @@
 ---
 title: "State and Data in React"
-description: "Where should state live, and how do you load data from a server? Build a weather page with React, with a shared state, an effect that cleans up after itself, and your own hook."
+description: "Where should state live, and how do you load data from a server? Build a React weather page with shared state, an effect that cleans up, and your own hook."
 author: gorib-tech
 date: 2026-12-18
 level: intermediate

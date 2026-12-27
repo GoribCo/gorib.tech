@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [recursion, algorithms, javascript, beginners]
-draft: true
 ---
 
 How much space does a folder need? You add up its files. But there is also a folder in it. So you add up the files in there. And in that one is another folder.

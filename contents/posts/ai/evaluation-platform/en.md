@@ -1,11 +1,10 @@
 ---
 title: "An Evaluation Platform for Many Teams"
-description: "Five teams, five spreadsheets, and nobody can say whether the new model is better. What belongs in a common place, what stays with the teams, and how to tell a real improvement from luck."
+description: "Five teams, five spreadsheets, and nobody knows whether the new model is better. What to share, what stays with the teams, and how to tell progress from luck."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [ai, evaluation, platform, testing]
-draft: true
 ---
 
 Your provider announces: the model you use will be switched off in 60 days. There is a successor. "Can we switch?" you ask the five teams. Team 1 has a spreadsheet with 40 cases, from March. Team 2 "looks at it by eye". Team 3 has a good script that only one person understands, and they are on holiday. Teams 4 and 5 ask what exactly you mean by evaluation.

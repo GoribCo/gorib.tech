@@ -1,11 +1,10 @@
 ---
 title: "Time and Order in Distributed Systems"
-description: "Two servers write at 14:05:00.120 and 14:05:00.118. Which came first? You cannot know from this. Why clocks lie, how counters bring order, and what to use in practice."
+description: "Two servers write at almost the same moment. Which came first? Why clocks lie, how counters bring order, and what to use in practice."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [distributed-systems, time, system-design, architecture]
-draft: true
 ---
 
 A customer changes their address on the phone, and shortly afterwards corrects a typing mistake on the laptop. The two requests land on two servers. Both write the time next to it, and "the last one wins".

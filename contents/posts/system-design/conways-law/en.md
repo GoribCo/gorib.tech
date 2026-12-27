@@ -1,11 +1,10 @@
 ---
 title: "Conway's Law: Teams Shape Systems"
-description: "Four teams build a compiler, and it gets four phases. Why software looks like the organisation behind it, how to recognise it in your own system, and how to use it on purpose."
+description: "Four teams build a compiler, and it gets four phases. Why software looks like the organisation behind it, how to recognise it, and how to use it."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [architecture, teamwork, organisation, leadership]
-draft: true
 ---
 
 In your app, there are three ways to enter an address. In the shop, in the customer account, and in returns. Each one checks the postcode differently. Why? Because three teams built them, who sit on different floors and have different bosses.

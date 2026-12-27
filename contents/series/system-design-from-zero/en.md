@@ -3,7 +3,6 @@ title: "System Design from Zero"
 description: "How big apps are built from a few simple parts, explained from the beginning."
 level: beginner
 goal: design
-draft: true
 stages:
   - title: "How an app is put together"
     parts:

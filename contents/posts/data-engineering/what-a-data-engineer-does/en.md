@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [data-engineering, career, beginners]
-draft: true
 ---
 
 The owner of three shops asks a simple question: "What did we sell last month?" One shop writes its sales into a database, the second sends a spreadsheet by email, and the online shop has an [API](/glossary/#api). The prices are in two currencies. One file has the date 03/04, and nobody knows whether it means March or April.

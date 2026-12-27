@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [ai, llm, python, api]
-draft: true
 ---
 
 In a chat window, **you** type the questions. But what if your program is to sort 500 emails or summarise each new review? Then the program has to ask the question.

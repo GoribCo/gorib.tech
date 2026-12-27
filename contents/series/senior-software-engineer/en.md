@@ -3,7 +3,6 @@ title: "Become a Senior Software Engineer"
 description: "Understand code down to the machine, and keep large codebases healthy for years."
 level: advanced
 goal: programming
-draft: true
 stages:
   - title: "Close to the machine"
     parts:

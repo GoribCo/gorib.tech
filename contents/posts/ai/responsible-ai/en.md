@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [ai, ethics, privacy, bias]
-draft: true
 ---
 
 Your assistant answers 90 % of the questions correctly. Everybody is satisfied. Except for the people who write in Bangla. For them, it is right only seven times out of ten. Nobody told you, because the number in your report is an average.

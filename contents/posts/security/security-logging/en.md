@@ -1,11 +1,10 @@
 ---
 title: "Security Logging and Detection"
-description: "200 accounts tried in one minute from one address, three of them successful, and nobody noticed. What belongs in a security log, what never does, and a detection you can test."
+description: "200 accounts tried in one minute from one address, and nobody noticed. What belongs in a security log, what never does, and a detection you can test."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [security, logging, detection, monitoring]
-draft: true
 ---
 
 "When did the attacker get in?" – "We don't know." – "What did they take?" – "We don't know." – "Are they still there?" – Silence.

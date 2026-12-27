@@ -1,11 +1,10 @@
 ---
 title: "Lakehouse Architecture in Depth"
-description: "Files in cheap storage that behave like a database: how a commit works with nothing but files, why 200 small files are far slower than one, and which decision ties you down more than the format."
+description: "Files in cheap storage that behave like a database: how a commit works with only files, why small files are slow, and which decision ties you down most."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [data-engineering, lakehouse, iceberg, architecture]
-draft: true
 ---
 
 Your data lies as files in object storage. Cheap, open, as much as you like. Then two jobs write at the same time, and somebody who is just reading sees half of the one and half of the other. That is what a data lake was like for years.

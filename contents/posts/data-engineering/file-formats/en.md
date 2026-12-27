@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [data-engineering, parquet, csv, json]
-draft: true
 ---
 
 Somebody sends you a file with customers. All telephone numbers have lost their first zero. Another file is so large that your computer runs out of memory, although you need only one column. And in a third one, a comment contains a line break, and everything after it has moved.

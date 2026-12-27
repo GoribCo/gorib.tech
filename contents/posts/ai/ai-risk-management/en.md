@@ -1,11 +1,10 @@
 ---
 title: "AI Risk Management: NIST AI RMF and ISO/IEC 42001"
-description: "'Do you have AI governance?' asks the large customer. What the two best-known frameworks really want, which half of it you already have, and a register that fits on one page and is actually used."
+description: "What the two best-known AI governance frameworks really want, which half of it you already have, and a risk register that fits on one page and gets used."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [ai, risk, governance, compliance]
-draft: true
 ---
 
 The questionnaire of a large customer has 140 lines. Line 87: "Do you operate an AI management system according to ISO/IEC 42001 or an equivalent framework?" In the company, nobody has ever heard of it. Somebody suggests founding an "AI ethics committee". It meets twice.

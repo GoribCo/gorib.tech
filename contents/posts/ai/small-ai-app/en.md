@@ -1,11 +1,10 @@
 ---
 title: "Build and Deploy a Small AI App"
-description: "An assistant that answers questions from your own pages: with streaming, limits, tests and a container. Small enough for a weekend, good enough for your portfolio."
+description: "Build an assistant that answers questions from your own pages, with streaming, limits, tests and a container. A weekend project for your portfolio."
 author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [ai, fastapi, docker, project]
-draft: true
 ---
 
 You can call a model, write good prompts, stream answers and set limits. But all of it is in ten separate files, and only you can use it.

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [docker, compose, containers, devops]
-draft: true
 ---
 
 Your app needs a database, a cache, and now and then a tool to look inside. Each has its own long `docker run` command with ports, names and passwords. They are in a text file somewhere, and one of them is out of date.

@@ -1,11 +1,10 @@
 ---
 title: "Design Detection and Security Monitoring"
-description: "Terabytes of logs, and the customer noticed the break-in first. Which events you really need, how a good rule comes about, and why every alarm needs an answer to the question 'And then?'"
+description: "Terabytes of logs, and the customer noticed the break-in first. Which events you need, how a good rule comes about, and why every alarm needs a next step."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [security, monitoring, detection, logging]
-draft: true
 ---
 
 After the break-in, somebody looks in the logs. Everything is there: the 3,000 failed logins, the new administrator at 2:14, the export of 40 GB. It had been there for three weeks. Nobody had looked. A customer called, because their data had turned up for sale.

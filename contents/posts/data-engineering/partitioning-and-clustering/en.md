@@ -1,11 +1,10 @@
 ---
 title: "Partitioning and Clustering Large Tables"
-description: "The fastest way to read a row is not to read it. Divide large tables so that queries skip nearly everything, and avoid the 100,000 tiny files that make it worse."
+description: "The fastest way to read a row is not to read it. Divide large tables so that queries skip nearly everything, and avoid 100,000 tiny files."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [data-engineering, performance, data-warehouse, parquet]
-draft: true
 ---
 
 Your table has five years of sales. The report wants yesterday. The database reads five years, throws away 1,824 of 1,825 days, and sends you the bill for all of them.

@@ -1,11 +1,10 @@
 ---
 title: "Cloud Security Basics: Identity, Networks and Logs"
-description: "Most cloud break-ins need no hacking: an open bucket, a key in Git, a role that may do everything. The ten settings that close the most, and how to notice the rest."
+description: "Most cloud break-ins need no hacking: an open bucket, a key in Git, a role that may do everything. Ten settings that close the most, and how to spot more."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [security, cloud, iam, devops]
-draft: true
 ---
 
 In a data centre, there is a door. In the cloud, there is a web page. Whoever has the right key can copy your database, delete the backups, and start 500 servers to dig for coins, all from a sofa.

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [programming, design-patterns, architecture, javascript]
-draft: true
 ---
 
 "We could put an adapter in front of it." Your colleague nods. In six words, you have agreed on a solution that would otherwise have taken ten minutes and a drawing.

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [deployment, docker, devops, backend]
-draft: true
 ---
 
 Your API works at `http://localhost:4000`. You send this address to a friend, and nothing opens. Of course not: `localhost` always means "this computer", and on your friend's computer there is no such server.

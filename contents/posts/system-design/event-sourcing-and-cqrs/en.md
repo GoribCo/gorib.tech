@@ -1,11 +1,10 @@
 ---
 title: "Event Sourcing and CQRS: Benefits and Costs"
-description: "Do not store the balance, but every booking. What you gain, what becomes much harder, and why the two ideas are often used together but are quite independent. With a small ledger in SQLite."
+description: "Do not store the balance, but every booking. What you gain, what becomes harder, and why the two ideas are independent. With a small ledger in SQLite."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [architecture, event-sourcing, databases, system-design]
-draft: true
 ---
 
 In the database, it says: `balance = 4000`. The customer calls: "Yesterday it was 5,000, and I haven't done anything!" You look. In the table, it says 4000. **Why** it is 4000, nobody knows any more. The old value was overwritten.

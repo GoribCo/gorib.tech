@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [system-design, capacity, performance, operations]
-draft: true
 ---
 
 The disk is full on a Saturday night. Nobody did anything wrong. It had been filling up for eleven months, at the same speed every day. Anybody could have calculated the date.

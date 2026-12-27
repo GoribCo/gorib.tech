@@ -1,11 +1,10 @@
 ---
 title: "Zero Trust Architecture"
-description: "'Inside is safe' was never true. What zero trust really means according to NIST, how a request is checked step by step, which parts you need, and a realistic order for the first year."
+description: "'Inside is safe' was never true. What zero trust means according to NIST, how a request is checked, which parts you need, and an order for the first year."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [security, architecture, identity, networking]
-draft: true
 ---
 
 The company network has a strong wall. From outside, you only get in through the VPN. Inside, everybody trusts everybody: the wiki, the database, the printer server from 2014.

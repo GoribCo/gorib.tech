@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [networking, firewall, linux, beginners]
-draft: true
 ---
 
 Your app runs on the server. You open its address in the browser, and nothing happens. Is the app dead? Is the address wrong? Does something stand in between? You try things at random, and after an hour you switch off the firewall. Now it works, and so does your database, for the whole internet.

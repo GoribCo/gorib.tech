@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [api, rest, http, backend]
-draft: true
 ---
 
 You use an API for the first time. One address is `/getBooks`, another is `/book_list?id=3`, and a third is `/deleteLoan` that must be called with `GET`. Each one works, but you have to look up every single call, and your guesses are always wrong.

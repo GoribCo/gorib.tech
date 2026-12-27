@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [sql, postgresql, database, beginners]
-draft: true
 ---
 
 A small shop keeps its products in a text file. Which drinks are in stock? What is the most expensive thing? You could write a program for each question. Tomorrow there will be new questions, and new programs.

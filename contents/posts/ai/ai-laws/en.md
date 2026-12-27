@@ -1,11 +1,10 @@
 ---
 title: "AI Laws Around the World: What Engineers Need to Know"
-description: "Whoever offers a chatbot in the EU has had to say since August 2026 that it is one. What applies where, which dates have been moved, and the eight things that you need in almost every country."
+description: "Since August 2026, a chatbot in the EU has to say that it is one. What applies where, which dates have moved, and eight things you need almost everywhere."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [ai, law, compliance, eu-ai-act]
-draft: true
 ---
 
 Your app summarises job applications. It is used in Berlin, Seoul, Denver and Dhaka. "Is that allowed?" The honest answer: yes, but in one of these places it will fall into the strictest class, in another you must have a representative, in the third a new law is starting in a few days, and in the fourth, the privacy law applies.

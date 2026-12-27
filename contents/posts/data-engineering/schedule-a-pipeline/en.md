@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [data-engineering, scheduling, airflow, python]
-draft: true
 ---
 
 Your pipeline works. Every morning you start it, wait, and look at the result. Then you go on holiday, and for two weeks there is no report.

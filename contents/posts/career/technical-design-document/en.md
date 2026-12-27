@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, communication, architecture, planning]
-draft: true
 ---
 
 Three weeks of work. You open the pull request, and somebody writes: "But we have had a service for that since last year." Or: "That will not work with the Japanese customers." They are right. You could have known that on the first day, if you had asked.

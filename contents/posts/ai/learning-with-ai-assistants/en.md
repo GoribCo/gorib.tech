@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [ai, learning, programming, beginners]
-draft: true
 ---
 
 You are stuck on an exercise. You copy it into an AI assistant, get a perfect solution, paste it, and it works. That feels good. The next day, you sit in front of an empty file and cannot write the first line.

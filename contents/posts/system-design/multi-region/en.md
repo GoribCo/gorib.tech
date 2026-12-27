@@ -1,11 +1,10 @@
 ---
 title: "Multi-Region Systems"
-description: "Two regions sound like twice the safety. Often it is twice the cost and a new way to fail. What the speed of light decides for you, four levels from backup to everywhere at once, and the questions that come first."
+description: "Two regions are often twice the cost and a new way to fail. What the speed of light decides, four levels from backup to everywhere, and what to ask first."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [architecture, availability, distributed-systems, cloud]
-draft: true
 ---
 
 A cloud region has been down for five hours. On Monday, the management asks: "Why don't we run in two?" It sounds like a matter of a few days: copy everything, put a switch in front, done.

@@ -1,11 +1,10 @@
 ---
 title: "Engineering Standards for a Team That Uses AI"
-description: "The code now comes in seconds, and the review takes all afternoon. Which rules a team needs when machines write along with it: who is responsible, what must be checked by whom, and what the assistant may touch."
+description: "The code comes in seconds, and the review takes all afternoon. The rules a team needs when AI writes along: who is responsible, and what must be checked."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [programming, ai, teamwork, code-review]
-draft: true
 ---
 
 Since everybody has had an AI assistant, there are twice as many pull requests, and they are longer. The three people who review them cannot keep up. Somebody approves 900 lines with "Looks good". A week later, something breaks, and whoever sent the code says: "I don't know, the AI wrote that."

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [career, interview, devops, linux]
-draft: true
 ---
 
 "A page is not reachable. What do you do?" This is probably the most frequent question in interviews for this job. There is no single right answer. They want to see **how** you search.

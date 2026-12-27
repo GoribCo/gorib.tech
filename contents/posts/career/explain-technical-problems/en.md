@@ -1,11 +1,10 @@
 ---
 title: "Explain Technical Problems to Any Audience"
-description: "'The race condition in the webhook handler caused duplicate inserts.' The managing director nods and has understood nothing. How to explain the same thing in three ways, without talking down to anybody."
+description: "You explain a race condition, and the managing director has understood nothing. How to say the same thing in three ways, without talking down to anybody."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, fde, communication, writing]
-draft: true
 ---
 
 "What happened yesterday?" asks the managing director. "There was a race condition in the webhook handler, and because the endpoint wasn't idempotent, there were duplicate inserts." – "Aha. And … is that bad?"

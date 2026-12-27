@@ -1,6 +1,6 @@
 ---
 title: "The DOM and Events: Make Your Page React"
-description: "Build a small expense list that adds, deletes and remembers entries. Learn to find elements, change them, listen for clicks and forms, and show what people type safely."
+description: "Build a small expense list that remembers its entries. Learn to find and change elements, listen for clicks and forms, and show what people type safely."
 author: gorib-tech
 date: 2026-12-18
 level: beginner

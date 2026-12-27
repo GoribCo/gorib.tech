@@ -1,11 +1,10 @@
 ---
 title: "The Coding Interview: What to Expect"
-description: "45 minutes, one task, somebody watching. How to think aloud, which ten patterns come up most, one example from the first question to the end, and how to practise without going mad."
+description: "45 minutes, one task, somebody watching. How to think aloud, the ten most common patterns, one complete example, and how to practise without going mad."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, interview, algorithms, programming]
-draft: true
 ---
 
 "Find the longest piece of a text without a repeated letter." You know that you can program. But somebody is watching, the clock is running, and suddenly you do not remember how a loop works.

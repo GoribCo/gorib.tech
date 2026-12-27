@@ -1,11 +1,10 @@
 ---
 title: "Prompt Caching, Batching and Lower Costs"
-description: "The bill of an AI app is mostly paid for reading the same thing again. How caching, batches, smaller models and shorter answers work, with a calculation you can adapt."
+description: "The bill of an AI app is mostly for reading the same thing again. How caching, batches, smaller models and shorter answers help, with a calculation."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [ai, costs, caching, performance]
-draft: true
 ---
 
 The agent works, and everybody is delighted. At the end of the month, the bill arrives, and the delight is over. Somebody suggests a cheaper model. The answers become worse, and the bill is still high.

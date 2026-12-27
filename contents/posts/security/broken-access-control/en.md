@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [security, authorization, api, nodejs]
-draft: true
 ---
 
 You are signed in and look at your invoice: `/invoices/101`. You change the number to 102. And there is the invoice of somebody else, with name and amount.

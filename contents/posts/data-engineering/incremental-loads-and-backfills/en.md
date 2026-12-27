@@ -1,11 +1,10 @@
 ---
 title: "Incremental Loads and Backfills"
-description: "Only fetch what is new: it sounds simple, until rows arrive late, change or disappear. How to choose the window, and how to repair a whole year without stopping today."
+description: "Only fetch what is new: simple, until rows arrive late, change or disappear. How to choose the window, and repair a whole year without stopping today."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [data-engineering, pipelines, incremental, backfill]
-draft: true
 ---
 
 At first, your pipeline read the whole table of orders every night. Three minutes. After two years, it takes four hours, and the source complains. Of 200 million rows, only 300,000 are new each day. You read 99.85 % for nothing.

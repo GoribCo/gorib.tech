@@ -1,11 +1,10 @@
 ---
 title: "Architecture Reviews That Help"
-description: "A committee that says yes or no after three weeks slows everybody down and prevents little. How a review becomes help: early, small, with good questions and without a stamp. With a page of questions to take along."
+description: "A committee that says yes or no after three weeks prevents little. How a review becomes help: early, small, and with good questions, listed on one page."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [architecture, teamwork, leadership, decisions]
-draft: true
 ---
 
 Every second Thursday, the architecture board meets. Teams have to present their design, with 30 slides, to seven people who hear about it for the first time. After 40 minutes, somebody asks: "Why don't you use our standard broker?" The team has already been building for five weeks. It gets a "no", or a "yes, but".

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [algorithms, big-o, performance, beginners]
-draft: true
 ---
 
 You write a program that looks for double entries in a list of users. With your 100 test users, it is done at once. A year later there are 100,000 users, and the page hangs. You have not changed a line. What happened?

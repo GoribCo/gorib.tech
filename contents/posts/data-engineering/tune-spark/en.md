@@ -1,11 +1,10 @@
 ---
 title: "Tune Spark: Shuffles, Skew and Memory"
-description: "Fifteen of sixteen tasks are done after a minute, and the last one runs for an hour. How to read what Spark is doing, and the few changes that help more than any setting."
+description: "Fifteen of sixteen tasks are done after a minute, and the last one runs for an hour. How to read what Spark does, and the few changes that help most."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [data-engineering, spark, performance, big-data]
-draft: true
 ---
 
 The job has been running for three hours. Somebody doubles the cluster. Now it runs for two hours and 50 minutes, and costs twice as much. Then somebody copies 14 settings from a blog. It gets slower, and nobody knows because of which one.

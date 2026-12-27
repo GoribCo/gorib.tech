@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [database, postgresql, migrations, backend]
-draft: true
 ---
 
 Your notes need a new column, `done`. You open `psql`, type one command, and it works on your computer. Then you deploy the new version of the app, and it fails, because the real database does not have the column. A colleague has the same problem the next day. And nobody remembers exactly what was typed.

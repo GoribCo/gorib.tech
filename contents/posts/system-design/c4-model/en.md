@@ -1,11 +1,10 @@
 ---
 title: "The C4 Model: Draw Architecture That People Understand"
-description: "Boxes and arrows that everybody reads differently. How four levels of zoom make diagrams understandable, what belongs on each arrow, and why the diagram should be text in the repository."
+description: "Everybody reads boxes and arrows differently. How four levels of zoom make diagrams clear, what belongs on each arrow, and why a diagram should be text."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [architecture, documentation, diagrams, communication]
-draft: true
 ---
 
 On the whiteboard, there are eleven boxes, some of them dashed. One is called "Kafka", another "Business logic", and a third "Customer". Between them are arrows without a label. The person who drew it explains it for 20 minutes, and everybody understands. A week later, somebody shows a photo of it to a new colleague. It says nothing to them any more.

@@ -1,11 +1,10 @@
 ---
 title: "Data Contracts Between Teams"
-description: "The shop renames a column, and three days later the revenue is wrong. How teams agree on data, write it down so that a program can check it, and change it without breaking anything."
+description: "The shop renames a column, and three days later the revenue is wrong. How teams agree on data, let a program check it, and change it safely."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [data-engineering, data-contracts, data-quality, teamwork]
-draft: true
 ---
 
 The shop team tidies up. `total` becomes `total_cents`, clean and with a test. Everything in the shop works. That night, the pipeline finds no column `total`, takes `NULL`, and the revenue is 0.

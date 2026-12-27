@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [sql, postgresql, database, joins]
-draft: true
 ---
 
 Who are our best customers? The names are in one table and the orders in another. Each table alone cannot answer the question.

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [system-design, architecture, requirements, beginners]
-draft: true
 ---
 
 "Build a chat for our school", somebody says. One person draws servers, queues and five databases on the board. Another asks: "How many pupils are there? Do messages have to be kept? What happens if it is down for an hour?"

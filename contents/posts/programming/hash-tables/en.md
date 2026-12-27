@@ -1,11 +1,10 @@
 ---
 title: "Hash Tables: How Fast Lookup Works"
-description: "One entry out of a million, in the same time as one out of a hundred. Build a hash table in thirty lines, see where it becomes slow, and which keys you should not use."
+description: "Find one entry in a million as fast as one in a hundred. Build a hash table in thirty lines, see where it becomes slow, and which keys to avoid."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [algorithms, data-structures, performance, hash-tables]
-draft: true
 ---
 
 You look for one user among a million. In an array, the program has to go from one to the next. In a `Map`, it has the answer at once, as if it knew where to look.

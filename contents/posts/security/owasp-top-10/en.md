@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [security, owasp, checklist, beginners]
-draft: true
 ---
 
 In nearly every job advert for developers, in every security course and in many contracts, you read "OWASP Top 10". Some people treat it like a law, others like a checklist that one ticks off. It is neither.

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [docker, containers, security, performance]
-draft: true
 ---
 
 Your first Dockerfile works. But the image has almost 2 GB, each build takes minutes although you changed only one line, and when you stop the container, requests are cut off in the middle.

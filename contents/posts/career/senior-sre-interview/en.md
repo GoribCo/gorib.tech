@@ -1,11 +1,10 @@
 ---
 title: "The Senior SRE and Platform Interview"
-description: "'The checkout is slow. You have the keyboard.' Then 40 minutes begin in which it is not about commands, but about how you search. The rounds, a complete example, and the stories that count."
+description: "'The checkout is slow. You have the keyboard.' It is not about commands, but about how you search. The rounds, a complete example, and stories that count."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [career, interview, sre, platform-engineering]
-draft: true
 ---
 
 "The checkout has been slow for ten minutes. You have the keyboard. What do you do?" The candidate begins: "I would look at the pods." – "They are running." – "Then the logs." – "There are a lot of them." – "Then I'd restart it." – "Now it's fast. In 20 minutes, it is slow again."

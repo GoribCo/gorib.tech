@@ -1,11 +1,10 @@
 ---
 title: "Chaos Engineering: Break Things on Purpose, Safely"
-description: "The second database takes over by itself if the first one fails. Has anybody ever seen it? How to find out on a Tuesday morning, with a hypothesis, a limit and an off switch."
+description: "The second database takes over if the first fails. Has anybody ever seen it? Find out on a Tuesday morning, with a hypothesis, a limit and an off switch."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [cloud-devops, sre, reliability, testing]
-draft: true
 ---
 
 In the drawing of the architecture, there are two databases, and the text says: "If one fails, the other takes over." It has been there for two years. Then the first one fails, on a Saturday night. The second one takes over, exactly as planned. Only the app keeps the old address for 15 minutes, because somebody once set a cache like that.

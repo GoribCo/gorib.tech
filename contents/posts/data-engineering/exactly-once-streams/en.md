@@ -1,11 +1,10 @@
 ---
 title: "Exactly-Once Processing in Streams"
-description: "The process dies after the calculation and before the note about it. After the restart, 700 cents are counted twice. What 'exactly once' really promises, where it ends, and the two ways that work."
+description: "A process dies at the wrong moment, and 700 cents are counted twice. What 'exactly once' really promises, where it ends, and the two ways that work."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [data-engineering, streaming, kafka, reliability]
-draft: true
 ---
 
 Your stream adds up the turnover. In the night, a machine dies, and another one takes over. Everything is green. In the morning, the turnover is 1.3 % too high, and nobody can say why.

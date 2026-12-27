@@ -1,11 +1,10 @@
 ---
 title: "The Application Security Interview: What to Expect"
-description: "Explain an attack to a developer, find the hole in 30 lines of code, model a threat on the board, and say no without making enemies. The rounds, with good answers."
+description: "Explain an attack, find the hole in 30 lines of code, model a threat on the board, and say no without making enemies. The rounds, with good answers."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, interview, security, appsec]
-draft: true
 ---
 
 "What is XSS?" That is an easy question, and everybody who applies can answer it. The next is not: "One of our developers says it is not a problem, because the page is only internal. What do you tell them?"

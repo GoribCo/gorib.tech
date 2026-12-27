@@ -1,11 +1,10 @@
 ---
 title: "Online Experiments for AI Features"
-description: "The new assistant is better in every test, and people use it less. How to find out with an A/B test, how many people you need, and why looking every day invents winners."
+description: "The new assistant is better in every test, and people use it less. How to find out with an A/B test, how many people you need, and what fakes a winner."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [ai, experiments, statistics, product]
-draft: true
 ---
 
 In the evaluation, the new version is clearly ahead: 88 % right answers instead of 81 %. You switch it on for everybody. After two weeks, fewer people ask a second question, and support gets more tickets. Is it because of the new version? Or because of the holidays? Or because the answers are right, but take three seconds longer?

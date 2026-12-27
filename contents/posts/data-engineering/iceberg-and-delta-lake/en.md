@@ -1,11 +1,10 @@
 ---
 title: "Open Table Formats: Apache Iceberg and Delta Lake"
-description: "A folder full of Parquet files is not a table. What a small layer of metadata adds: transactions, changes of columns, travel through time, and one table for several tools."
+description: "A folder full of Parquet files is not a table. What a layer of metadata adds: transactions, column changes, time travel, and one table for several tools."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [data-engineering, iceberg, delta-lake, lakehouse]
-draft: true
 ---
 
 Your data lie as Parquet files in a folder in the cloud. Cheap, open, and every tool can read them. Then a job that replaces yesterday crashes in the middle. Half of the files are new, and half are old. At this moment, a report is reading. What does it see? Both. Nobody knows which files belong together.

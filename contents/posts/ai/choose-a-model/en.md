@@ -1,11 +1,10 @@
 ---
 title: "Choose a Model: Quality, Speed, Cost and Licence"
-description: "Every week, there is a new 'best' model. How to find the one that is good enough for your task: from hard conditions, through a short list, to a test with your own cases."
+description: "Every week, there is a new 'best' model. Find the one that is good enough for your task: hard conditions, a short list, and a test with your own cases."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [ai, models, costs, evaluation]
-draft: true
 ---
 
 On Monday, model A is at the top of the ranking. On Thursday, it is model B. Somebody in the team wants to change at once, and somebody else says: "Let's simply take the largest one, then we are safe."

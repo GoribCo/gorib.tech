@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [data-engineering, streaming, flink, kafka]
-draft: true
 ---
 
 With a table, adding up is simple: everything is there. With a **stream**, nothing is ever finished. "How many orders were there between 12:00 and 12:05?" At 12:05, you say 4. At 12:07, a phone that was in a tunnel sends an order from 12:02. Was 4 wrong? How long should you have waited?

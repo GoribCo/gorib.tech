@@ -1,11 +1,10 @@
 ---
 title: "How Model Serving Works: Batching, KV Cache and Quantization"
-description: "One graphics card, 200 people waiting. Why a naive server uses 37 % of its places, how to work out how many conversations fit into memory, and which numbers to watch."
+description: "One graphics card, 200 people waiting. Why a naive server uses 37 % of its places, how many conversations fit into memory, and which numbers to watch."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [ai, serving, vllm, performance, gpu]
-draft: true
 ---
 
 You start an open model on a rented graphics card. For you alone, it writes 60 tokens per second, wonderful. Then you let 50 colleagues use it. The first gets their answer after 5 seconds, the last after four minutes. The card shows "100 % busy". It could do ten times as much. It just has never been asked properly.

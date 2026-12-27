@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [ai, llm, ollama, open-source]
-draft: true
 ---
 
 You want to learn, but have no credit card. Or you have texts that must not leave your computer. Or you are in a place where the internet is weak.

@@ -1,11 +1,10 @@
 ---
 title: "Domain-Driven Design: Find the Borders of a System"
-description: "Most systems are cut in the wrong place. How to find borders by listening to how people speak, what a bounded context is, and how two parts can be connected without one swallowing the other."
+description: "Most systems are cut in the wrong place. Find borders by listening to how people speak, learn what a bounded context is, and connect two parts safely."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [architecture, domain-driven-design, backend, system-design]
-draft: true
 ---
 
 Ask three people in a shop what a "product" is. In purchasing, it is something with a supplier and a purchase price. In the warehouse, it is a box with a weight and a shelf. On the website, it is a title, pictures and reviews.

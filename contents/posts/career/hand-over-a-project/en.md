@@ -1,11 +1,10 @@
 ---
 title: "Hand Over a Project So It Works Without You"
-description: "Two months after you left, you get a call at 7 in the morning: 'It doesn't work any more.' How to begin the handover on the first day, which five pages are needed, and how to test whether it worked."
+description: "Two months after you left, they call: 'It doesn't work any more.' How to start the handover on day one, which five pages you need, and how to test it."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, fde, documentation, operations]
-draft: true
 ---
 
 The project was a success. Applause, a cake, the next customer. Eight weeks later, 7:10: "It's been down since last night. Nobody knows anything about it. Could you …?" It was an expired certificate. It would have taken ten minutes, if anybody had known where it is.

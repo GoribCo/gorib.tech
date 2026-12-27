@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [python, api, http, data-engineering]
-draft: true
 ---
 
 Your program gets the orders from the online shop every night. It worked for weeks. Then the service was down for two seconds, and in the morning the report was empty. Another day, there were exactly 100 orders. And the day after: again exactly 100.

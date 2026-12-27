@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [ai, machine-learning, deep-learning, python]
-draft: true
 ---
 
 One app has "AI inside". A job advert asks for "machine learning". An article praises "deep learning", and the next one "generative AI". Are these four things, or one thing with four names?

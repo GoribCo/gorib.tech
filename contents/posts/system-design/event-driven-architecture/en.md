@@ -1,11 +1,10 @@
 ---
 title: "Event-Driven Architecture"
-description: "Instead of calling five services, an order says 'I have been placed'. What this makes easier, what it makes harder, and how a process runs across several services."
+description: "Instead of calling five services, an order says 'I have been placed'. What this makes easier, what gets harder, and how a process spans several services."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [system-design, architecture, events, messaging]
-draft: true
 ---
 
 A customer orders. The order service calls the warehouse, the invoices, the email service and the statistics, one after the other. Then marketing wants loyalty points. So: another call. Then the statistics are down, and suddenly nobody can order any more. Because of the statistics!

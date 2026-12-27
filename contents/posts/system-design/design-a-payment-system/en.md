@@ -1,11 +1,10 @@
 ---
 title: "Design a Payment System"
-description: "Never charge twice, never lose a cent, and be able to explain every amount two years later. An account book, a state for each payment, and a comparison every night."
+description: "Never charge twice, never lose a cent, and explain every amount two years later. A ledger, a state for each payment, and a comparison every night."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [system-design, payments, consistency, interview]
-draft: true
 ---
 
 With a feed, nobody notices if a post is missing. With a payment system, somebody notices **every** cent. And the most unpleasant case is not "refused". It is: "We do not know."

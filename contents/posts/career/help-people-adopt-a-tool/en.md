@@ -1,11 +1,10 @@
 ---
 title: "Help People Adopt a New Tool, and Measure the Result"
-description: "Everybody has been trained, everybody has an account, and after four weeks 3 of 40 use it. Why this is rarely due to the people, how to find the reason, and how to prove what it brings."
+description: "Everybody has been trained, and after four weeks 3 of 40 use the tool. Why this is rarely due to the people, how to find the reason, and prove the benefit."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, fde, adoption, measurement]
-draft: true
 ---
 
 The new tool has been running for four weeks. 40 people were trained, everybody got a mug. In the statistics: 3 of 40 used it yesterday. "They don't want to", says the project manager. "People don't like change."

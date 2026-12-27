@@ -1,11 +1,10 @@
 ---
 title: "Cloud Costs: Design for the Bill"
-description: "The bill is a result of the architecture. How to read it per customer instead of per server, where the money usually goes, a calculation in which one endpoint costs 2,700 dollars a month, and what saves without hurting."
+description: "The cloud bill is a result of the architecture. How to read it per customer, where the money usually goes, and what saves without hurting."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [cloud, costs, architecture, operations]
-draft: true
 ---
 
 In the first year, the cloud costs 400 dollars a month. Nobody looks at it. In the third, it is 38,000. The management asks: "Is that a lot?" Nobody can answer. Not because the bill is secret, but because it says "EC2-Other" and "DataTransfer-Regional-Bytes", and nowhere "search" or "customer export".

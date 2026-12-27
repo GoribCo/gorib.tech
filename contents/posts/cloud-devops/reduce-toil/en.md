@@ -1,11 +1,10 @@
 ---
 title: "Reduce Toil: Automate the Right Work"
-description: "Restart a server, reset a password, copy a certificate: it only takes five minutes, forty times a week. How to find the work that eats the team, and why the best automation is often deletion."
+description: "Restart a server, reset a password: only five minutes, but forty times a week. Find the work that eats the team, and why deleting it often beats automation."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [cloud-devops, sre, automation, teamwork]
-draft: true
 ---
 
 "Can you quickly give me access to the test database?" Five minutes. "The disk is full again." Ten minutes. "Please restart the worker." Three. On Friday, somebody in the operations team asks: "What did we actually do this week?" Nobody knows. Everybody was busy.

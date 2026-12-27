@@ -1,11 +1,10 @@
 ---
 title: "Model Context Protocol (MCP): Connect Models to Tools"
-description: "Write a tool once, and use it in many AI apps. What the standard contains, a server of 25 lines with a client to test it, what changed in 2026, and why you must not connect everything."
+description: "Write a tool once, and use it in many AI apps. What the MCP standard contains, a server of 25 lines with a test client, and why not to connect everything."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [ai, mcp, tools, agents]
-draft: true
 ---
 
 You have written a tool with which an assistant can look up orders. It works in your app. Then somebody wants to use it in their code editor. Somebody else in the chat program. So you write it three times, each time a little differently.

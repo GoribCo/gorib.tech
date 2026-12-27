@@ -1,11 +1,10 @@
 ---
 title: "Hexagonal Architecture: Keep Business Rules Independent"
-description: "The rule 'pay only once' should not know that PostgreSQL exists. How ports and adapters separate the core from the technology, with TypeScript that you can run and test in milliseconds, and when it is too much."
+description: "The rule 'pay only once' should not know that PostgreSQL exists. How ports and adapters keep the core testable, in TypeScript, and when it is too much."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [architecture, clean-code, testing, typescript]
-draft: true
 ---
 
 You want to test one rule: an order may only be paid once. For the test, you need a running database, a test account with the payment provider, a message broker, and 40 seconds. So there is only one test, and nobody runs it.

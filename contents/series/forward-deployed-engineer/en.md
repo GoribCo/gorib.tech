@@ -3,7 +3,6 @@ title: "Become a Forward Deployed Engineer (FDE)"
 description: "Work directly with customers, build software inside their systems, and make it useful in their daily work."
 level: intermediate
 goal: ai
-draft: true
 stages:
   - title: "Understand the role"
     parts:

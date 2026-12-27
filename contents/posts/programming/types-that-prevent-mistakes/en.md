@@ -1,11 +1,10 @@
 ---
 title: "Use Types to Make Wrong States Impossible"
-description: "An order that is 'shipped' without a payment date should not be a mistake that a test finds, but something that cannot be written down. Four techniques in TypeScript, with the messages of the compiler."
+description: "An order that is 'shipped' without a payment date should be impossible to write down. Four TypeScript techniques, with the messages of the compiler."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [programming, typescript, types, design]
-draft: true
 ---
 
 ```ts

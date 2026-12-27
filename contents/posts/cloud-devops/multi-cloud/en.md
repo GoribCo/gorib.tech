@@ -1,11 +1,10 @@
 ---
 title: "Multi-Cloud: Reasons For and Against"
-description: "'We must not depend on one provider.' That sounds sensible, and often doubles the work. What kinds of multi-cloud there are, which reasons hold, and how to stay movable without running everything twice."
+description: "'We must not depend on one provider' often doubles the work. The kinds of multi-cloud, which reasons hold, and how to stay movable without running two."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [cloud-devops, cloud, architecture, strategy]
-draft: true
 ---
 
 After a large failure at a cloud provider, the question comes in every company: "Why are we only with one? If we had two, that wouldn't have happened." A year later, there are two. Now half of the team knows one and half the other. There are two kinds of rights, two networks, two bills. And at the next failure, the shop is down again, because the login ran only in one of them.

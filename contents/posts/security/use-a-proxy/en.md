@@ -1,11 +1,10 @@
 ---
 title: "Use a Proxy to See and Change Requests"
-description: "The form says 'maximum 10 pieces'. The server knows nothing of it. With a proxy between browser and server, you see what is really sent, and change it, on your own app."
+description: "The form says 'maximum 10 pieces'. The server knows nothing of it. With a proxy, you see what your own app really sends, and change it."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [security, proxy, http, testing]
-draft: true
 ---
 
 The shop shows the price in a field that cannot be changed. The quantity has a maximum of 10. The button "Delete" is only visible for admins. It looks safe.

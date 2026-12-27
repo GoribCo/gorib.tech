@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [data-engineering, etl, elt, data-warehouse]
-draft: true
 ---
 
 In January, you built a pipeline. It fetches the orders, throws away cancelled ones, calculates the turnover per day and saves the result. In June, somebody asks: "How many orders are cancelled, and has that become worse?" You cannot answer. The cancelled ones were thrown away on the way, every night, for six months.

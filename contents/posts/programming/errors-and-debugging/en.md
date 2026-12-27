@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [debugging, errors, javascript, beginners]
-draft: true
 ---
 
 Your program worked a minute ago. Now the screen is full of red text, or worse, there is no error and the answer is simply wrong. Many beginners start changing lines and hope that one of them helps.

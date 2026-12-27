@@ -1,11 +1,10 @@
 ---
 title: "Sagas: Transactions Across Services"
-description: "Stock, payment and delivery each have their own database, so there is no ROLLBACK for all. How to undo in steps, how it survives a crash, and the question of what the customer sees in between. With code to try out."
+description: "Stock, payment and delivery have their own databases, so there is no common ROLLBACK. How to undo in steps, survive a crash, and what the customer sees."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [architecture, microservices, transactions, system-design]
-draft: true
 ---
 
 An order needs three things: reserve goods, charge the card, order the delivery. In one program with one database, this is a [transaction](/en/databases/transactions-and-isolation/): everything or nothing.

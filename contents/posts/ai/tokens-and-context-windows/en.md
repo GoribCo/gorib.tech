@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [ai, llm, tokens, python]
-draft: true
 ---
 
 You send a long text to a model, and get an error: "too many tokens". Or the bill at the end of the month is higher than you expected. Or a chatbot suddenly no longer knows what you agreed on an hour ago.

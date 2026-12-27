@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [data-engineering, data-modelling, warehouse, architecture]
-draft: true
 ---
 
 Ask three experienced data people how to build a warehouse. The first draws a star. The second says that this is not flexible enough and draws hubs and links. The third shrugs: "Storage is cheap. Put everything in one wide table."

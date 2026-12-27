@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [python, programming, beginners]
-draft: true
 ---
 
 You have a list of what you spent this month, and you want to know where the money went. You could add it up by hand. Or you write 20 lines, once, and never do it by hand again.

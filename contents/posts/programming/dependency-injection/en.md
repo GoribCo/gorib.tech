@@ -1,11 +1,10 @@
 ---
 title: "Dependency Injection Without a Framework"
-description: "A complicated name for a simple habit: do not fetch what you need, but have it given to you. Then code can be tested without a database, an internet connection or waiting until tomorrow."
+description: "A complicated name for a simple habit: do not fetch what you need, have it given to you. Then code can be tested without a database or the internet."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [programming, design, testing, javascript]
-draft: true
 ---
 
 You write a function that reminds people of appointments on the day before. It works. Now the test: it would have to send a real email, with a real database, and it only works if there happens to be an appointment tomorrow.

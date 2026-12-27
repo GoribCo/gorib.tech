@@ -3,7 +3,6 @@ title: "Become a Senior Data Engineer or Data Architect"
 description: "Design the data platform of a whole organisation, and the rules that keep it useful."
 level: advanced
 goal: data
-draft: true
 stages:
   - title: "Platform architecture"
     parts:

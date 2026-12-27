@@ -1,11 +1,10 @@
 ---
 title: "The Senior AI Engineer Interview"
-description: "'Design an assistant for our support.' Whoever draws a vector database first has skipped the most important part. The rounds, a complete example with numbers, and what is asked about models, agents and responsibility."
+description: "'Design an assistant for our support.' Do not start with a vector database. The rounds, a complete example with numbers, and typical questions."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [career, interview, ai, architecture]
-draft: true
 ---
 
 "Design an AI assistant for our customer support." The candidate draws: documents → embeddings → vector database → model → answer. After four minutes, the picture is finished. It would fit every company in the world. That is exactly the problem.

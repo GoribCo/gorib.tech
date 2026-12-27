@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [data-structures, javascript, programming, beginners]
-draft: true
 ---
 
 You can put everything into an array, as you can put everything into one big box. It works, until you search for something. A cupboard with the right drawers makes life easier, and the code shorter.

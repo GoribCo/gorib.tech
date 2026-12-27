@@ -3,7 +3,6 @@ title: "Become a Senior Backend Engineer or Architect"
 description: "Design backends for many teams, plan for failure and lead technical decisions."
 level: advanced
 goal: backend
-draft: true
 stages:
   - title: "Shape of the system"
     parts:

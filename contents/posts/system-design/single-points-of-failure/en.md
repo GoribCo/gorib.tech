@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [reliability, availability, system-design, beginners]
-draft: true
 ---
 
 A shop has three servers, a load balancer and a copy of the database. "Nothing can happen to us", says the owner. Then the credit card with which the domain is paid expires. The domain is switched off, and the shop is gone, with all its healthy servers.

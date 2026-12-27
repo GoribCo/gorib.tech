@@ -1,11 +1,10 @@
 ---
 title: "Many Clusters, Many Teams: Kubernetes at Scale"
-description: "One large cluster for everybody, or one for each team? Both can hurt. How to divide, how to keep twelve clusters the same, and how to survive three updates a year."
+description: "One large cluster for everybody, or one for each team? Both can hurt. How to divide, keep twelve clusters the same, and survive three updates a year."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [cloud-devops, kubernetes, platform-engineering, architecture]
-draft: true
 ---
 
 It began with one cluster. Then team B wanted its own, because team A had brought everything down with a faulty job. Then one for testing, one for Europe, one "only for a short time" for the trade fair. Now there are twelve. Four of them run a version that is no longer supported, and nobody knows what the one with the trade fair is still doing.

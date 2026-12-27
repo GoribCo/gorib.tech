@@ -3,7 +3,6 @@ title: "Become a Senior SRE or Platform Architect"
 description: "Make reliability measurable and give every team a safe, simple way to ship."
 level: advanced
 goal: operations
-draft: true
 stages:
   - title: "Reliability as engineering"
     parts:

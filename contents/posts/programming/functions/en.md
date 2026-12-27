@@ -1,11 +1,10 @@
 ---
 title: "Functions: Name a Piece of Work and Use It Again"
-description: "Learn what goes in and what comes out, why a variable inside a function is invisible outside, how to hand a function to another one, and when to split one in two."
+description: "Learn what goes in and what comes out, why a variable inside a function is invisible outside, how to pass a function to another, and when to split one."
 author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [functions, javascript, programming, beginners]
-draft: true
 ---
 
 You calculate the delivery cost in the cart. You need it again on the payment page, so you copy the five lines. Then the price changes. You repair one place, forget the other, and customers see two different numbers.

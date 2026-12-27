@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [data-engineering, data-modelling, sql, data-warehouse]
-draft: true
 ---
 
 "Sales by month and category." "By weekday and country." "Only food, only the last quarter, only Peru." Every day, somebody has a new combination. If you build a table for each, you soon have two hundred, and their numbers do not agree.

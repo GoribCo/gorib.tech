@@ -1,6 +1,6 @@
 ---
 title: "Responsive Design: One Page for Every Screen"
-description: "Make a page that works on a small phone, a laptop and with large text: the viewport line, media queries, pictures in the right size, dark mode, and how to test it all."
+description: "Make a page that works on a small phone, a laptop and with large text: the viewport line, media queries, right-sized pictures, dark mode, and testing."
 author: gorib-tech
 date: 2026-12-18
 level: beginner

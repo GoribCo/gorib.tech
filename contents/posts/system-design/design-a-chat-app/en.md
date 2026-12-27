@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [system-design, chat, websockets, interview]
-draft: true
 ---
 
 "Are you coming?" You press "Send", and the train goes into a tunnel. Did it arrive? You press again. On the other side, "Are you coming?" now stands there twice, or not at all, or after the answer.

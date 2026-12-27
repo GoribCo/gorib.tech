@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [databases, postgresql, transactions, concurrency]
-draft: true
 ---
 
 An account has 100 euros. Two programs withdraw at the same moment: one 30, the other 50. There should be 20 left. There are **50**.

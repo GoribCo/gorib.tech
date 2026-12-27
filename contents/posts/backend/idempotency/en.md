@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [api, idempotency, postgresql, backend]
-draft: true
 ---
 
 Amina presses "Pay". The train goes into a tunnel. No answer. Has she paid or not?

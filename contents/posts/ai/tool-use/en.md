@@ -1,11 +1,10 @@
 ---
 title: "Tool Use: Let a Model Call Your Code"
-description: "A model cannot look up an order or calculate a date reliably. With tools, it asks your program to do it. What a good tool looks like, tested with a small free model, including where it fails."
+description: "A model cannot reliably look up an order or calculate a date. With tools, it asks your program. What a good tool looks like, and where a small model fails."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [ai, tools, agents, python]
-draft: true
 ---
 
 "Where is my order 4711?" The model answers in a friendly way: "Your order is on its way and will arrive tomorrow!" It invented that. It has no idea. It has never seen your database.

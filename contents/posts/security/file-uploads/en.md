@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [security, file-upload, nodejs, backend]
-draft: true
 ---
 
 "Users can upload a profile picture." It sounds like one afternoon of work. But look at it from the other side: a stranger may put any file they like onto your server, with any name and any size.

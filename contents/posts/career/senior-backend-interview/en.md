@@ -1,11 +1,10 @@
 ---
 title: "The Senior Backend and Architect Interview"
-description: "They no longer check what you know, but how you decide when nothing is clear. Typical questions, an architecture task from beginning to end, and how to tell a story about a decision that went wrong."
+description: "They check how you decide when nothing is clear. Typical questions, a complete architecture task, and how to talk about a decision that went wrong."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [career, interview, architecture, backend]
-draft: true
 ---
 
 "Design a system for bookings." That is all. No number, no goal, no limits. You ask: "How many bookings a day?" The interviewer smiles: "What would you expect?"

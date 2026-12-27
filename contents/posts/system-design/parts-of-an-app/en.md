@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [system-design, web, architecture, beginners]
-draft: true
 ---
 
 You tap a heart under a picture, and it turns red. It feels like one thing that happens in your phone. In reality, several computers have worked together, perhaps in two countries, and all of that took a fraction of a second.

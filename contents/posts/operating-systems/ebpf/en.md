@@ -1,11 +1,10 @@
 ---
 title: "eBPF: See Inside a Running System"
-description: "Which program deletes this file every night? Which connection waits for 40 ms? Questions that no log answers. How small, checked programs in the kernel do it, without restarting or changing anything."
+description: "Which program deletes this file every night? Questions that no log answers. How small, checked programs in the kernel do it, without a restart."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [operating-systems, linux, ebpf, observability]
-draft: true
 ---
 
 Every night, a file disappears. Nobody knows who deletes it. There is no log. Or: one in 1,000 requests takes 200 ms longer, and every program involved says that it wasn't it.

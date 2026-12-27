@@ -1,11 +1,10 @@
 ---
 title: "Embeddings: Search by Meaning"
-description: "Somebody searches for 'refund', but your page says 'money back'. Turn texts into numbers that are close when the meaning is close, and build a search that works across languages."
+description: "Somebody searches for 'refund', but your page says 'money back'. Turn texts into numbers that are close in meaning, and build a search across languages."
 author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [ai, embeddings, search, python]
-draft: true
 ---
 
 A customer types "refund" into your search. No result. But you have a whole page about it. It is only called "Send a product back and get your money".

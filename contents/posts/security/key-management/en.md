@@ -1,11 +1,10 @@
 ---
 title: "Key Management: Create, Store and Rotate Keys"
-description: "The data is encrypted, and the key lies next to it. How a key protects other keys, why exchanging it does not mean encrypting 4 TB again, and what to do on the day one gets lost."
+description: "The data is encrypted, and the key lies next to it. How a key protects other keys, how to exchange one without encrypting 4 TB again, and what if it is lost."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [security, encryption, architecture, keys]
-draft: true
 ---
 
 "All customer data is encrypted with AES-256." It sounds good, and is in the brochure. The key is in a configuration file on the same server. Whoever gets the data also gets the key. That is a safe with the key stuck in the door.

@@ -3,7 +3,6 @@ title: "Learn to Program"
 description: "From your first line of code to small programs you wrote yourself."
 level: beginner
 goal: programming
-draft: true
 stages:
   - title: "The first steps"
     parts:

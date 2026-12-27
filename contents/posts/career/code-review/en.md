@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, code-review, teamwork, communication]
-draft: true
 ---
 
 You open a pull request with 40 lines. Two days later, there are eleven comments: about spaces, about the name of a variable, and "why like this?". Nobody has noticed that everybody can see the invoices of others.

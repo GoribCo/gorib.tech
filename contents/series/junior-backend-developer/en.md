@@ -3,7 +3,6 @@ title: "Become a Junior Backend Developer"
 description: "From your first program to a deployed API with a database, one step at a time."
 level: beginner
 goal: backend
-draft: true
 stages:
   - title: "Before you code"
     parts:

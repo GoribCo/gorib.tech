@@ -1,11 +1,10 @@
 ---
 title: "Multi-Agent Systems: Benefits and Costs"
-description: "Six agents with fine job titles discuss for an hour, and the result is worse than from one. When several agents really help, what they cost, and how to give them work so that it fits together at the end."
+description: "Six agents discuss for an hour, and the result is worse than from one. When several agents really help, what they cost, and how to divide the work."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [ai, agents, architecture, multi-agent]
-draft: true
 ---
 
 The diagram looks great: a "product manager agent" writes requirements, an "architect agent" plans, two "developer agents" build, a "tester agent" checks. Just like a real company. After an hour, there are 40 messages of mutual thanks, two halves that do not fit together, and a bill that is twelve times as high as usual.

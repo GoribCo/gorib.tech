@@ -1,11 +1,10 @@
 ---
 title: "API Security: The OWASP API Top 10"
-description: "APIs are attacked differently from web pages: not with strange characters, but with perfectly normal requests at the wrong moment. The ten risks, with a practice app and a test that finds them."
+description: "APIs are attacked with perfectly normal requests at the wrong moment. The ten OWASP risks, with a practice app and a test that finds them."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [security, api, owasp, authorization]
-draft: true
 ---
 
 ```text

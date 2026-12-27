@@ -3,7 +3,6 @@ title: "Become a Senior AI Engineer or AI Architect"
 description: "Design AI systems that are reliable, safe and worth their cost."
 level: advanced
 goal: ai
-draft: true
 stages:
   - title: "Decide well"
     parts:

@@ -3,7 +3,6 @@ title: "Become a Junior AI Engineer"
 description: "Build your first useful AI features, and know when they are wrong."
 level: beginner
 goal: ai
-draft: true
 stages:
   - title: "Programming foundations"
     parts:

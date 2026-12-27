@@ -1,11 +1,10 @@
 ---
 title: "SLOs and Error Budgets"
-description: "100 % is the wrong goal. How to find a number that means something to users, what the rest of it is good for, and how the eternal argument between new features and stability becomes a simple calculation."
+description: "100 % is the wrong goal. Find a number that means something to users, and let the error budget settle the argument between new features and stability."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [reliability, sre, operations, monitoring]
-draft: true
 ---
 
 The product team wants to release three times a day. Operations wants fewer changes, because each one could break something. They argue every quarter, and whoever is louder wins.

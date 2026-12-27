@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [github-actions, deployment, docker, ci-cd]
-draft: true
 ---
 
 To release a new version, you sign in to the server, fetch the code, build, restart, and look whether it works. There are nine steps, and you know them by heart. On the day when you are ill, nobody else can do it.

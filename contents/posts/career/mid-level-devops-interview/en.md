@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, interview, devops, kubernetes]
-draft: true
 ---
 
 "The site is slow. What do you do?" In a junior interview, you say: "I look at the CPU." At the mid-level, they wait for something else: "Slow for whom, and since when? And is it slow at the moment, so do we first have to stop the damage?"

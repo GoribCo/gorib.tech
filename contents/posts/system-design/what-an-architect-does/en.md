@@ -1,11 +1,10 @@
 ---
 title: "The Architect's Job: Decisions That Are Hard to Change"
-description: "Not the person who draws the most boxes. What an architect really does all week, which decisions belong there and which do not, and how to remain useful to the people who write the code."
+description: "Not the person who draws the most boxes. What an architect does all week, which decisions belong there, and how to stay useful to those who write the code."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [architecture, leadership, career, decisions]
-draft: true
 ---
 
 In many companies, there is an architect who draws diagrams. The teams nod, and build something else. After two years, the diagram describes a system that does not exist, and the system is one that nobody has thought through.

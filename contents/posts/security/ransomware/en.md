@@ -1,11 +1,10 @@
 ---
 title: "Ransomware: Limit the Damage and Recover"
-description: "Monday, 6:50: no file can be opened any more, and on the screens there is a clock. What the attackers did in the two weeks before, how a backup survives them, and what to consider before anybody pays."
+description: "Monday, 6:50: no file opens any more. What the attackers did in the two weeks before, how a backup survives them, and what to consider before paying."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [security, ransomware, backup, incident-response]
-draft: true
 ---
 
 Monday, 6:50. The first person in the office cannot open any file. On the screen is a text with a clock: 72 hours, then the price doubles. And in case you have a backup: "We have also copied 200 GB of your data. If you do not pay, we will publish it."

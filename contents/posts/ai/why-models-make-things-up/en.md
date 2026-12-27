@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [ai, llm, hallucination, quality]
-draft: true
 ---
 
 Ask a small language model about a writer who does not exist, and a prize that nobody has ever awarded:

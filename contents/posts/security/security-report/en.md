@@ -1,11 +1,10 @@
 ---
 title: "Write a Security Report That Gets Fixed"
-description: "You found it, reported it, and half a year later it is still open. A finding has to convince three readers. A template, a before and after, and what happens after sending."
+description: "You reported it, and half a year later it is still open. A finding has to convince three readers. A template, a before and after, and what comes next."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [security, reporting, writing, teamwork]
-draft: true
 ---
 
 A tester works for two weeks. The result: a PDF of 84 pages. On page 3, a coloured pie chart. On page 41, the hole through which every customer can read the invoices of all the others. Half a year later, the next tester finds the same hole.

@@ -1,11 +1,10 @@
 ---
 title: "Apache Spark Basics"
-description: "Process more data than fit on one computer. How Spark divides the work, why the shuffle is the expensive part, and how to notice that you do not need Spark at all."
+description: "Process more data than fit on one computer. How Spark divides the work, why the shuffle is expensive, and how to notice that you do not need Spark."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [data-engineering, spark, big-data, python]
-draft: true
 ---
 
 A file with 2 TB of click data. Your laptop has 16 GB of memory. You can wait three days, or you can let a hundred computers each read a hundredth of it. But who divides the work? Who puts the results together? And what if computer 57 fails in the middle?

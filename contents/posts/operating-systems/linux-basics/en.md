@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [linux, permissions, command-line, beginners]
-draft: true
 ---
 
 You are on a server for the first time. There is no desktop, only a blinking cursor. You want to start a script and read `Permission denied`. Somebody on the internet says: `chmod 777`. It works. And now everybody on this machine can change your script.

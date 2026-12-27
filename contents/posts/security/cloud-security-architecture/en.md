@@ -1,11 +1,10 @@
 ---
 title: "Cloud Security Architecture"
-description: "In the cloud, nobody breaks down the wall. They find a key, or a door that was open. How an attack really goes, step by step, and which few decisions stop it at each step."
+description: "In the cloud, nobody breaks down the wall. They find a key, or an open door. How an attack goes, step by step, and which few decisions stop it."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [security, cloud, architecture, identity]
-draft: true
 ---
 
 An attack on a cloud account rarely looks like in a film. Usually, it goes like this: in a public repository, there is a key from 2023. It belongs to a test user. This one may, for some reason, assign roles to machines. So the attacker starts a small machine with the role of the administrator. Twelve minutes later, they are copying the customer database, into a region that nobody ever looks at.

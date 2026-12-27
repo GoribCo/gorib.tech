@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [devops, kubernetes, gitops, argo-cd]
-draft: true
 ---
 
 Who set the memory of the shop to 512 MB? When, and why? Nobody knows. Somebody typed `kubectl edit` one evening. With the next release, it is gone again, and the shop crashes.

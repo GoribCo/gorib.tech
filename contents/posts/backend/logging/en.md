@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [logging, nodejs, backend, debugging]
-draft: true
 ---
 
 A customer writes: "Yesterday evening my order did not work." On your computer everything is fine. You cannot attach a debugger to yesterday. The only witness is what your server wrote down, and there you find:

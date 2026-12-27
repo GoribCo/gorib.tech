@@ -1,11 +1,10 @@
 ---
 title: "Large-Scale Refactoring in Small Steps"
-description: "One line has to change in 800 files, and 12 teams keep working there. Why the one huge pull request never gets in, how a tool rewrites code by its structure, and how nobody brings the old form back."
+description: "One line has to change in 800 files while 12 teams keep working. Why one huge pull request never gets in, and how tools rewrite code by its structure."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [programming, refactoring, automation, maintenance]
-draft: true
 ---
 
 The function `log(level, text, data)` should take an object in future. It is called in 800 places. Somebody makes a branch, changes everything in two weeks, and opens a pull request with 800 files.

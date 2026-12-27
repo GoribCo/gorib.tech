@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [api, openapi, documentation, typescript]
-draft: true
 ---
 
 The frontend team asks: "What is the field called, `pages` or `pageCount`? Can it be empty?" You look into the code. Two weeks later, the same question comes from the app team. The page in the wiki has been wrong since spring.

@@ -1,11 +1,10 @@
 ---
 title: "Test a Data Pipeline"
-description: "Code can be right and the data wrong, or the other way round. Which tests belong before the release, which run every night, and what happens when one of them fails."
+description: "Code can be right and the data wrong, or the other way round. Which tests belong before the release, which run every night, and what happens when one fails."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [data-engineering, testing, data-quality, python]
-draft: true
 ---
 
 You change one line in the calculation of the revenue. The program runs through, without an error. Three weeks later, somebody in accounting notices that all orders with a comma in the amount are missing since then.

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [python, javascript, programming, beginners]
-draft: true
 ---
 
 Your first programming language took months. Now a job advert asks for Python, or a friend's project is in Go. Do you have to begin again?

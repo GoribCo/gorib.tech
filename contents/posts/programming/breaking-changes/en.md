@@ -1,11 +1,10 @@
 ---
 title: "Manage Dependencies and Breaking Changes"
-description: "On one side, you depend on 900 foreign packages. On the other, people depend on you. How to stay up to date without fear, what the three numbers of a version really promise, and how to break something politely."
+description: "You depend on 900 packages, and people depend on you. How to stay up to date, what the three numbers of a version promise, and how to break things politely."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [programming, dependencies, versioning, maintenance]
-draft: true
 ---
 
 On Monday morning, the build is red. Nobody has changed anything. A package that you have never heard of has published version 4.2.1, and a package that you use has fetched it.

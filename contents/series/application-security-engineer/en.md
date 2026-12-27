@@ -3,7 +3,6 @@ title: "Become an Application Security Engineer"
 description: "Find weaknesses in software and help teams fix them early."
 level: intermediate
 goal: security
-draft: true
 stages:
   - title: "Find problems in the design"
     parts:

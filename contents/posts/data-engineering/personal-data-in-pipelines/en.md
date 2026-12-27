@@ -1,11 +1,10 @@
 ---
 title: "Personal Data in Pipelines: Mask, Limit, Delete"
-description: "A customer asks to be deleted, and the address is in eleven tables, two backups and an Excel file. How to build pipelines that need less personal data, protect it, and can forget."
+description: "A customer asks to be deleted, and the address is in eleven tables. Build pipelines that need less personal data, protect it, and can forget."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [data-engineering, privacy, security, gdpr]
-draft: true
 ---
 
 "Please delete all my data." The message is short, and you have a month. In the shop, it is one click. And then? The address is also in the raw data, in the warehouse, in a table for an attempt last summer, in the logs, in a backup, and in an Excel file on somebody's laptop.

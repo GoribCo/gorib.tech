@@ -1,11 +1,10 @@
 ---
 title: "Quality Attributes: Turn Goals into Measurable Targets"
-description: "'It must be scalable, secure and easy to maintain' says nothing. How to turn wishes into sentences that can be tested, how to find the three that really matter, and what to do if they contradict each other."
+description: "'It must be scalable and secure' says nothing. Turn wishes into sentences that can be tested, find the three that matter, and handle contradictions."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [architecture, requirements, quality, system-design]
-draft: true
 ---
 
 In the requirements, it says: "The system must be fast, secure, scalable, user-friendly, reliable and easy to maintain." Everybody has agreed. Nobody could say what is meant.

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [cryptography, security, nodejs, beginners]
-draft: true
 ---
 
 "The passwords are encrypted." "The file is hashed, so nobody can read it." "We use Base64 for security." You hear such sentences often, and each contains a mistake.

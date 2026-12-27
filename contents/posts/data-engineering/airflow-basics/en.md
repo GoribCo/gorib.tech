@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [data-engineering, airflow, orchestration, python]
-draft: true
 ---
 
 Five jobs in cron. The first fetches at 2:00, the second loads at 2:30, the third calculates at 3:00. For months, it works. Then the first takes 40 minutes one night. The second loads half a file, and the third calculates wrong numbers with it. All five report "successful".

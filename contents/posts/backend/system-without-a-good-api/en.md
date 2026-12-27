@@ -1,11 +1,10 @@
 ---
 title: "Connect to a System with No Good API"
-description: "The most important system of the customer is from 2009, and its interface is a CSV file every night at 2. Six ways in, sorted by how long they last, and an import that survives half-written files."
+description: "The customer's main system is from 2009, and its interface is a nightly CSV file. Six ways in, and an import that survives half-written files."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [backend, integration, fde, python]
-draft: true
 ---
 
 "Does your warehouse system have an API?" – "It has an export." – "Good, in what format?" – "It makes a file. At night. Usually."

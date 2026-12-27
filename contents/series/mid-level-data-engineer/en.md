@@ -3,7 +3,6 @@ title: "Become a Mid-Level Data Engineer"
 description: "Build data platforms that teams trust, in batches and in real time."
 level: intermediate
 goal: data
-draft: true
 stages:
   - title: "Transform with care"
     parts:

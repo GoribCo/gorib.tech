@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [messaging, kafka, rabbitmq, architecture]
-draft: true
 ---
 
 An order comes in. Then the invoice should be written, the warehouse informed, an email sent and the statistics updated. If the order service calls all four one after the other, it is as slow as their sum, and as fragile as the weakest.

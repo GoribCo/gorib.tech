@@ -1,11 +1,10 @@
 ---
 title: "Explain Security Risk to Leaders"
-description: "'We have 47 critical vulnerabilities, CVSS 9.8.' The room nods, and the budget goes to the new website. How to turn technology into a decision, in one page and ten minutes."
+description: "'We have 47 critical vulnerabilities.' The room nods, and the budget goes elsewhere. How to turn technology into a decision, in one page and ten minutes."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [security, communication, leadership, risk]
-draft: true
 ---
 
 You have eight minutes on the agenda, between the trade fair and the parking spaces. You show a chart: 47 critical vulnerabilities, last month 52. Somebody asks: "Is that good?" You explain CVSS. Six minutes are gone. "Thank you, keep us informed." The new website gets the money.

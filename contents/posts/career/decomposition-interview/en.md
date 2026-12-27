@@ -1,11 +1,10 @@
 ---
 title: "The Decomposition Interview: Practise with Open Problems"
-description: "'A city wants fewer accidents. You have 45 minutes.' There is no right solution, and yet there are many wrong ways. A structure, a complete example, and six problems to practise with."
+description: "'A city wants fewer accidents. You have 45 minutes.' There is no right solution. A structure, a complete example, and six problems to practise with."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, fde, interview, problem-solving]
-draft: true
 ---
 
 "A city wants to have fewer traffic accidents. They have data. What do you do? You have 45 minutes." The candidate: "I would train a model that predicts accidents." The interviewer writes something down and asks: "And what does the city do with the prediction?" Pause. "They could … look at it?"

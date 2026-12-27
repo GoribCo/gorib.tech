@@ -1,11 +1,10 @@
 ---
 title: "Messy Customer Data: Explore, Match and Clean"
-description: "Three spellings of the same company, amounts with commas, and '99/99/9999' as a date. How to get to know foreign data in an hour, match two lists in 40 lines, and when a person has to decide."
+description: "Three spellings of one company, and '99/99/9999' as a date. Get to know foreign data in an hour, match two lists in 40 lines, and know when to ask a person."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [data, fde, python, data-quality]
-draft: true
 ---
 
 "Our data is quite clean", says the customer. Then you see the export: `Müller GmbH & Co. KG`, `MUELLER GMBH`, `Mueller, Gmbh`. Amounts such as `1.234,50` and `1234.5` in the same column. A delivery date of 31 December 9999. And a column called `flag2` that "nobody uses", but which is filled in 80 % of the rows.

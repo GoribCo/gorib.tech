@@ -1,11 +1,10 @@
 ---
 title: "The Mid-Level Data Engineer Interview: What to Expect"
-description: "SQL with a trap, a data model on the board, a pipeline that must survive a bad night. The five rounds, real-style questions with good answers, and how to prepare in four weeks."
+description: "SQL with a trap, a data model on the board, a pipeline that survives a bad night. The five rounds, questions with good answers, and a four-week plan."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, interview, data-engineering, sql]
-draft: true
 ---
 
 In a junior interview, the question is: "Can you write a pipeline?" At the mid-level, it is: **"What happens when it breaks at three in the morning, and what did you do so that it hardly matters?"**

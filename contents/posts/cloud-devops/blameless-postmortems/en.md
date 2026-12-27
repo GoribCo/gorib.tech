@@ -1,11 +1,10 @@
 ---
 title: "Blameless Postmortems"
-description: "Sara typed the wrong command. If the report ends there, the next person will type it too. How to investigate an incident so that people speak openly and something really changes."
+description: "Sara typed the wrong command. If the report ends there, the next person will too. How to investigate an incident so that people speak openly."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [devops, incidents, teamwork, postmortem]
-draft: true
 ---
 
 "Cause: human error. Measure: be more careful."

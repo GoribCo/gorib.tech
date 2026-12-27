@@ -1,11 +1,10 @@
 ---
 title: "Large Data Migrations Without Downtime"
-description: "One UPDATE over a million rows blocked a single customer for six seconds. In small pieces, it was a tenth of a second. How to fill, check and switch over large tables while people are working with them."
+description: "One UPDATE over a million rows blocked a customer for six seconds. How to fill, check and switch over large tables in small pieces while people use them."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [databases, postgresql, migration, reliability]
-draft: true
 ---
 
 The price is stored as a decimal number, and is to become a whole number of cents. You write one line:

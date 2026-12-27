@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [system-design, real-time, websockets, backend]
-draft: true
 ---
 
 Somebody orders food and stares at the page: "In preparation". Now the driver leaves. The server knows it. The browser does not.

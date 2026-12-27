@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [arrays, objects, javascript, beginners]
-draft: true
 ---
 
 You want to store three books. With what you know, you could make `title1`, `year1`, `title2`, `year2` and so on. With three books it is ugly. With three hundred, it is impossible.

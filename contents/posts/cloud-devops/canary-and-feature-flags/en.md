@@ -1,11 +1,10 @@
 ---
 title: "Canary Releases and Feature Flags"
-description: "First 5 percent of the users, then everybody. Two tools that are often confused, a flag function of ten lines, and how a release stops by itself when errors increase."
+description: "First 5 percent of the users, then everybody. Two tools that are often confused, a flag function of ten lines, and releases that stop by themselves."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [devops, releases, feature-flags, canary]
-draft: true
 ---
 
 All tests are green, the review is done, and the new version goes live. Four minutes later, the phone rings: nobody can pay any more. For **all** customers, for four minutes, plus the time to go back.

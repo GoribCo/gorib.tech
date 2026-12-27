@@ -1,6 +1,6 @@
 ---
 title: "Accessibility Basics: Pages That Everybody Can Use"
-description: "Repair an order form that looks fine and shuts people out. Learn to use real buttons and labels, visible focus, enough contrast and clear errors, and how to test with a keyboard."
+description: "Repair an order form that looks fine but shuts people out: real buttons and labels, visible focus, contrast, clear errors, and testing with a keyboard."
 author: gorib-tech
 date: 2026-12-18
 level: beginner

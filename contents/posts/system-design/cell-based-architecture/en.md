@@ -1,11 +1,10 @@
 ---
 title: "Cell-Based Architecture: Limit the Damage of a Failure"
-description: "One bad customer, one bad release, and everybody is down. How to divide a system into complete, independent copies so that a failure hits 5 % instead of all, and why shuffling makes it even smaller."
+description: "One bad release, and everybody is down. Divide a system into complete, independent copies, so that a failure hits 5 % of customers instead of all."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [architecture, reliability, scalability, system-design]
-draft: true
 ---
 
 Your system runs in three zones, has copies of everything, and good monitoring. On Tuesday, a customer imports a file with 4 million rows. The database is busy, the queue fills up, and **all** 3,000 customers have a failure.

@@ -1,11 +1,10 @@
 ---
 title: "The Senior Engineer Interview"
-description: "At this level, hardly anybody asks whether you can reverse a list. They ask what you decided, what went wrong, and what others can do because of you. The rounds, the stories you need, and the questions you should ask."
+description: "They ask what you decided, what went wrong, and what others can do because of you. The rounds, the stories you need, and the questions you should ask."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [career, interview, senior, preparation]
-draft: true
 ---
 
 You have ten years of experience, and in the interview somebody asks: "Tell me about a difficult decision." You talk for eight minutes about Kafka. At the end, the other person writes: "Technically strong. **What did they do themselves?**"

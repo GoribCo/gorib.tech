@@ -1,11 +1,10 @@
 ---
 title: "Consensus: How Raft Keeps Servers in Agreement"
-description: "Five servers, two fail, and no confirmed entry is lost. How votes and majorities achieve this, played through with 60 lines of Python, and what it means for etcd, Kafka and your database."
+description: "Five servers, two fail, and no confirmed entry is lost. How votes and majorities do this, in 60 lines of Python, and what it means for etcd and Kafka."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [distributed-systems, consensus, raft, system-design]
-draft: true
 ---
 
 You have a database with a leader and a copy. The connection between the two breaks. The copy thinks: "The leader is dead, I am taking over." The leader thinks: "The copy is dead, I carry on." Now there are two leaders, and both accept orders.

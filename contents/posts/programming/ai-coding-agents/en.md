@@ -1,11 +1,10 @@
 ---
 title: "Working with AI Coding Agents: Specify, Check, Review"
-description: "An agent writes in minutes what took you a day, and is just as quick at building the wrong thing. How to give a task, which limits to set, and how to check work that you did not do."
+description: "An agent is just as quick at building the wrong thing. How to give it a task, which limits to set, and how to check work that you did not do."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [ai, programming, code-review, workflow]
-draft: true
 ---
 
 "Add a voucher function." Eight minutes later, there are 14 changed files, 900 new lines, all tests green. It looks good. It even works. Two weeks later, it turns out: a voucher can be redeemed any number of times, because nobody had said that this must not be possible.

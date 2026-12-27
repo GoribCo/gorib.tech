@@ -1,11 +1,10 @@
 ---
 title: "Monorepo or Many Repositories"
-description: "One change, five pull requests, in the right order: that is the price of many repositories. A CI of 50 minutes is that of a single one. How to choose, and what each way needs in order to work."
+description: "One change, five pull requests: the price of many repositories. A 50-minute CI: the price of one. How to choose, and what each way needs to work."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [programming, git, teamwork, tooling]
-draft: true
 ---
 
 You add a field to the API. For this, you need a pull request in `api-types`, a new version of it, then one in `backend`, one in `web`, one in `mobile`, and one in `docs`. In the right order. If something is wrong, all over again.

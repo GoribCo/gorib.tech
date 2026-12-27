@@ -1,11 +1,10 @@
 ---
 title: "Requests, Limits and Autoscaling"
-description: "Too little memory and your pod is killed. Too much and you pay for air. How to find the right numbers, why CPU and memory behave differently, and how the number of pods follows the load."
+description: "Too little memory and your pod is killed. Too much and you pay for air. Find the right numbers, and let the number of pods follow the load."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [devops, kubernetes, autoscaling, costs]
-draft: true
 ---
 
 Two numbers per container, and nearly everybody guesses them. If they are too small, pods are killed in the middle of the day. If they are too large, half of the cluster is reserved and nobody uses it, but you pay for it. And if they are missing, one greedy program can pull down all of its neighbours.

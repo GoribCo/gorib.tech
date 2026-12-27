@@ -1,11 +1,10 @@
 ---
 title: "Change Data Capture: Follow a Database as It Changes"
-description: "Every database keeps a diary of all changes. Read it instead of asking 'anything new?', and you see deletions, intermediate states and everything in the right order."
+description: "Every database keeps a diary of all changes. Read it instead of asking 'anything new?', and you see deletions and every step in the right order."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [data-engineering, cdc, debezium, postgresql]
-draft: true
 ---
 
 Every night, you ask the shop database: "What has changed since yesterday?" It answers with everything whose `updated_at` is newer. But an order that was **deleted** cannot answer. One that was "open", then "paid", then "cancelled" shows only the last. And somebody corrected 200 prices by hand and forgot `updated_at`.

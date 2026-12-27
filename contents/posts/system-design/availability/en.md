@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [availability, reliability, system-design, beginners]
-draft: true
 ---
 
 Two hosting services want your money. One promises 99%, the other one 99.99%. The difference is less than one percent. Does it matter?

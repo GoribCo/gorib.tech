@@ -1,6 +1,6 @@
 ---
 title: "How AI Chatbots Work: Predicting the Next Word"
-description: "What happens inside a language model, explained with a tiny one you can build in 30 lines of Python: tokens, training, temperature, and why chatbots make things up."
+description: "What happens inside a language model, shown with a tiny one you build in 30 lines of Python: tokens, training, temperature, and why chatbots make things up."
 author: gorib-tech
 date: 2026-12-18
 level: beginner

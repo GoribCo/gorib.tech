@@ -1,11 +1,10 @@
 ---
 title: "Incident Response: The First Hour"
-description: "The shop is down, twelve people are typing in the chat, and nobody decides anything. Clear roles, first stop the damage and then look for the cause, and messages that calm people down."
+description: "The shop is down, twelve people are typing, and nobody decides. Clear roles, stop the damage before you look for the cause, and messages that calm people."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [devops, incidents, on-call, communication]
-draft: true
 ---
 
 14:07. "Is the shop down for you too?" Within three minutes, twelve people are in the chat. Three are looking at the database. Two restart something, without saying so. One asks every five minutes when it will be finished. The support does not know what to tell the customers. It takes two hours, and afterwards nobody can say what actually helped.

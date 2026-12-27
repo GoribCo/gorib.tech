@@ -1,11 +1,10 @@
 ---
 title: "Learn from User Feedback Without Fooling Yourself"
-description: "Version B gets more thumbs up, and is wrong more often. Which signals from people are honest, how to turn them into improvements, and how feedback slowly turns an assistant into a flatterer."
+description: "Version B gets more thumbs up, and is wrong more often. Which signals from people are honest, how to use them, and how feedback creates a flatterer."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [ai, feedback, product, evaluation]
-draft: true
 ---
 
 Under every answer are two thumbs. After a month, version B has 57 % up and version A 52 %. The matter is clear, B wins. Then somebody checks 200 answers by hand. A is right in 80 % of cases, and B in 74 %.

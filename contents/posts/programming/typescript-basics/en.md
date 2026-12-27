@@ -1,6 +1,6 @@
 ---
 title: "TypeScript Basics: Find Mistakes While You Type"
-description: "Add types to a small JavaScript program and see what TypeScript catches: typing mistakes, missing values and text that should be a number. And learn what it cannot check."
+description: "Add types to a small JavaScript program and see what TypeScript catches: typing mistakes, missing values, text instead of numbers. And what it cannot check."
 author: gorib-tech
 date: 2026-12-18
 level: beginner

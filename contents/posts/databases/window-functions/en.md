@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [sql, window-functions, postgresql, data-engineering]
-draft: true
 ---
 
 Your table has the sales of each day. The boss asks: "How much more did we sell than the day before?" and "What was the best day of each shop?"

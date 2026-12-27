@@ -1,11 +1,10 @@
 ---
 title: "Change an Event Schema Without Breaking Consumers"
-description: "You rename a field, and at night three other teams get alarms. Which changes are safe, in which order to release, how a registry checks it, and what to do if you have to break something after all."
+description: "You rename a field, and at night three other teams get alarms. Which changes are safe, in which order to release, and how a registry checks it."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [messaging, api, architecture, data-contracts]
-draft: true
 ---
 
 You own the event `OrderPlaced`. In it is the field `total`. Now there are several currencies, and `total` is not clear any more. You rename it to `total_cents` and add `currency`. Your tests are green. You release at 4 p.m.

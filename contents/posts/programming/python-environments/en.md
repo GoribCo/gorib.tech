@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [python, packages, tools, beginners]
-draft: true
 ---
 
 You need a package to read data from the web. You search for it, type `pip install requests`, and get a long message: `externally-managed-environment`. Or it works, and three months later another project of yours is broken, because it needed an older version.

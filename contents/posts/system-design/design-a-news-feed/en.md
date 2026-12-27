@@ -1,11 +1,10 @@
 ---
 title: "Design a News Feed"
-description: "The newest posts of everybody you follow, in one list. Measure when the simple way is enough, when to prepare the lists, and what to do with people who have 20 million followers."
+description: "The newest posts of everybody you follow, in one list. When the simple way is enough, when to prepare lists, and what to do about 20 million followers."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [system-design, feed, caching, interview]
-draft: true
 ---
 
 Ten people follow each other, and the start page shows the newest posts. That is one SQL query. Fifty million people follow each other, some of them have 20 million followers, and the page should still be there at once. That is one of the best-known design questions.

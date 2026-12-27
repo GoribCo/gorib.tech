@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [system-design, algorithms, caching, distributed-systems]
-draft: true
 ---
 
 You have four cache servers. For each key, everybody must know on which one it is, without asking. The simplest rule is:

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [ai, prompts, llm, python]
-draft: true
 ---
 
 "The AI is stupid", says your colleague, and shows you: "Look at this review". The answer is a long text with headings that nobody needs.

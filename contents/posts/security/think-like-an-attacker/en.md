@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [security, threat-modeling, beginners]
-draft: true
 ---
 
 You have built a small shop. Is it secure? You have heard of encryption, firewalls and strange attacks with three letters. Where do you begin?

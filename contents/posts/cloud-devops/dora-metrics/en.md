@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [devops, metrics, teamwork, releases]
-draft: true
 ---
 
 "We are too slow." The sentence is said in every company, and nobody can prove it. So somebody begins to count: lines of code, tickets, commits per person. After a month, there are more commits, smaller tickets, and nothing has become faster.

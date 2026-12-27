@@ -3,7 +3,6 @@ title: "Become a Software Architect"
 description: "Lead the design of large systems, from quality goals to the organisation around them."
 level: advanced
 goal: design
-draft: true
 stages:
   - title: "What an architect does"
     parts:

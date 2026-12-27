@@ -1,11 +1,10 @@
 ---
 title: "Find Out Why a Pod Does Not Start"
-description: "Pending, ImagePullBackOff, CrashLoopBackOff, OOMKilled: every status points to a different place. Six pods broken on purpose, with their real messages and the way to the cause."
+description: "Pending, ImagePullBackOff, CrashLoopBackOff, OOMKilled: each points to a different place. Six pods broken on purpose, and the way to each cause."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [devops, kubernetes, debugging, containers]
-draft: true
 ---
 
 It is 17:30. `kubectl get pods` shows `CrashLoopBackOff`. You restart it. Again. You delete it. Again. Somebody in the chat suggests: "Increase the memory?"

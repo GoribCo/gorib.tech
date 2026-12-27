@@ -1,11 +1,10 @@
 ---
 title: "NIST CSF 2.0 and ISO/IEC 27001: What They Ask For"
-description: "A customer asks for 'your ISO certificate'. What the two best-known frameworks demand, how they differ, and how to prepare for the audit without filling a folder that nobody ever reads."
+description: "A customer asks for 'your ISO certificate'. What NIST CSF and ISO 27001 demand, how they differ, and how to prepare for the audit without useless paper."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [security, compliance, risk, standards]
-draft: true
 ---
 
 The largest customer you ever had is about to sign. Then an email comes: "Please send us your ISO 27001 certificate, or answer the attached 260 questions." You have neither. Sales asks whether this can be done by Friday.

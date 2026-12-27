@@ -1,11 +1,10 @@
 ---
 title: "Apache Kafka Basics"
-description: "A log that many write to and many read from, each at their own speed. Topics, partitions, consumer groups and offsets, with a small program that shows each of them."
+description: "A log that many write to and many read from, each at their own speed. Topics, partitions, consumer groups and offsets, shown with a small program."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [data-engineering, kafka, streaming, messaging]
-draft: true
 ---
 
 The shop writes orders. The warehouse wants them, and so do the invoices, the fraud check and the statistics. If the shop sends to all four, it has to know all four. If the warehouse is down for an hour, who keeps the orders in the meantime?

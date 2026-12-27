@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [ci, github-actions, testing, devops]
-draft: true
 ---
 
 You have tests. On Friday evening you change "only one line", and you are sure that nothing can happen, so you do not run them. On Monday, a colleague downloads your code, and nothing works.

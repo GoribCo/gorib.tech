@@ -1,11 +1,10 @@
 ---
 title: "Memory Models and Atomics"
-description: "One thread writes the data and then the flag. The other sees the flag, but not the data. How this is possible, how often it happened on our laptop, and what atomics really promise."
+description: "One thread writes the data, then the flag. The other sees the flag, but not the data. How this is possible, how often it happens, and what atomics promise."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [programming, concurrency, cpp, performance]
-draft: true
 ---
 
 One thread prepares data, and then sets a flag: `ready = true`. Another one waits for the flag, and then reads the data. The order in the code is clear: first data, then flag. So whoever sees the flag must also see the data.

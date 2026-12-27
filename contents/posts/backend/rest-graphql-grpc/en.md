@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [api, graphql, grpc, rest]
-draft: true
 ---
 
 In every team, somebody says at some point: "We should use GraphQL." Somebody else has read that gRPC is ten times faster. And the API that you have works quite well.

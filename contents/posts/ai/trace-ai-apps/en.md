@@ -1,11 +1,10 @@
 ---
 title: "Trace and Monitor AI Apps"
-description: "All requests return 200, and the answers are wrong all the same. What to record for every step, which numbers to watch, and how a trace showed us a mistake in our own example."
+description: "All requests return 200, and the answers are still wrong. What to record for every step, which numbers to watch, and a mistake that a trace showed us."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [ai, observability, monitoring, operations]
-draft: true
 ---
 
 The dashboard is green. No errors, normal response times. And in the support inbox: "Your assistant says it cannot find my order, but it is there!"

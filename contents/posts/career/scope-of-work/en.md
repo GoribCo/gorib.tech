@@ -1,11 +1,10 @@
 ---
 title: "Write a Scope of Work: Goals, Limits and Success"
-description: "'And of course it also has to work on mobile.' Of course? One and a half pages that everybody has understood the same way, prevent most quarrels in a project. With a complete example."
+description: "'And of course it also has to work on mobile.' Of course? One and a half clear pages prevent most quarrels in a project. With a complete example."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, fde, planning, contracts]
-draft: true
 ---
 
 Week 6. You show the finished order page. "Nice", says the customer. "And where is the version for mobile phones?" – "That wasn't agreed." – "But it goes without saying!" Both are honestly surprised. Both have a different picture in their heads, and nobody noticed it in six weeks.

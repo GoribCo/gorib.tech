@@ -1,11 +1,10 @@
 ---
 title: "Privacy Laws Around the World: What Engineers Need to Know"
-description: "Europe, India, Brazil, California, China, Bangladesh: every country has its own law, and yet eight abilities in your software cover most of them. Which these are, where the countries really differ, and what to ask the lawyer."
+description: "Every country has its own privacy law, yet eight abilities in your software cover most of them. Which they are, where laws differ, and what to ask a lawyer."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [security, privacy, law, compliance]
-draft: true
 ---
 
 Your app runs in twelve countries. Somebody writes: "We are GDPR-compliant, so everything is fine." Another says: "We need our own version for every country." Both cost you money, one now and the other later.

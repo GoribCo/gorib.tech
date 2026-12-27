@@ -3,7 +3,6 @@ title: "Become a Mid-Level DevOps Engineer"
 description: "Run Kubernetes, release safely and answer incidents calmly."
 level: intermediate
 goal: operations
-draft: true
 stages:
   - title: "Kubernetes"
     parts:

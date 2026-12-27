@@ -1,11 +1,10 @@
 ---
 title: "Landing Zones: Organise Accounts and Networks"
-description: "Everything in one cloud account: test, production, the intern's experiment and the bill for all of them. How to divide into accounts, which few rules apply above all of them, and how to plan networks that do not collide in three years."
+description: "Test, production and an intern's experiment in one cloud account? How to divide into accounts, which few rules apply to all, and how to plan the networks."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [cloud-devops, cloud, architecture, security]
-draft: true
 ---
 
 In the only cloud account of the company are 900 resources. Which of them belong to production? Nobody dares to delete anything. The bill is 14,000 a month, and the question "for what?" takes a week. An access key from a test project was published by mistake, and with it, one can get at the customer database.

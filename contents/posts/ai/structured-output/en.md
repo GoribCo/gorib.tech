@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [ai, llm, json, pydantic]
-draft: true
 ---
 
 A customer writes an email. Your program needs four things from it: name, topic, order number, urgent or not. A language model can read that. But it answers with "Of course! Here is the information you asked for: …", and your program cannot do anything with it.

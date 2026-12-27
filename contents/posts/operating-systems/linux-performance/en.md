@@ -1,11 +1,10 @@
 ---
 title: "Linux Performance: CPU, Memory, Disk and Network"
-description: "The server is slow, and the CPU shows 20 %. Four resources, three questions each, and ten commands for the first minute. With an example in which a container is slowed down without any dashboard showing it."
+description: "The server is slow, and the CPU shows 20 %. Four resources, three questions each, ten commands for the first minute, and a slowdown no dashboard shows."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [operating-systems, linux, performance, sre]
-draft: true
 ---
 
 "The server is slow." You look: CPU at 20 %, enough memory free. So it isn't the server, you say. But it is slow.

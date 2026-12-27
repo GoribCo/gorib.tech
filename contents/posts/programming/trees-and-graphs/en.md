@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [algorithms, data-structures, graphs, trees]
-draft: true
 ---
 
 How does `npm` know which package to install first? How does a map find the way? Why can a comment have answers that have answers? Behind all of it are **things with connections**.

@@ -1,11 +1,10 @@
 ---
 title: "Build an FDE Portfolio Project with a Real User"
-description: "The hundredth chat app with your PDFs convinces nobody. A small tool that a bakery uses every morning does. How to find a real user, what to do in six weeks, and how to write about it."
+description: "A small tool that a bakery uses every day beats the hundredth PDF chat app. How to find a real user, what to do in six weeks, and how to write about it."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, fde, portfolio, projects]
-draft: true
 ---
 
 In the pile of applications, there are 40 projects: "Chat with your PDF", "AI travel planner", "Task manager with login". All of them work, and none of them has a user. Then comes one with a photo of a pencil list: "A bakery threw away 30 loaves a day. Now it's 12. This is what I did, and this is what went wrong."

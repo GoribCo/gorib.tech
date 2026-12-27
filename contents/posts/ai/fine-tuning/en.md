@@ -1,11 +1,10 @@
 ---
 title: "Fine-Tuning: When It Helps and When It Does Not"
-description: "'Let's train it on our data' is nearly always the wrong first idea. What training really changes, a checklist before you begin, and how LoRA works in five minutes."
+description: "'Let's train it on our data' is nearly always the wrong first idea. What training really changes, a checklist before you begin, and LoRA in five minutes."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [ai, fine-tuning, lora, training]
-draft: true
 ---
 
 "The model does not know our products. So we have to train it on them." It sounds logical, and is the most frequent misunderstanding in this field.

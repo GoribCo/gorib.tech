@@ -1,11 +1,10 @@
 ---
 title: "Internal Developer Platforms: What to Build First"
-description: "Eleven tickets before a new service is live. Then somebody buys a portal, and it is eleven tickets with a nice start page. How to build a platform that teams use voluntarily, beginning with one page of text."
+description: "Eleven tickets before a new service is live, and a portal alone does not help. Build a platform that teams use by choice, starting with one page of text."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [cloud-devops, platform-engineering, developer-experience, teamwork]
-draft: true
 ---
 
 A team wants to put a new small service online. It needs a repository, a pipeline, a database, a domain, a certificate, access, monitoring, a place for passwords. That is eleven tickets with four teams. Three weeks later, the service is online. The code took two days.

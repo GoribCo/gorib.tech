@@ -1,11 +1,10 @@
 ---
 title: "Adapt a Model with LoRA and Distillation"
-description: "A small model that does one task as well as a large one, at a fraction of the price. What LoRA really calculates, how a teacher trains a student, and which seven steps stand between the idea and production."
+description: "A small model that does one task as well as a large one, for less. What LoRA calculates, how a teacher model trains a student, and seven steps to production."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [ai, lora, distillation, fine-tuning]
-draft: true
 ---
 
 Your system sorts two million messages a month with a large model. Quality: 96 %. Bill: painful. A small model with the same prompt manages 88 %. Could the small one learn this **one** task from the large one?

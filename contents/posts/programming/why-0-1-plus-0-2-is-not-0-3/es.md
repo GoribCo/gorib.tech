@@ -1,6 +1,6 @@
 ---
 title: "Por qué 0.1 + 0.2 no es 0.3 en el código"
-description: "Las computadoras guardan la mayoría de las fracciones decimales como aproximaciones. Mira por qué pasa, cuándo importa y cómo comparar números y manejar dinero sin errores."
+description: "Las computadoras guardan la mayoría de los decimales como aproximaciones. Mira por qué, cuándo importa y cómo comparar números y manejar dinero sin errores."
 author: gorib-tech
 date: 2026-12-17
 level: beginner

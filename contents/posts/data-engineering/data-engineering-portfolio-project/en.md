@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [project, career, data-engineering, python]
-draft: true
 ---
 
 Your CV says "SQL, Python, pipelines". So do two hundred others. A small project that really runs says more, because one can look at it and ask you about it.

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [api, pagination, postgresql, backend]
-draft: true
 ---
 
 `GET /orders` returns all orders. With 50 of them, it is perfect. With a million, the server collects for a minute, the network is blocked, and the phone crashes.

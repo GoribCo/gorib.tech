@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [testing, api, postgresql, nodejs]
-draft: true
 ---
 
 All tests are green. You deploy, and the first request fails, because there is a typing mistake in the SQL. The tests did not find it. They used a pretend database that always gave the answer that somebody had written into the test.

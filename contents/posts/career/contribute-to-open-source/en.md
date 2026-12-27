@@ -1,11 +1,10 @@
 ---
 title: "Contribute to Open Source"
-description: "Your first pull request to a project that strangers use: how to find one that suits you, what maintainers wish for, and why the first contribution is rarely code."
+description: "Your first pull request to a project that strangers use: how to find one that suits you, what maintainers wish for, and why it is rarely code."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, open-source, git, community]
-draft: true
 ---
 
 You use it every day: Linux, Git, React, PostgreSQL. All of it was written by people who show their code to everybody. You would like to take part, too. But the projects look huge, everybody there seems to be a genius, and what if your pull request is stupid?

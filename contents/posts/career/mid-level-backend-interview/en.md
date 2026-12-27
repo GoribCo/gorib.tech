@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, interview, backend, system-design]
-draft: true
 ---
 
 In your first interviews, they asked: "What is an index?" Now they ask: "Our order page has been slow since Tuesday. What do you do?" There is no page in a book with the answer.

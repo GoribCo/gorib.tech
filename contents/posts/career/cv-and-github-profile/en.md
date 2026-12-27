@@ -1,6 +1,6 @@
 ---
 title: "Your CV and GitHub Profile as a Junior Developer"
-description: "How to write a CV without work experience in tech, turn weak sentences into strong ones, tidy up your GitHub profile, and apply in a way that gets an answer more often."
+description: "How to write a CV without work experience in tech, turn weak sentences into strong ones, tidy up your GitHub profile, and get answers more often."
 author: gorib-tech
 date: 2026-12-18
 level: beginner

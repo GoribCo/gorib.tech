@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [queues, backend, postgresql, system-design]
-draft: true
 ---
 
 Somebody signs up in your app. Your server saves the account, sends a welcome email, makes three sizes of the profile picture and tells the statistics service. All that takes six seconds, and the person looks at a spinning circle. Then the email service does not answer, and the sign-up fails completely, although the account was already saved.

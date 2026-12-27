@@ -1,11 +1,10 @@
 ---
 title: "Long-Running Agents: State, Recovery and Limits"
-description: "After three hours of work, the server restarts, and the agent begins again, including the 40 emails it had already sent. A journal of 20 lines prevents this, and a few rules prevent the rest."
+description: "The server restarts, and the agent sends the same 40 emails again. A journal of 20 lines prevents this, and a few rules prevent the rest."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [ai, agents, reliability, architecture]
-draft: true
 ---
 
 An agent is checking 300 contracts. After three hours, it is at number 212. Then a new version of your program is deployed, and the server restarts. The agent has forgotten everything, and begins again at contract 1. Including the 40 emails that it had already sent.

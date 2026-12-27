@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [system-design, api, postgresql, interview]
-draft: true
 ---
 
 You want to print a web address on a poster. It has 140 characters, and nobody will type that. So you use a service that turns it into something like `go.example/SrfelWg`. Whoever opens the short address lands on the long one.

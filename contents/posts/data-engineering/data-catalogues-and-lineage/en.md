@@ -1,11 +1,10 @@
 ---
 title: "Data Catalogues and Lineage"
-description: "'Is there already a table for that, and may I trust it?' How to answer this without somebody having to write everything down, and how to know before a change what it breaks."
+description: "'Is there a table for that, and may I trust it?' Answer this without writing everything down by hand, and know what a change breaks before you make it."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [data-engineering, metadata, lineage, governance]
-draft: true
 ---
 
 There are 2,400 tables. Eleven of them have "customer" in their name: `customers`, `customers_new`, `dim_customer_v2`, `customers_final_ok`. A new colleague needs one. She asks in the chat. Three people answer, with three different tables.

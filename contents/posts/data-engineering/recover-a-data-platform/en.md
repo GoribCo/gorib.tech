@@ -1,11 +1,10 @@
 ---
 title: "Recover a Data Platform After a Disaster"
-description: "Somebody deletes the wrong folder, or a faulty job has been writing nonsense for six weeks. Which parts you need to save, which you only calculate again, and in what order everything comes back."
+description: "Somebody deletes the wrong folder, or a job writes nonsense for six weeks. What you need to save, what you can calculate again, and the order of recovery."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [data-engineering, reliability, backup, disaster-recovery]
-draft: true
 ---
 
 A script is to delete old test data. A variable is empty, and so it deletes everything. "No problem", says somebody, "the storage has three copies." All three are empty. Copies protect against broken disks. They carry out a deletion in all three places very reliably.

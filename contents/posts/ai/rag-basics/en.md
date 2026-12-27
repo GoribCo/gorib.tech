@@ -1,11 +1,10 @@
 ---
 title: "RAG: Let a Model Answer from Your Documents"
-description: "A model does not know your opening hours. Look for the right place first, give it to the model with the question, and find out why a good search is only half of it."
+description: "A model does not know your opening hours. Find the right place first, give it to the model with the question, and see why good search is only half of it."
 author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [ai, rag, llm, search]
-draft: true
 ---
 
 You ask a language model: "How long can I send something back?" It answers: "Usually 14 to 30 days." That sounds helpful. But **your** shop has its own rule, and the model has never seen it.

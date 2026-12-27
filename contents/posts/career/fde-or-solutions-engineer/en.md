@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, fde, roles, job-search]
-draft: true
 ---
 
 Four job adverts are open in your browser. *Forward Deployed Engineer*: "work with customers, build solutions". *Solutions Engineer*: "work with customers, show solutions". *Solutions Architect*: "work with customers, design solutions". *Technical Consultant*: "work with customers, deliver solutions".

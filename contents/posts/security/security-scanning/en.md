@@ -1,11 +1,10 @@
 ---
 title: "SAST, DAST and Dependency Scanning"
-description: "Four kinds of scanner, what each one finds and never will, and how to put them into the pipeline without everybody ignoring them after a week. With a rule of your own."
+description: "Four kinds of scanner, what each one finds and never will, and how to put them into the pipeline without everybody ignoring them. With a rule of your own."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [security, ci, sast, devops]
-draft: true
 ---
 
 The new scanner reports 1,240 findings. The team looks at the first twenty: three are test files, five are "possible", one is real. After a week, nobody opens the page any more. Half a year later, the attacker uses number 847.

@@ -1,11 +1,10 @@
 ---
 title: "Turn One Customer's Solution into a Product Feature"
-description: "Customer 1 wanted a small special case, customer 2 a different one, and today there are eleven copies of the program. When to generalise, how to separate the common from the special, and how to convince your product team."
+description: "Every customer wanted a special case, and now there are eleven copies of the program. When to generalise, and how to separate the common from the special."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [programming, fde, architecture, product]
-draft: true
 ---
 
 ```python

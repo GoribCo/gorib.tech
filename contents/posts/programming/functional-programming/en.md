@@ -1,11 +1,10 @@
 ---
 title: "Functional Programming Ideas You Can Use Today"
-description: "Functions without surprises, data that nobody changes behind your back, and small steps in a row. Three ideas that prevent whole kinds of bugs, without a new language."
+description: "Functions without surprises, data that nobody changes behind your back, and small steps in a row. Three ideas that prevent whole kinds of bugs."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [programming, functional, javascript, clean-code]
-draft: true
 ---
 
 You ask a function for the cheapest price. You get it. Later, all the prices on the page are in a different order. What happened?

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [career, interview, backend, beginners]
-draft: true
 ---
 
 You are invited to an interview for your first backend job. You can build an API, but can you explain it? In your head it is clear. Then somebody asks "What is an index?", and out comes a sentence that you do not understand yourself.

@@ -1,11 +1,10 @@
 ---
 title: "Vector Databases: When You Need One"
-description: "For 2,000 pieces of text, an array is enough. For 100,000, PostgreSQL. What an approximate index really does, why a filter can suddenly give you no results, and when a special database is worth it. With measurements."
+description: "For 2,000 texts, an array is enough. For 100,000, PostgreSQL. What an approximate index does, why filters can return nothing, and when you need more."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [ai, databases, postgresql, search]
-draft: true
 ---
 
 You want to build a search by meaning. The first ten guides all start with: "Create an account with a vector database." One more service, one more bill, one more place where your data lies.

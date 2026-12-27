@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [estimates, capacity, system-design, beginners]
-draft: true
 ---
 
 "We expect a million users a day. Do we need Kubernetes?" You could argue about it for an hour. Or you could calculate for five minutes, on the back of an envelope.

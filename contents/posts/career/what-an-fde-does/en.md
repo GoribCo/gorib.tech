@@ -1,11 +1,10 @@
 ---
 title: "What a Forward Deployed Engineer Does"
-description: "Monday in the warehouse of a customer, Wednesday debugging their VPN, Friday a demo for the head of logistics. What this job consists of, who it suits, and what the adverts leave out."
+description: "Monday in a customer's warehouse, Wednesday debugging their VPN, Friday a demo. What a forward deployed engineer does, who it suits, and what adverts omit."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, fde, customers, roles]
-draft: true
 ---
 
 A software company sells a planning system to a logistics firm. The contract is signed, and everybody is pleased. Three months later, nobody uses it. The product works. But the data come from a system from 2009, the shift leaders keep their real plan on a whiteboard, and the login does not fit.

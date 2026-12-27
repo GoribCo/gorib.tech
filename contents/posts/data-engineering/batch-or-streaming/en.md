@@ -1,11 +1,10 @@
 ---
 title: "Batch, Streaming or Both"
-description: "'Real time' is ordered quickly and paid for every day. How to find out how fresh data has to be, what lies between a day and a millisecond, and how to avoid writing the same logic twice."
+description: "'Real time' is ordered quickly and paid for every day. How fresh data has to be, what lies between a day and a millisecond, and how to write logic once."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [data-engineering, streaming, batch, architecture]
-draft: true
 ---
 
 "The dashboard should be in real time." You build Kafka, a stream processor, state, alerts at night. It works. Then you look at how often the dashboard is opened: Mondays at nine.

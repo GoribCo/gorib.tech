@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [reliability, backend, distributed-systems, nodejs]
-draft: true
 ---
 
 Your service asks another one for the shipping costs. Usually that takes 50 ms. Today, it does not answer at all. Your request waits. So does the next one. After two minutes, 3,000 are waiting, your memory is full, and **your** service is down, although it has no fault.

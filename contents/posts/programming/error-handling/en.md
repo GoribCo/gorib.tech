@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [programming, errors, reliability, javascript]
-draft: true
 ---
 
 ```js

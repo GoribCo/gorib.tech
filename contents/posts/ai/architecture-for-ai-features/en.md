@@ -1,11 +1,10 @@
 ---
 title: "Architecture for AI Features"
-description: "A model is a slow, expensive service that is sometimes wrong. How to build it into a normal system so that it helps, and the rest keeps working when it does not. A checklist for architects without an AI background."
+description: "A model is a slow, expensive service that is sometimes wrong. How to build it into a normal system so that the rest keeps working, with a checklist."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [architecture, ai, system-design, reliability]
-draft: true
 ---
 
 The management wants "something with AI" in the product. A team builds a prototype in two weeks, and everybody is thrilled. Six months later, it is in production: every page takes four seconds longer, the bill has five digits, and when the model provider has a failure, nobody can create a ticket any more, because the text field waits for a suggestion.

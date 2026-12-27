@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [security, devops, supply-chain, containers]
-draft: true
 ---
 
 We built a tiny image: a server with 20 lines, on the base `node:26-alpine`. Then we asked a tool what is inside. The answer: **165 packages**. We had written one of them.

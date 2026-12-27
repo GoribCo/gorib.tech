@@ -1,11 +1,10 @@
 ---
 title: "Pipelines for Embeddings and Vector Search"
-description: "The search over the company's documents was great in March. In June, it still quotes the old price list. How to keep a vector index up to date, only pay for what changed, and exchange the model without a gap."
+description: "In June, the search still quotes the old price list. Keep a vector index up to date, pay only for what changed, and exchange the model without a gap."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [data-engineering, embeddings, vector-search, ai]
-draft: true
 ---
 
 In March, somebody writes a script: read all documents, split, calculate embeddings, put them into a vector database. The assistant answers wonderfully. In June, a customer gets the price from the old list. The document was replaced in April. The script never ran again.

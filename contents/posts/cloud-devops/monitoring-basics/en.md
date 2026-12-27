@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [monitoring, prometheus, alerts, devops]
-draft: true
 ---
 
 At eleven in the morning, a customer writes: "Your shop has not worked since yesterday evening." You look, and they are right. Nobody noticed, because nobody was looking.

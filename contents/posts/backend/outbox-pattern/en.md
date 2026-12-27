@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [messaging, postgresql, architecture, reliability]
-draft: true
 ---
 
 These two lines look harmless:

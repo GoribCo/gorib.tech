@@ -1,11 +1,10 @@
 ---
 title: "Disaster Recovery: RTO, RPO and Practice"
-description: "On paper, everything is back in 45 minutes. In the exercise, it took three and a half hours, and the instructions were on the server that was down. How to decide what is worth how much, and how to make it true."
+description: "On paper, everything is back in 45 minutes. In the exercise, it took over three hours. How to decide what recovery is worth, and how to make the plan true."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [cloud-devops, sre, disaster-recovery, reliability]
-draft: true
 ---
 
 In the document "Emergency plan v3 final", it says: *Restore in 45 minutes.* On the day it matters, the first hour goes by with finding the document. It is in the wiki. The wiki runs in the region that is down.

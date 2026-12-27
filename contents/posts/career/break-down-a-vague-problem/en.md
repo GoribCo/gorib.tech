@@ -1,11 +1,10 @@
 ---
 title: "Break a Vague Problem into Parts You Can Build"
-description: "'Make our deliveries more punctual.' There is nothing in this sentence that you could program. Six steps from a wish to something that somebody can use on Friday."
+description: "'Make our deliveries more punctual.' Nothing in this sentence can be programmed. Six steps from a wish to something that somebody can use on Friday."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, fde, problem-solving, planning]
-draft: true
 ---
 
 "Our deliveries are too often late. Can you do something about that with AI?" The managing director looks at you. There is nothing in this sentence that you could program. Whoever now says "Sure, we'll build a prediction!" has already lost: they have found a solution before there was a problem.

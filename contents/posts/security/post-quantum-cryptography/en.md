@@ -1,11 +1,10 @@
 ---
 title: "Post-Quantum Cryptography: Plan the Move"
-description: "Somebody records your encrypted data today, and reads it in ten years. Which methods are affected, what is already switched on in your browser, and how to plan the change without panic."
+description: "Somebody records your encrypted data today, and reads it in ten years. Which methods are affected, what your browser already does, and how to plan."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [security, cryptography, planning, architecture]
-draft: true
 ---
 
 Somebody at an internet node records your encrypted connections. They cannot read them. They do not mind. They store them, and wait.

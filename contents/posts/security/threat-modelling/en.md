@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [security, threat-modelling, design, teamwork]
-draft: true
 ---
 
 A new function is planned: customers can share an invoice by link. It is built in two weeks, tested, praised. A month later, somebody notices that the links are numbered: `/invoice/1041`, `/invoice/1042`. Anybody can read all the invoices.

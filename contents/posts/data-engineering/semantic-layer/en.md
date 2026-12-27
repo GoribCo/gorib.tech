@@ -1,11 +1,10 @@
 ---
 title: "The Semantic Layer: One Meaning for Every Metric"
-description: "Three people calculate the average order: 260, 300 and 500. All three made no mistake. How to define a metric in exactly one place, and why this has become twice as important since machines ask the questions."
+description: "Three people calculate the average order: 260, 300 and 500, all without a mistake. How to define a metric in one place, and why AI makes this matter more."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [data-engineering, metrics, semantic-layer, analytics]
-draft: true
 ---
 
 In the meeting, sales says: "The average order is 260." Finance says 300. The slide from marketing says 500. All three used the same table. The meeting is now about the numbers, and no longer about the shop.

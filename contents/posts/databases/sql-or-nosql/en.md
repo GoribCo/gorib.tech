@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [database, nosql, sql, system-design]
-draft: true
 ---
 
 You start a new project and search for "best database". One article says that SQL is old and does not grow. The next one says that NoSQL was a fashion. Both sound sure, and you still do not know what to install.

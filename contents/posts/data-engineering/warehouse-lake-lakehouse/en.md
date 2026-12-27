@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [data-engineering, data-warehouse, data-lake, beginners]
-draft: true
 ---
 
 The shop runs on a database. One afternoon, somebody asks it for the sales of the last three years, by product and week. The question takes two minutes. During these two minutes, customers cannot pay.

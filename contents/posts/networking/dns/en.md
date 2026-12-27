@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-26
 level: beginner
 tags: [dns, networking, system-design, beginners]
-draft: true
 ---
 
 You move your website to a new server and change the address of your domain. You see the new site at once. Your friend still sees the old one, an hour later. Did you do something wrong?

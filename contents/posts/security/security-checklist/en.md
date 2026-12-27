@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: beginner
 tags: [security, checklist, practice, beginners]
-draft: true
 ---
 
 You have read about a dozen attacks. Now comes the part that really makes your app safer: you go through **your own** project and look.

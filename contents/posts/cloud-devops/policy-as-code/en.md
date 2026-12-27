@@ -1,11 +1,10 @@
 ---
 title: "Policy as Code"
-description: "'Databases must not be reachable from the internet' is in a PDF that nobody reads. How to turn it into a check that answers in seconds, at which of four places it belongs, and how to introduce it without stopping everybody."
+description: "Nobody reads the rules in a PDF. Turn them into checks that answer in seconds, choose the right one of four places, and introduce them without stopping work."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [cloud-devops, security, policy, automation]
-draft: true
 ---
 
 In the security guideline, on page 14, it says: "Databases must not be publicly reachable." On Tuesday, somebody creates a test database and makes it public "for a moment", because it is easier. In the audit half a year later, somebody finds it. Or somebody else finds it first.

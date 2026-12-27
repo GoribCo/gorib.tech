@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [devops, alerting, slo, on-call]
-draft: true
 ---
 
 3:12. The phone: "CPU at 91 % on node-7." You get up, open the laptop, look. Everything is fast, no user notices anything. At 3:40, you are back in bed. At 4:15, the same again.

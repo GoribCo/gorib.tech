@@ -1,11 +1,10 @@
 ---
 title: "Map How People Work Today"
-description: "In the handbook, the process has five steps. In reality, it has fourteen, two of them on a yellow note. How to watch without being in the way, draw what you see, and find the place where it is worth it."
+description: "The handbook has five steps, reality has fourteen. How to watch people work without being in the way, draw what you see, and find where help is worth it."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [career, fde, customers, process]
-draft: true
 ---
 
 In the handbook: "1. Order arrives. 2. Check. 3. Approve. 4. Enter. 5. Confirm." Five steps, a clean diagram.

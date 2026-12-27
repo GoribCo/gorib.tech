@@ -1,11 +1,10 @@
 ---
 title: "Privacy by Design: Collect Less, Protect More"
-description: "What you do not collect cannot be stolen, does not have to be deleted, and needs no explanation. How privacy becomes part of the design, from the form to the backup, with a table that every project should have."
+description: "What you do not collect cannot be stolen. How privacy becomes part of the design, from the form to the backup, with a table that every project should have."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [privacy, architecture, security, data]
-draft: true
 ---
 
 A customer writes: "Please delete everything that you have stored about me." You delete the row in `customer`. Done?

@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [observability, monitoring, opentelemetry, backend]
-draft: true
 ---
 
 A customer writes: "Ordering takes ages." On your screen, it takes 200 ms. The average on the dashboard is fine. The log has 40,000 lines from this hour. Where do you begin?

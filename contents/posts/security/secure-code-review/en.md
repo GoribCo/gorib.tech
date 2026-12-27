@@ -1,11 +1,10 @@
 ---
 title: "Secure Code Review"
-description: "In a review, everybody looks at names and style. This is how to read a change with an attacker's eyes: follow the input, look for what is missing, and write comments that help."
+description: "Read a change with an attacker's eyes: follow the input, look for what is missing, and write review comments that help instead of arguing about style."
 author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [security, code-review, testing, teamwork]
-draft: true
 ---
 
 Four people looked at this change, and all of them approved it:

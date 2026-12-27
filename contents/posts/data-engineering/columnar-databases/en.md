@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2026-12-27
 level: intermediate
 tags: [data-engineering, databases, performance, duckdb]
-draft: true
 ---
 
 "Turnover per country, please." The table has two million sales. In SQLite, a good, proven database, that takes 791 ms. In DuckDB, on the same laptop, 4 ms. **Almost 200 times** as fast. With ten million rows, DuckDB needs 16 ms.

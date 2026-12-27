@@ -1,11 +1,10 @@
 ---
 title: "Should This Be AI? Choose Problems That Fit"
-description: "'We need something with AI.' Five questions that show within an hour whether a language model fits, whether three lines of code are enough, or whether the form simply has one field too many."
+description: "Five questions that show within an hour whether a language model fits, whether three lines of code are enough, or whether the form has a field too many."
 author: gorib-tech
 date: 2026-12-27
 level: advanced
 tags: [ai, product, decisions, architecture]
-draft: true
 ---
 
 A company gets 400 requests for leave a month by email. Somebody proposes an AI agent that reads the emails, understands the dates and enters them. Two weeks later, a demo runs. It is impressive. Then a new employee asks: "Why don't people enter it in a form with two dates?"
