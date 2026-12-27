@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import type { Level, Localized, Series } from '@/lib/types'
+import type { Level, Localized, SeriesSummary } from '@/lib/types'
 import { pickLang } from '@/lib/pickLang'
 import { T, useI18n } from './I18n'
 import SeriesCard from './SeriesCard'
@@ -12,7 +12,7 @@ const LEVELS: Level[] = ['beginner', 'intermediate', 'advanced']
  * "Where do I start?": the reader's goal, then (only if several series fit) how much they know → the series that fits best.
  * Goals are in contents/goals.json; a series names its own with `goal:`. Only goals that have a series are offered.
  */
-export default function SeriesFinder({ series, goals }: { series: Series[]; goals: Record<string, Localized<string>> }) {
+export default function SeriesFinder({ series, goals }: { series: SeriesSummary[]; goals: Record<string, Localized<string>> }) {
   const { locale } = useI18n()
   const [goal, setGoal] = useState('')
   const [level, setLevel] = useState<Level | ''>('')

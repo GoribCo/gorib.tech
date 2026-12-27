@@ -11,7 +11,9 @@ import { useI18n } from './I18n'
 import { riseIn } from '@/lib/motion'
 import { adSpacesOn } from '@/lib/ads'
 import { placeSponsors, type Sponsor } from '@/lib/sponsors'
-import type { Language, Level, PostItem, Topic } from '@/lib/types'
+import { factsOf } from '@/lib/facts'
+import { asset } from '@/lib/url'
+import type { Language, Level, PostFacts, PostItem, Topic } from '@/lib/types'
 
 const LEVELS: Level[] = ['beginner', 'intermediate', 'advanced']
 const AD_EVERY = 6 // posts between ad spaces in the list
@@ -20,11 +22,12 @@ const PAGE = 10 // posts the home feed shows at first, and adds with "Show more"
 /**
  * Every post with topic, level and language filters. They combine and are kept in the address (?topic=&level=&lang=),
  * so a filtered list can be shared or reloaded. Posts show the filtered language, else the visitor's site language.
- * `feed`: one column, a few posts at a time (home page).
+ * `feed`: one column, a few posts at a time (home page). With `facts`, `items` are only the first posts and `facts` tells
+ * the filters about all of them; the others are loaded from /posts.json as soon as the list needs one.
  * Otherwise the newest post large, then a grid with all the others (/posts/).
  */
-export default function PostList({ items, topics, languages, sponsors, feed = false }: {
-  items: PostItem[]; topics: Topic[]; languages: Language[]; sponsors: Sponsor[]; feed?: boolean
+export default function PostList({ items: first, facts, topics, languages, sponsors, feed = false }: {
+  items: PostItem[]; facts?: PostFacts[]; topics: Topic[]; languages: Language[]; sponsors: Sponsor[]; feed?: boolean
 }) {
   const [topic, setTopic] = useState('')
   const [lang, setLang] = useState('')
@@ -32,6 +35,11 @@ export default function PostList({ items, topics, languages, sponsors, feed = fa
   const [limit, setLimit] = useState(feed ? PAGE : Infinity)
   const { locale, t, num } = useI18n()
   const otherName = useOtherName()
+
+  const [loaded, setLoaded] = useState<PostItem[]>()
+  const [failed, setFailed] = useState(false)
+  const items = loaded ?? first
+  const all = !loaded && facts ? facts : items.map(factsOf)
 
   // Filters ⇄ address bar
   const [day, setDay] = useState(0) // own ads take turns by day; 0 until the page has loaded, as in the static HTML
@@ -41,7 +49,7 @@ export default function PostList({ items, topics, languages, sponsors, feed = fa
     const pick = (v: string | null, ok: (v: string) => boolean) => (v && ok(v) ? v : '')
     setTopic(pick(q.get('topic'), v => topics.some(g => g.slug === v)))
     setLang(pick(q.get('lang'), v => languages.some(l => l.code === v)))
-    setLevel(pick(q.get('level'), v => items.some(i => i.post.level === v)))
+    setLevel(pick(q.get('level'), v => all.some(p => p.level === v)))
     setSynced(true)
     setDay(Math.floor(Date.now() / 864e5))
   }, []) // eslint-disable-line react-hooks/exhaustive-deps -- read once on arrival
@@ -55,10 +63,17 @@ export default function PostList({ items, topics, languages, sponsors, feed = fa
     if (url !== location.pathname + location.search) history.replaceState(history.state, '', url)
   }, [synced, topic, lang, level])
 
+  // Places in the list of all posts
   const match = (g: string, l: string, lv = level) =>
-    items.filter(i => (!g || i.post.topic === g) && (!l || i.versions.some(v => v.lang === l)) && (!lv || i.post.level === lv))
+    all.flatMap((p, i) => ((!g || p.topic === g) && (!l || p.langs.includes(l)) && (!lv || p.level === lv) ? [i] : []))
   const shown = match(topic, lang)
-  const levels = LEVELS.filter(lv => items.some(i => i.post.level === lv))
+  const levels = LEVELS.filter(lv => all.some(p => p.level === lv))
+  const rows = shown.slice(0, limit).flatMap(i => items[i] ?? [])
+  const waiting = rows.length < Math.min(shown.length, limit)
+  useEffect(() => {
+    if (!waiting || failed) return
+    fetch(asset('/posts.json')).then(r => (r.ok ? r.json() : Promise.reject())).then(setLoaded).catch(() => setFailed(true))
+  }, [waiting, failed])
 
   // The menus stay on screen, so a filter can change far down the list: go back to where the list starts
   const top = useRef<HTMLElement>(null)
@@ -85,7 +100,7 @@ export default function PostList({ items, topics, languages, sponsors, feed = fa
   const lead = feed ? 0 : 1
   // Own ads follow the topics of the six posts above the space
   const spaces = Array.from({ length: Math.floor((shown.length - lead) / AD_EVERY) }, (_, k) =>
-    shown.slice(lead + k * AD_EVERY, lead + (k + 1) * AD_EVERY).map(i => i.post.topic))
+    shown.slice(lead + k * AD_EVERY, lead + (k + 1) * AD_EVERY).map(i => all[i].topic))
   const ads = placeSponsors(sponsors, spaces, day, adSpacesOn)
 
   const name = (g: Topic) => g.names?.[locale] ?? g.label
@@ -119,16 +134,17 @@ export default function PostList({ items, topics, languages, sponsors, feed = fa
       </div>
 
       <div ref={list} className={feed ? '' : 'grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3'}>
-        {shown.slice(0, limit).flatMap((i, n, list) => [
+        {rows.flatMap((i, n, list) => [
           feed ? <PostRow key={i.post.url} item={i} lang={lang || undefined} />
             : <PostCard key={i.post.url} item={i} lang={lang || undefined} description featured={n === 0} />,
           (n + 1 - lead) % AD_EVERY === 0 && n >= AD_EVERY - 1 && n < list.length - 1
             && <Ad key={`ad-${n}`} sponsor={ads[(n + 1 - lead) / AD_EVERY - 1]} lang={lang || locale} className={feed ? 'border-b border-line py-6' : 'col-span-full max-w-3xl'} />,
         ])}
       </div>
-      {shown.length > limit && (
-        <button type="button" onClick={() => setLimit(limit + PAGE)} className="mt-6 min-h-10 w-full rounded-md border border-line px-3 py-1.5 font-bold transition-colors hover:border-link">
-          {t('feed.more')}
+      {waiting && failed && <p role="status" className="mt-6">{t('feed.failed')}</p>}
+      {(waiting || shown.length > limit) && (
+        <button type="button" disabled={waiting && !failed} onClick={() => (failed ? setFailed(false) : setLimit(limit + PAGE))} className="mt-6 min-h-10 w-full rounded-md border border-line px-3 py-1.5 font-bold transition-colors hover:border-link">
+          {t(!waiting ? 'feed.more' : failed ? 'feed.retry' : 'feed.loading')}
         </button>
       )}
       {feed && shown.length > 0 && (

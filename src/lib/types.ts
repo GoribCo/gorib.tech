@@ -71,6 +71,21 @@ export interface SeriesPart {
   titles: Localized<string>
 }
 
+/** What a card of a series needs, without its parts and their posts. */
+export type SeriesSummary = Pick<Series, 'slug' | 'level' | 'goal' | 'total'> & {
+  text: Localized<{ title: string; description: string }>
+  published: string[] // "{topic}/{slug}" of its published posts
+}
+
+/** /continue.json: what "Continue reading" on the home page needs of a series. A part without `posts` is not published. */
+export interface SeriesOutline {
+  titles: Localized<string>
+  parts: { n: number; key: string; posts?: Localized<{ url: string; title: string }> }[]
+}
+
+/** What the filters of the post list need of a post. */
+export interface PostFacts { topic: string; level: Level | ''; langs: string[] }
+
 export interface SeriesStage {
   titles: Localized<string>
   parts: SeriesPart[]
