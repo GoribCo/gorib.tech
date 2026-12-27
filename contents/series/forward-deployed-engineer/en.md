@@ -7,8 +7,8 @@ draft: true
 stages:
   - title: "Understand the role"
     parts:
-      - planned: "What a Forward Deployed Engineer Does"
-      - planned: "FDE, Solutions Engineer or Consultant: The Differences"
+      - post: career/what-an-fde-does
+      - post: career/fde-or-solutions-engineer
   - title: "The engineering you need first"
     parts:
       - post: programming/python-basics
@@ -21,40 +21,40 @@ stages:
       - post: ai/rag-basics
   - title: "Find the real problem"
     parts:
-      - planned: "Customer Discovery: Ask Before You Build"
-      - planned: "Map How People Work Today"
-      - planned: "Break a Vague Problem into Parts You Can Build"
-      - planned: "Should This Be AI? Choose Problems That Fit"
-      - planned: "Write a Scope of Work: Goals, Limits and Success"
+      - post: career/customer-discovery
+      - post: career/map-how-people-work
+      - post: career/break-down-a-vague-problem
+      - post: ai/should-this-be-ai
+      - post: career/scope-of-work
   - title: "Work inside the customer's systems"
     parts:
       - post: programming/read-unfamiliar-code
-      - planned: "Messy Customer Data: Explore, Match and Clean"
-      - planned: "Connect to a System with No Good API"
+      - post: data-engineering/messy-customer-data
+      - post: backend/system-without-a-good-api
       - post: security/oauth-and-openid-connect
-      - planned: "Deploy in a Customer's Cloud or Private Network"
-      - planned: "Pass a Customer's Security Review"
+      - post: cloud-devops/deploy-in-a-customers-cloud
+      - post: career/pass-a-security-review
   - title: "From prototype to production"
     parts:
-      - planned: "Build a Useful Prototype in Days"
+      - post: programming/useful-prototype-in-days
       - post: ai/tool-use
       - post: ai/evaluation-set
       - post: ai/guardrails
       - post: backend/observability
   - title: "Make it last"
     parts:
-      - planned: "Give a Demo That Leads to a Decision"
-      - planned: "Explain Technical Problems to Any Audience"
-      - planned: "Say No, Reset Expectations and Keep Trust"
-      - planned: "Help People Adopt a New Tool, and Measure the Result"
-      - planned: "Hand Over a Project So It Works Without You"
-      - planned: "Turn One Customer's Solution into a Product Feature"
+      - post: career/demo-that-leads-to-a-decision
+      - post: career/explain-technical-problems
+      - post: career/say-no-and-keep-trust
+      - post: career/help-people-adopt-a-tool
+      - post: career/hand-over-a-project
+      - post: programming/one-customer-to-product-feature
   - title: "Getting the job"
     parts:
-      - planned: "Build an FDE Portfolio Project with a Real User"
+      - post: career/fde-portfolio-project
       - post: career/cv-and-github-profile
-      - planned: "The Decomposition Interview: Practise with Open Problems"
-      - planned: "The Forward Deployed Engineer Interview: What to Expect"
+      - post: career/decomposition-interview
+      - post: career/fde-interview
 ---
 
 **Who it is for:** developers who like building software and talking to the people who use it. A forward deployed engineer (FDE) works closely with a customer, often inside the customer's team, and is responsible for a solution from the first conversation to daily use.

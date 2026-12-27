@@ -7,37 +7,37 @@ draft: true
 stages:
   - title: "Decide well"
     parts:
-      - planned: "Should This Be AI? Choose Problems That Fit"
+      - post: ai/should-this-be-ai
       - post: ai/architecture-for-ai-features
-      - planned: "Buy, Host or Train: Choose a Model Strategy"
+      - post: ai/buy-host-or-train
   - title: "Inside the models"
     parts:
-      - planned: "Transformers and Attention in Depth"
-      - planned: "Post-Training: How Models Learn to Follow Instructions"
-      - planned: "Adapt a Model with LoRA and Distillation"
+      - post: ai/transformers-and-attention
+      - post: ai/post-training
+      - post: ai/adapt-a-model
   - title: "Serve models"
     parts:
-      - planned: "How Model Serving Works: Batching, KV Cache and Quantization"
+      - post: ai/model-serving
       - post: ai/gpu-and-ai-workloads
-      - planned: "Route Requests Between Models"
+      - post: ai/route-between-models
   - title: "Agents at scale"
     parts:
-      - planned: "Multi-Agent Systems: Benefits and Costs"
-      - planned: "Long-Running Agents: State, Recovery and Limits"
-      - planned: "Security for AI Agents and Tools"
+      - post: ai/multi-agent-systems
+      - post: ai/long-running-agents
+      - post: security/ai-agent-security
   - title: "Quality at scale"
     parts:
-      - planned: "An Evaluation Platform for Many Teams"
-      - planned: "Online Experiments for AI Features"
-      - planned: "Learn from User Feedback Without Fooling Yourself"
+      - post: ai/evaluation-platform
+      - post: ai/online-experiments
+      - post: ai/learn-from-feedback
   - title: "Rules and leadership"
     parts:
-      - planned: "AI Risk Management: NIST AI RMF and ISO/IEC 42001"
-      - planned: "AI Laws Around the World: What Engineers Need to Know"
-      - planned: "Red Teaming an AI System"
+      - post: ai/ai-risk-management
+      - post: ai/ai-laws
+      - post: ai/red-team-an-ai-system
       - post: system-design/architecture-decision-records
       - post: career/lead-without-authority
-      - planned: "The Senior AI Engineer Interview"
+      - post: career/senior-ai-engineer-interview
 ---
 
 **Who it is for:** experienced AI, software or machine learning engineers who lead the design of AI systems.

@@ -10,7 +10,7 @@ draft: true
 
 The team has got a GPU server. On the dashboard: "GPU utilisation 95 %". Great! Until somebody calculates that it answers three requests a second and could answer forty. The number was right. It only says that **something** was running, and not whether it was sensible.
 
-GPUs turn almost all habits from running normal services upside down. They are expensive, scarce, start slowly, and are hard to divide. This post is about operation. How a model serves its answers from the inside is explained in How Model Serving Works.
+GPUs turn almost all habits from running normal services upside down. They are expensive, scarce, start slowly, and are hard to divide. This post is about operation. How a model serves its answers from the inside is explained in [How Model Serving Works](/en/ai/model-serving/).
 
 ## First: do you need your own?
 
@@ -23,7 +23,7 @@ It is worth it if at least one of these is true:
 - You need a model of your own that nobody offers.
 - You are training.
 
-At 200 requests a day, no calculation comes out in favour of a GPU of your own. More about this in Buy, Host or Train.
+At 200 requests a day, no calculation comes out in favour of a GPU of your own. More about this in [Buy, Host or Train](/en/ai/buy-host-or-train/).
 
 ## The memory decides
 

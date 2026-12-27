@@ -151,7 +151,7 @@ If somebody can answer these eleven questions, the feature is ready. If not, it 
 - **Rules only in the prompt.**
 - **Every team with its own key.**
 - **No evaluation**, and therefore no change any more.
-- **AI for something that three lines of code can do.**
+- **AI for something that three lines of code can do. See [Should This Be AI?](/en/ai/should-this-be-ai/).**
 
 ## Summary
 

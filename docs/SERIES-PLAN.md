@@ -2,7 +2,7 @@
 
 Updated 27 December 2026.
 
-Gorib.tech gets 22 new series: seven roles, each at three levels, and one extra role, Forward Deployed Engineer. All 22 roadmaps exist in English as drafts. They need 362 new posts and reuse 22 that are already published. The series marked "drafted" in the tables below are written in English and wait for review. The next one is Become a Security Architect.
+Gorib.tech gets 22 new series: seven roles, each at three levels, and one extra role, Forward Deployed Engineer. All 22 roadmaps exist in English as drafts. They need 362 new posts and reuse 22 that are already published. All 362 are now written in English, as drafts, and wait for review. After that come the translations.
 
 The parts of each series are in its own file in `contents/series/`, not here, so there is only one list to keep up to date.
 
@@ -43,16 +43,16 @@ The parts of each series are in its own file in `contents/series/`, not here, so
 | 17 | [Become a Senior Software Engineer](../contents/series/senior-software-engineer/en.md) | 18 | 1 | 16 | English draft | All 16 drafted |
 | 18 | [Become a Senior Data Engineer or Data Architect](../contents/series/senior-data-engineer/en.md) | 20 | 0 | 16 | English draft | All 16 drafted |
 | 19 | [Become a Senior SRE or Platform Architect](../contents/series/senior-sre-platform-engineer/en.md) | 21 | 0 | 14 | English draft | All 14 drafted |
-| 20 | [Become a Security Architect](../contents/series/security-architect/en.md) | 19 | 0 | 17 | English draft | Not started |
-| 21 | [Become a Senior AI Engineer or AI Architect](../contents/series/senior-ai-engineer/en.md) | 21 | 0 | 16 | English draft | Not started |
+| 20 | [Become a Security Architect](../contents/series/security-architect/en.md) | 19 | 0 | 17 | English draft | All 17 drafted |
+| 21 | [Become a Senior AI Engineer or AI Architect](../contents/series/senior-ai-engineer/en.md) | 21 | 0 | 16 | English draft | All 16 drafted |
 
 ### Extra role
 
 | # | Series | Parts | Already published | New posts | Roadmap | Posts |
 | --- | --- | --- | --- | --- | --- | --- |
-| 22 | [Become a Forward Deployed Engineer (FDE)](../contents/series/forward-deployed-engineer/en.md) | 36 | 3 | 20 | English draft | Not started |
+| 22 | [Become a Forward Deployed Engineer (FDE)](../contents/series/forward-deployed-engineer/en.md) | 36 | 3 | 20 | English draft | All 20 drafted |
 
-It is at mid level, and shares parts with the junior, mid-level and senior series. It is last only because it was added last: its 20 own posts can be written earlier.
+It is at mid level, and shares parts with the junior, mid-level and senior series. It is last only because it was added last.
 
 New posts per level: 106 junior, 127 mid level, 109 senior, and 20 for the extra role. All junior series come first, because the higher levels build on them.
 
@@ -428,6 +428,68 @@ The 15 missing posts, in the order of the roadmap:
 - [x] Healthy On-Call for a Whole Organisation
 - [x] The Senior SRE and Platform Interview
 
+## Twentieth series: Become a Security Architect
+
+- [x] Security Risk: Decide What to Protect First
+- [x] NIST CSF 2.0 and ISO/IEC 27001: What They Ask For
+- [x] Identity Architecture: People, Services and AI Agents
+- [x] Key Management: Create, Store and Rotate Keys
+- [x] Post-Quantum Cryptography: Plan the Move
+- [x] Secure Multi-Tenant Systems
+- [x] Cloud Security Architecture
+- [x] A Secure Development Lifecycle with NIST SSDF
+- [x] Security Champions: Grow Security in Every Team
+- [x] Security for AI Agents and Tools
+- [x] MITRE ATT&CK: Know How Attackers Work
+- [x] Design Detection and Security Monitoring
+- [x] Prepare for a Serious Incident
+- [x] Ransomware: Limit the Damage and Recover
+- [x] Security Laws for Software Products
+- [x] Explain Security Risk to Leaders
+- [x] The Security Architect Interview
+
+## Twenty-first series: Become a Senior AI Engineer or AI Architect
+
+- [x] Should This Be AI? Choose Problems That Fit
+- [x] Buy, Host or Train: Choose a Model Strategy
+- [x] Transformers and Attention in Depth
+- [x] Post-Training: How Models Learn to Follow Instructions
+- [x] Adapt a Model with LoRA and Distillation
+- [x] How Model Serving Works: Batching, KV Cache and Quantization
+- [x] Route Requests Between Models
+- [x] Multi-Agent Systems: Benefits and Costs
+- [x] Long-Running Agents: State, Recovery and Limits
+- [x] An Evaluation Platform for Many Teams
+- [x] Online Experiments for AI Features
+- [x] Learn from User Feedback Without Fooling Yourself
+- [x] AI Risk Management: NIST AI RMF and ISO/IEC 42001
+- [x] AI Laws Around the World: What Engineers Need to Know
+- [x] Red Teaming an AI System
+- [x] The Senior AI Engineer Interview
+
+## Twenty-second series: Become a Forward Deployed Engineer (FDE)
+
+- [x] What a Forward Deployed Engineer Does
+- [x] FDE, Solutions Engineer or Consultant: The Differences
+- [x] Customer Discovery: Ask Before You Build
+- [x] Map How People Work Today
+- [x] Break a Vague Problem into Parts You Can Build
+- [x] Write a Scope of Work: Goals, Limits and Success
+- [x] Messy Customer Data: Explore, Match and Clean
+- [x] Connect to a System with No Good API
+- [x] Deploy in a Customer's Cloud or Private Network
+- [x] Pass a Customer's Security Review
+- [x] Build a Useful Prototype in Days
+- [x] Give a Demo That Leads to a Decision
+- [x] Explain Technical Problems to Any Audience
+- [x] Say No, Reset Expectations and Keep Trust
+- [x] Help People Adopt a New Tool, and Measure the Result
+- [x] Hand Over a Project So It Works Without You
+- [x] Turn One Customer's Solution into a Product Feature
+- [x] Build an FDE Portfolio Project with a Real User
+- [x] The Decomposition Interview: Practise with Open Problems
+- [x] The Forward Deployed Engineer Interview: What to Expect
+
 ## How each series is made
 
 1. **Write one post at a time**, in English, with `draft: true`, following the [writing guide](../contents/WRITING-GUIDE.md).
@@ -462,5 +524,6 @@ Checked on 26 December 2026. Check again when writing a post.
 | Passwords and sign-in | NIST SP 800-63B-4 (July 2025) | [NIST](https://csrc.nist.gov/pubs/sp/800/63/b/4/final) |
 | Connecting AI to tools | Model Context Protocol, 2026-07-28 | [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28) |
 | Delivery metrics | DORA's five metrics, not the older four | [DORA](https://dora.dev/guides/dora-metrics/) |
+| Risk management for AI | NIST AI RMF 1.0. Version 2.0 is a draft, comments until 8 February 2027 | [NIST](https://www.nist.gov/itl/ai-risk-management-framework) |
 
-Other standards named in the roadmaps (NIST CSF and SSDF, ISO/IEC 27001 and 42001, NIST AI RMF, SLSA, OWASP ASVS and API Top 10) still need their current edition checked when their post is written.
+**Posts that go out of date first**, because dates in them are still moving. Look at these before publishing, and then every three months: `ai/ai-laws`, `ai/ai-risk-management`, `security/security-laws`, `security/privacy-laws`, `security/post-quantum-cryptography`, `security/secure-development-lifecycle`.

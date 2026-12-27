@@ -28,7 +28,7 @@ For most companies, it comes down to **a few**, divided along lines where a sepa
 
 1. **Test and production.** Always. This is the first and most important cut.
 2. **Regions**, if you need them for customers or for reliability.
-3. **Different trust:** foreign code, payment data, strict rules. (Secure Multi-Tenant Systems)
+3. **Different trust:** foreign code, payment data, strict rules. ([Secure Multi-Tenant Systems](/en/security/multi-tenant-systems/))
 4. **Different needs:** GPUs, very large batch jobs.
 5. **Two of the same kind in production**, if the service has to survive the failure or the update of a cluster.
 

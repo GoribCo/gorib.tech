@@ -203,7 +203,7 @@ Whoever wants a rule also takes care of the questions about it. This limits the 
 
 ## Evidence for auditors
 
-A pleasant side effect. "How do you make sure that all databases are encrypted?" Before: 40 screenshots. Now: here is the rule, here are its tests, here is the log since January, here are the two exceptions with a reason. Many standards ask for exactly that. (NIST CSF and ISO 27001)
+A pleasant side effect. "How do you make sure that all databases are encrypted?" Before: 40 screenshots. Now: here is the rule, here are its tests, here is the log since January, here are the two exceptions with a reason. Many standards ask for exactly that. ([NIST CSF and ISO 27001](/en/security/nist-csf-and-iso-27001/))
 
 ## Common mistakes
 

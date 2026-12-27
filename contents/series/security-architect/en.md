@@ -7,33 +7,33 @@ draft: true
 stages:
   - title: "Risk first"
     parts:
-      - planned: "Security Risk: Decide What to Protect First"
-      - planned: "NIST CSF 2.0 and ISO/IEC 27001: What They Ask For"
+      - post: security/security-risk
+      - post: security/nist-csf-and-iso-27001
   - title: "Architecture"
     parts:
       - post: security/zero-trust
-      - planned: "Identity Architecture: People, Services and AI Agents"
-      - planned: "Key Management: Create, Store and Rotate Keys"
-      - planned: "Post-Quantum Cryptography: Plan the Move"
-      - planned: "Secure Multi-Tenant Systems"
-      - planned: "Cloud Security Architecture"
+      - post: security/identity-architecture
+      - post: security/key-management
+      - post: security/post-quantum-cryptography
+      - post: security/multi-tenant-systems
+      - post: security/cloud-security-architecture
   - title: "A secure way to build"
     parts:
-      - planned: "A Secure Development Lifecycle with NIST SSDF"
-      - planned: "Security Champions: Grow Security in Every Team"
-      - planned: "Security for AI Agents and Tools"
+      - post: security/secure-development-lifecycle
+      - post: security/security-champions
+      - post: security/ai-agent-security
   - title: "Detect and respond"
     parts:
-      - planned: "MITRE ATT&CK: Know How Attackers Work"
-      - planned: "Design Detection and Security Monitoring"
-      - planned: "Prepare for a Serious Incident"
-      - planned: "Ransomware: Limit the Damage and Recover"
+      - post: security/mitre-attack
+      - post: security/detection-and-monitoring
+      - post: security/prepare-for-a-serious-incident
+      - post: security/ransomware
   - title: "Law and leadership"
     parts:
       - post: security/privacy-laws
-      - planned: "Security Laws for Software Products"
-      - planned: "Explain Security Risk to Leaders"
-      - planned: "The Security Architect Interview"
+      - post: security/security-laws
+      - post: security/explain-risk-to-leaders
+      - post: career/security-architect-interview
 ---
 
 **Who it is for:** experienced security or software engineers who set the security direction for systems and teams.

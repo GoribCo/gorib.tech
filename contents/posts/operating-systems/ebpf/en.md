@@ -92,7 +92,7 @@ Perhaps without knowing it. eBPF is the engine in many tools today:
 - **Network:** Cilium distributes traffic in Kubernetes, and enforces rules, without long lists of iptables. Large providers fend off attacks with it before the packet reaches the normal network path (XDP).
 - **Observation without changing code:** agents that recognise HTTP and SQL from the outside, and produce metrics and traces from them. For old programs that nobody can touch any more, this is a gift. OpenTelemetry has tools for this too.
 - **Continuous profiling:** 20 to 100 times a second, look at what is running, on **all** machines, always. For about 1 % CPU, you can later ask: "What did the service do on Tuesday at 14:03?"
-- **Security:** Tetragon and Falco notice when a web server suddenly starts a shell. (Detection)
+- **Security:** Tetragon and Falco notice when a web server suddenly starts a shell. ([Detection](/en/security/detection-and-monitoring/))
 
 So for most, the answer is: do not learn to program eBPF, but know what it can do, and choose good tools.
 

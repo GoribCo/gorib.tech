@@ -43,7 +43,7 @@ The word "disaster" makes us think of a burning data centre. The list, sorted by
 
 1. Somebody deletes or destroys something. Or a faulty release writes nonsense.
 2. A service of the cloud provider fails for a few hours.
-3. An attacker encrypts or deletes. (Ransomware)
+3. An attacker encrypts or deletes. ([Ransomware](/en/security/ransomware/))
 4. A certificate, a domain or a payment expires.
 5. A whole region fails.
 6. A provider is suddenly gone or blocks your account.
@@ -135,7 +135,7 @@ Region 1 is up again. Now, do not hurry. Moving back is a second move, with the 
 
 ## Duties
 
-In some industries, this is not voluntary. Banks in the EU, for example, must test their digital resilience regularly under DORA (the regulation, not the research programme), and other laws have similar demands. (Security Laws) The evidence is the protocol of the exercise. You have it anyway.
+In some industries, this is not voluntary. Banks in the EU, for example, must test their digital resilience regularly under DORA (the regulation, not the research programme), and other laws have similar demands. ([Security Laws](/en/security/security-laws/)) The evidence is the protocol of the exercise. You have it anyway.
 
 ## Common mistakes
 

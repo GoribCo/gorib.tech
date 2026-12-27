@@ -74,7 +74,7 @@ They do not grant anything. They only say what is impossible at all. Everything 
 - **Emergency access** that works without the company login, for the case that this one is down. Two people, a loud alarm at every use, tried out twice a year.
 - Pipelines identify themselves with short-lived tokens (OIDC), not with stored keys.
 
-More on this in Identity Architecture.
+More on this in [Identity Architecture](/en/security/identity-architecture/).
 
 ## Networks: think ahead once
 
