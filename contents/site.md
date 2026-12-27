@@ -10,7 +10,8 @@ keywords: [programming, system design, databases, networking, devops, learn prog
 # Empty values are hidden. Without an email or any link, the Contact page is hidden too.
 email: ""
 repository: ""                            # https://github.com/owner/name. "Report a mistake" under each post opens an issue there; without it, an email
+googleVerification: ""                    # the code from Google Search Console (README → Search engines and AI tools)
 links:                                    # any label: https:// link, e.g. GitHub: "https://github.com/…"
 ---
 
-Gorib.tech is a free tech blog. "Gorib" (গরিব) is Bengali for "poor", and the mission is good tech knowledge for everyone, whatever their income. It has two kinds of content: posts, which each explain one subject, and series, which put posts in order as a path to a role or a skill. Posts are written with AI help and reviewed by a person.
+Gorib.tech is a free tech blog. "Gorib" (গরিব) is Bengali for "poor", and the mission is good tech knowledge for everyone, whatever their income. It has two kinds of content: posts, which each explain one subject, and series, which put posts in order as a path to a role or a skill. Posts are written with AI help, and not all of them have been reviewed by a person yet.

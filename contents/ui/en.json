@@ -61,6 +61,7 @@
   "series.empty": "The first series is being prepared. Until then, start with the posts.",
   "lang.title": "Tech posts in English",
   "lang.topicTitle": "{topic} posts in English",
+  "lang.topicDescription": "Free posts about {topic}, explained in simple words: {titles}.",
   "author.none": "No posts yet.",
   "level.beginner": "Beginner",
   "level.intermediate": "Intermediate",

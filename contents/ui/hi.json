@@ -61,6 +61,7 @@
   "series.empty": "पहली सीरीज़ तैयार हो रही है। तब तक पोस्ट से शुरुआत करें।",
   "lang.title": "हिन्दी में टेक पोस्ट",
   "lang.topicTitle": "{topic}: हिन्दी पोस्ट",
+  "lang.topicDescription": "{topic} पर आसान भाषा में मुफ़्त पोस्ट: {titles}।",
   "author.none": "अभी कोई पोस्ट नहीं है।",
   "level.beginner": "शुरुआती",
   "level.intermediate": "मध्यम",

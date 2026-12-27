@@ -24,6 +24,7 @@ Next.js 16 App Router with `output: 'export'` and `trailingSlash`, React 19, Typ
 
 - `src/lib/content.ts`: every loader. Use `process.cwd()`, never `__dirname`.
 - `src/components/Markdown.tsx`: all Markdown. `renderPost()` also returns the headings for the table of contents.
+- `src/lib/metadata.ts`: the metadata of every page except posts goes through `pageMetadata()`; with only a `title`, a shared link shows the home page's title. `scripts/set-html-lang.mjs` corrects `<html lang>` after the build. Tags with fewer than three posts are `noindex` (`isThinTag()`).
 - Routes are built from data (`generateStaticParams`, `dynamicParams = false`). Wrap params that can be empty in `orPlaceholder()`: a static export fails on a route with no pages.
 - Pictures of posts and own ads lie beside their text in `contents/` and are named there by file name only. `mediaPath()` turns that into `/media/…`, which `src/app/media/` serves from `getMedia()` (no drafts). `public/` is only for icons and the like.
 - Paths to files in `public/` go through `asset()`, absolute URLs through `absUrl()` (`src/lib/url.ts`), so the GitHub Pages base path works.

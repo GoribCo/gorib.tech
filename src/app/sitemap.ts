@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { getAllPosts, getAuthors, getAllSeries, getTopics, getLanguages, getTags, getTranslations } from '@/lib/content'
+import { getAllPosts, getAuthors, getAllSeries, getTopics, getLanguages, getTags, getTranslations, isThinTag } from '@/lib/content'
 import { hasContact } from '@/components/ContactInfo'
 import config from '@/config'
 
@@ -8,7 +8,8 @@ export const dynamic = 'force-static'
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = config.url.site
   const posts = getAllPosts()
-  const newest = (ws: { date: string }[]) => ws.map(w => w.date).sort().at(-1) || undefined
+  const changed = (w: { date: string; updated: string }) => w.updated || w.date
+  const newest = (ws: { date: string; updated: string }[]) => ws.map(changed).sort().at(-1) || undefined
   const entry = (u: string, lastModified?: string) => ({ url: base + u, lastModified })
 
   return [
@@ -24,11 +25,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...getTopics(l.code).map(g => entry(`/${l.code}/${g.slug}/`, newest(posts.filter(w => w.lang === l.code && w.topic === g.slug)))),
     ]),
     ...posts.map(w => ({
-      ...entry(w.url, w.date),
+      ...entry(w.url, changed(w)),
       alternates: { languages: Object.fromEntries(getTranslations(w.topic, w.slug).map(l => [l.code, `${base}/${l.code}/${w.topic}/${w.slug}/`])) },
     })),
     ...getAuthors().map(a => entry(`/authors/${a.slug}/`, newest(a.posts))),
     ...getAllSeries().map(c => entry(`/series/${c.slug}/`, newest(c.items.map(i => i.post)))),
-    ...getTags().map(t => entry(`/tags/${t.slug}/`, newest(t.items.map(i => i.post)))),
+    ...getTags().filter(t => !isThinTag(t)).map(t => entry(`/tags/${t.slug}/`, newest(t.items.map(i => i.post)))),
   ]
 }

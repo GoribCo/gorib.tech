@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getAuthor, getAuthors, groupTranslations } from '@/lib/content'
 import type { Author } from '@/lib/types'
+import { pageMetadata } from '@/lib/metadata'
 import { pickLang } from '@/lib/pickLang'
 import AuthorAvatar from '@/components/AuthorAvatar'
 import PostCard from '@/components/PostCard'
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params
   const a = getAuthor(slug)
   if (!a) return {}
-  return { title: a.name, description: a.text[pickLang(a.text, 'en')].tagline || `Posts by ${a.name}`, alternates: { canonical: `/authors/${slug}/` } }
+  return pageMetadata({ title: a.name, description: a.text[pickLang(a.text, 'en')].tagline || `Posts by ${a.name}`, path: `/authors/${slug}/` })
 }
 
 export default async function AuthorPage({ params }: { params: Promise<Params> }) {

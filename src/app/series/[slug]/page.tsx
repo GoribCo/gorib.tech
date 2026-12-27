@@ -10,6 +10,7 @@ import Markdown from '@/components/Markdown'
 import PageHeader, { READING } from '@/components/PageHeader'
 import { absUrl } from '@/lib/url'
 import { breadcrumbs } from '@/lib/breadcrumbs'
+import { pageMetadata } from '@/lib/metadata'
 
 export const dynamicParams = false
 
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const s = getAllSeries().find(x => x.slug === slug)
   if (!s) return {}
   const { title, description } = s.text[pickLang(s.text, 'en')]
-  return { title, description, alternates: { canonical: `/series/${slug}/` } }
+  return pageMetadata({ title, description, path: `/series/${slug}/` })
 }
 
 export default async function SeriesPage({ params }: { params: Promise<Params> }) {

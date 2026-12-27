@@ -208,6 +208,9 @@ export function getTags(): { slug: string; items: PostItem[] }[] {
   return slugs.map(slug => ({ slug, items: grouped.filter(i => i.post.tags.includes(slug)) }))
 }
 
+/** Too few posts to be a useful search result: the tag's page works, but is kept out of search engines and the sitemap. */
+export const isThinTag = (t: { items: PostItem[] }) => t.items.length < 3
+
 // ── Authors ─────────────────────────────────────────────────────────────
 
 /** Everyone with a folder in contents/authors/ plus anyone named in a post's `author` without one. */
@@ -316,6 +319,7 @@ export function getSite() {
     email: str(data.email),
     repository: str(data.repository).replace(/\/+$/, ''),
     links: strMap(data.links),
+    googleVerification: str(data.googleVerification),
   }
 }
 

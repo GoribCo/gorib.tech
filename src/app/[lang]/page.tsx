@@ -4,6 +4,7 @@ import { getLanguage, getLanguages, getPosts, getSite, groupTranslations, uiText
 import PostCard from '@/components/PostCard'
 import PageHeader from '@/components/PageHeader'
 import { T } from '@/components/I18n'
+import { hreflang, pageMetadata } from '@/lib/metadata'
 import { asset } from '@/lib/url'
 
 export const dynamicParams = false
@@ -16,11 +17,13 @@ export function generateStaticParams(): Params[] {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { lang } = await params
-  return {
+  return pageMetadata({
     title: uiText(lang, 'lang.title'),
     description: uiText(lang, 'home.intro', { name: getSite().name }),
-    alternates: { canonical: `/${lang}/`, languages: { ...Object.fromEntries(getLanguages().map(l => [l.code, `/${l.code}/`])), 'x-default': '/en/' } },
-  }
+    path: `/${lang}/`,
+    lang,
+    languages: hreflang(getLanguages().map(l => l.code), code => `/${code}/`),
+  })
 }
 
 export default async function LanguagePage({ params }: { params: Promise<Params> }) {

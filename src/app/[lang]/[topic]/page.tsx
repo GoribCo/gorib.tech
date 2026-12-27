@@ -5,6 +5,7 @@ import PostCard from '@/components/PostCard'
 import PageHeader from '@/components/PageHeader'
 import JsonLd from '@/components/JsonLd'
 import { breadcrumbs } from '@/lib/breadcrumbs'
+import { hreflang, pageMetadata } from '@/lib/metadata'
 
 export const dynamicParams = false
 
@@ -18,13 +19,18 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { lang, topic } = await params
   const g = getTopics(lang).find(x => x.slug === topic)
   if (!g) return {}
-  return {
+  // The newest titles, as many as fit in a search result (about 160 characters), but at least one
+  const describe = (titles: string[]) => uiText(lang, 'lang.topicDescription', { topic: g.label, titles: titles.join('; ') })
+  const titles = getPosts(lang, topic).map(p => p.title)
+  let n = 1
+  while (n < titles.length && describe(titles.slice(0, n + 1)).length <= 160) n++
+  return pageMetadata({
     title: uiText(lang, 'lang.topicTitle', { topic: g.label }),
-    alternates: {
-      canonical: `/${lang}/${topic}/`,
-      languages: Object.fromEntries(getLanguages().filter(l => getPosts(l.code, topic).length).map(l => [l.code, `/${l.code}/${topic}/`])),
-    },
-  }
+    description: describe(titles.slice(0, n)),
+    path: `/${lang}/${topic}/`,
+    lang,
+    languages: hreflang(getLanguages().filter(l => getPosts(l.code, topic).length).map(l => l.code), code => `/${code}/${topic}/`),
+  })
 }
 
 export default async function TopicPage({ params }: { params: Promise<Params> }) {

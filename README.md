@@ -179,6 +179,20 @@ The address comes from the Pages settings, so nothing in the code changes betwee
 
 A `CNAME` file is not needed, because the site is published by GitHub Actions. GitHub's own guide: [Managing a custom domain for your GitHub Pages site](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
+## Search engines and AI tools
+
+The build makes `sitemap.xml`, `robots.txt`, `llms.txt`, one RSS feed per language, and the titles, descriptions and structured data of every page. What you do yourself:
+
+1. **Google Search Console** ([search.google.com/search-console](https://search.google.com/search-console)): add the site's full address as a "URL prefix" property and choose "HTML tag". Put only the code inside `content="…"` into `googleVerification` in `contents/site.md`, deploy, then press Verify. Submit `sitemap.xml` under Sitemaps.
+2. **Bing Webmaster Tools** ([bing.com/webmasters](https://www.bing.com/webmasters)): import the site from Search Console.
+3. **Changed a post?** Set `updated: YYYY-MM-DD` in it. The sitemap and the post tell search engines that date.
+
+Good to know:
+
+- Crawlers read `robots.txt` only at the root of a domain. Under `goribco.github.io/gorib.tech/` nobody reads it, so submit the sitemap by hand until the site has its own domain.
+- The page of a tag with fewer than three posts works, but is kept out of search engines and the sitemap. It is added by itself when the third post is published.
+- Keep the `description` of a post under about 160 characters, because search results cut longer ones.
+
 ## Analytics
 
 The site has no analytics, and the Privacy page says so. Before setting `NEXT_PUBLIC_GA_ID` (as a repository secret), update the Privacy page in every language and add a consent prompt.

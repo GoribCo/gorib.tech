@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getPage } from '@/lib/content'
+import { pageMetadata } from '@/lib/metadata'
 import { pickLang } from '@/lib/pickLang'
 import JsonLd from './JsonLd'
 import Local from './Local'
@@ -41,7 +42,7 @@ export function markdownPage(slug: string, Extra?: (() => React.ReactNode) | nul
     generateMetadata(): Metadata {
       const versions = getPage(slug)
       const p = versions?.[pickLang(versions, 'en')]
-      return { title: p?.title, description: p?.description, alternates: { canonical: `/${slug}/` } }
+      return pageMetadata({ title: p?.title, description: p?.description, path: `/${slug}/` })
     },
     Page() {
       const versions = getPage(slug)

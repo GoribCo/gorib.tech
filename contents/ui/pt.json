@@ -61,6 +61,7 @@
   "series.empty": "A primeira série está sendo preparada. Enquanto isso, comece pelos artigos.",
   "lang.title": "Artigos de tecnologia em português",
   "lang.topicTitle": "Artigos de {topic} em português",
+  "lang.topicDescription": "Artigos gratuitos sobre {topic}, explicados em linguagem simples: {titles}.",
   "author.none": "Ainda não há artigos.",
   "level.beginner": "Iniciante",
   "level.intermediate": "Intermediário",

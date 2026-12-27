@@ -54,13 +54,12 @@ export const metadata: Metadata = {
     images: [{ url: '/og/site.png', width: 1200, height: 630 }],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: site.title,
-    description: site.description,
+    card: 'summary_large_image', // title, description and picture come from each page's openGraph
   },
   alternates: {
     canonical: config.url.site,
   },
+  ...(site.googleVerification && { verification: { google: site.googleVerification } }),
   // AdSense finds the site by this tag; the ad script itself loads after the page (see the body)
   ...(adsOn && { other: { 'google-adsense-account': config.ads.client } }),
   robots: {

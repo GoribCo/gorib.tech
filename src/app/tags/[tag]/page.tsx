@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getTags } from '@/lib/content'
+import { getTags, isThinTag } from '@/lib/content'
+import { pageMetadata } from '@/lib/metadata'
 import { orPlaceholder } from '@/lib/staticParams'
 import PostCard from '@/components/PostCard'
 import PageHeader from '@/components/PageHeader'
@@ -15,7 +16,8 @@ export function generateStaticParams(): Params[] {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { tag } = await params
-  return { title: `#${tag}`, description: `Posts about ${tag.replace(/-/g, ' ')}`, alternates: { canonical: `/tags/${tag}/` } }
+  const t = getTags().find(x => x.slug === tag)
+  return pageMetadata({ title: `#${tag}`, description: `Posts about ${tag.replace(/-/g, ' ')}`, path: `/tags/${tag}/`, index: !!t && !isThinTag(t) })
 }
 
 export default async function TagPage({ params }: { params: Promise<Params> }) {

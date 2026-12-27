@@ -17,15 +17,12 @@ import { placeSponsors } from '@/lib/sponsors'
 import { absAsset, absUrl, asset } from '@/lib/url'
 import { READING } from '@/components/PageHeader'
 import { breadcrumbs } from '@/lib/breadcrumbs'
+import { hreflang } from '@/lib/metadata'
 import { pickLang } from '@/lib/pickLang'
 
 const site = getSite()
 
 export const dynamicParams = false
-
-/** hreflang links, plus x-default: the English version when there is one */
-const hreflang = (codes: string[], path: (code: string) => string) =>
-  Object.fromEntries([...codes.map(c => [c, path(c)]), ...(codes.length ? [['x-default', path(codes.includes('en') ? 'en' : codes[0])]] : [])])
 
 type Params = { lang: string; topic: string; slug: string }
 

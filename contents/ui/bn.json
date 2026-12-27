@@ -58,6 +58,7 @@
   "series.empty": "প্রথম সিরিজ তৈরি হচ্ছে। ততদিন পোস্টগুলো দিয়ে শুরু করতে পারেন।",
   "lang.title": "বাংলায় প্রযুক্তির লেখা",
   "lang.topicTitle": "{topic}: বাংলা লেখা",
+  "lang.topicDescription": "{topic} নিয়ে সহজ ভাষায় লেখা, পড়তে কোনো টাকা লাগে না: {titles}।",
   "author.none": "এখনো কোনো পোস্ট নেই।",
   "level.beginner": "প্রাথমিক",
   "level.intermediate": "মাঝারি",

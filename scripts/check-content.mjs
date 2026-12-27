@@ -245,6 +245,7 @@ for (const l of languages) for (const k of ui.en) if (!ui[l].includes(k)) warnin
     if (!data.name) errors.push(`${file}: missing name`)
     if (!data.description) warnings.push(`${file}: missing description (used by search engines)`)
     if (data.repository && !/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/.test(data.repository)) errors.push(`${file}: repository must be https://github.com/owner/name`)
+    if (data.googleVerification && !/^[\w-]+$/.test(data.googleVerification)) errors.push(`${file}: googleVerification must be only the code inside content="…", not the whole tag`)
     if (data.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) errors.push(`${file}: email looks wrong`)
     for (const [k, v] of Object.entries(data.links ?? {}))
       if (v && !/^https:\/\//.test(v)) errors.push(`${file}: link "${k}" must start with https://`)
