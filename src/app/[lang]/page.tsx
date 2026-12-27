@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getLanguage, getLanguages, getPosts, getSite, groupTranslations, uiText } from '@/lib/content'
-import PostCard from '@/components/PostCard'
+import { getLanguage, getLanguages, getAllItems, getSite, uiText } from '@/lib/content'
+import PostGrid from '@/components/PostGrid'
+import { GRID_PAGE } from '@/lib/facts'
 import PageHeader from '@/components/PageHeader'
 import { T } from '@/components/I18n'
 import { hreflang, pageMetadata } from '@/lib/metadata'
@@ -30,14 +31,13 @@ export default async function LanguagePage({ params }: { params: Promise<Params>
   const { lang } = await params
   const language = getLanguage(lang)
   if (!language) notFound()
+  const items = getAllItems().filter(i => i.versions.some(v => v.lang === lang))
 
   return (
     <div lang={lang} dir={language.dir ?? 'ltr'}>
       <PageHeader title={uiText(lang, 'lang.title')} />
       <p className="-mt-5 mb-8"><a href={asset(`/${lang}/feed.xml`)} type="application/rss+xml" className="text-link underline underline-offset-4"><T k="feed.rss" /></a></p>
-      <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
-        {groupTranslations(getPosts(lang)).map(i => <PostCard key={i.post.url} item={i} lang={lang} />)}
-      </div>
+      <PostGrid items={items.slice(0, GRID_PAGE)} total={items.length} lang={lang} />
     </div>
   )
 }

@@ -18,13 +18,18 @@ const showDrafts = process.env.NODE_ENV !== 'production'
 
 /**
  * Remembers the results of a loader during a build: every page needs all posts, and reading them again for each page
- * took over a minute per page with 400 posts. Not in `npm run dev`, where a changed file must show at once. Callers get the same
- * arrays and objects, so they must not change them (`toSorted()`, not `sort()`).
+ * took over a minute per page with 400 posts. In `npm run dev` only for two seconds, enough for one page, so a changed
+ * file shows on the next reload. Callers get the same arrays and objects, so they must not change them (`toSorted()`, not
+ * `sort()`).
  */
 function remember<A extends (string | undefined)[], R>(load: (...args: A) => R): (...args: A) => R {
-  if (showDrafts) return load
   const results = new Map<string, R>()
+  let since = 0
   return (...args) => {
+    if (showDrafts && Date.now() - since > 2000) {
+      results.clear()
+      since = Date.now()
+    }
     const key = args.join('\n')
     if (!results.has(key)) results.set(key, load(...args))
     return results.get(key)!

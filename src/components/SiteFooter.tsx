@@ -20,7 +20,7 @@ export default function SiteFooter() {
           <p className="text-sm text-dim "><T k="site.tagline" /></p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          {links.map(([href, key]) => <Link key={href} href={href} className={link}><T k={key} /></Link>)}
+          {links.map(([href, key]) => <Link key={href} href={href} prefetch={false} className={link}><T k={key} /></Link>)}
           {Object.entries(site.links).map(([name, href]) => <a key={name} href={href} target="_blank" rel="noopener me" className={link}>{name}</a>)}
         </nav>
       </div>

@@ -71,6 +71,9 @@ const MENU: [string, keyof typeof icons, string][][] = [
   [['/faq/', 'faq', 'menu.faq'], ['/terms/', 'terms', 'menu.terms'], ['/privacy/', 'privacy', 'menu.privacy']],
 ]
 
+// Loaded in advance, so that they open at once. The others are opened rarely, and would cost every visitor data
+const LIKELY = ['/', '/posts/', '/series/', '/topics/']
+
 // Already in the mobile bottom bar, so left out of the Menu sheet
 const IN_BOTTOM_BAR = ['/', '/series/', '/topics/']
 
@@ -95,7 +98,7 @@ function MenuList({ languages, counts: built, contact, onPick, sheet }: MenuProp
   return groups.map((group, i) => (
     <div key={i} className={`flex flex-col gap-1 ${i ? 'mt-3 border-t border-line pt-3' : ''}`}>
       {group.map(([href, icon, key]) => (
-        <Link key={href} href={href} onClick={onPick} aria-current={active(href) ? 'page' : undefined}
+        <Link key={href} href={href} prefetch={LIKELY.includes(href) ? undefined : false} onClick={onPick} aria-current={active(href) ? 'page' : undefined}
           className={`flex min-h-11 items-center gap-3 rounded-md px-3 transition-colors ${active(href) ? 'bg-soft font-bold' : 'hover:bg-soft'}`}>
           <Icon name={icon} />
           <span className="flex-1 truncate">{t(key)}</span>

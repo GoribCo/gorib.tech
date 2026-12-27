@@ -1,45 +1,42 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import PostCard from './PostCard'
 import PostRow from './PostRow'
 import Dropdown, { useOtherName } from './Dropdown'
 import { TopicIcon } from './TopicCover'
 import Ad from './Ad'
+import MoreButton from './MoreButton'
 import { useI18n } from './I18n'
 import { riseIn } from '@/lib/motion'
 import { adSpacesOn } from '@/lib/ads'
 import { placeSponsors, type Sponsor } from '@/lib/sponsors'
-import { factsOf } from '@/lib/facts'
-import { asset } from '@/lib/url'
+import { factsOf, FEED_PAGE, GRID_PAGE } from '@/lib/facts'
+import { useAllPosts } from '@/lib/useAllPosts'
 import type { Language, Level, PostFacts, PostItem, Topic } from '@/lib/types'
 
 const LEVELS: Level[] = ['beginner', 'intermediate', 'advanced']
 const AD_EVERY = 6 // posts between ad spaces in the list
-const PAGE = 10 // posts the home feed shows at first, and adds with "Show more"
 
 /**
  * Every post with topic, level and language filters. They combine and are kept in the address (?topic=&level=&lang=),
  * so a filtered list can be shared or reloaded. Posts show the filtered language, else the visitor's site language.
- * `feed`: one column, a few posts at a time (home page). With `facts`, `items` are only the first posts and `facts` tells
- * the filters about all of them; the others are loaded from /posts.json as soon as the list needs one.
- * Otherwise the newest post large, then a grid with all the others (/posts/).
+ * `items` are only the first posts, and `facts` tells the filters about all of them. The others are loaded from /posts.json
+ * as soon as the list needs one.
+ * `feed`: one column (home page). Otherwise the newest post large, then a grid (/posts/).
  */
 export default function PostList({ items: first, facts, topics, languages, sponsors, feed = false }: {
-  items: PostItem[]; facts?: PostFacts[]; topics: Topic[]; languages: Language[]; sponsors: Sponsor[]; feed?: boolean
+  items: PostItem[]; facts: PostFacts[]; topics: Topic[]; languages: Language[]; sponsors: Sponsor[]; feed?: boolean
 }) {
+  const page = feed ? FEED_PAGE : GRID_PAGE
+  const start = feed ? page : page + 1 // the large first post, then full rows
   const [topic, setTopic] = useState('')
   const [lang, setLang] = useState('')
   const [level, setLevel] = useState('')
-  const [limit, setLimit] = useState(feed ? PAGE : Infinity)
+  const [limit, setLimit] = useState(start)
   const { locale, t, num } = useI18n()
   const otherName = useOtherName()
-
-  const [loaded, setLoaded] = useState<PostItem[]>()
-  const [failed, setFailed] = useState(false)
-  const items = loaded ?? first
-  const all = !loaded && facts ? facts : items.map(factsOf)
 
   // Filters ⇄ address bar
   const [day, setDay] = useState(0) // own ads take turns by day; 0 until the page has loaded, as in the static HTML
@@ -49,7 +46,7 @@ export default function PostList({ items: first, facts, topics, languages, spons
     const pick = (v: string | null, ok: (v: string) => boolean) => (v && ok(v) ? v : '')
     setTopic(pick(q.get('topic'), v => topics.some(g => g.slug === v)))
     setLang(pick(q.get('lang'), v => languages.some(l => l.code === v)))
-    setLevel(pick(q.get('level'), v => all.some(p => p.level === v)))
+    setLevel(pick(q.get('level'), v => facts.some(p => p.level === v)))
     setSynced(true)
     setDay(Math.floor(Date.now() / 864e5))
   }, []) // eslint-disable-line react-hooks/exhaustive-deps -- read once on arrival
@@ -63,6 +60,11 @@ export default function PostList({ items: first, facts, topics, languages, spons
     if (url !== location.pathname + location.search) history.replaceState(history.state, '', url)
   }, [synced, topic, lang, level])
 
+  const [needed, setNeeded] = useState(false)
+  const { posts, failed, retry } = useAllPosts(needed)
+  const items = posts ?? first
+  const all = useMemo(() => posts?.map(factsOf) ?? facts, [posts, facts])
+
   // Places in the list of all posts
   const match = (g: string, l: string, lv = level) =>
     all.flatMap((p, i) => ((!g || p.topic === g) && (!l || p.langs.includes(l)) && (!lv || p.level === lv) ? [i] : []))
@@ -70,17 +72,14 @@ export default function PostList({ items: first, facts, topics, languages, spons
   const levels = LEVELS.filter(lv => all.some(p => p.level === lv))
   const rows = shown.slice(0, limit).flatMap(i => items[i] ?? [])
   const waiting = rows.length < Math.min(shown.length, limit)
-  useEffect(() => {
-    if (!waiting || failed) return
-    fetch(asset('/posts.json')).then(r => (r.ok ? r.json() : Promise.reject())).then(setLoaded).catch(() => setFailed(true))
-  }, [waiting, failed])
+  useEffect(() => { if (waiting) setNeeded(true) }, [waiting])
 
   // The menus stay on screen, so a filter can change far down the list: go back to where the list starts
   const top = useRef<HTMLElement>(null)
   const list = useRef<HTMLDivElement>(null)
   const restart = () => {
     riseIn(list.current)
-    if (feed) setLimit(PAGE)
+    setLimit(start)
     if (top.current!.getBoundingClientRect().top < 0) top.current!.scrollIntoView({ behavior: 'instant' })
   }
   const choose = (set: (v: string) => void) => (v: string) => { set(v); restart() }
@@ -141,12 +140,7 @@ export default function PostList({ items: first, facts, topics, languages, spons
             && <Ad key={`ad-${n}`} sponsor={ads[(n + 1 - lead) / AD_EVERY - 1]} lang={lang || locale} className={feed ? 'border-b border-line py-6' : 'col-span-full max-w-3xl'} />,
         ])}
       </div>
-      {waiting && failed && <p role="status" className="mt-6">{t('feed.failed')}</p>}
-      {(waiting || shown.length > limit) && (
-        <button type="button" disabled={waiting && !failed} onClick={() => (failed ? setFailed(false) : setLimit(limit + PAGE))} className="mt-6 min-h-10 w-full rounded-md border border-line px-3 py-1.5 font-bold transition-colors hover:border-link">
-          {t(!waiting ? 'feed.more' : failed ? 'feed.retry' : 'feed.loading')}
-        </button>
-      )}
+      {(waiting || shown.length > limit) && <MoreButton waiting={waiting} failed={failed} onMore={() => setLimit(limit + page)} onRetry={retry} />}
       {feed && shown.length > 0 && (
         <p className="mt-6"><Link href="/posts/" className="text-link underline underline-offset-4 decoration-1 hover:decoration-2">{t('feed.allPosts')}</Link></p>
       )}

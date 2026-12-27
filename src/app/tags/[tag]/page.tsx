@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation'
 import { getTags, isThinTag } from '@/lib/content'
 import { pageMetadata } from '@/lib/metadata'
 import { orPlaceholder } from '@/lib/staticParams'
-import PostCard from '@/components/PostCard'
+import PostGrid from '@/components/PostGrid'
+import { GRID_PAGE } from '@/lib/facts'
 import PageHeader from '@/components/PageHeader'
 
 export const dynamicParams = false
@@ -27,9 +28,7 @@ export default async function TagPage({ params }: { params: Promise<Params> }) {
   return (
     <div>
       <PageHeader title={`#${tag}`} />
-      <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
-        {t.items.map(i => <PostCard key={i.post.url} item={i} />)}
-      </div>
+      <PostGrid items={t.items.slice(0, GRID_PAGE)} total={t.items.length} tag={tag} />
     </div>
   )
 }

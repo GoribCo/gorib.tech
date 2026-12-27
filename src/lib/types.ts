@@ -103,3 +103,11 @@ export interface Series {
   total: number // all parts, planned ones included
   items: PostItem[] // the published posts, in order
 }
+
+/** /search.json. `text`: the headings of each post, by its address. */
+export interface SearchData {
+  items: PostItem[]
+  text: Record<string, string>
+  authors: { slug: string; name: string; photo: string; taglines: Localized<string> }[]
+  glossary: Localized<{ term: string; text: string }[]>
+}

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { getAllPosts, groupTranslations } from '@/lib/content'
 import SavedPosts from '@/components/SavedPosts'
 import { ListHeader, markdownPage } from '@/components/MarkdownPage'
 
@@ -11,7 +10,7 @@ export default function SavedPage() {
   return (
     <div>
       <ListHeader slug="saved" />
-      <SavedPosts items={groupTranslations(getAllPosts())} />
+      <SavedPosts />
     </div>
   )
 }

@@ -29,7 +29,7 @@ export default function PostRow({ item, lang }: { item: PostItem; lang?: string 
         <span><T k="card.min" n={p.minutes} /></span>
         {others.length === 1 && <span><T k="card.alsoIn" lang={languageName(others[0].lang)} /></span>}
         {others.length > 1 && <span><T k="card.inLanguages" n={item.versions.length} /></span>}
-        {p.tags.map(t => <Link key={t} href={`/tags/${t}/`} className="relative z-10 text-link underline-offset-4 hover:underline">#{t}</Link>)}
+        {p.tags.map(t => <Link key={t} href={`/tags/${t}/`} prefetch={false} className="relative z-10 text-link underline-offset-4 hover:underline">#{t}</Link>)}
       </p>
     </article>
   )

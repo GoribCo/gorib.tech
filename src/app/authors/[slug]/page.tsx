@@ -5,7 +5,8 @@ import type { Author } from '@/lib/types'
 import { pageMetadata } from '@/lib/metadata'
 import { pickLang } from '@/lib/pickLang'
 import AuthorAvatar from '@/components/AuthorAvatar'
-import PostCard from '@/components/PostCard'
+import PostGrid from '@/components/PostGrid'
+import { GRID_PAGE } from '@/lib/facts'
 import JsonLd from '@/components/JsonLd'
 import Local from '@/components/Local'
 import Markdown from '@/components/Markdown'
@@ -49,7 +50,7 @@ export default async function AuthorPage({ params }: { params: Promise<Params> }
           sameAs: Object.values(a.links),
           url: absUrl(`/authors/${a.slug}/`),
         },
-        hasPart: posts.map(i => ({ '@type': 'Article', headline: i.post.title, url: absUrl(i.post.url), inLanguage: i.versions.map(v => v.lang) })),
+        hasPart: posts.slice(0, GRID_PAGE).map(i => ({ '@type': 'Article', headline: i.post.title, url: absUrl(i.post.url), inLanguage: i.versions.map(v => v.lang) })),
       }} />
 
       <header className="mb-6 flex items-center gap-5">
@@ -80,7 +81,7 @@ export default async function AuthorPage({ params }: { params: Promise<Params> }
       <section className="mt-12">
         <h2 className="mb-5 text-2xl font-bold"><T k="menu.posts" /></h2>
         {posts.length
-          ? <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">{posts.map(i => <PostCard key={i.post.url} item={i} />)}</div>
+          ? <PostGrid items={posts.slice(0, GRID_PAGE)} total={posts.length} author={a.slug} />
           : <p className="text-dim"><T k="author.none" /></p>}
       </section>
     </div>

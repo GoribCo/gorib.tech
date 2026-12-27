@@ -4,10 +4,9 @@ import SeriesCard from '@/components/SeriesCard'
 import ContinueReading from '@/components/ContinueReading'
 import PostList from '@/components/PostList'
 import { T } from '@/components/I18n'
-import { factsOf } from '@/lib/facts'
+import { factsOf, FEED_PAGE } from '@/lib/facts'
 
 const site = getSite()
-const FIRST = 10 // posts in the page itself; the others come from /posts.json when a reader wants them
 
 export const dynamic = 'force-static'
 
@@ -25,7 +24,7 @@ export default function HomePage() {
         </header>
         <ContinueReading />
         <h2 className="sr-only"><T k="home.latest" /></h2>
-        <PostList feed items={items.slice(0, FIRST)} facts={items.map(factsOf)} topics={getAllTopics()} languages={getLanguages()} sponsors={getSponsors()} />
+        <PostList feed items={items.slice(0, FEED_PAGE)} facts={items.map(factsOf)} topics={getAllTopics()} languages={getLanguages()} sponsors={getSponsors()} />
       </div>
 
       {series.length > 0 && (
