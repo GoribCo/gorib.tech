@@ -4,7 +4,7 @@ import NavProgress from '@/components/NavProgress'
 import './globals.css'
 import ThemeProvider from '@/components/ThemeProvider'
 import { TopNav, SiteMenu, TopicBar, BottomNav } from '@/components/SiteNav'
-import { getAllPosts, getAllSeries, getAllTopics, getSite, getTopics, getLanguages, getUiDictionaries, groupTranslations } from '@/lib/content'
+import { getAllPosts, getAllSeries, getAllTopics, getSite, getTopics, getLanguages, getPage, getUiDictionaries, groupTranslations } from '@/lib/content'
 import { I18nProvider, T } from '@/components/I18n'
 import ServiceWorkerRegistrar from '@/components/ServiceWorkerRegistrar'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
@@ -14,6 +14,7 @@ import config from '@/config'
 import { adsOn } from '@/lib/ads'
 import JsonLd from '@/components/JsonLd'
 import SiteFooter from '@/components/SiteFooter'
+import { sections } from '@/components/MarkdownPage'
 import { hasContact } from '@/components/ContactInfo'
 import { absUrl, asset } from '@/lib/url'
 
@@ -86,7 +87,7 @@ export default function RootLayout({
 }) {
   const languages = getLanguages()
   const menus = Object.fromEntries(languages.map(l => [l.code, getTopics(l.code)]))
-  const counts = { '/posts/': groupTranslations(getAllPosts()).length, '/series/': getAllSeries().length, '/topics/': getAllTopics().length }
+  const counts = { '/posts/': groupTranslations(getAllPosts()).length, '/series/': getAllSeries().length, '/topics/': getAllTopics().length, '/glossary/': sections(getPage('glossary')?.en?.body ?? '').items.length }
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
