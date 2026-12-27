@@ -24,6 +24,7 @@ export default function SiteFooter() {
           {Object.entries(site.links).map(([name, href]) => <a key={name} href={href} target="_blank" rel="noopener me" className={link}>{name}</a>)}
         </nav>
       </div>
+      <p className="max-w-7xl mx-auto px-4 sm:px-6 mt-6 text-sm text-dim">© {new Date().getFullYear()} <a href="https://goribco.github.io/" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-link">GoribCo</a> · <a href="https://github.com/GoribCo/gorib.tech" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-link">GitHub</a></p>
     </footer>
   )
 }
