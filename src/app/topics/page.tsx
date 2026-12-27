@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { getAllTopics, getLanguages, getPosts } from '@/lib/content'
+import { getAllTopics, getLanguages, getPosts, topicAbout } from '@/lib/content'
 import TopicCover from '@/components/TopicCover'
+import TopicLink from '@/components/TopicLink'
 import Local from '@/components/Local'
 import JsonLd from '@/components/JsonLd'
 import { T } from '@/components/I18n'
@@ -26,11 +27,10 @@ export default function TopicsPage() {
             <li key={g.slug} className="reveal press group relative">
               <div className="aspect-[3/1] overflow-hidden rounded-md"><TopicCover shape={g.shape} color={g.color} /></div>
               <h2 className="mt-3 text-xl font-bold underline-offset-4 group-hover:underline">
-                {/* Stretched link: the whole item opens the topic's posts */}
-                <Link href={`/posts/?topic=${g.slug}`} className="after:absolute after:inset-0 after:content-['']">
-                  <Local v={g.names ?? { en: g.label }} />
-                </Link>
+                {/* Stretched link: the whole item opens the topic's page */}
+                <TopicLink slug={g.slug} names={g.names ?? { en: g.label }} languages={langs.map(l => l.code)} className="after:absolute after:inset-0 after:content-['']" />
               </h2>
+              <p className="mt-1"><Local v={topicAbout(g.slug)} /></p>
               <p className="mt-1 text-dim"><T k="count.posts" n={g.count} /></p>
               <p className="relative z-10 mt-1 flex flex-wrap gap-x-3">
                 <span className="text-dim"><T k="topics.languages" /></span>

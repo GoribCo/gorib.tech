@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getLanguage, getLanguages, getPosts, getTopics, groupTranslations, uiText } from '@/lib/content'
+import { getLanguage, getLanguages, getPosts, getTopics, groupTranslations, topicAbout, uiText } from '@/lib/content'
 import PostCard from '@/components/PostCard'
 import PageHeader from '@/components/PageHeader'
 import JsonLd from '@/components/JsonLd'
@@ -42,7 +42,7 @@ export default async function TopicPage({ params }: { params: Promise<Params> })
   return (
     <div lang={lang} dir={language.dir ?? 'ltr'}>
       <JsonLd data={{ '@context': 'https://schema.org', ...breadcrumbs([[language.nativeName, `/${lang}/`], [g.label, `/${lang}/${topic}/`]]) }} />
-      <PageHeader title={g.label} />
+      <PageHeader title={g.label} intro={topicAbout(topic)[lang]} />
       <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
         {groupTranslations(getPosts(lang, topic)).map(i => <PostCard key={i.post.url} item={i} lang={lang} />)}
       </div>

@@ -15,7 +15,8 @@ const mdFiles = dir => (fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.e
 const slugify = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '')
 
 const languages = JSON.parse(fs.readFileSync(path.join(root, 'languages.json'), 'utf-8')).languages.map(l => l.code)
-const topics = Object.keys(JSON.parse(fs.readFileSync(path.join(root, 'topics.json'), 'utf-8')))
+const topicMeta = JSON.parse(fs.readFileSync(path.join(root, 'topics.json'), 'utf-8'))
+const topics = Object.keys(topicMeta)
 const goalNames = JSON.parse(fs.readFileSync(path.join(root, 'goals.json'), 'utf-8'))
 const goals = Object.keys(goalNames)
 const LEVELS = ['beginner', 'intermediate', 'advanced']
@@ -209,6 +210,24 @@ for (const g of goals) for (const l of languages) if (!goalNames[g][l]) warnings
     if (own && own.join('\n') !== en.join('\n')) errors.push(`contents/pages/glossary/${l}.md: the terms (##) must be the same as in en.md, in the same order. Different: ${[...en.filter(t => !own.includes(t)), ...own.filter(t => !en.includes(t))].join(', ') || 'the order'}`)
   }
 }
+
+// Glossary: plain text with `code` only, and `read:` (en.md) names terms and posts that exist
+{
+  const file = 'contents/pages/glossary/en.md'
+  const { data, content } = read(path.join(root, 'pages', 'glossary', 'en.md'))
+  const ids = [...content.matchAll(/^## (.+)$/gm)].map(m => m[1].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''))
+  for (const [id, post] of Object.entries(data.read ?? {})) {
+    if (!ids.includes(id)) errors.push(`${file}: read: there is no term with the address "${id}"`)
+    if (!posts.has(post)) errors.push(`${file}: read: ${id}: no post contents/posts/${post}/`)
+  }
+  for (const l of languages) {
+    const f = path.join(root, 'pages', 'glossary', `${l}.md`)
+    if (fs.existsSync(f) && /\]\(|\*\*|^[-*>] |^```/m.test(read(f).content)) errors.push(`contents/pages/glossary/${l}.md: only plain text and \`code\` work here, no links, lists or bold`)
+  }
+}
+
+for (const [slug, m] of Object.entries(topicMeta)) for (const key of ['names', 'about']) for (const l of languages)
+  if (!m[key]?.[l]) warnings.push(`contents/topics.json: "${slug}" has no ${l} text in "${key}"`)
 
 // Links from one post to another. To a draft is fine: until it is published, the site shows only the text of the link
 for (const [key, langs] of posts) for (const l of langs)

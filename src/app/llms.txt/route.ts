@@ -1,4 +1,4 @@
-import { getAllPosts, getAllTopics, getAuthors, getSite, getAllSeries, getLanguages, groupTranslations, seriesTitle } from '@/lib/content'
+import { getAllPosts, getAuthors, getTopics, topicAbout, getSite, getAllSeries, getLanguages, groupTranslations, seriesTitle } from '@/lib/content'
 import { pickLang } from '@/lib/pickLang'
 import { absUrl } from '@/lib/url'
 
@@ -32,7 +32,7 @@ export function GET() {
     '',
     '## Topics',
     '',
-    ...getAllTopics().map(t => `- [${t.label}](${absUrl(`/posts/?topic=${t.slug}`)}): ${t.count} ${t.count === 1 ? "post" : "posts"}`),
+    ...getTopics('en').map(t => `- [${t.label}](${absUrl(`/en/${t.slug}/`)}): ${topicAbout(t.slug).en ?? ''} ${t.count} ${t.count === 1 ? 'post' : 'posts'}.`),
     '',
     '## Optional',
     '',

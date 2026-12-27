@@ -28,8 +28,8 @@ export async function storePage(url: string) {
     mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', suppressErrorRendering: true })
     for (const [i, source] of diagrams.entries()) await mermaid.render(`offline${i}`, source).catch(() => {})
   }
-  // Scripts and fonts that this visit has loaded
-  performance.getEntriesByType('resource').forEach(e => /\/_next\/static\//.test(e.name) && files.add(e.name))
+  // Scripts, fonts and interface text that this visit has loaded
+  performance.getEntriesByType('resource').forEach(e => /\/_next\/static\/|\/ui\/\w+\.json$/.test(e.name) && files.add(e.name))
 
   const missing = [...files].filter(ownFile)
   await Promise.all(missing.map(async f => (await cache.match(f)) ?? get(f)))

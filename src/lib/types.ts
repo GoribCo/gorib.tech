@@ -111,3 +111,6 @@ export interface SearchData {
   authors: { slug: string; name: string; photo: string; taglines: Localized<string> }[]
   glossary: Localized<{ term: string; text: string }[]>
 }
+
+/** `text`: plain text with `code`, no other Markdown. */
+export interface GlossaryTerm { term: string; text: string; post?: { url: string; title: string; lang: string } }

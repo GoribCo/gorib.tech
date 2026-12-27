@@ -122,8 +122,11 @@ A post can be in several series. A part whose post is still a draft shows as "Co
 Add an entry to `contents/topics.json`:
 
 ```json
-"mobile": { "shape": "hexagon", "color": "blue", "names": { "en": "Mobile", "bn": "মোবাইল", "es": "Móvil", "pt": "Mobile", "hi": "मोबाइल" } }
+"mobile": { "shape": "hexagon", "color": "blue", "names": { "en": "Mobile", "bn": "মোবাইল", "es": "Móvil", "pt": "Mobile", "hi": "मोबाइल" },
+  "about": { "en": "Build apps for phones.", "bn": "…", "es": "…", "pt": "…", "hi": "…" } }
 ```
+
+`about` is one line for the Topics page and the topic's own page.
 
 `shape` and `color` draw the topic's cover. The shapes and colours are listed in `src/lib/shapes.ts`. The order of the file is the order on the site. A topic appears once it has a post.
 
@@ -131,7 +134,7 @@ Add an entry to `contents/topics.json`:
 
 1. Add it to `contents/languages.json`: `{ "code": "fr", "name": "French", "nativeName": "Français" }`. For a right-to-left language, add `"dir": "rtl"`.
 2. Copy `contents/ui/en.json` to `contents/ui/fr.json` and translate the values (not the keys).
-3. Add `fr.md` to every folder in `contents/pages/` and `contents/authors/`, and a `"fr"` name to every topic in `topics.json`.
+3. Add `fr.md` to every folder in `contents/pages/` and `contents/authors/`, and a `"fr"` name and `about` line to every topic in `topics.json`.
 4. Translate the posts. `npm run check` lists everything that is still missing.
 5. If the language uses a script other than Latin, Bengali or Devanagari, add a font in `src/app/layout.tsx` and in `src/lib/ogImage.ts` (social images).
 
@@ -142,7 +145,7 @@ The language appears on the site once it has a post.
 - `contents/site.md`: site name, description, email and links. With no email and no links, the Contact page is hidden. Set `repository` (or `email`) to show "Report a mistake" under each post: it opens a GitHub issue (or an email) with the post filled in.
 - `contents/pages/{slug}/{lang}.md`: About, Contact, FAQ, Terms, Privacy, and the titles of the list pages.
 - `contents/goals.json`: the answers to "What do you want to do?" on the Series page. The question appears once three published series have a `goal`.
-- `contents/pages/glossary/{lang}.md`: the glossary. Each `## Term` is the same English word, in the same order, in every language; only the explanation is translated.
+- `contents/pages/glossary/{lang}.md`: the glossary. Each `## Term` is the same English word, in the same order, in every language; only the explanation is translated, in plain text with `code`. `read:` at the top of `en.md` names the post behind "Read more".
 - `contents/authors/{id}/{lang}.md`: author pages.
 - `contents/sponsors/{id}/{lang}.md`: your own ads, see [Your own ads](#your-own-ads).
 

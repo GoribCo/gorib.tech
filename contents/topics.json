@@ -1,15 +1,145 @@
 {
-  "system-design": { "shape": "diamond", "color": "green", "names": { "en": "System Design", "bn": "সিস্টেম ডিজাইন", "es": "Diseño de sistemas", "pt": "Design de sistemas", "hi": "सिस्टम डिज़ाइन" } },
-  "databases": { "shape": "cylinder", "color": "blue", "names": { "en": "Databases", "bn": "ডেটাবেস", "es": "Bases de datos", "pt": "Bancos de dados", "hi": "डेटाबेस" } },
-  "programming": { "shape": "triangle", "color": "red", "names": { "en": "Programming", "bn": "প্রোগ্রামিং", "es": "Programación", "pt": "Programação", "hi": "प्रोग्रामिंग" } },
-  "frontend": { "shape": "circle", "color": "gold", "names": { "en": "Frontend", "bn": "ফ্রন্টএন্ড", "es": "Frontend", "pt": "Frontend", "hi": "फ्रंटएंड" } },
-  "backend": { "shape": "block", "color": "gold", "names": { "en": "Backend", "bn": "ব্যাকএন্ড", "es": "Backend", "pt": "Backend", "hi": "बैकएंड" } },
-  "networking": { "shape": "hexagon", "color": "green", "names": { "en": "Networking", "bn": "নেটওয়ার্কিং", "es": "Redes", "pt": "Redes", "hi": "नेटवर्किंग" } },
-  "operating-systems": { "shape": "octagon", "color": "blue", "names": { "en": "Operating Systems", "bn": "অপারেটিং সিস্টেম", "es": "Sistemas operativos", "pt": "Sistemas operacionais", "hi": "ऑपरेटिंग सिस्टम" } },
-  "cloud-devops": { "shape": "cloud", "color": "blue", "names": { "en": "Cloud & DevOps", "bn": "ক্লাউড ও DevOps", "es": "Nube y DevOps", "pt": "Nuvem e DevOps", "hi": "क्लाउड और DevOps" } },
-  "data-engineering": { "shape": "funnel", "color": "green", "names": { "en": "Data Engineering", "bn": "ডেটা ইঞ্জিনিয়ারিং", "es": "Ingeniería de datos", "pt": "Engenharia de dados", "hi": "डेटा इंजीनियरिंग" } },
-  "ai": { "shape": "star", "color": "blue", "names": { "en": "AI", "bn": "কৃত্রিম বুদ্ধিমত্তা", "es": "IA", "pt": "IA", "hi": "AI" } },
-  "security": { "shape": "shield", "color": "red", "names": { "en": "Security", "bn": "নিরাপত্তা", "es": "Seguridad", "pt": "Segurança", "hi": "सिक्योरिटी" } },
-  "hardware": { "shape": "cross", "color": "red", "names": { "en": "Hardware", "bn": "হার্ডওয়্যার", "es": "Hardware", "pt": "Hardware", "hi": "हार्डवेयर" } },
-  "career": { "shape": "pentagon", "color": "gold", "names": { "en": "Career", "bn": "ক্যারিয়ার", "es": "Carrera profesional", "pt": "Carreira", "hi": "करियर" } }
+  "system-design": {
+    "shape": "diamond", "color": "green",
+    "names": { "en": "System Design", "bn": "সিস্টেম ডিজাইন", "es": "Diseño de sistemas", "pt": "Design de sistemas", "hi": "सिस्टम डिज़ाइन" },
+    "about": {
+      "en": "How large systems are put together: scaling, caching, queues and what happens when a part fails.",
+      "bn": "বড় সিস্টেম কীভাবে গড়ে ওঠে: scaling, caching, queue, আর কোনো অংশ নষ্ট হলে কী হয়।",
+      "es": "Cómo se construyen los sistemas grandes: escalado, caché, colas y qué pasa cuando falla una parte.",
+      "pt": "Como sistemas grandes são montados: escala, cache, filas e o que acontece quando uma parte falha.",
+      "hi": "बड़े सिस्टम कैसे बनते हैं: scaling, caching, queue, और कोई हिस्सा बंद हो जाए तो क्या होता है।"
+    }
+  },
+  "databases": {
+    "shape": "cylinder", "color": "blue",
+    "names": { "en": "Databases", "bn": "ডেটাবেস", "es": "Bases de datos", "pt": "Bancos de dados", "hi": "डेटाबेस" },
+    "about": {
+      "en": "Store data and find it again: SQL, indexes, transactions and tables that fit your problem.",
+      "bn": "ডেটা রাখা ও আবার খুঁজে পাওয়া: SQL, index, transaction আর সমস্যার সঙ্গে মানানসই টেবিল।",
+      "es": "Guardar datos y volver a encontrarlos: SQL, índices, transacciones y tablas que encajan con tu problema.",
+      "pt": "Guardar dados e encontrá-los de novo: SQL, índices, transações e tabelas que combinam com o seu problema.",
+      "hi": "डेटा रखना और फिर ढूँढना: SQL, index, transaction और आपकी समस्या के हिसाब से बने टेबल।"
+    }
+  },
+  "programming": {
+    "shape": "triangle", "color": "red",
+    "names": { "en": "Programming", "bn": "প্রোগ্রামিং", "es": "Programación", "pt": "Programação", "hi": "प्रोग्रामिंग" },
+    "about": {
+      "en": "From your first lines of code to clean, tested and fast programs, whatever the language.",
+      "bn": "কোডের প্রথম লাইন থেকে গোছানো, টেস্ট করা ও দ্রুত প্রোগ্রাম পর্যন্ত, ভাষা যা-ই হোক।",
+      "es": "Desde tus primeras líneas de código hasta programas limpios, probados y rápidos, en cualquier lenguaje.",
+      "pt": "Das suas primeiras linhas de código a programas limpos, testados e rápidos, em qualquer linguagem.",
+      "hi": "कोड की पहली लाइनों से लेकर साफ़, टेस्ट किए हुए और तेज़ प्रोग्राम तक, भाषा कोई भी हो।"
+    }
+  },
+  "frontend": {
+    "shape": "circle", "color": "gold",
+    "names": { "en": "Frontend", "bn": "ফ্রন্টএন্ড", "es": "Frontend", "pt": "Frontend", "hi": "फ्रंटएंड" },
+    "about": {
+      "en": "The part of a website that people see: HTML, CSS, JavaScript and React, fast and usable for everybody.",
+      "bn": "ওয়েবসাইটের যে অংশ মানুষ দেখেন: HTML, CSS, JavaScript ও React, দ্রুত আর সবার ব্যবহারের উপযোগী।",
+      "es": "La parte de un sitio que la gente ve: HTML, CSS, JavaScript y React, rápida y usable para todos.",
+      "pt": "A parte de um site que as pessoas veem: HTML, CSS, JavaScript e React, rápida e utilizável por todos.",
+      "hi": "वेबसाइट का वह हिस्सा जो लोग देखते हैं: HTML, CSS, JavaScript और React, तेज़ और सबके इस्तेमाल लायक।"
+    }
+  },
+  "backend": {
+    "shape": "block", "color": "gold",
+    "names": { "en": "Backend", "bn": "ব্যাকএন্ড", "es": "Backend", "pt": "Backend", "hi": "बैकएंड" },
+    "about": {
+      "en": "The part behind an app: servers, APIs, checks and jobs that keep working when something fails.",
+      "bn": "অ্যাপের পেছনের অংশ: সার্ভার, API, যাচাই আর এমন কাজ, যা কিছু নষ্ট হলেও চলতে থাকে।",
+      "es": "La parte que hay detrás de una app: servidores, API, validaciones y tareas que siguen funcionando cuando algo falla.",
+      "pt": "A parte por trás de um app: servidores, APIs, validações e tarefas que continuam funcionando quando algo falha.",
+      "hi": "ऐप के पीछे का हिस्सा: सर्वर, API, जाँच और ऐसे काम जो कुछ बिगड़ने पर भी चलते रहते हैं।"
+    }
+  },
+  "networking": {
+    "shape": "hexagon", "color": "green",
+    "names": { "en": "Networking", "bn": "নেটওয়ার্কিং", "es": "Redes", "pt": "Redes", "hi": "नेटवर्किंग" },
+    "about": {
+      "en": "How computers find each other and talk: DNS, IP addresses, HTTPS and SSH.",
+      "bn": "কম্পিউটার কীভাবে একে অন্যকে খুঁজে পায় ও কথা বলে: DNS, IP address, HTTPS ও SSH।",
+      "es": "Cómo se encuentran y se comunican las computadoras: DNS, direcciones IP, HTTPS y SSH.",
+      "pt": "Como os computadores se encontram e conversam: DNS, endereços IP, HTTPS e SSH.",
+      "hi": "कंप्यूटर एक-दूसरे को कैसे ढूँढते और बात करते हैं: DNS, IP address, HTTPS और SSH।"
+    }
+  },
+  "operating-systems": {
+    "shape": "octagon", "color": "blue",
+    "names": { "en": "Operating Systems", "bn": "অপারেটিং সিস্টেম", "es": "Sistemas operativos", "pt": "Sistemas operacionais", "hi": "ऑपरेटिंग सिस्टम" },
+    "about": {
+      "en": "What runs below your programs: the command line, Linux, processes and threads.",
+      "bn": "আপনার প্রোগ্রামের নিচে যা চলে: command line, Linux, process ও thread।",
+      "es": "Lo que funciona debajo de tus programas: la línea de comandos, Linux, procesos e hilos.",
+      "pt": "O que roda por baixo dos seus programas: a linha de comando, Linux, processos e threads.",
+      "hi": "आपके प्रोग्रामों के नीचे क्या चलता है: command line, Linux, process और thread।"
+    }
+  },
+  "cloud-devops": {
+    "shape": "cloud", "color": "blue",
+    "names": { "en": "Cloud & DevOps", "bn": "ক্লাউড ও DevOps", "es": "Nube y DevOps", "pt": "Nuvem e DevOps", "hi": "क्लाउड और DevOps" },
+    "about": {
+      "en": "Bring programs to their users and keep them running: containers, pipelines, Kubernetes and alerts.",
+      "bn": "প্রোগ্রাম মানুষের কাছে পৌঁছানো ও চালু রাখা: container, pipeline, Kubernetes ও alert।",
+      "es": "Llevar los programas a sus usuarios y mantenerlos en marcha: contenedores, pipelines, Kubernetes y alertas.",
+      "pt": "Levar programas aos usuários e mantê-los no ar: contêineres, pipelines, Kubernetes e alertas.",
+      "hi": "प्रोग्राम लोगों तक पहुँचाना और चालू रखना: container, pipeline, Kubernetes और alert।"
+    }
+  },
+  "data-engineering": {
+    "shape": "funnel", "color": "green",
+    "names": { "en": "Data Engineering", "bn": "ডেটা ইঞ্জিনিয়ারিং", "es": "Ingeniería de datos", "pt": "Engenharia de dados", "hi": "डेटा इंजीनियरिंग" },
+    "about": {
+      "en": "Collect, clean and move data so that others can rely on it: pipelines, warehouses and streams.",
+      "bn": "ডেটা জোগাড়, পরিষ্কার ও পাঠানো, যাতে অন্যরা ভরসা করতে পারেন: pipeline, warehouse ও stream।",
+      "es": "Reunir, limpiar y mover datos para que otros puedan confiar en ellos: pipelines, almacenes de datos y streams.",
+      "pt": "Reunir, limpar e mover dados para que outros possam confiar neles: pipelines, data warehouses e streams.",
+      "hi": "डेटा जुटाना, साफ़ करना और पहुँचाना ताकि दूसरे उस पर भरोसा कर सकें: pipeline, warehouse और stream।"
+    }
+  },
+  "ai": {
+    "shape": "star", "color": "blue",
+    "names": { "en": "AI", "bn": "কৃত্রিম বুদ্ধিমত্তা", "es": "IA", "pt": "IA", "hi": "AI" },
+    "about": {
+      "en": "What language models can and cannot do, and how to build useful and safe apps with them.",
+      "bn": "Language model কী পারে আর কী পারে না, এবং তা দিয়ে কীভাবে কাজের ও নিরাপদ অ্যাপ বানানো যায়।",
+      "es": "Qué pueden y qué no pueden hacer los modelos de lenguaje, y cómo crear con ellos apps útiles y seguras.",
+      "pt": "O que os modelos de linguagem conseguem ou não fazer, e como criar com eles apps úteis e seguros.",
+      "hi": "Language model क्या कर सकते हैं और क्या नहीं, और उनसे काम के और सुरक्षित ऐप कैसे बनाएँ।"
+    }
+  },
+  "security": {
+    "shape": "shield", "color": "red",
+    "names": { "en": "Security", "bn": "নিরাপত্তা", "es": "Seguridad", "pt": "Segurança", "hi": "सिक्योरिटी" },
+    "about": {
+      "en": "How attacks work and how to prevent them: logins, web weaknesses, cloud, laws and serious incidents.",
+      "bn": "আক্রমণ কীভাবে হয় ও কীভাবে ঠেকানো যায়: লগইন, ওয়েবের দুর্বলতা, ক্লাউড, আইন ও বড় দুর্ঘটনা।",
+      "es": "Cómo funcionan los ataques y cómo evitarlos: inicios de sesión, fallos web, nube, leyes e incidentes graves.",
+      "pt": "Como os ataques funcionam e como evitá-los: logins, falhas web, nuvem, leis e incidentes graves.",
+      "hi": "हमले कैसे होते हैं और उन्हें कैसे रोकें: लॉगिन, वेब की कमज़ोरियाँ, क्लाउड, कानून और बड़ी घटनाएँ।"
+    }
+  },
+  "hardware": {
+    "shape": "cross", "color": "red",
+    "names": { "en": "Hardware", "bn": "হার্ডওয়্যার", "es": "Hardware", "pt": "Hardware", "hi": "हार्डवेयर" },
+    "about": {
+      "en": "What is inside the machine, and why it matters for the speed of your code.",
+      "bn": "যন্ত্রের ভেতরে কী আছে, আর আপনার কোডের গতির জন্য তা কেন গুরুত্বপূর্ণ।",
+      "es": "Qué hay dentro de la máquina y por qué importa para la velocidad de tu código.",
+      "pt": "O que há dentro da máquina e por que isso importa para a velocidade do seu código.",
+      "hi": "मशीन के अंदर क्या है, और आपके कोड की रफ़्तार के लिए यह क्यों मायने रखता है।"
+    }
+  },
+  "career": {
+    "shape": "pentagon", "color": "gold",
+    "names": { "en": "Career", "bn": "ক্যারিয়ার", "es": "Carrera profesional", "pt": "Carreira", "hi": "करियर" },
+    "about": {
+      "en": "Find a job in tech and grow in it: applications, interviews, the first weeks and working with others.",
+      "bn": "প্রযুক্তিতে চাকরি খোঁজা ও এগিয়ে যাওয়া: আবেদন, ইন্টারভিউ, প্রথম কয়েক সপ্তাহ আর অন্যদের সঙ্গে কাজ।",
+      "es": "Encontrar trabajo en tecnología y crecer en él: candidaturas, entrevistas, las primeras semanas y el trabajo con otros.",
+      "pt": "Encontrar trabalho em tecnologia e crescer nele: candidaturas, entrevistas, as primeiras semanas e o trabalho em equipe.",
+      "hi": "टेक में नौकरी पाना और आगे बढ़ना: आवेदन, इंटरव्यू, पहले कुछ हफ़्ते और दूसरों के साथ काम।"
+    }
+  }
 }

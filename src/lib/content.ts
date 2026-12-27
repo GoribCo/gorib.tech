@@ -80,7 +80,9 @@ export function getLanguage(code: string): Language | undefined {
   return getLanguages().find(l => l.code === code)
 }
 
-const topicMeta = () => readJson('topics.json') as Record<string, { shape?: string; color?: string; names?: Localized<string> }>
+const topicMeta = () => readJson('topics.json') as Record<string, { shape?: string; color?: string; names?: Localized<string>; about?: Localized<string> }>
+/** One line about a topic, by language. Not part of `Topic`, which is in the menus of every page. */
+export const topicAbout = (slug: string): Localized<string> => topicMeta()[slug]?.about ?? {}
 const topicLabel = (slug: string, lang: string) => {
   const m = topicMeta()[slug]
   return m?.names?.[lang] ?? m?.names?.en ?? titleCase(slug)
@@ -357,6 +359,9 @@ export function getPage(slug: string): Localized<{ title: string; description: s
   const files = readItem('pages', slug)
   return files && mapLang(files, ({ data, content }) => ({ title: str(data.title ?? titleCase(slug)), description: str(data.description), body: adBlocks(content.trim(), getSponsors().length > 0) }))
 }
+
+/** `read:` in contents/pages/glossary/en.md: the address of a term → "{topic}/{slug}" of the post that explains it. */
+export const getGlossaryPosts = () => strMap(readItem('pages', 'glossary')?.en?.data.read)
 
 /**
  * The site's own ads, A–Z by folder, without drafts and ads past their last day. The English file decides draft, topics

@@ -4,7 +4,7 @@ import NavProgress from '@/components/NavProgress'
 import './globals.css'
 import ThemeProvider from '@/components/ThemeProvider'
 import { TopNav, SiteMenu, TopicBar, BottomNav } from '@/components/SiteNav'
-import { getAllPosts, getAllSeries, getAllTopics, getSite, getTopics, getLanguages, getPage, getUiDictionaries, groupTranslations } from '@/lib/content'
+import { getAllPosts, getAllSeries, getAllTopics, getSite, getTopics, getLanguages, getUiDictionaries, groupTranslations } from '@/lib/content'
 import { I18nProvider, T } from '@/components/I18n'
 import ServiceWorkerRegistrar from '@/components/ServiceWorkerRegistrar'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
@@ -14,7 +14,7 @@ import config from '@/config'
 import { adsOn } from '@/lib/ads'
 import JsonLd from '@/components/JsonLd'
 import SiteFooter from '@/components/SiteFooter'
-import { sections } from '@/components/MarkdownPage'
+import { getGlossary } from '@/lib/glossary'
 import { hasContact } from '@/components/ContactInfo'
 import { absUrl, asset } from '@/lib/url'
 
@@ -86,8 +86,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   const languages = getLanguages()
+  const dicts = getUiDictionaries()
   const menus = Object.fromEntries(languages.map(l => [l.code, getTopics(l.code)]))
-  const counts = { '/posts/': groupTranslations(getAllPosts()).length, '/series/': getAllSeries().length, '/topics/': getAllTopics().length, '/glossary/': sections(getPage('glossary')?.en?.body ?? '').items.length }
+  const counts = { '/posts/': groupTranslations(getAllPosts()).length, '/series/': getAllSeries().length, '/topics/': getAllTopics().length, '/glossary/': getGlossary('en').length }
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
@@ -110,8 +111,9 @@ export default function RootLayout({
         <meta name="format-detection" content="telephone=no" />
 
 
-        {/* Before paint: <html lang> = the page's content language (SEO); <html dir> = the visitor's site language */}
-        <script dangerouslySetInnerHTML={{ __html: `(function(){var c=location.pathname.slice(${JSON.stringify(config.url.basePath.length)}).split('/')[1];if(${JSON.stringify(languages.map(l => l.code))}.indexOf(c)>-1)document.documentElement.lang=c;try{var d=document.documentElement,s=localStorage,t=s.getItem('theme'),f={small:'15px',large:'18px'}[s.getItem('fontSize')];if(['ar','fa','he','ur'].indexOf(s.getItem('uiLang'))>-1)d.dir='rtl';if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');if(f)d.style.fontSize=f}catch(e){}})()` }} />
+        {/* Before paint: <html lang> = the page's content language (SEO); <html dir> = the visitor's site language.
+            Also starts loading the interface text, when that language is not English (I18n.tsx takes it from window.__ui). */}
+        <script dangerouslySetInnerHTML={{ __html: `(function(){var c=location.pathname.slice(${JSON.stringify(config.url.basePath.length)}).split('/')[1];if(${JSON.stringify(languages.map(l => l.code))}.indexOf(c)>-1)document.documentElement.lang=c;try{var d=document.documentElement,s=localStorage,t=s.getItem('theme'),f={small:'15px',large:'18px'}[s.getItem('fontSize')];if(['ar','fa','he','ur'].indexOf(s.getItem('uiLang'))>-1)d.dir='rtl';if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');if(f)d.style.fontSize=f}catch(e){}var u;try{u=localStorage.getItem('uiLang')}catch(e){}var a=${JSON.stringify(Object.keys(dicts))};if(a.indexOf(u)<0)u=(navigator.languages||[]).map(function(l){return l.slice(0,2)}).filter(function(l){return a.indexOf(l)>-1})[0];if(u&&u!=='en')window.__ui=[u,fetch(${JSON.stringify(asset('/ui/'))}+u+'.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null})]})()` }} />
         <JsonLd data={{
           '@context': 'https://schema.org',
           '@graph': [
@@ -132,7 +134,7 @@ export default function RootLayout({
       </head>
       <body className={`${hind.variable} ${hindDeva.variable} min-h-dvh bg-page font-sans text-ink antialiased`}>
         <ThemeProvider>
-        <I18nProvider dicts={getUiDictionaries()}>
+        <I18nProvider english={dicts.en} locales={Object.entries(dicts).map(([code, d]) => ({ code, name: String(d._name ?? code) }))}>
           <GoogleAnalytics />
           {/* Google AdSense, only when NEXT_PUBLIC_ADSENSE_CLIENT is set. Loaded after hydration, because it adds
               its own scripts to <head>. It also brings Google's consent message for Europe, which must be
