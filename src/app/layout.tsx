@@ -4,7 +4,7 @@ import NavProgress from '@/components/NavProgress'
 import './globals.css'
 import ThemeProvider from '@/components/ThemeProvider'
 import { TopNav, SiteMenu, TopicBar, BottomNav } from '@/components/SiteNav'
-import { getAllPosts, getAllSeries, getAllTopics, getSite, getTopics, getLanguages, getUiDictionaries, groupTranslations } from '@/lib/content'
+import { getAllPosts, getAllRoadmaps, getAllTopics, getSite, getTopics, getLanguages, getUiDictionaries, groupTranslations } from '@/lib/content'
 import { I18nProvider, T } from '@/components/I18n'
 import ServiceWorkerRegistrar from '@/components/ServiceWorkerRegistrar'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
@@ -88,7 +88,7 @@ export default function RootLayout({
   const languages = getLanguages()
   const dicts = getUiDictionaries()
   const menus = Object.fromEntries(languages.map(l => [l.code, getTopics(l.code)]))
-  const counts = { '/posts/': groupTranslations(getAllPosts()).length, '/series/': getAllSeries().length, '/topics/': getAllTopics().length, '/glossary/': getGlossary('en').length }
+  const counts = { '/posts/': groupTranslations(getAllPosts()).length, '/roadmaps/': getAllRoadmaps().length, '/topics/': getAllTopics().length, '/glossary/': getGlossary('en').length }
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>

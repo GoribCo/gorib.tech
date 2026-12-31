@@ -192,6 +192,6 @@ If you do not get it: ask for a reason. Often you get none, and often it was not
 >
 > Your own part, a consequence, and a proof that it worked. This is exactly how people work whom you want beside you in a failure.
 
-**Next:** the next role looks at data for the whole company. [Become a Senior Data Engineer or Data Architect](/series/senior-data-engineer/).
+**Next:** the next role looks at data for the whole company. [Become a Senior Data Engineer or Data Architect](/roadmaps/senior-data-engineer/).
 
 **Read more:** [StaffEng](https://staffeng.com/), with honest stories from people at and above this level.

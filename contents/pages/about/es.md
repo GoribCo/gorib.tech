@@ -14,7 +14,7 @@ Este sitio es primero para esas personas, y también para todos los demás. Llev
 ## Qué vas a encontrar
 
 - **Artículos**, cada uno sobre un tema, como cómo funciona un índice en una base de datos o por qué los decimales se comportan de forma extraña en el código.
-- **Series**, que ordenan los artículos como un camino hacia un puesto o una habilidad.
+- **Rutas**, que ordenan los artículos como un camino hacia un puesto o una habilidad.
 
 Algunos artículos son para principiantes absolutos y otros para ingenieros con experiencia. Cada uno empieza por el problema, explica la idea con palabras sencillas y después entra en detalle.
 

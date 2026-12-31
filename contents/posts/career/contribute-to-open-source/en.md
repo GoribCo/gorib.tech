@@ -174,6 +174,6 @@ That happens, often. The project has fallen asleep, or somebody has no strength 
 >
 > Without a licence, the usual copyright applies. Ask the author whether they will add one.
 
-**Next:** the last step of this series, with a clock and a second person: [The Coding Interview](/en/career/coding-interview/).
+**Next:** the last step of this roadmap, with a clock and a second person: [The Coding Interview](/en/career/coding-interview/).
 
 **Read more:** the [Open Source Guides](https://opensource.guide/how-to-contribute/), in many languages.

@@ -146,7 +146,7 @@ This can be annoying. But it is also fair: the same program with the same input 
 
 ## Which language is the best?
 
-All of them end as the same small steps, so each can do almost everything. They differ in what they make **easy**. In this series, you use JavaScript, because it is in every browser and you do not need to install anything. What you learn (values, decisions, loops, functions) exists in nearly every other language too.
+All of them end as the same small steps, so each can do almost everything. They differ in what they make **easy**. In this roadmap, you use JavaScript, because it is in every browser and you do not need to install anything. What you learn (values, decisions, loops, functions) exists in nearly every other language too.
 
 ## Common mistakes
 

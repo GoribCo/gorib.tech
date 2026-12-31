@@ -280,7 +280,7 @@ The server is still there. Three more details are worth a look:
 
 This server is good for learning, and not ready for the internet:
 
-- **The notes are only in memory.** When you restart the server, they are gone. A [database](/glossary/#database) solves this, later in this series.
+- **The notes are only in memory.** When you restart the server, they are gone. A [database](/glossary/#database) solves this, later in this roadmap.
 - **There is no login.** Everybody can read and write everything.
 - **There is no encryption.** In production, HTTPS is usually handled by a server or service in front of your app.
 - **The checks are small.** An empty text is accepted, for example.

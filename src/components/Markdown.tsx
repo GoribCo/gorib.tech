@@ -39,7 +39,7 @@ const components = (lang: string, sponsor?: Sponsor | null, dir = ''): Component
   ...{ 'quiz-set': ({ children }: { children?: React.ReactNode }) => <QuizSet lang={lang}>{children}</QuizSet> },
   // links and images inside the site get the base path; a bare file name is a picture beside the text
   a: ({ node: _, href = '', children, ...rest }) =>
-    // A post or series that is not published yet: only its name, which becomes a link when the post appears
+    // A post or roadmap that is not published yet: only its name, which becomes a link when the post appears
     !linkExists(href) ? <>{children}</> : href.startsWith('/') ? <Link href={href}>{children}</Link> : <a href={href} {...rest}>{children}</a>,
   img: ({ node: _, src, alt = '', ...rest }) => <img src={asset(mediaPath(dir, String(src ?? '')))} alt={alt} loading="lazy" {...rest} />,
   table: ({ children }) => <div className="wide overflow-x-auto" tabIndex={0}><table>{children}</table></div>,

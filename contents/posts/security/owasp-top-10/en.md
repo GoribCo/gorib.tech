@@ -11,7 +11,7 @@ In nearly every job advert for developers, in every security course and in many 
 
 **OWASP** is a non-profit organisation whose volunteers write free material about secure software. Its best-known work is a list of the ten most important risks for web applications. The current one is from [2025](https://owasp.org/Top10/2025/). In this post, you go through all ten, with a question about your own code for each.
 
-You need the earlier parts of [Web Security Basics](/series/web-security-basics/). This is a summary of them, with some new points.
+You need the earlier parts of [Web Security Basics](/roadmaps/web-security-basics/). This is a summary of them, with some new points.
 
 ## How to read the list
 

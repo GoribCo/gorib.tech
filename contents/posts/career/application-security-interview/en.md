@@ -187,6 +187,6 @@ Certificates help with some companies to get invited. They do not replace anythi
 >
 > It shows how you think and write. Tests without permission show that you must not be trusted.
 
-**Next:** go through the [roadmap](/series/application-security-engineer/) again, and close the gaps. If you would like to build with AI, continue with the [Mid-Level AI Engineer](/series/mid-level-ai-engineer/).
+**Next:** go through the [roadmap](/roadmaps/application-security-engineer/) again, and close the gaps. If you would like to build with AI, continue with the [Mid-Level AI Engineer](/roadmaps/mid-level-ai-engineer/).
 
 **Read more:** the free [Web Security Academy](https://portswigger.net/web-security), for practising every kind of weakness.

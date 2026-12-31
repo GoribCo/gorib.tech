@@ -214,4 +214,4 @@ Read your own code the day before. It is embarrassing to be surprised by it.
 
 **Next:** when it has worked, [Your First Weeks at Work](/en/career/first-weeks-at-work/) helps you with the beginning. And if you do not have your documents ready yet: [Your CV and GitHub Profile](/en/career/cv-and-github-profile/).
 
-**Read more:** the whole path that leads here is in the series [Become a Junior Backend Developer](/series/junior-backend-developer/).
+**Read more:** the whole path that leads here is in the roadmap [Become a Junior Backend Developer](/roadmaps/junior-backend-developer/).

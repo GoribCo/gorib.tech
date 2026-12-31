@@ -10,7 +10,7 @@ const INK = '#17203a', DIM = '#56607a', RED = '#b3203a', BLUE = '#1f3f7a', GOLD 
 const load = (src: string) => new Promise<HTMLImageElement>((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = src })
 
 /**
- * A picture for a reader who marked every part of a finished series as read. Drawn in the browser: the name is not stored or sent.
+ * A picture for a reader who marked every part of a finished roadmap as read. Drawn in the browser: the name is not stored or sent.
  * It says "completed", with a line that there was no exam, because nobody has checked anything.
  */
 export default function Certificate({ title, lang, parts }: { title: string; lang: string; parts: number }) {

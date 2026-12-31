@@ -27,7 +27,7 @@ function useSegments() {
 const icons = {
   home: <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />,
   posts: <><path d="M5 3h10l4 4v14H5z" /><path d="M9 11h6M9 15h6" /></>,
-  series: <><circle cx="6" cy="5" r="2.5" /><circle cx="18" cy="12" r="2.5" /><circle cx="6" cy="19" r="2.5" /><path d="M8.5 5H12a3 3 0 0 1 3 3v1M15 15v1a3 3 0 0 1-3 3H8.5" strokeDasharray="2.5 3.5" /></>,
+  roadmaps: <><circle cx="6" cy="5" r="2.5" /><circle cx="18" cy="12" r="2.5" /><circle cx="6" cy="19" r="2.5" /><path d="M8.5 5H12a3 3 0 0 1 3 3v1M15 15v1a3 3 0 0 1-3 3H8.5" strokeDasharray="2.5 3.5" /></>,
   topics: <><path d="M12 3 16.5 7.5 12 12 7.5 7.5Z" /><circle cx="7" cy="16.5" r="3.5" /><path d="M14 13.5h6.5v6.5H14z" /></>,
   glossary: <><path d="M5 4a2 2 0 0 1 2-2h12v17H7a2 2 0 0 0-2 2z" /><path d="M5 21a1.5 1.5 0 0 0 1.5 1H19v-3M9.5 14 12 7l2.5 7M10.4 11.8h3.2" /></>,
   saved: <path d="M6 3h12v18l-6-4.5L6 21z" />,
@@ -66,16 +66,16 @@ export function TopNav({ siteName }: { siteName: string }) {
 
 // Fixed site menu (desktop sidebar + mobile "Menu" sheet). Groups are separated by a divider.
 const MENU: [string, keyof typeof icons, string][][] = [
-  [['/', 'home', 'nav.home'], ['/posts/', 'posts', 'menu.posts'], ['/series/', 'series', 'menu.series'], ['/topics/', 'topics', 'menu.topics'], ['/glossary/', 'glossary', 'menu.glossary'], ['/saved/', 'saved', 'menu.saved']],
+  [['/', 'home', 'nav.home'], ['/posts/', 'posts', 'menu.posts'], ['/roadmaps/', 'roadmaps', 'menu.roadmaps'], ['/topics/', 'topics', 'menu.topics'], ['/glossary/', 'glossary', 'menu.glossary'], ['/saved/', 'saved', 'menu.saved']],
   [['/about/', 'about', 'menu.about'], ['/contact/', 'contact', 'menu.contact']],
   [['/faq/', 'faq', 'menu.faq'], ['/terms/', 'terms', 'menu.terms'], ['/privacy/', 'privacy', 'menu.privacy']],
 ]
 
 // Loaded in advance, so that they open at once. The others are opened rarely, and would cost every visitor data
-const LIKELY = ['/', '/posts/', '/series/', '/topics/']
+const LIKELY = ['/', '/posts/', '/roadmaps/', '/topics/']
 
 // Already in the mobile bottom bar, so left out of the Menu sheet
-const IN_BOTTOM_BAR = ['/', '/series/', '/topics/']
+const IN_BOTTOM_BAR = ['/', '/roadmaps/', '/topics/']
 
 /** Posts is the current item on /posts/ and on every post and topic page (/{lang}/…). */
 function usePostsActive(languages: Language[]) {
@@ -146,7 +146,7 @@ export function TopicBar({ languages, menus }: { languages: Language[]; menus: R
   )
 }
 
-/** Mobile/tablet bottom bar: Home, Series, Topics, Search, Menu (sheet). */
+/** Mobile/tablet bottom bar: Home, Roadmaps, Topics, Search, Menu (sheet). */
 export function BottomNav(props: MenuProps) {
   const pathname = usePath()
   const { lang } = useSegments()
@@ -174,7 +174,7 @@ export function BottomNav(props: MenuProps) {
       </div>
 
       <nav aria-label={t('nav.menu')} className="fixed inset-x-0 bottom-0 z-50 flex border-t border-line bg-page pb-[env(safe-area-inset-bottom)]">
-        {([['/', 'home', 'nav.home', pathname === '/'], ['/series/', 'series', 'menu.series', lang === 'series'], ['/topics/', 'topics', 'menu.topics', lang === 'topics'],
+        {([['/', 'home', 'nav.home', pathname === '/'], ['/roadmaps/', 'roadmaps', 'menu.roadmaps', lang === 'roadmaps'], ['/topics/', 'topics', 'menu.topics', lang === 'topics'],
           ['/search/', 'search', 'nav.search', lang === 'search']] as const).map(([href, icon, key, active]) => (
           <Link key={href} href={href} aria-current={active ? 'page' : undefined} className={tab(active && !open)}><Icon name={icon} size={24} />{t(key)}</Link>
         ))}

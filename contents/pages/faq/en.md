@@ -5,7 +5,7 @@ description: "Short answers about Gorib.tech."
 
 ## Is everything really free?
 
-Yes. Every post and series is free to read, and you do not need an account.
+Yes. Every post and roadmap is free to read, and you do not need an account.
 
 ## What does "gorib" mean?
 
@@ -13,7 +13,7 @@ It is the Bengali word for "poor". The [About page](/about/) explains why we cho
 
 ## I am a beginner. Where do I start?
 
-Look for posts marked **beginner**. When a [series](/series/) covers the role you want, follow it from the first part.
+Look for posts marked **beginner**. When a [roadmap](/roadmaps/) covers the role you want, follow it from the first part.
 
 ## Are the posts written by AI?
 
@@ -21,7 +21,7 @@ They are written with AI help, and not all of them have been reviewed by a perso
 
 ## Can I read without an internet connection?
 
-Pages you have already opened are saved in your browser, so you can usually open them again offline. To keep a whole series, open it and choose **Download to read offline**. You can also install the site on your phone's home screen.
+Pages you have already opened are saved in your browser, so you can usually open them again offline. To keep a whole roadmap, open it and choose **Download to read offline**. You can also install the site on your phone's home screen.
 
 ## Can I change the text size or the colours?
 

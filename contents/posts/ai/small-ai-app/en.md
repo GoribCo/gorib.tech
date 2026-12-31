@@ -11,7 +11,7 @@ You can call a model, write good prompts, stream answers and set limits. But all
 
 In this post, it becomes **one app** with an address that you can send to somebody. A visitor asks something, and the assistant answers from the pages of a small shop. It is not large. But it contains what most tutorials leave out: limits, errors, tests and honesty.
 
-You need the earlier parts of [this series](/series/junior-ai-engineer/), above all [Stream Answers](/en/ai/stream-answers/) and [Prompt Injection](/en/ai/prompt-injection/). For publishing, [Docker basics](/en/cloud-devops/docker-basics/) and [GitHub](/en/cloud-devops/git-and-github/) help.
+You need the earlier parts of [this roadmap](/roadmaps/junior-ai-engineer/), above all [Stream Answers](/en/ai/stream-answers/) and [Prompt Injection](/en/ai/prompt-injection/). For publishing, [Docker basics](/en/cloud-devops/docker-basics/) and [GitHub](/en/cloud-devops/git-and-github/) help.
 
 ## The plan
 

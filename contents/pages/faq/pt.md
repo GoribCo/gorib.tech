@@ -5,7 +5,7 @@ description: "Respostas curtas sobre o Gorib.tech."
 
 ## É tudo grátis mesmo?
 
-Sim. Todos os artigos e séries são gratuitos, e você não precisa de cadastro.
+Sim. Todos os artigos e trilhas são gratuitos, e você não precisa de cadastro.
 
 ## O que quer dizer "gorib"?
 
@@ -13,7 +13,7 @@ Sim. Todos os artigos e séries são gratuitos, e você não precisa de cadastro
 
 ## Estou começando. Por onde eu começo?
 
-Procure os artigos marcados como **iniciante**. Quando houver uma [série](/series/) sobre o cargo que você quer, siga-a a partir da primeira parte.
+Procure os artigos marcados como **iniciante**. Quando houver uma [trilha](/roadmaps/) sobre o cargo que você quer, siga-a a partir da primeira parte.
 
 ## Os artigos são escritos por IA?
 
@@ -21,7 +21,7 @@ Eles são escritos com ajuda de IA, e nem todos foram revisados por uma pessoa a
 
 ## Posso ler sem internet?
 
-As páginas que você já abriu ficam salvas no navegador, então normalmente dá para abri-las de novo sem internet. Para guardar uma série inteira, abra a série e escolha **Baixar para ler sem internet**. Você também pode instalar o site na tela inicial do celular.
+As páginas que você já abriu ficam salvas no navegador, então normalmente dá para abri-las de novo sem internet. Para guardar uma trilha inteira, abra a trilha e escolha **Baixar para ler sem internet**. Você também pode instalar o site na tela inicial do celular.
 
 ## Posso mudar o tamanho do texto ou as cores?
 

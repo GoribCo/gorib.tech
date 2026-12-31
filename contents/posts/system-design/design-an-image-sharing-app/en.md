@@ -9,7 +9,7 @@ tags: [system-design, storage, queues, interview]
 
 People post pictures, follow each other, and see a page with the newest pictures of everybody they follow. You have used such an app. Could you design one?
 
-This is the last part of the series, and it needs almost everything from the others: storage, a CDN, a queue, a database, a cache. The aim is not to copy a famous app. It is to go from a wish to a design, step by step, and to be able to say **why** each part is there.
+This is the last part of the roadmap, and it needs almost everything from the others: storage, a CDN, a queue, a database, a cache. The aim is not to copy a famous app. It is to go from a wish to a design, step by step, and to be able to say **why** each part is there.
 
 If you have not read [Design a URL Shortener](/en/system-design/design-a-url-shortener/) yet, begin there. The method is the same, and the task is smaller.
 
@@ -246,6 +246,6 @@ For the first, you can remove most boxes: one server, one database, and a storag
 >
 > The numbers have changed, and so has the reason for most boxes. A small system with few parts is easier to run and understand, and is enough here.
 
-**Next:** you have finished [System Design from Zero](/series/system-design-from-zero/). Take an app that you use every day and design it on one page. If you want to build the parts yourself, continue with [Become a Junior Backend Developer](/series/junior-backend-developer/).
+**Next:** you have finished [System Design from Zero](/roadmaps/system-design-from-zero/). Take an app that you use every day and design it on one page. If you want to build the parts yourself, continue with [Become a Junior Backend Developer](/roadmaps/junior-backend-developer/).
 
 **Read more:** the chapter on [designing large systems](https://sre.google/workbook/non-abstract-design/) in Google's *Site Reliability Workbook*.

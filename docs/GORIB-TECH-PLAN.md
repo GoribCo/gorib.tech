@@ -32,7 +32,7 @@ You are converting an existing Next.js site into **Gorib.tech**, a tech blog. Th
 There are two kinds of content:
 
 1. **Posts**: standalone explanations, such as Database Indexing, Caching, Rate Limiting, API Gateway or Circuit Breaker.
-2. **Series**: ordered career paths made of posts, such as Become a Junior Frontend Developer, Senior Data Engineer, SRE or DevOps Engineer.
+2. **Roadmaps**: ordered career paths made of posts, such as Become a Junior Frontend Developer, Senior Data Engineer, SRE or DevOps Engineer.
 
 ## Content model
 
@@ -60,11 +60,11 @@ Drop `country`, `translator` and `collection`.
 
 `contents/topics.json` replaces `genres.json`, with the same shape (icon, translated names). Start with: `system-design`, `databases`, `programming`, `frontend`, `backend`, `networking`, `operating-systems`, `cloud-devops`, `data-engineering`, `ai`, `security`, `hardware`, `career`. Topics without posts stay hidden, as genres do now.
 
-### Series (formerly collections)
+### Roadmaps (formerly collections, then series)
 
-The order lives in the series file, not in the post, because one post can belong to several series. For example, Database Indexing fits both a backend path and a data engineering path.
+The order lives in the roadmap file, not in the post, because one post can belong to several roadmaps. For example, Database Indexing fits both a backend path and a data engineering path.
 
-`contents/series/{id}.md`:
+`contents/roadmaps/{id}.md`:
 
 ```yaml
 ---
@@ -95,7 +95,7 @@ Introduction: who it is for, what you need to know first, what you can do at the
 
 ## Phase 2: Rename and rebrand
 
-- Rename in code: Writing → Post, Genre → Topic, Collection → Series, with files, routes (`/collections/` → `/series/`) and UI keys to match. No redirects are needed.
+- Rename in code: Writing → Post, Genre → Topic, Collection → Roadmap (called "Series" until December 2026), with files, routes (`/collections/` → `/roadmaps/`) and UI keys to match. No redirects are needed.
 - Rewrite `contents/site.md` and everything in `contents/pages/`. Add an About page that tells the story of the name. Keep About, Contact, FAQ, Terms and Privacy; remove Help and Social if they no longer add anything.
 - Privacy and Terms must describe what the site really does (localStorage, the service worker, analytics if enabled). Tell me to review them; do not present them as legal advice.
 - Reduce `contents/ui/` to `en.json` and `bn.json`, and `languages.json` to English and Bangla. Keep right-to-left support in the code.
@@ -117,33 +117,33 @@ Introduction: who it is for, what you need to know first, what you can do at the
 
 **Check:** a temporary draft post using every feature works in light and dark themes, at phone and desktop widths.
 
-## Phase 4: Series
+## Phase 4: Roadmaps
 
-- `/series/` lists all series with level, number of parts and how many are published.
-- `/series/{id}/` shows a roadmap: stages, numbered parts, level, reading time and "Coming soon" items.
-- A post in a series shows "Part 3 of 12" with previous and next links that skip planned parts. If it belongs to several series, show a compact box for each. A post in no series keeps the normal previous/next by topic.
-- Let readers mark a part as read. Store it in localStorage and show progress on the series page. No accounts.
+- `/roadmaps/` lists all roadmaps with level, number of parts and how many are published.
+- `/roadmaps/{id}/` shows a roadmap: stages, numbered parts, level, reading time and "Coming soon" items.
+- A post in a roadmap shows "Part 3 of 12" with previous and next links that skip planned parts. If it belongs to several roadmaps, show a compact box for each. A post in no roadmap keeps the normal previous/next by topic.
+- Let readers mark a part as read. Store it in localStorage and show progress on the roadmap page. No accounts.
 
-**Check:** test a post in two series, one in none, the first and last parts, and a planned part.
+**Check:** test a post in two roadmaps, one in none, the first and last parts, and a planned part.
 
 ## Phase 5: Navigation, search and SEO
 
-- **Home page:** mission and tagline, featured series, latest posts, topics.
-- **Sidebar:** Home, Posts, Series, Topics · About, Contact · FAQ, Terms, Privacy.
-- **Mobile bottom bar:** Home, Series, Posts (centre), Search, Menu.
+- **Home page:** mission and tagline, featured roadmaps, latest posts, topics.
+- **Sidebar:** Home, Posts, Roadmaps, Topics · About, Contact · FAQ, Terms, Privacy.
+- **Mobile bottom bar:** Home, Roadmaps, Posts (centre), Search, Menu.
 - **Filters on `/posts/`:** topic, level and language, kept in the address as today.
 - **Search:** title, description, tags, topic and headings. Keep the index small.
 - **RSS** feed for each language that has posts.
-- **JSON-LD:** `TechArticle` for posts (with `dateModified`), `ItemList` for series, breadcrumbs. Keep canonical links, hreflang, sitemap, social images and `llms.txt` working, and exclude drafts from all of them.
+- **JSON-LD:** `TechArticle` for posts (with `dateModified`), `ItemList` for roadmaps, breadcrumbs. Keep canonical links, hreflang, sitemap, social images and `llms.txt` working, and exclude drafts from all of them.
 
 **Check:** build, then crawl `out/` for broken internal links and validate the JSON-LD and RSS.
 
 ## Phase 6: Checks, deployment and documentation
 
-- Update `scripts/check-content.mjs`. Errors: missing title, author or date; unknown language or level; a series pointing to a missing post; the same post twice in one series. Warnings: missing description, topic not in `topics.json`, code block without a language, a published series linking to a draft.
+- Update `scripts/check-content.mjs`. Errors: missing title, author or date; unknown language or level; a roadmap pointing to a missing post; the same post twice in one roadmap. Warnings: missing description, topic not in `topics.json`, code block without a language, a published roadmap linking to a draft.
 - The GitHub workflow runs `next build` directly, which skips the `prebuild` check. Make it run `npm run build`, and confirm the Pages base path still works.
 - Support the custom domain at the root with an empty base path, and give me the DNS and GitHub Pages steps. Do not change any external settings yourself.
-- Rewrite `README.md` (how to add a post, series, topic or language) and `CLAUDE.md` (the new project only, concise).
+- Rewrite `README.md` (how to add a post, roadmap, topic or language) and `CLAUDE.md` (the new project only, concise).
 - Add `contents/WRITING-GUIDE.md` containing the rules below, and a project skill at `.claude/skills/write-post/SKILL.md` that follows it, so I can ask for a new post in one line.
 
 **Check:** a clean `npm ci && npm run build` passes, and each rule in the content check has been seen to fail on bad input.
@@ -154,7 +154,7 @@ Show me the outline of each item before writing it. Write everything with `draft
 
 1. Five posts: Database Indexing, Caching, Rate Limiting, API Gateway, Circuit Breaker.
 2. The full roadmap for Become a Junior Frontend Developer, with its first three posts written and the rest `planned`.
-3. Roadmaps only for Senior Data Engineer, SRE and DevOps Engineer. Keep them as drafts until each has at least three posts. (Add `draft` support to series.)
+3. Roadmaps only for Senior Data Engineer, SRE and DevOps Engineer. Keep them as drafts until each has at least three posts. (Add `draft` support to roadmaps.)
 
 ## Writing rules
 
@@ -176,6 +176,6 @@ I create content with AI and review it, so accuracy matters more than volume.
 - `npm run build` passes with no errors, and every phase check has passed.
 - No trace of the old project remains, except in git history and this file.
 - The site works on phones, by keyboard, and in light and dark themes.
-- I can add a post by creating one Markdown file, and a series by creating another.
+- I can add a post by creating one Markdown file, and a roadmap by creating another.
 
 Start now: read the files, give me a short summary of what you found, including anything in this plan that does not match the code, and ask your questions.

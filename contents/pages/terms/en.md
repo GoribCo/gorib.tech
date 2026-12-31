@@ -9,7 +9,7 @@ You can read everything here for free. You are welcome to link to any page and t
 
 ## Copying
 
-Please do not republish whole posts or series without permission. All rights are reserved.
+Please do not republish whole posts or roadmaps without permission. All rights are reserved.
 
 ## No guarantee
 

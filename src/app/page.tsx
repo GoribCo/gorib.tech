@@ -1,6 +1,6 @@
 import Link from 'next/link'
-import { getAllItems, getAllSeries, getAllTopics, getLanguages, getSite, getSponsors, summaryOf } from '@/lib/content'
-import SeriesCard from '@/components/SeriesCard'
+import { getAllItems, getAllRoadmaps, getAllTopics, getLanguages, getSite, getSponsors, summaryOf } from '@/lib/content'
+import RoadmapCard from '@/components/RoadmapCard'
 import ContinueReading from '@/components/ContinueReading'
 import PostList from '@/components/PostList'
 import { T } from '@/components/I18n'
@@ -10,10 +10,10 @@ const site = getSite()
 
 export const dynamic = 'force-static'
 
-/** The home page is the feed: every post, newest first, with its filters. It stays small however many posts there are. Series stand beside it on wide screens, below on small ones. */
+/** The home page is the feed: every post, newest first, with its filters. It stays small however many posts there are. Roadmaps stand beside it on wide screens, below on small ones. */
 export default function HomePage() {
-  // Series marked `featured: true` first, then the others with published parts
-  const series = getAllSeries().filter(s => s.items.length > 0).sort((a, b) => Number(b.featured) - Number(a.featured))
+  // Roadmaps marked `featured: true` first, then the others with published parts
+  const roadmaps = getAllRoadmaps().filter(s => s.items.length > 0).sort((a, b) => Number(b.featured) - Number(a.featured))
   const items = getAllItems()
   return (
     <div className="xl:grid xl:grid-cols-[minmax(0,42rem)_minmax(0,1fr)] xl:gap-12">
@@ -27,13 +27,13 @@ export default function HomePage() {
         <PostList feed items={items.slice(0, FEED_PAGE)} facts={items.map(factsOf)} topics={getAllTopics()} languages={getLanguages()} sponsors={getSponsors()} />
       </div>
 
-      {series.length > 0 && (
+      {roadmaps.length > 0 && (
         <aside className="mt-12 max-w-2xl xl:mt-0">
           <div className="mb-2 flex items-baseline justify-between gap-4">
-            <h2 className="text-xl font-bold"><T k="menu.series" /></h2>
-            <Link href="/series/" className="text-link underline underline-offset-4 decoration-1 hover:decoration-2"><T k="home.seeAll" /></Link>
+            <h2 className="text-xl font-bold"><T k="menu.roadmaps" /></h2>
+            <Link href="/roadmaps/" className="text-link underline underline-offset-4 decoration-1 hover:decoration-2"><T k="home.seeAll" /></Link>
           </div>
-          {series.slice(0, 3).map(s => <SeriesCard key={s.slug} s={summaryOf(s)} />)}
+          {roadmaps.slice(0, 3).map(s => <RoadmapCard key={s.slug} s={summaryOf(s)} />)}
         </aside>
       )}
     </div>

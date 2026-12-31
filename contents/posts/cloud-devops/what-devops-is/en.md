@@ -101,7 +101,7 @@ You will probably like it if you enjoy finding out **why** something does not wo
 6. One cloud, and servers described in files
 7. Watching, and backups
 
-That is the order of [this series](/series/junior-devops-engineer/). Many beginners start with Kubernetes, because it is in every advert. Without the first four points, it is a book in a foreign language.
+That is the order of [this roadmap](/roadmaps/junior-devops-engineer/). Many beginners start with Kubernetes, because it is in every advert. Without the first four points, it is a book in a foreign language.
 
 ## Common mistakes
 

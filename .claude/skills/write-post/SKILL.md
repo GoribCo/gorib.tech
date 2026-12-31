@@ -1,6 +1,6 @@
 ---
 name: write-post
-description: Write a new Gorib.tech post (or a series roadmap) in all five site languages, as a draft, following contents/WRITING-GUIDE.md. Use when the user asks for a new post, article or series, for example "write a post on database indexing".
+description: Write a new Gorib.tech post (or a roadmap) in all five site languages, as a draft, following contents/WRITING-GUIDE.md. Use when the user asks for a new post, article, series or roadmap, for example "write a post on database indexing".
 ---
 
 # Write a Gorib.tech post
@@ -22,7 +22,7 @@ Show the user, and wait for their OK before writing:
 - The reader's problem in one sentence.
 - The sections, with one line each on what they explain.
 - Which diagrams, code examples and official sources you plan to use.
-- The next post to suggest, and any series it belongs in.
+- The next post to suggest, and any roadmap it belongs in.
 
 If the user's request already says to skip the outline, go on.
 
@@ -53,6 +53,6 @@ Tell the user, briefly:
 
 Do not remove `draft: true`, commit or push: the user reviews and publishes.
 
-## A series instead of a post
+## A roadmap instead of a post
 
-For "write the roadmap for X": create `contents/series/{id}/{en,bn,es,pt,hi}.md` with `draft: true`, stages and parts (`post: topic/slug` for existing posts, `planned: "Title"` for the rest), in the format in `README.md` ("Add a series"). Show the roadmap as an outline first, as in step 2.
+For "write the roadmap for X": create `contents/roadmaps/{id}/{en,bn,es,pt,hi}.md` with `draft: true`, stages and parts (`post: topic/slug` for existing posts, `planned: "Title"` for the rest), in the format in `README.md` ("Add a roadmap"). Show the roadmap as an outline first, as in step 2.

@@ -186,6 +186,6 @@ If the answers are honest, that is a good sign, even if they are not pretty.
 >
 > Say where your knowledge ends, and how you would find out. This is exactly what people do who can be relied on during a failure.
 
-**Next:** data platforms have to run too. The next role is about keeping everything running. [Become a Senior SRE or Platform Architect](/series/senior-sre-platform-engineer/).
+**Next:** data platforms have to run too. The next role is about keeping everything running. [Become a Senior SRE or Platform Architect](/roadmaps/senior-sre-platform-engineer/).
 
 **Read more:** [Design a Data Platform from Requirements](/en/data-engineering/design-a-data-platform/), as practice for the most important round.

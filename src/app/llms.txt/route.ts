@@ -1,4 +1,4 @@
-import { getAllPosts, getAuthors, getTopics, topicAbout, getSite, getAllSeries, getLanguages, groupTranslations, seriesTitle } from '@/lib/content'
+import { getAllPosts, getAuthors, getTopics, topicAbout, getSite, getAllRoadmaps, getLanguages, groupTranslations, roadmapTitle } from '@/lib/content'
 import { pickLang } from '@/lib/pickLang'
 import { absUrl } from '@/lib/url'
 
@@ -26,9 +26,9 @@ export function GET() {
     '',
     ...getAuthors().map(a => `- [${a.name}](${absUrl(`/authors/${a.slug}/`)}): ${a.text[pickLang(a.text, 'en')].tagline}`),
     '',
-    '## Series',
+    '## Roadmaps',
     '',
-    ...getAllSeries().map(s => `- [${seriesTitle(s)}](${absUrl(`/series/${s.slug}/`)}): ${s.text[pickLang(s.text, 'en')].description}`),
+    ...getAllRoadmaps().map(s => `- [${roadmapTitle(s)}](${absUrl(`/roadmaps/${s.slug}/`)}): ${s.text[pickLang(s.text, 'en')].description}`),
     '',
     '## Topics',
     '',

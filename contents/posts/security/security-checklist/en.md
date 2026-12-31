@@ -177,6 +177,6 @@ You now know the basics that many finished apps lack. What next?
 >
 > Then nobody can find out how they got in and what was taken. Save the traces, and after that build everything again from clean sources.
 
-**Next:** you have finished [Web Security Basics](/series/web-security-basics/). If you want to protect what runs below your app, go on with [Become a Junior DevOps Engineer](/series/junior-devops-engineer/).
+**Next:** you have finished [Web Security Basics](/roadmaps/web-security-basics/). If you want to protect what runs below your app, go on with [Become a Junior DevOps Engineer](/roadmaps/junior-devops-engineer/).
 
 **Read more:** the [cheat sheets](https://cheatsheetseries.owasp.org/) by OWASP. They have a short, practical page for nearly every point in this list.

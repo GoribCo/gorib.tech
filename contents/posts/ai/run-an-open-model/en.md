@@ -74,7 +74,7 @@ Choose from the [list](https://ollama.com/library): first the size that fits, an
 
 ## How good is it?
 
-Be honest with yourself: a model with 2 billion parameters is **not** what you know from the large chat services. While we wrote this series, the small one
+Be honest with yourself: a model with 2 billion parameters is **not** what you know from the large chat services. While we wrote this roadmap, the small one
 
 - sorted messages into groups, partly correctly,
 - invented a prize and a publisher for a writer who does not exist,

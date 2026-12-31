@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getSite, getTopics, getLanguage, getLanguages, getNeighbours, getRelated, getTranslations, getPost, getPosts, getSeriesOf, getSponsors } from '@/lib/content'
+import { getSite, getTopics, getLanguage, getLanguages, getNeighbours, getRelated, getTranslations, getPost, getPosts, getRoadmapsOf, getSponsors } from '@/lib/content'
 import { renderPost } from '@/components/Markdown'
 import Toc from '@/components/Toc'
-import SeriesBox, { SeriesLines } from '@/components/SeriesBox'
+import RoadmapBox, { RoadmapLines } from '@/components/RoadmapBox'
 import PostCard from '@/components/PostCard'
 import ListenButton from '@/components/ListenButton'
 import SaveButton from '@/components/SaveButton'
@@ -59,8 +59,8 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
   if (!w || !language) notFound()
   const g = getTopics(lang).find(x => x.slug === topic)
   const translations = getTranslations(topic, slug)
-  // In a series: its previous/next parts. In none: the previous/next post of the topic.
-  const places = getSeriesOf(w)
+  // In a roadmap: its previous/next parts. In none: the previous/next post of the topic.
+  const places = getRoadmapsOf(w)
   const { prev, next } = places.length ? {} : getNeighbours(w)
   const related = getRelated(w)
   // Own ads after the introduction and after the text; which one comes first differs from post to post
@@ -96,7 +96,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
         workTranslation: translations.filter(l => l.code !== lang)
           .map(l => ({ '@type': 'CreativeWork', inLanguage: l.code, url: absUrl(`/${l.code}/${topic}/${slug}/`) })),
         ...(places.length && { isPartOf: places.map(pl => ({
-          '@type': 'CreativeWorkSeries', name: pl.series.text[pickLang(pl.series.text, lang)].title, url: absUrl(`/series/${pl.series.slug}/`),
+          '@type': 'CreativeWorkSeries', name: pl.roadmap.text[pickLang(pl.roadmap.text, lang)].title, url: absUrl(`/roadmaps/${pl.roadmap.slug}/`),
         })) }),
       }, breadcrumbs([[language.nativeName, `/${lang}/`], [g?.label ?? topic, `/${lang}/${topic}/`], [w.title, w.url]])],
       }} />
@@ -115,7 +115,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
             <SaveButton id={`${topic}/${slug}`} small />
             <ListenButton lang={lang} />
           </p>
-          <SeriesLines places={places} lang={lang} />
+          <RoadmapLines places={places} lang={lang} />
           {translations.length > 1 && (
             <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
               <span className="text-dim"><T k="post.otherLanguages" /></span>
@@ -147,7 +147,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
 
         <Ad sponsor={endAd} lang={lang} className="mt-10 max-w-2xl" />
 
-        {places.length > 0 && <SeriesBox places={places} lang={lang} id={`${topic}/${slug}`} />}
+        {places.length > 0 && <RoadmapBox places={places} lang={lang} id={`${topic}/${slug}`} />}
 
         {(prev || next) && (
           <nav aria-label={g?.label ?? topic} className="no-print mt-10 grid gap-4 border-t border-line pt-5 sm:grid-cols-2">

@@ -11,7 +11,7 @@ In your first interviews, they asked: "What is an index?" Now they ask: "Our ord
 
 At the junior level, they check whether you can solve a clear task. At the mid level, they check whether one can **leave a whole function to you**: from the question to the design to the night when it breaks. This post shows how that sounds in an interview.
 
-You need the parts of [this series](/series/mid-level-backend-developer/), and some practice at work or in a serious project of your own.
+You need the parts of [this roadmap](/roadmaps/mid-level-backend-developer/), and some practice at work or in a serious project of your own.
 
 ## What changes
 
@@ -80,7 +80,7 @@ For example: "Build a service that sends reminders." 45 minutes. A proven order:
 5. **Where does it break?** The worker crashes after sending. Two workers take the same one. The email service is away.
 6. **What grows?** Only now: more workers, partitions, a broker.
 
-At the mid level, they do not want to see a system for a billion users. They want to see that you find the weak points of a **small** one, and do not build anything that is not needed. "For this amount, PostgreSQL is enough as a queue" is a strong sentence, if you can give the reason. For practice, [System Design from Zero](/series/system-design-from-zero/) helps.
+At the mid level, they do not want to see a system for a billion users. They want to see that you find the weak points of a **small** one, and do not build anything that is not needed. "For this amount, PostgreSQL is enough as a queue" is a strong sentence, if you can give the reason. For practice, [System Design from Zero](/roadmaps/system-design-from-zero/) helps.
 
 ## Your stories
 
@@ -174,6 +174,6 @@ Speaking aloud is not optional. An answer that is clear in your head is often a 
 >
 > The simple design was right for the first question. Now show that you know its limits, and in which order you would extend it.
 
-**Next:** you have finished [Become a Mid-Level Backend Developer](/series/mid-level-backend-developer/). Larger questions about whole systems are waiting in [System Design from Zero](/series/system-design-from-zero/).
+**Next:** you have finished [Become a Mid-Level Backend Developer](/roadmaps/mid-level-backend-developer/). Larger questions about whole systems are waiting in [System Design from Zero](/roadmaps/system-design-from-zero/).
 
-**Read more:** practise explaining with the parts of this series, and begin with those whose names you could not explain in one sentence.
+**Read more:** practise explaining with the parts of this roadmap, and begin with those whose names you could not explain in one sentence.

@@ -203,4 +203,4 @@ If they say no, ask what was missing. You will not always get an answer, but whe
 
 **Next:** you got the job. [Your First Weeks at Work](/en/career/first-weeks-at-work/) helps you to begin well.
 
-**Read more:** go through the [series](/series/junior-data-engineer/) again, and answer only the questions at the end of each part. That shows you quickly where there are gaps.
+**Read more:** go through the [roadmap](/roadmaps/junior-data-engineer/) again, and answer only the questions at the end of each part. That shows you quickly where there are gaps.

@@ -131,7 +131,7 @@ If you only have a day, do this. These points stop the greatest part of what pro
 5. Parameters in every SQL query.
 6. Backups that you have tested.
 
-The following parts of [this series](/series/web-security-basics/) explain them.
+The following parts of [this roadmap](/roadmaps/web-security-basics/) explain them.
 
 ## Common mistakes
 

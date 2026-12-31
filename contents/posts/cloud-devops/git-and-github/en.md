@@ -352,6 +352,6 @@ Git now ignores them. Make this file **before** your first commit, because it ha
 >
 > The old commit still contains the password, and somebody may have copied it already. Once it is changed, the copy is worthless. Then you can clean up the repository.
 
-**Next:** this post is part of the path [Become a Junior Frontend Developer](/series/junior-frontend-developer/). The next part is [Browser DevTools](/en/frontend/browser-devtools/). If you have not made a web page yet, start with [HTML Fundamentals](/en/frontend/html-fundamentals/), and keep it in Git from the first line.
+**Next:** this post is part of the path [Become a Junior Frontend Developer](/roadmaps/junior-frontend-developer/). The next part is [Browser DevTools](/en/frontend/browser-devtools/). If you have not made a web page yet, start with [HTML Fundamentals](/en/frontend/html-fundamentals/), and keep it in Git from the first line.
 
 **Read more:** the free book [Pro Git](https://git-scm.com/book/en/v2), GitHub's [Hello World](https://docs.github.com/en/get-started/using-github/hello-world) guide, and the reference pages for [`git switch`](https://git-scm.com/docs/git-switch), [`git restore`](https://git-scm.com/docs/git-restore) and [`git revert`](https://git-scm.com/docs/git-revert).

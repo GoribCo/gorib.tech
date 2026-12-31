@@ -9,7 +9,7 @@ tags: [career, interview, architecture, backend]
 
 "Design a system for bookings." That is all. No number, no goal, no limits. You ask: "How many bookings a day?" The interviewer smiles: "What would you expect?"
 
-At this level, the lack of clarity is not carelessness. It is the test. In the job, nobody will give you a clear task either. This post shows what is tested in interviews for senior, staff and architect roles, and how to prepare. It belongs to the series [Become a Senior Backend Engineer or Architect](/series/senior-backend-engineer/).
+At this level, the lack of clarity is not carelessness. It is the test. In the job, nobody will give you a clear task either. This post shows what is tested in interviews for senior, staff and architect roles, and how to prepare. It belongs to the roadmap [Become a Senior Backend Engineer or Architect](/roadmaps/senior-backend-engineer/).
 
 ## What is different?
 
@@ -193,6 +193,6 @@ Listen to whether they name real mistakes. Whoever claims that everything is goi
 >
 > A hint is an offer. "Good point, then I need a key here" is a better answer than any justification.
 
-**Next:** the same questions, but for whole companies and many systems: [Become a Software Architect](/series/software-architect/).
+**Next:** the same questions, but for whole companies and many systems: [Become a Software Architect](/roadmaps/software-architect/).
 
 **Read more:** practise with this site's design tasks, for example [a payment system](/en/system-design/design-a-payment-system/).

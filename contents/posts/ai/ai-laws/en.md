@@ -70,7 +70,7 @@ If your application falls under this (such as the one that sorts applicants), th
 | Human oversight | A person sees the reason, can decide otherwise, can stop it |
 | Accuracy, robustness, security | Limits, [red teaming](/en/ai/red-team-an-ai-system/), monitoring |
 
-Read it again: it is a description of good work. Most of it was the subject of this series. What is missing is the proof that you did it.
+Read it again: it is a description of good work. Most of it was the subject of this roadmap. What is missing is the proof that you did it.
 
 And "2027 is far away" is wrong. Logs, documentation of the data and human oversight cannot be added to a finished system in a month.
 

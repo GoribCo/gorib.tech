@@ -173,6 +173,6 @@ If nobody can answer the last one, then your first task is clear. And also how d
 >
 > In this field, false certainty is dangerous. Knowing one's own limit is part of the job.
 
-**Next:** AI appears in every one of these systems by now. The next role builds it from the ground up. [Become a Senior AI Engineer or AI Architect](/series/senior-ai-engineer/).
+**Next:** AI appears in every one of these systems by now. The next role builds it from the ground up. [Become a Senior AI Engineer or AI Architect](/roadmaps/senior-ai-engineer/).
 
 **Read more:** [Threat Modelling](/en/security/threat-modelling/), the method behind the most important round, for practising.

@@ -11,7 +11,7 @@ Your CV says "SQL, Python, pipelines". So do two hundred others. A small project
 
 It does not have to be large. In this post, you build one with about 80 lines that contains everything that matters: raw data, checks, safe repetition and tests. Then you make something of your own out of it.
 
-You need the earlier parts of [this series](/series/junior-data-engineer/), especially [APIs](/en/data-engineering/get-data-from-an-api/), [checks](/en/data-engineering/data-quality-checks/) and [safe reruns](/en/data-engineering/safe-reruns/).
+You need the earlier parts of [this roadmap](/roadmaps/junior-data-engineer/), especially [APIs](/en/data-engineering/get-data-from-an-api/), [checks](/en/data-engineering/data-quality-checks/) and [safe reruns](/en/data-engineering/safe-reruns/).
 
 ## What makes a project good?
 

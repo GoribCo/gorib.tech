@@ -14,7 +14,7 @@ Este site é primeiro para essas pessoas, e também para todo mundo. Usamos o no
 ## O que você vai encontrar
 
 - **Artigos**, cada um sobre um assunto, como o funcionamento de um índice num banco de dados ou por que os decimais se comportam de um jeito estranho no código.
-- **Séries**, que colocam os artigos em ordem, como um caminho para um cargo ou uma habilidade.
+- **Trilhas**, que colocam os artigos em ordem, como um caminho para um cargo ou uma habilidade.
 
 Alguns artigos são para quem está começando do zero, outros para engenheiros experientes. Cada um começa pelo problema, explica a ideia com palavras simples e depois entra nos detalhes.
 

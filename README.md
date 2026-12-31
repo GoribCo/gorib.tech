@@ -2,7 +2,7 @@
 
 Rich tech knowledge. Free for everyone.
 
-A free tech blog in English, Bangla, Spanish, Portuguese (Brazil) and Hindi. It is a static site built with Next.js: no database, no accounts, no server. Every post, series and page is a Markdown file in `contents/`.
+A free tech blog in English, Bangla, Spanish, Portuguese (Brazil) and Hindi. It is a static site built with Next.js: no database, no accounts, no server. Every post, roadmap and page is a Markdown file in `contents/`.
 
 How to write posts (tone, accuracy, the five languages) is in [contents/WRITING-GUIDE.md](contents/WRITING-GUIDE.md).
 
@@ -17,7 +17,7 @@ npm run check     # checks the content files
 npm run build     # checks the content, then builds the site into out/
 ```
 
-`npm run check` stops the build on errors (for example a missing title or a series that points to a missing post) and prints warnings for things to fix soon (for example a missing translation).
+`npm run check` stops the build on errors (for example a missing title or a roadmap that points to a missing post) and prints warnings for things to fix soon (for example a missing translation).
 
 ## Add a post
 
@@ -70,12 +70,12 @@ Inside the text you can use:
 - Tables, footnotes and task lists (GitHub style).
 - `##` and `###` headings, which build the table of contents.
 - Links to other pages of the site as `/en/databases/caching/`, with the base path added for you.
-  A link to a post or series that is still a draft shows only its text, and becomes a link when that is published.
+  A link to a post or roadmap that is still a draft shows only its text, and becomes a link when that is published.
 - Pictures: put the file in the post's folder, beside `en.md`, and write only its name: `![What the picture shows](name.png)`. All languages of the post share the folder, so a picture with text in it can have one file per language, such as `name-bn.png`. `cover: name.jpg` at the top works the same way. `npm run check` stops the build if a picture is missing. Pictures of drafts are not published.
 
-## Add a series
+## Add a roadmap
 
-A series puts posts in order, in stages. Create `contents/series/{id}/en.md`; it is published at `/series/{id}/`.
+A roadmap puts posts in order, in stages. Create `contents/roadmaps/{id}/en.md`; it is published at `/roadmaps/{id}/`. The old addresses `/series/…` lead there (`scripts/old-addresses.mjs`).
 
 ```markdown
 ---
@@ -115,7 +115,7 @@ stages:
 ---
 ```
 
-A post can be in several series. A part whose post is still a draft shows as "Coming soon".
+A post can be in several roadmaps. A part whose post is still a draft shows as "Coming soon".
 
 ## Add a topic
 
@@ -144,7 +144,7 @@ The language appears on the site once it has a post.
 
 - `contents/site.md`: site name, description, email and links. With no email and no links, the Contact page is hidden. Set `repository` (or `email`) to show "Report a mistake" under each post: it opens a GitHub issue (or an email) with the post filled in.
 - `contents/pages/{slug}/{lang}.md`: About, Contact, FAQ, Terms, Privacy, and the titles of the list pages.
-- `contents/goals.json`: the answers to "What do you want to do?" on the Series page. The question appears once three published series have a `goal`.
+- `contents/goals.json`: the answers to "What do you want to do?" on the Roadmaps page. The question appears once three published roadmaps have a `goal`.
 - `contents/pages/glossary/{lang}.md`: the glossary. Each `## Term` is the same English word, in the same order, in every language; only the explanation is translated, in plain text with `code`. `read:` at the top of `en.md` names the post behind "Read more".
 - `contents/authors/{id}/{lang}.md`: author pages.
 - `contents/sponsors/{id}/{lang}.md`: your own ads, see [Your own ads](#your-own-ads).

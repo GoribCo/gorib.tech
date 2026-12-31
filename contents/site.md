@@ -14,4 +14,4 @@ googleVerification: ""                    # the code from Google Search Console 
 links:                                    # any label: https:// link, e.g. GitHub: "https://github.com/…"
 ---
 
-Gorib.tech is a free tech blog. "Gorib" (গরিব) is Bengali for "poor", and the mission is good tech knowledge for everyone, whatever their income. It has two kinds of content: posts, which each explain one subject, and series, which put posts in order as a path to a role or a skill. Posts are written with AI help, and not all of them have been reviewed by a person yet.
+Gorib.tech is a free tech blog. "Gorib" (গরিব) is Bengali for "poor", and the mission is good tech knowledge for everyone, whatever their income. It has two kinds of content: posts, which each explain one subject, and roadmaps, which put posts in order as a path to a role or a skill. Posts are written with AI help, and not all of them have been reviewed by a person yet.

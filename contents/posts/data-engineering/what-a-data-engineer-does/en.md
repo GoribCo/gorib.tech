@@ -101,7 +101,7 @@ Take the three shops from the beginning. Before you know any tool, answer these:
 3. What do you do if the same file is sent twice?
 4. Who decides which currency is used in the report?
 
-Keep your answers. At the end of this series, look at them again.
+Keep your answers. At the end of this roadmap, look at them again.
 
 ## Common mistakes
 
@@ -154,4 +154,4 @@ Keep your answers. At the end of this series, look at them again.
 
 **Next:** many of the tools are used by typing: [The Command Line for Beginners](/en/operating-systems/command-line-basics/). If you know it already, go on with [SQL Basics](/en/databases/sql-basics/).
 
-**Read more:** if you want to see a pipeline first, look at [Your First Data Pipeline](/en/data-engineering/first-data-pipeline/). It is a later part of this series.
+**Read more:** if you want to see a pipeline first, look at [Your First Data Pipeline](/en/data-engineering/first-data-pipeline/). It is a later part of this roadmap.

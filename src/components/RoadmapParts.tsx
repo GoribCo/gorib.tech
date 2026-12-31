@@ -1,19 +1,19 @@
 'use client'
 
 import Link from 'next/link'
-import type { Series, SeriesPart } from '@/lib/types'
+import type { Roadmap, RoadmapPart } from '@/lib/types'
 import { pickLang } from '@/lib/pickLang'
 import { useRead } from '@/lib/readState'
 import { T, useI18n } from './I18n'
 import Certificate from './Certificate'
-import DownloadSeries from './DownloadSeries'
+import DownloadRoadmap from './DownloadRoadmap'
 import ReadToggle from './ReadToggle'
 import Stitch from './Stitch'
 
-const versionIn = (p: SeriesPart, lang: string) => p.item && (p.item.versions.find(v => v.lang === lang) ?? p.item.post)
+const versionIn = (p: RoadmapPart, lang: string) => p.item && (p.item.versions.find(v => v.lang === lang) ?? p.item.post)
 
 /** Level, size and the reader's progress, with a link to the next unread part. */
-export function SeriesProgress({ s }: { s: Series }) {
+export function RoadmapProgress({ s }: { s: Roadmap }) {
   const { locale } = useI18n()
   const { read } = useRead()
   const published = s.stages.flatMap(x => x.parts).filter(p => p.item)
@@ -25,20 +25,20 @@ export function SeriesProgress({ s }: { s: Series }) {
       <p className="flex flex-wrap gap-x-5 gap-y-1 text-dim">
         {s.level && <span><T k={`level.${s.level}`} /></span>}
         <span><T k="count.parts" n={s.total} /></span>
-        {published.length < s.total && <span><T k="series.published" n={published.length} /></span>}
-        {minutes > 0 && <span><T k="series.readTime" n={minutes} /></span>}
+        {published.length < s.total && <span><T k="roadmap.published" n={published.length} /></span>}
+        {minutes > 0 && <span><T k="roadmap.readTime" n={minutes} /></span>}
       </p>
       {published.length > 0 && <>
         <Stitch done={done} total={s.total} className="mt-4" />
-        <p className="mt-2 text-dim"><T k="series.progress" done={done} total={s.total} /></p>
+        <p className="mt-2 text-dim"><T k="roadmap.progress" done={done} total={s.total} /></p>
         {next
           ? <Link href={versionIn(next, locale)!.url} className="mt-4 inline-flex min-h-11 items-center rounded-md bg-fill px-5 font-bold text-white hover:opacity-90">
-              {next.n === 1 ? <T k="series.start" /> : <T k="series.continue" n={next.n} />}
+              {next.n === 1 ? <T k="roadmap.start" /> : <T k="roadmap.continue" n={next.n} />}
             </Link>
-          : <p className="mt-4 font-bold"><T k="series.done" /></p>}
-        {/* Only for a whole series: not while parts are still planned */}
+          : <p className="mt-4 font-bold"><T k="roadmap.done" /></p>}
+        {/* Only for a whole roadmap: not while parts are still planned */}
         {done === s.total && <Certificate title={s.text[pickLang(s.text, locale)].title} lang={locale} parts={s.total} />}
-        <DownloadSeries pages={[`/series/${s.slug}/`, ...published.map(p => versionIn(p, locale)!.url)]} />
+        <DownloadRoadmap pages={[`/roadmaps/${s.slug}/`, ...published.map(p => versionIn(p, locale)!.url)]} />
       </>}
     </div>
   )
@@ -48,7 +48,7 @@ export function SeriesProgress({ s }: { s: Series }) {
  * The parts by stage, numbered. A running stitch joins them; it turns red below each part the reader marked as read.
  * Planned parts (and drafts) show as "Coming soon".
  */
-export default function SeriesRoadmap({ s }: { s: Series }) {
+export default function RoadmapParts({ s }: { s: Roadmap }) {
   const { locale, num } = useI18n()
   const { read } = useRead()
   return (
@@ -89,7 +89,7 @@ export default function SeriesRoadmap({ s }: { s: Series }) {
                           {v.level && <span><T k={`level.${v.level}`} /></span>}
                           <span><T k="card.min" n={v.minutes} /></span>
                           <ReadToggle id={p.key} small describedBy={id} />
-                        </> : <span><T k="series.comingSoon" /></span>}
+                        </> : <span><T k="roadmap.comingSoon" /></span>}
                       </p>
                     </div>
                   </li>

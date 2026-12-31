@@ -1,6 +1,6 @@
 # Writing guide
 
-How posts and series on Gorib.tech are written. Content is created with AI and reviewed by a person, so accuracy matters more than volume. File formats are in the [README](../README.md).
+How posts and roadmaps on Gorib.tech are written. Content is created with AI and reviewed by a person, so accuracy matters more than volume. File formats are in the [README](../README.md).
 
 ## Who we write for
 
@@ -42,9 +42,9 @@ Every post exists in English (`en`), Bangla (`bn`), Spanish (`es`), Portuguese o
 - **Spanish:** neutral Latin American Spanish, `tú`. **Portuguese:** Brazilian Portuguese, `você`. **Bangla:** standard Bangla in Bengali script. **Hindi:** everyday Hindi in Devanagari, not heavily Sanskritised.
 - Every translation is reviewed by a native speaker before the draft flag is removed.
 
-## Series
+## Roadmaps
 
-- A series is a path to a role or a skill. Order the parts so that each one only needs the ones before it.
+- A roadmap (`contents/roadmaps/`) is a path to a role or a skill. Order the parts so that each one only needs the ones before it.
 - Group parts into stages with plain names ("The basics", "Your first projects").
 - Add parts that are not written yet as `planned`, so readers can see the whole path.
 

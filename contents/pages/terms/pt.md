@@ -9,7 +9,7 @@ Você pode ler tudo de graça. Pode colocar link para qualquer página e citar t
 
 ## Copiar
 
-Não republique artigos ou séries inteiros sem permissão. Todos os direitos reservados.
+Não republique artigos ou trilhas inteiros sem permissão. Todos os direitos reservados.
 
 ## Sem garantia
 

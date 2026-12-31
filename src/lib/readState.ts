@@ -3,7 +3,7 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react'
 
 // Lists of posts a reader made, as "{topic}/{slug}" keys in localStorage, on this device only (see the Privacy page).
-// One key per post, whatever the language, so a post counts as read in every series it belongs to.
+// One key per post, whatever the language, so a post counts as read in every roadmap it belongs to.
 // The newest key is last.
 const EVENT = 'post-list-change'
 

@@ -5,7 +5,7 @@ description: "Respuestas breves sobre Gorib.tech."
 
 ## ¿De verdad todo es gratis?
 
-Sí. Todos los artículos y las series se pueden leer gratis, y no necesitas una cuenta.
+Sí. Todos los artículos y las rutas se pueden leer gratis, y no necesitas una cuenta.
 
 ## ¿Qué significa "gorib"?
 
@@ -13,7 +13,7 @@ Es la palabra bengalí para "pobre". La página [Acerca de](/about/) explica por
 
 ## Soy principiante. ¿Por dónde empiezo?
 
-Busca los artículos marcados como **principiante**. Cuando haya una [serie](/series/) sobre el puesto que te interesa, síguela desde la primera parte.
+Busca los artículos marcados como **principiante**. Cuando haya una [ruta](/roadmaps/) sobre el puesto que te interesa, síguela desde la primera parte.
 
 ## ¿Los artículos los escribe una IA?
 
@@ -21,7 +21,7 @@ Se escriben con ayuda de IA, y todavía no todos han sido revisados por una pers
 
 ## ¿Puedo leer sin conexión a internet?
 
-Las páginas que ya abriste quedan guardadas en tu navegador, así que normalmente puedes volver a abrirlas sin conexión. Para guardar una serie completa, ábrela y elige **Descargar para leer sin conexión**. También puedes instalar el sitio en la pantalla de inicio de tu teléfono.
+Las páginas que ya abriste quedan guardadas en tu navegador, así que normalmente puedes volver a abrirlas sin conexión. Para guardar una ruta completa, ábrela y elige **Descargar para leer sin conexión**. También puedes instalar el sitio en la pantalla de inicio de tu teléfono.
 
 ## ¿Puedo cambiar el tamaño del texto o los colores?
 

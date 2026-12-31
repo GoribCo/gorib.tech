@@ -206,6 +206,6 @@ Along the way: be able to explain one project of your own in depth. "Why did you
 >
 > It shows judgement: the means suit the problem, and the important things (repeatable, tested, understandable) are there.
 
-**Next:** go back to the [roadmap](/series/mid-level-data-engineer/) and fill the gaps that you noticed here. If you want to know more about operating all of this, the [Mid-Level DevOps Engineer](/series/mid-level-devops-engineer/) follows.
+**Next:** go back to the [roadmap](/roadmaps/mid-level-data-engineer/) and fill the gaps that you noticed here. If you want to know more about operating all of this, the [Mid-Level DevOps Engineer](/roadmaps/mid-level-devops-engineer/) follows.
 
 **Read more:** practise [reading other people's pipelines](/en/programming/read-unfamiliar-code/), because that will be the first weeks in the new job.

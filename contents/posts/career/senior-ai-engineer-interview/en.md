@@ -180,6 +180,6 @@ If the answer to the first one is "The feedback is great", you know what your fi
 >
 > There is no known complete protection. Whoever says this openly and designs for it is more trustworthy than somebody with a perfect filter.
 
-**Next:** one role is still missing: whoever builds such systems directly at the customer. [Become a Forward Deployed Engineer (FDE)](/series/forward-deployed-engineer/).
+**Next:** one role is still missing: whoever builds such systems directly at the customer. [Become a Forward Deployed Engineer (FDE)](/roadmaps/forward-deployed-engineer/).
 
-**Read more:** [Architecture for AI Features](/en/ai/architecture-for-ai-features/) and [Security for AI Agents and Tools](/en/security/ai-agent-security/), the two posts from this series that help most in the design round.
+**Read more:** [Architecture for AI Features](/en/ai/architecture-for-ai-features/) and [Security for AI Agents and Tools](/en/security/ai-agent-security/), the two posts from this roadmap that help most in the design round.

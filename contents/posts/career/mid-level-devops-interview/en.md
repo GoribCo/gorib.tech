@@ -176,6 +176,6 @@ And one project that you can show: a small service with a pipeline, monitoring, 
 >
 > The space only becomes free when the process closes the file. `lsof +L1` shows such files.
 
-**Next:** go through the [roadmap](/series/mid-level-devops-engineer/) once more and close the gaps. If security interests you, continue with [Application Security Engineer](/series/application-security-engineer/).
+**Next:** go through the [roadmap](/roadmaps/mid-level-devops-engineer/) once more and close the gaps. If security interests you, continue with [Application Security Engineer](/roadmaps/application-security-engineer/).
 
 **Read more:** practise with the [real incident rules](https://sre.google/workbook/incident-response/) of Google.

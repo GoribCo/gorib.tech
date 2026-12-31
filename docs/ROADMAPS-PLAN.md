@@ -1,64 +1,64 @@
-# Series plan
+# Roadmaps plan
 
 Updated 27 December 2026.
 
-Gorib.tech gets 22 new series: seven roles, each at three levels, and one extra role, Forward Deployed Engineer. All 22 roadmaps exist in English. They need 362 new posts and reuse 22 that are already published. All 362 are written in English and were marked as published on 27 December 2026, before a full review by a person. Translations are not planned for now.
+Gorib.tech gets 22 new roadmaps: seven roles, each at three levels, and one extra role, Forward Deployed Engineer. All 22 roadmaps exist in English. They need 362 new posts and reuse 22 that are already published. All 362 are written in English and were marked as published on 27 December 2026, before a full review by a person. Translations are not planned for now.
 
-The parts of each series are in its own file in `contents/series/`, not here, so there is only one list to keep up to date.
+The parts of each roadmap are in its own file in `contents/roadmaps/`, not here, so there is only one list to keep up to date.
 
-## The series, in order of work
+## The roadmaps, in order of work
 
-"New posts" counts only posts that no earlier series in this table has already needed. Shared posts are written once.
+"New posts" counts only posts that no earlier roadmap in this table has already needed. Shared posts are written once.
 
 ### Junior or beginner
 
-| # | Series | Parts | Already published | New posts | Roadmap | Posts |
+| # | Roadmap | Parts | Already published | New posts | Status | Posts |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [Become a Junior Backend Developer](../contents/series/junior-backend-developer/en.md) | 33 | 14 | 19 | Published | All 19 published |
-| 2 | [System Design from Zero](../contents/series/system-design-from-zero/en.md) | 19 | 4 | 15 | Published | All 15 published |
-| 3 | [Learn to Program](../contents/series/learn-to-program/en.md) | 21 | 6 | 14 | Published | All 14 published |
-| 4 | [Become a Junior Data Engineer](../contents/series/junior-data-engineer/en.md) | 24 | 6 | 14 | Published | All 14 published |
-| 5 | [Become a Junior DevOps Engineer](../contents/series/junior-devops-engineer/en.md) | 25 | 5 | 16 | Published | All 16 published |
-| 6 | [Web Security Basics](../contents/series/web-security-basics/en.md) | 19 | 3 | 12 | Published | All 12 published |
-| 7 | [Become a Junior AI Engineer](../contents/series/junior-ai-engineer/en.md) | 24 | 4 | 16 | Published | All 16 published |
+| 1 | [Become a Junior Backend Developer](../contents/roadmaps/junior-backend-developer/en.md) | 33 | 14 | 19 | Published | All 19 published |
+| 2 | [System Design from Zero](../contents/roadmaps/system-design-from-zero/en.md) | 19 | 4 | 15 | Published | All 15 published |
+| 3 | [Learn to Program](../contents/roadmaps/learn-to-program/en.md) | 21 | 6 | 14 | Published | All 14 published |
+| 4 | [Become a Junior Data Engineer](../contents/roadmaps/junior-data-engineer/en.md) | 24 | 6 | 14 | Published | All 14 published |
+| 5 | [Become a Junior DevOps Engineer](../contents/roadmaps/junior-devops-engineer/en.md) | 25 | 5 | 16 | Published | All 16 published |
+| 6 | [Web Security Basics](../contents/roadmaps/web-security-basics/en.md) | 19 | 3 | 12 | Published | All 12 published |
+| 7 | [Become a Junior AI Engineer](../contents/roadmaps/junior-ai-engineer/en.md) | 24 | 4 | 16 | Published | All 16 published |
 
 ### Mid level
 
-| # | Series | Parts | Already published | New posts | Roadmap | Posts |
+| # | Roadmap | Parts | Already published | New posts | Status | Posts |
 | --- | --- | --- | --- | --- | --- | --- |
-| 8 | [Become a Mid-Level Backend Developer](../contents/series/mid-level-backend-developer/en.md) | 28 | 1 | 24 | Published | All 24 published |
-| 9 | [System Design in Practice](../contents/series/system-design-in-practice/en.md) | 22 | 2 | 16 | Published | All 16 published |
-| 10 | [Become a Better Programmer](../contents/series/become-a-better-programmer/en.md) | 21 | 2 | 17 | Published | All 17 published |
-| 11 | [Become a Mid-Level Data Engineer](../contents/series/mid-level-data-engineer/en.md) | 19 | 0 | 18 | Published | All 18 published |
-| 12 | [Become a Mid-Level DevOps Engineer](../contents/series/mid-level-devops-engineer/en.md) | 20 | 0 | 18 | Published | All 18 published |
-| 13 | [Become an Application Security Engineer](../contents/series/application-security-engineer/en.md) | 20 | 0 | 15 | Published | All 15 published |
-| 14 | [Become a Mid-Level AI Engineer](../contents/series/mid-level-ai-engineer/en.md) | 20 | 0 | 19 | Published | All 19 published |
+| 8 | [Become a Mid-Level Backend Developer](../contents/roadmaps/mid-level-backend-developer/en.md) | 28 | 1 | 24 | Published | All 24 published |
+| 9 | [System Design in Practice](../contents/roadmaps/system-design-in-practice/en.md) | 22 | 2 | 16 | Published | All 16 published |
+| 10 | [Become a Better Programmer](../contents/roadmaps/become-a-better-programmer/en.md) | 21 | 2 | 17 | Published | All 17 published |
+| 11 | [Become a Mid-Level Data Engineer](../contents/roadmaps/mid-level-data-engineer/en.md) | 19 | 0 | 18 | Published | All 18 published |
+| 12 | [Become a Mid-Level DevOps Engineer](../contents/roadmaps/mid-level-devops-engineer/en.md) | 20 | 0 | 18 | Published | All 18 published |
+| 13 | [Become an Application Security Engineer](../contents/roadmaps/application-security-engineer/en.md) | 20 | 0 | 15 | Published | All 15 published |
+| 14 | [Become a Mid-Level AI Engineer](../contents/roadmaps/mid-level-ai-engineer/en.md) | 20 | 0 | 19 | Published | All 19 published |
 
 ### Senior or architect
 
-| # | Series | Parts | Already published | New posts | Roadmap | Posts |
+| # | Roadmap | Parts | Already published | New posts | Status | Posts |
 | --- | --- | --- | --- | --- | --- | --- |
-| 15 | [Become a Senior Backend Engineer or Architect](../contents/series/senior-backend-engineer/en.md) | 24 | 1 | 17 | Published | All 17 published |
-| 16 | [Become a Software Architect](../contents/series/software-architect/en.md) | 24 | 0 | 13 | Published | All 13 published |
-| 17 | [Become a Senior Software Engineer](../contents/series/senior-software-engineer/en.md) | 18 | 1 | 16 | Published | All 16 published |
-| 18 | [Become a Senior Data Engineer or Data Architect](../contents/series/senior-data-engineer/en.md) | 20 | 0 | 16 | Published | All 16 published |
-| 19 | [Become a Senior SRE or Platform Architect](../contents/series/senior-sre-platform-engineer/en.md) | 21 | 0 | 14 | Published | All 14 published |
-| 20 | [Become a Security Architect](../contents/series/security-architect/en.md) | 19 | 0 | 17 | Published | All 17 published |
-| 21 | [Become a Senior AI Engineer or AI Architect](../contents/series/senior-ai-engineer/en.md) | 21 | 0 | 16 | Published | All 16 published |
+| 15 | [Become a Senior Backend Engineer or Architect](../contents/roadmaps/senior-backend-engineer/en.md) | 24 | 1 | 17 | Published | All 17 published |
+| 16 | [Become a Software Architect](../contents/roadmaps/software-architect/en.md) | 24 | 0 | 13 | Published | All 13 published |
+| 17 | [Become a Senior Software Engineer](../contents/roadmaps/senior-software-engineer/en.md) | 18 | 1 | 16 | Published | All 16 published |
+| 18 | [Become a Senior Data Engineer or Data Architect](../contents/roadmaps/senior-data-engineer/en.md) | 20 | 0 | 16 | Published | All 16 published |
+| 19 | [Become a Senior SRE or Platform Architect](../contents/roadmaps/senior-sre-platform-engineer/en.md) | 21 | 0 | 14 | Published | All 14 published |
+| 20 | [Become a Security Architect](../contents/roadmaps/security-architect/en.md) | 19 | 0 | 17 | Published | All 17 published |
+| 21 | [Become a Senior AI Engineer or AI Architect](../contents/roadmaps/senior-ai-engineer/en.md) | 21 | 0 | 16 | Published | All 16 published |
 
 ### Extra role
 
-| # | Series | Parts | Already published | New posts | Roadmap | Posts |
+| # | Roadmap | Parts | Already published | New posts | Status | Posts |
 | --- | --- | --- | --- | --- | --- | --- |
-| 22 | [Become a Forward Deployed Engineer (FDE)](../contents/series/forward-deployed-engineer/en.md) | 36 | 3 | 20 | Published | All 20 published |
+| 22 | [Become a Forward Deployed Engineer (FDE)](../contents/roadmaps/forward-deployed-engineer/en.md) | 36 | 3 | 20 | Published | All 20 published |
 
-It is at mid level, and shares parts with the junior, mid-level and senior series. It is last only because it was added last.
+It is at mid level, and shares parts with the junior, mid-level and senior roadmaps. It is last only because it was added last.
 
-New posts per level: 106 junior, 127 mid level, 109 senior, and 20 for the extra role. All junior series come first, because the higher levels build on them.
+New posts per level: 106 junior, 127 mid level, 109 senior, and 20 for the extra role. All junior roadmaps come first, because the higher levels build on them.
 
-The existing Junior Frontend Developer series is complete in English. Mid-level and senior frontend are not in this plan yet.
+The existing Junior Frontend Developer roadmap is complete in English. Mid-level and senior frontend are not in this plan yet.
 
-## First series: Junior Backend Developer
+## First roadmap: Junior Backend Developer
 
 Write the 19 missing posts in this order, which is the order of the roadmap. A tick means that the English draft is written and waits for review:
 
@@ -82,7 +82,7 @@ Write the 19 missing posts in this order, which is the order of the roadmap. A t
 - [x] Deploy Your First API
 - [x] The Junior Backend Interview: What to Expect
 
-## Second series: System Design from Zero
+## Second roadmap: System Design from Zero
 
 The 15 missing posts, in the order of the roadmap:
 
@@ -102,7 +102,7 @@ The 15 missing posts, in the order of the roadmap:
 - [x] Design a URL Shortener
 - [x] Design an Image Sharing App
 
-## Third series: Learn to Program
+## Third roadmap: Learn to Program
 
 - [x] How a Computer Runs Your Program
 - [x] Think Like a Programmer: Break a Problem into Steps
@@ -119,7 +119,7 @@ The 15 missing posts, in the order of the roadmap:
 - [x] Learn a Second Language: What Changes and What Stays
 - [x] Learning with AI Assistants Without Skipping the Learning
 
-## Fourth series: Become a Junior Data Engineer
+## Fourth roadmap: Become a Junior Data Engineer
 
 - [x] What a Data Engineer Does
 - [x] Window Functions: Compare Rows in SQL
@@ -136,7 +136,7 @@ The 15 missing posts, in the order of the roadmap:
 - [x] Build a Data Engineering Portfolio Project
 - [x] The Junior Data Engineer Interview: What to Expect
 
-## Fifth series: Become a Junior DevOps Engineer
+## Fifth roadmap: Become a Junior DevOps Engineer
 
 - [x] What DevOps Is, and What It Is Not
 - [x] Linux Basics: Files, Users and Permissions
@@ -155,7 +155,7 @@ The 15 missing posts, in the order of the roadmap:
 - [x] Build a DevOps Portfolio Project
 - [x] The Junior DevOps Interview: What to Expect
 
-## Sixth series: Web Security Basics
+## Sixth roadmap: Web Security Basics
 
 - [x] Think Like an Attacker, Work Like a Defender
 - [x] Security Practice and the Law: Test Only with Permission
@@ -170,7 +170,7 @@ The 15 missing posts, in the order of the roadmap:
 - [x] The OWASP Top 10 for Developers
 - [x] Check Your Own App: A Security Checklist
 
-## Seventh series: Become a Junior AI Engineer
+## Seventh roadmap: Become a Junior AI Engineer
 
 - [x] AI, Machine Learning and Deep Learning: The Differences
 - [x] Tokens and Context Windows
@@ -189,7 +189,7 @@ The 15 missing posts, in the order of the roadmap:
 - [x] Build and Deploy a Small AI App
 - [x] The Junior AI Engineer Interview: What to Expect
 
-## Eighth series: Become a Mid-Level Backend Developer
+## Eighth roadmap: Become a Mid-Level Backend Developer
 
 - [x] Organise a Backend: Layers, Modules and Dependencies
 - [x] Domain Modelling: Put Business Rules in One Place
@@ -216,7 +216,7 @@ The 15 missing posts, in the order of the roadmap:
 - [x] Write a Technical Design Document
 - [x] The Mid-Level Backend Interview: What to Expect
 
-## Ninth series: System Design in Practice
+## Ninth roadmap: System Design in Practice
 
 - [x] A Step-by-Step Method for System Design
 - [x] Capacity Planning: Estimate Before You Build
@@ -235,7 +235,7 @@ The 15 missing posts, in the order of the roadmap:
 - [x] Design a Ride-Hailing App
 - [x] The System Design Interview: What to Expect
 
-## Tenth series: Become a Better Programmer
+## Tenth roadmap: Become a Better Programmer
 
 - [x] Objects, Composition and Inheritance
 - [x] Functional Programming Ideas You Can Use Today
@@ -255,7 +255,7 @@ The 15 missing posts, in the order of the roadmap:
 - [x] Contribute to Open Source
 - [x] The Coding Interview: What to Expect
 
-## Eleventh series: Become a Mid-Level Data Engineer
+## Eleventh roadmap: Become a Mid-Level Data Engineer
 
 - [x] ETL or ELT: How to Choose
 - [x] Transform Data with dbt: Models, Tests and Documentation
@@ -276,7 +276,7 @@ The 15 missing posts, in the order of the roadmap:
 - [x] Personal Data in Pipelines: Mask, Limit, Delete
 - [x] The Mid-Level Data Engineer Interview: What to Expect
 
-## Twelfth series: Become a Mid-Level DevOps Engineer
+## Twelfth roadmap: Become a Mid-Level DevOps Engineer
 
 - [x] Kubernetes Basics: Pods, Deployments and Services
 - [x] Kubernetes Networking: Services, Gateway API and Network Policies
@@ -297,7 +297,7 @@ The 15 missing posts, in the order of the roadmap:
 - [x] Container Security Basics
 - [x] The Mid-Level DevOps Interview: What to Expect
 
-## Thirteenth series: Become an Application Security Engineer
+## Thirteenth roadmap: Become an Application Security Engineer
 
 - [x] Threat Modelling: Find Security Problems in a Design
 - [x] OWASP ASVS: Turn Security into Requirements
@@ -315,7 +315,7 @@ The 15 missing posts, in the order of the roadmap:
 - [x] Coordinated Disclosure and Bug Bounties
 - [x] The Application Security Interview: What to Expect
 
-## Fourteenth series: Become a Mid-Level AI Engineer
+## Fourteenth roadmap: Become a Mid-Level AI Engineer
 
 - [x] Build an Evaluation Set from Real Cases
 - [x] Use a Model as a Judge, Carefully
@@ -337,7 +337,7 @@ The 15 missing posts, in the order of the roadmap:
 - [x] Guardrails and Human Approval
 - [x] The Mid-Level AI Engineer Interview: What to Expect
 
-## Fifteenth series: Become a Senior Backend Engineer or Architect
+## Fifteenth roadmap: Become a Senior Backend Engineer or Architect
 
 - [x] Modular Monolith or Microservices: How to Choose
 - [x] Domain-Driven Design: Find the Borders of a System
@@ -357,7 +357,7 @@ The 15 missing posts, in the order of the roadmap:
 - [x] Lead Without Authority: Decisions Across Teams
 - [x] The Senior Backend and Architect Interview
 
-## Sixteenth series: Become a Software Architect
+## Sixteenth roadmap: Become a Software Architect
 
 - [x] The Architect's Job: Decisions That Are Hard to Change
 - [x] Quality Attributes: Turn Goals into Measurable Targets
@@ -373,7 +373,7 @@ The 15 missing posts, in the order of the roadmap:
 - [x] Conway's Law: Teams Shape Systems
 - [x] Architecture Reviews That Help
 
-## Seventeenth series: Become a Senior Software Engineer
+## Seventeenth roadmap: Become a Senior Software Engineer
 
 - [x] How Compilers, Interpreters and JITs Run Your Code
 - [x] Memory Models and Atomics
@@ -392,7 +392,7 @@ The 15 missing posts, in the order of the roadmap:
 - [x] Engineering Standards for a Team That Uses AI
 - [x] The Senior Engineer Interview
 
-## Eighteenth series: Become a Senior Data Engineer or Data Architect
+## Eighteenth roadmap: Become a Senior Data Engineer or Data Architect
 
 - [x] Design a Data Platform from Requirements
 - [x] Lakehouse Architecture in Depth
@@ -411,7 +411,7 @@ The 15 missing posts, in the order of the roadmap:
 - [x] Pipelines for Embeddings and Vector Search
 - [x] The Senior Data Engineer Interview
 
-## Nineteenth series: Become a Senior SRE or Platform Architect
+## Nineteenth roadmap: Become a Senior SRE or Platform Architect
 
 - [x] Reduce Toil: Automate the Right Work
 - [x] Chaos Engineering: Break Things on Purpose, Safely
@@ -428,7 +428,7 @@ The 15 missing posts, in the order of the roadmap:
 - [x] Healthy On-Call for a Whole Organisation
 - [x] The Senior SRE and Platform Interview
 
-## Twentieth series: Become a Security Architect
+## Twentieth roadmap: Become a Security Architect
 
 - [x] Security Risk: Decide What to Protect First
 - [x] NIST CSF 2.0 and ISO/IEC 27001: What They Ask For
@@ -448,7 +448,7 @@ The 15 missing posts, in the order of the roadmap:
 - [x] Explain Security Risk to Leaders
 - [x] The Security Architect Interview
 
-## Twenty-first series: Become a Senior AI Engineer or AI Architect
+## Twenty-first roadmap: Become a Senior AI Engineer or AI Architect
 
 - [x] Should This Be AI? Choose Problems That Fit
 - [x] Buy, Host or Train: Choose a Model Strategy
@@ -467,7 +467,7 @@ The 15 missing posts, in the order of the roadmap:
 - [x] Red Teaming an AI System
 - [x] The Senior AI Engineer Interview
 
-## Twenty-second series: Become a Forward Deployed Engineer (FDE)
+## Twenty-second roadmap: Become a Forward Deployed Engineer (FDE)
 
 - [x] What a Forward Deployed Engineer Does
 - [x] FDE, Solutions Engineer or Consultant: The Differences
@@ -490,13 +490,13 @@ The 15 missing posts, in the order of the roadmap:
 - [x] The Decomposition Interview: Practise with Open Problems
 - [x] The Forward Deployed Engineer Interview: What to Expect
 
-## How each series is made
+## How each roadmap is made
 
 1. **Write one post at a time**, in English, with `draft: true`, following the [writing guide](../contents/WRITING-GUIDE.md).
 2. **Run the code** and check changing facts against official documentation.
-3. **Connect the post:** in every series that needs it, replace `planned: "Title"` with `post: topic/slug`.
+3. **Connect the post:** in every roadmap that needs it, replace `planned: "Title"` with `post: topic/slug`.
 4. **Review:** a person reads the post and removes `draft: true`.
-5. **Publish the series** when at least three of its posts are published. The rest show as "Coming soon". The certificate appears only when every part is published.
+5. **Publish the roadmap** when at least three of its posts are published. The rest show as "Coming soon". The certificate appears only when every part is published.
 6. **Translate** into Bangla, Spanish, Portuguese and Hindi after the English version is approved. Until then, `npm run check` warns about the missing languages.
 
 ## Keeping content current and worldwide

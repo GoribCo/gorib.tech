@@ -58,7 +58,7 @@ stages:
 
 **Who it is for:** developers who like building software and talking to the people who use it. A forward deployed engineer (FDE) works closely with a customer, often inside the customer's team, and is responsible for a solution from the first conversation to daily use.
 
-**What you need:** you can build a small web app with an API and a database. The second stage lists the basics, so skip what you already know. If most of it is new, start with [Become a Junior Backend Developer](/series/junior-backend-developer/) or [Become a Junior AI Engineer](/series/junior-ai-engineer/).
+**What you need:** you can build a small web app with an API and a database. The second stage lists the basics, so skip what you already know. If most of it is new, start with [Become a Junior Backend Developer](/roadmaps/junior-backend-developer/) or [Become a Junior AI Engineer](/roadmaps/junior-ai-engineer/).
 
 **What you can do at the end:** turn an unclear request into a plan, connect to systems and data that you did not design, bring a prototype safely into production, explain your decisions to engineers and managers, and hand over something that people keep using.
 

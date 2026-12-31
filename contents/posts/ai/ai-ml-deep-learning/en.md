@@ -131,7 +131,7 @@ Do not think that the newer one is always better. For a table, a classic method 
 - An **AI engineer** builds products with models that already exist.
 - A **[data engineer](/en/data-engineering/what-a-data-engineer-does/)** makes sure that the data for all of them arrive.
 
-This series is about the third one. You will not train a large language model. That takes a great deal of money. You will **use** them, and use them well.
+This roadmap is about the third one. You will not train a large language model. That takes a great deal of money. You will **use** them, and use them well.
 
 ## When you do not need any of it
 

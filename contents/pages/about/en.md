@@ -14,7 +14,7 @@ This site is for them first, and for everyone else too. We carry the name with p
 ## What you will find
 
 - **Posts** explain one subject each, such as how a database index works or why decimals behave strangely in code.
-- **Series** put posts in order, as a path towards a role or a skill.
+- **Roadmaps** put posts in order, as a path towards a role or a skill.
 
 Some posts are for complete beginners, others for experienced engineers. Each one starts with the problem, explains the idea in simple words, and then goes into detail.
 

@@ -66,7 +66,7 @@ The last row is the constant tension of this job. Quick enough so that somebody 
 
 ## What you need to be able to do
 
-**Technically:** broad rather than deep. An API, a database, a small interface, containers, something about networks and logins, and today usually language models with evaluation. You do not have to be the best in any of them. But you have to be able to bring something **from beginning to end** on your own. The second stage of this series lists the basics.
+**Technically:** broad rather than deep. An API, a database, a small interface, containers, something about networks and logins, and today usually language models with evaluation. You do not have to be the best in any of them. But you have to be able to bring something **from beginning to end** on your own. The second stage of this roadmap lists the basics.
 
 **With people:** ask, listen, explain, say no in a friendly way. Not "be a sales talent". Many good FDEs are rather quiet people. What they have in common is genuine curiosity: why do you do it like this?
 
@@ -102,7 +102,7 @@ Answer honestly, yes or no:
 
 Five or six times yes: try it. Three or fewer: a good product team may make you happier. That is not a judgement about ability.
 
-Little experience at present? Some companies take people soon after their studies, and others ask for many years. The title says little about it, only the advert does. And you can practise the core at any time: find somebody with a real problem, and solve it to the end. This is the subject of [a post of its own](/en/career/fde-portfolio-project/) in this series.
+Little experience at present? Some companies take people soon after their studies, and others ask for many years. The title says little about it, only the advert does. And you can practise the core at any time: find somebody with a real problem, and solve it to the end. This is the subject of [a post of its own](/en/career/fde-portfolio-project/) in this roadmap.
 
 ## Try it out this week
 

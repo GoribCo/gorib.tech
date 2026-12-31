@@ -15,7 +15,7 @@ An app sends an order to your server. The phone loses its connection, so the app
 
 ## A server to practise with
 
-You need [Node.js](/en/programming/modules-and-npm/) and `curl`, which sends requests from the [command line](/en/operating-systems/command-line-basics/). This server stores short notes. You do not have to understand the code yet, because the next part of the series builds a server step by step. Save it and start it:
+You need [Node.js](/en/programming/modules-and-npm/) and `curl`, which sends requests from the [command line](/en/operating-systems/command-line-basics/). This server stores short notes. You do not have to understand the code yet, because the next part of the roadmap builds a server step by step. Save it and start it:
 
 ```js title="practice-server.mjs"
 import { createServer } from 'node:http'

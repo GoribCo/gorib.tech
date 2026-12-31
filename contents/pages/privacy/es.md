@@ -10,9 +10,9 @@ Puedes leer este sitio sin una cuenta. No te pedimos tu nombre, tu correo ni nin
 Estos datos se quedan en tu dispositivo. No nos llegan a nosotros.
 
 - **Tus ajustes:** tema, tamaño de letra e idioma, si los cambias.
-- **Las partes que marcaste como leídas:** una lista de esos artículos, para mostrar tu avance en una serie.
+- **Las partes que marcaste como leídas:** una lista de esos artículos, para mostrar tu avance en una ruta.
 - **Los artículos que guardaste para después:** una lista de esos artículos, para tu página Guardados.
-- **Las páginas que abriste y las series que descargaste:** se guardan para que se puedan abrir sin conexión.
+- **Las páginas que abriste y las rutas que descargaste:** se guardan para que se puedan abrir sin conexión.
 - **El mensaje de instalación:** si lo cierras, tu navegador lo recuerda para que no vuelva a aparecer.
 
 Puedes borrar todo esto eliminando los datos del sitio en los ajustes de tu navegador.

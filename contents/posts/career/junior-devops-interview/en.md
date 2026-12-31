@@ -177,4 +177,4 @@ Listen carefully to the answer to the second one. If the first word is a name, p
 
 **Next:** the first day: [Your First Weeks at Work](/en/career/first-weeks-at-work/).
 
-**Read more:** go through the [series](/series/junior-devops-engineer/) again and answer only the questions at the end of each part. Where you hesitate, read again.
+**Read more:** go through the [roadmap](/roadmaps/junior-devops-engineer/) again and answer only the questions at the end of each part. Where you hesitate, read again.

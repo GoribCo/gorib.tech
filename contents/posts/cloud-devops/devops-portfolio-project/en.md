@@ -11,7 +11,7 @@ How do you show that you can run software, if nobody has ever let you do it? A l
 
 The app itself is not important. For this project, **everything around it** is the work. In this post you get a plan with six steps. After each one, you have something that works and that you can show.
 
-You need the earlier parts of [this series](/series/junior-devops-engineer/).
+You need the earlier parts of [this roadmap](/roadmaps/junior-devops-engineer/).
 
 ## What you will build
 

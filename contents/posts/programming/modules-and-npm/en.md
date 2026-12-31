@@ -235,6 +235,6 @@ And three more without an error message:
 >
 > With both files, everybody gets exactly the same versions. `node_modules` is large and can be downloaded again at any time.
 
-**Next:** you can now build things with JavaScript. The next stage of the [roadmap](/series/junior-frontend-developer/) is about quality, and it starts with pages that everybody can use: [Accessibility Basics](/en/frontend/accessibility-basics/).
+**Next:** you can now build things with JavaScript. The next stage of the [roadmap](/roadmaps/junior-frontend-developer/) is about quality, and it starts with pages that everybody can use: [Accessibility Basics](/en/frontend/accessibility-basics/).
 
 **Read more:** MDN's [guide to modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules), and npm's documentation of [package.json](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/) and [versions](https://docs.npmjs.com/about-semantic-versioning/).

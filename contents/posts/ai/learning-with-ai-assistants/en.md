@@ -159,6 +159,6 @@ And learn to **read** code. The more code machines write, the more important it 
 >
 > Hints instead of answers, and staying active, largely kept the learning. Handing over the whole task did not.
 
-**Next:** you have finished [Learn to Program](/series/learn-to-program/). Now choose a direction: pages that people see, with [Become a Junior Frontend Developer](/series/junior-frontend-developer/), or what happens behind them, with [Become a Junior Backend Developer](/series/junior-backend-developer/).
+**Next:** you have finished [Learn to Program](/roadmaps/learn-to-program/). Now choose a direction: pages that people see, with [Become a Junior Frontend Developer](/roadmaps/junior-frontend-developer/), or what happens behind them, with [Become a Junior Backend Developer](/roadmaps/junior-backend-developer/).
 
 **Read more:** the two studies above. Their summaries are short and free to read.

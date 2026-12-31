@@ -61,24 +61,24 @@ export interface Author {
 }
 
 /**
- * One part of a series, numbered across the whole series. `key` = "{topic}/{slug}" of its post, '' if only planned.
+ * One part of a roadmap, numbered across the whole roadmap. `key` = "{topic}/{slug}" of its post, '' if only planned.
  * `item` is missing while the post is planned or still a draft: then the part shows as "Coming soon" with `titles`.
  */
-export interface SeriesPart {
+export interface RoadmapPart {
   n: number
   key: string
   item?: PostItem
   titles: Localized<string>
 }
 
-/** What a card of a series needs, without its parts and their posts. */
-export type SeriesSummary = Pick<Series, 'slug' | 'level' | 'goal' | 'total'> & {
+/** What a card of a roadmap needs, without its parts and their posts. */
+export type RoadmapSummary = Pick<Roadmap, 'slug' | 'level' | 'goal' | 'total'> & {
   text: Localized<{ title: string; description: string }>
   published: string[] // "{topic}/{slug}" of its published posts
 }
 
-/** /continue.json: what "Continue reading" on the home page needs of a series. A part without `posts` is not published. */
-export interface SeriesOutline {
+/** /continue.json: what "Continue reading" on the home page needs of a roadmap. A part without `posts` is not published. */
+export interface RoadmapOutline {
   titles: Localized<string>
   parts: { n: number; key: string; posts?: Localized<{ url: string; title: string }> }[]
 }
@@ -86,20 +86,20 @@ export interface SeriesOutline {
 /** What the filters of the post list need of a post. */
 export interface PostFacts { topic: string; level: Level | ''; langs: string[] }
 
-export interface SeriesStage {
+export interface RoadmapStage {
   titles: Localized<string>
-  parts: SeriesPart[]
+  parts: RoadmapPart[]
 }
 
-export interface Series {
-  slug: string // folder name in contents/series/
+export interface Roadmap {
+  slug: string // folder name in contents/roadmaps/
   level: Level | ''
   draft: boolean
   featured: boolean // shown first on the home page
   goal: string // key in contents/goals.json, '' if none
   cover: string
   text: Localized<{ title: string; description: string; body: string }>
-  stages: SeriesStage[] // order from the English file (or the first one)
+  stages: RoadmapStage[] // order from the English file (or the first one)
   total: number // all parts, planned ones included
   items: PostItem[] // the published posts, in order
 }

@@ -13,7 +13,7 @@ You know caches, queues and replicas. But where do you begin? Many people begin 
 
 A method does not make you more creative. It makes sure that you ask the important question before you answer the unimportant one. This one has seven steps. It works for a real project, and it works in 45 minutes in front of a whiteboard.
 
-You should know the building blocks from [System Design from Zero](/series/system-design-from-zero/).
+You should know the building blocks from [System Design from Zero](/roadmaps/system-design-from-zero/).
 
 ```mermaid title="Seven steps, and the way back"
 flowchart TD

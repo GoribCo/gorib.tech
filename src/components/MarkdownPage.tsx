@@ -65,7 +65,7 @@ export function markdownPage(slug: string, Extra?: (() => React.ReactNode) | nul
   }
 }
 
-/** Title + intro of a list page (/posts/, /series/, /search/) from contents/pages/{slug}/{lang}.md. */
+/** Title + intro of a list page (/posts/, /roadmaps/, /search/) from contents/pages/{slug}/{lang}.md. */
 export function ListHeader({ slug }: { slug: string }) {
   const versions = getPage(slug) ?? {}
   const pick = (k: 'title' | 'description') => Object.fromEntries(Object.entries(versions).map(([l, p]) => [l, p[k]]))

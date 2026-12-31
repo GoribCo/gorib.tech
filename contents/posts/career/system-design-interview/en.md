@@ -11,7 +11,7 @@ tags: [career, interview, system-design, communication]
 
 With a programming task, you know at the end whether it works. Here, there is no right solution. That makes many people nervous. But it is also a relief: you cannot "fail to find it". You are being watched while **thinking**, and that can be practised.
 
-You need the parts of [System Design in Practice](/series/system-design-in-practice/), above all the [method](/en/system-design/system-design-method/).
+You need the parts of [System Design in Practice](/roadmaps/system-design-in-practice/), above all the [method](/en/system-design/system-design-method/).
 
 ## What is judged
 
@@ -196,6 +196,6 @@ And if it goes badly? Write down the same evening what you were asked and where 
 >
 > There are other parts too, such as the search. But the heart is the same as with tickets and drivers: a decision that may succeed only once.
 
-**Next:** you have finished [System Design in Practice](/series/system-design-in-practice/). To go deeper into the code behind it, go on with [Become a Mid-Level Backend Developer](/series/mid-level-backend-developer/).
+**Next:** you have finished [System Design in Practice](/roadmaps/system-design-in-practice/). To go deeper into the code behind it, go on with [Become a Mid-Level Backend Developer](/roadmaps/mid-level-backend-developer/).
 
 **Read more:** Google's chapter on [designing large systems](https://sre.google/workbook/non-abstract-design/) shows how professionals talk about such a design.

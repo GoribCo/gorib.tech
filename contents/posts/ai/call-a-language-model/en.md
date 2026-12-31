@@ -22,7 +22,7 @@ You need [Python environments](/en/programming/python-environments/) and [Get Da
 | Your data | Go to the provider | Stay with you |
 | You need | An account and a key | About 4 GB of space and 8 GB of memory |
 
-The code is the same for both. In this series, we use the Python package from Anthropic, because the free program **Ollama** understands the same format. OpenAI, Google, Mistral and others have packages of their own. The names differ there, but the ideas do not.
+The code is the same for both. In this roadmap, we use the Python package from Anthropic, because the free program **Ollama** understands the same format. OpenAI, Google, Mistral and others have packages of their own. The names differ there, but the ideas do not.
 
 ### Way 1: free, with an open model
 

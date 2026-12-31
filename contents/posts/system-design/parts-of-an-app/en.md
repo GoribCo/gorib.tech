@@ -87,7 +87,7 @@ flowchart TD
   W --> O
 ```
 
-It looks complicated, but each box answers one question, and you meet every one of them in this series. The heart of it is still client, server, database.
+It looks complicated, but each box answers one question, and you meet every one of them in this roadmap. The heart of it is still client, server, database.
 
 ## One program or many?
 

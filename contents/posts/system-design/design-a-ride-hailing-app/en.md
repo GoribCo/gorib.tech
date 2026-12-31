@@ -9,7 +9,7 @@ tags: [system-design, geo, real-time, interview]
 
 It is raining. 500 people want a car at the same moment, and all of them want the nearest one. The cars are moving. The position that you know is already four seconds old. And if two passengers are promised the same driver, one of them is standing in the rain.
 
-This design brings together nearly everything from this series: fleeting data and important data, live connections, a queue, and a decision that must be right.
+This design brings together nearly everything from this roadmap: fleeting data and important data, live connections, a queue, and a decision that must be right.
 
 We use the [method in seven steps](/en/system-design/system-design-method/).
 

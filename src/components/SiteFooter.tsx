@@ -6,7 +6,7 @@ import { hasContact } from './ContactInfo'
 const site = getSite()
 
 const links = [
-  ['/posts/', 'feed.allPosts'], ['/series/', 'menu.series'], ['/about/', 'menu.about'],
+  ['/posts/', 'feed.allPosts'], ['/roadmaps/', 'menu.roadmaps'], ['/about/', 'menu.about'],
   ...(hasContact ? [['/contact/', 'menu.contact']] : []), ['/terms/', 'menu.terms'], ['/privacy/', 'menu.privacy'],
 ]
 const link = 'text-dim hover:text-link'

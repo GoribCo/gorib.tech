@@ -174,6 +174,6 @@ For the third row: public postmortems from other companies are perfect. Read onl
 >
 > A platform needs users before it needs functions. That is what this question tests.
 
-**Next:** reliable is good, but is it also safe? The next role looks at everything through the eyes of an attacker. [Become a Security Architect](/series/security-architect/).
+**Next:** reliable is good, but is it also safe? The next role looks at everything through the eyes of an attacker. [Become a Security Architect](/roadmaps/security-architect/).
 
 **Read more:** Google's [Site Reliability Engineering book](https://sre.google/sre-book/table-of-contents/), free to read, with many of the terms used in such interviews.

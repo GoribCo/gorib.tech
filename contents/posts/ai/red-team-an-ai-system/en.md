@@ -216,6 +216,6 @@ For systems with high risk, some laws require such tests, and customers ask for 
 >
 > The easiest way to be safe is to refuse everything. So both numbers belong together: wrongly allowed and wrongly refused.
 
-**Next:** you have decided a lot in this series. Write it down so that others can understand it. [Architecture Decision Records](/en/system-design/architecture-decision-records/).
+**Next:** you have decided a lot in this roadmap. Write it down so that others can understand it. [Architecture Decision Records](/en/system-design/architecture-decision-records/).
 
 **Read more:** the tools [garak](https://github.com/NVIDIA/garak) and [PyRIT](https://github.com/microsoft/PyRIT), and promptfoo's [introduction to red teaming](https://www.promptfoo.dev/docs/red-team/).

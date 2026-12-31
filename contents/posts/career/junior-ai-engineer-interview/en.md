@@ -9,7 +9,7 @@ tags: [career, interview, ai, llm]
 
 The job is young, and the adverts are confusing. One wants "five years of experience with language models". Another means a data scientist, and a third somebody who adds a chat window to a page.
 
-Most interviews for beginners still test the same thing: can you build a normal, reliable app around something that is sometimes wrong? If you have worked through [this series](/series/junior-ai-engineer/), you have done that already. This post shows how to talk about it.
+Most interviews for beginners still test the same thing: can you build a normal, reliable app around something that is sometimes wrong? If you have worked through [this roadmap](/roadmaps/junior-ai-engineer/), you have done that already. This post shows how to talk about it.
 
 ## First read the advert carefully
 
@@ -17,7 +17,7 @@ The same title can mean three jobs:
 
 | In the advert | Probably meant | Prepare |
 |---|---|---|
-| "LLM", "RAG", "API", "TypeScript or Python" | AI engineer | This series, and web development |
+| "LLM", "RAG", "API", "TypeScript or Python" | AI engineer | This roadmap, and web development |
 | "PyTorch", "training", "statistics" | Machine learning engineer | Mathematics, models, data |
 | "Dashboards", "SQL", "analysis" | Data analyst or scientist | SQL, statistics |
 
@@ -162,6 +162,6 @@ Many start as a developer or analyst, and then build the first AI function in th
 >
 > Most of an AI app is normal code: data, errors, interfaces, tests. That is why it is usually tested before the questions about AI.
 
-**Next:** you have finished [Become a Junior AI Engineer](/series/junior-ai-engineer/). Practise explaining with [the backend interview](/en/career/junior-backend-interview/), or go deeper into the servers behind it with [Become a Junior Backend Developer](/series/junior-backend-developer/).
+**Next:** you have finished [Become a Junior AI Engineer](/roadmaps/junior-ai-engineer/). Practise explaining with [the backend interview](/en/career/junior-backend-interview/), or go deeper into the servers behind it with [Become a Junior Backend Developer](/roadmaps/junior-backend-developer/).
 
 **Read more:** the free [LLM course](https://huggingface.co/learn/llm-course/chapter1/1) by Hugging Face, if you want to understand the models more deeply.

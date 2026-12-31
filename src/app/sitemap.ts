@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { getAllPosts, getAuthors, getAllSeries, getTopics, getLanguages, getTags, getTranslations, isThinTag } from '@/lib/content'
+import { getAllPosts, getAuthors, getAllRoadmaps, getTopics, getLanguages, getTags, getTranslations, isThinTag } from '@/lib/content'
 import { hasContact } from '@/components/ContactInfo'
 import config from '@/config'
 
@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     entry('/', newest(posts)),
-    entry('/series/'),
+    entry('/roadmaps/'),
     entry('/topics/', newest(posts)),
     entry('/posts/', newest(posts)),
     entry('/glossary/'),
@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: Object.fromEntries(getTranslations(w.topic, w.slug).map(l => [l.code, `${base}/${l.code}/${w.topic}/${w.slug}/`])) },
     })),
     ...getAuthors().map(a => entry(`/authors/${a.slug}/`, newest(a.posts))),
-    ...getAllSeries().map(c => entry(`/series/${c.slug}/`, newest(c.items.map(i => i.post)))),
+    ...getAllRoadmaps().map(c => entry(`/roadmaps/${c.slug}/`, newest(c.items.map(i => i.post)))),
     ...getTags().filter(t => !isThinTag(t)).map(t => entry(`/tags/${t.slug}/`, newest(t.items.map(i => i.post)))),
   ]
 }

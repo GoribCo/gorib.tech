@@ -9,7 +9,7 @@ tags: [career, interview, ai, agents]
 
 In an interview for beginners, you may explain what RAG is. At the middle level, this is taken for granted. The question is now: "Your RAG answers 70 % correctly. The boss wants 90 %. What do you do on Monday morning?"
 
-It tests whether you have already **run** something, and not only built it. This post goes through what comes up. It belongs to the series [Become a Mid-Level AI Engineer](/series/mid-level-ai-engineer/).
+It tests whether you have already **run** something, and not only built it. This post goes through what comes up. It belongs to the roadmap [Become a Mid-Level AI Engineer](/roadmaps/mid-level-ai-engineer/).
 
 ## What is different at this level?
 
@@ -196,6 +196,6 @@ The last question often brings the most honest answer of the day.
 >
 > You collect real cases, and mistakes cost little. Rights can grow when the numbers show that it works.
 
-**Next:** from one system to the decisions for many: architecture, platform, risk and people. [Become a Senior AI Engineer or AI Architect](/series/senior-ai-engineer/).
+**Next:** from one system to the decisions for many: architecture, platform, risk and people. [Become a Senior AI Engineer or AI Architect](/roadmaps/senior-ai-engineer/).
 
 **Read more:** [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents), a good repetition before a design conversation.

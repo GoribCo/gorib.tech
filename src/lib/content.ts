@@ -5,10 +5,10 @@ import { adBlocks } from './ads'
 import { pickLang } from './pickLang'
 import { mediaPath } from './url'
 import type { Sponsor } from './sponsors'
-import type { Author, CardPost, Language, Level, Localized, Post, PostItem, Series, SeriesPart, SeriesStage, SeriesSummary, Topic } from './types'
+import type { Author, CardPost, Language, Level, Localized, Post, PostItem, Roadmap, RoadmapPart, RoadmapStage, RoadmapSummary, Topic } from './types'
 
 // Every content item is a folder with one file per language:
-//   contents/posts/{topic}/{slug}/{lang}.md, contents/{series,authors,pages}/{id}/{lang}.md
+//   contents/posts/{topic}/{slug}/{lang}.md, contents/{roadmaps,authors,pages}/{id}/{lang}.md
 const contentDir = path.join(process.cwd(), 'contents')
 const postsDir = path.join(contentDir, 'posts')
 const postFile = (lang: string, topic: string, slug: string) => path.join(postsDir, topic, slug, `${lang}.md`)
@@ -181,10 +181,10 @@ export function getPost(lang: string, topic: string, slug: string): Post | null 
   return post.draft && !showDrafts ? null : post
 }
 
-/** False for the address of a post (/{lang}/{topic}/{slug}/) or series (/series/{slug}/) that does not exist or is still a draft. */
+/** False for the address of a post (/{lang}/{topic}/{slug}/) or roadmap (/roadmaps/{slug}/) that does not exist or is still a draft. */
 export function linkExists(href: string): boolean {
-  const series = href.match(/^\/series\/([\w-]+)\/?(?:[?#].*)?$/)?.[1]
-  if (series) return getAllSeries().some(s => s.slug === series)
+  const roadmap = href.match(/^\/roadmaps\/([\w-]+)\/?(?:[?#].*)?$/)?.[1]
+  if (roadmap) return getAllRoadmaps().some(s => s.slug === roadmap)
   const [, lang, topic, slug] = href.match(/^\/(\w+)\/([\w-]+)\/([\w-]+)\/?(?:[?#].*)?$/) ?? []
   return !slug || !allLanguages().some(l => l.code === lang) || !!getPost(lang, topic, slug)
 }
@@ -264,7 +264,7 @@ export function getAuthor(slug: string): Author | undefined {
   return getAuthors().find(a => a.slug === slug)
 }
 
-// ── Series ──────────────────────────────────────────────────────────────
+// ── Roadmaps ──────────────────────────────────────────────────────────────
 
 type RawStage = { title?: unknown; parts?: { post?: unknown; planned?: unknown }[] }
 const rawStages = (v: unknown): RawStage[] => (Array.isArray(v) ? v : [])
@@ -273,22 +273,22 @@ const texts = (files: Localized<unknown>, get: (lang: string) => unknown): Local
   Object.fromEntries(Object.keys(files).map(l => [l, str(get(l))]).filter(([, t]) => t))
 
 /**
- * Series A–Z by title. The order of a series lives in its own files (stages → parts), so one post can be in several.
+ * Roadmaps A–Z by title. The order of a roadmap lives in its own files (stages → parts), so one post can be in several.
  * The English file decides order, level and draft; other languages bring their own titles and text, with the same
  * stages and parts in the same order (stage titles, planned titles).
  */
-export const getAllSeries = remember((): Series[] => {
+export const getAllRoadmaps = remember((): Roadmap[] => {
   const byKey = new Map(getAllItems().map(i => [keyOf(i.post), i]))
-  return subdirs(path.join(contentDir, 'series')).flatMap(slug => {
-    const files = readItem('series', slug)
+  return subdirs(path.join(contentDir, 'roadmaps')).flatMap(slug => {
+    const files = readItem('roadmaps', slug)
     if (!files) return []
     const { data } = files[pickLang(files, 'en')]
     if (data.draft && !showDrafts) return []
     const raw = (l: string) => rawStages(files[l].data.stages)
     let n = 0
-    const stages: SeriesStage[] = rawStages(data.stages).map((s, i) => ({
+    const stages: RoadmapStage[] = rawStages(data.stages).map((s, i) => ({
       titles: texts(files, l => raw(l)[i]?.title),
-      parts: (Array.isArray(s.parts) ? s.parts : []).map((p, j): SeriesPart => {
+      parts: (Array.isArray(s.parts) ? s.parts : []).map((p, j): RoadmapPart => {
         const key = p.post ? String(p.post) : ''
         const titles = texts(files, l => raw(l)[i]?.parts?.[j]?.planned)
         return { n: ++n, key, item: byKey.get(key), titles: Object.keys(titles).length ? titles : { en: titleCase(key.split('/')[1] ?? '') } }
@@ -306,32 +306,32 @@ export const getAllSeries = remember((): Series[] => {
       total: n,
       items: stages.flatMap(s => s.parts).flatMap(p => p.item ?? []),
     }]
-  }).sort((a, b) => seriesTitle(a).localeCompare(seriesTitle(b)))
+  }).sort((a, b) => roadmapTitle(a).localeCompare(roadmapTitle(b)))
 })
 
-export const summaryOf = (s: Series): SeriesSummary => ({
+export const summaryOf = (s: Roadmap): RoadmapSummary => ({
   slug: s.slug, level: s.level, goal: s.goal, total: s.total,
   text: mapLang(s.text, ({ title, description }) => ({ title, description })),
   published: s.items.map(i => keyOf(i.post)),
 })
 
-export interface SeriesPlace { series: Series; part: SeriesPart; prev?: SeriesPart; next?: SeriesPart }
+export interface RoadmapPlace { roadmap: Roadmap; part: RoadmapPart; prev?: RoadmapPart; next?: RoadmapPart }
 
-/** Every series a post is in, with its part and the nearest published parts before and after (planned ones skipped). */
-export function getSeriesOf(p: { topic: string; slug: string }): SeriesPlace[] {
-  return getAllSeries().flatMap(series => {
-    const parts = series.stages.flatMap(s => s.parts)
+/** Every roadmap a post is in, with its part and the nearest published parts before and after (planned ones skipped). */
+export function getRoadmapsOf(p: { topic: string; slug: string }): RoadmapPlace[] {
+  return getAllRoadmaps().flatMap(roadmap => {
+    const parts = roadmap.stages.flatMap(s => s.parts)
     const i = parts.findIndex(x => x.key === keyOf(p))
     if (i < 0) return []
-    return [{ series, part: parts[i], prev: parts.slice(0, i).findLast(x => x.item), next: parts.slice(i + 1).find(x => x.item) }]
+    return [{ roadmap, part: parts[i], prev: parts.slice(0, i).findLast(x => x.item), next: parts.slice(i + 1).find(x => x.item) }]
   })
 }
 
-/** What a series is for, in the order of the file (SeriesFinder). */
+/** What a roadmap is for, in the order of the file (RoadmapFinder). */
 export const getGoals = () => readJson('goals.json') as Record<string, Localized<string>>
 
 /** English title, for metadata and lists outside the interface. */
-export const seriesTitle = (s: Series) => s.text[pickLang(s.text, 'en')].title
+export const roadmapTitle = (s: Roadmap) => s.text[pickLang(s.text, 'en')].title
 
 // ── Site, pages, interface text ─────────────────────────────────────────
 

@@ -2,15 +2,15 @@
 
 Free tech blog ("gorib" = "poor" in Bengali; always write the name with ".tech"). Static Next.js site, Markdown content, GitHub Pages. No server, database, CMS or login: keep it that way.
 
-- `README.md`: content formats, adding posts, series, topics and languages, deployment.
+- `README.md`: content formats, adding posts, roadmaps, topics and languages, deployment.
 - `contents/WRITING-GUIDE.md`: how posts are written. To write one, use the `write-post` skill.
-- `GORIB-TECH-PLAN.md`: the build plan (Phase 7, first content, is still open).
+- `docs/GORIB-TECH-PLAN.md`: the build plan (Phase 7, first content, is still open).
 
 ## Rules
 
 - **Five languages, always:** every content item and feature exists in all of `contents/languages.json` (en, bn, es, pt, hi). Each item is a folder with one file per language. Write each language naturally and keep common English tech terms.
 - Editors' content lives in `contents/`. `src/config.ts` holds only the URL, analytics, ad ids and theme colours.
-- `draft: true` (post or series): visible in `npm run dev`, absent from builds, feeds, sitemap and search.
+- `draft: true` (post or roadmap): visible in `npm run dev`, absent from builds, feeds, sitemap and search.
 - `npm run check` (`scripts/check-content.mjs`) runs before every build. Add a rule there when a new content mistake becomes possible.
 - No analytics. Before setting `NEXT_PUBLIC_GA_ID`, update the Privacy page in every language and add a consent prompt. Anything new that is stored in the browser also goes on the Privacy page.
 - Ads (README → Advertising) come only from `src/components/Ad.tsx`: the site's own (`contents/sponsors/`, placed by `placeSponsors()`) first when the topic matches, otherwise Google AdSense, which is off until `NEXT_PUBLIC_ADSENSE_CLIENT` is set. The Privacy page keeps `<!-- if google ads -->`, `<!-- if own ads -->` and `<!-- if no ads -->` parts in every language.
@@ -29,12 +29,12 @@ Next.js 16 App Router with `output: 'export'` and `trailingSlash`, React 19, Typ
 - Pictures of posts and own ads lie beside their text in `contents/` and are named there by file name only. `mediaPath()` turns that into `/media/…`, which `src/app/media/` serves from `getMedia()` (no drafts). `public/` is only for icons and the like.
 - Paths to files in `public/` go through `asset()`, absolute URLs through `absUrl()` (`src/lib/url.ts`), so the GitHub Pages base path works.
 - Posts have one address per language (`/{lang}/{topic}/{slug}/`). Every other page has one address: its HTML is English and the browser switches to the visitor's language. Interface text: `<T k="…" />` or `useI18n().t()`, from `contents/ui/{lang}.json`. Pages hold only the English text; the reader's own language comes from `/ui/{lang}.json` (and `/glossary/{lang}.json`). Content in several languages: `<Local v={{ en, bn, … }} />`.
-- The home page is a feed, with no hero: `PostList feed` shows `PostRow`s in one column, 10 at a time. No page holds all posts: lists get the first ones and, for the filters, the `facts` of all; the rest comes from `/posts.json` when needed (`useAllPosts()`), "Continue reading" from `/continue.json` and the search from `/search.json`. Language, tag and author pages use `PostGrid`. Only topic pages list all their posts, so that search engines find every post. Pass client components a `summaryOf()` a series, not the whole `Series`. `/posts/` (in the left menu and the phone's Menu sheet, not in the phone's bottom bar) is the same list as a grid of `PostCard`, 24 at a time, with the newest post large.
+- The home page is a feed, with no hero: `PostList feed` shows `PostRow`s in one column, 10 at a time. No page holds all posts: lists get the first ones and, for the filters, the `facts` of all; the rest comes from `/posts.json` when needed (`useAllPosts()`), "Continue reading" from `/continue.json` and the search from `/search.json`. Language, tag and author pages use `PostGrid`. Only topic pages list all their posts, so that search engines find every post. Pass client components the `summaryOf()` a roadmap, not the whole `Roadmap`. `/posts/` (in the left menu and the phone's Menu sheet, not in the phone's bottom bar) is the same list as a grid of `PostCard`, 24 at a time, with the newest post large.
 - On post pages below `lg`, the top bar hides on scroll down (`ReaderTools.tsx`, `.top-bar` in `globals.css`). Other pages keep it, because the filter row sticks to it.
 - Printing shows only the text: give anything else on a post page the class `no-print`.
 - Topics and languages keep growing: choose them from a menu (`Dropdown`), never from a row of buttons or links.
-- Series: the English file decides stages and parts; `getSeriesOf()` gives a post's places. "Mark as read" and "Save for later" are localStorage (`src/lib/readState.ts`). "Download to read offline" (`src/lib/offline.ts`) writes to the service worker's cache; its name is in both files.
-- `ListenButton` uses only voices with `localService`, because the others send the text to a company. `Certificate` appears when every part of a series is published and read; `SeriesFinder` from three published series with a `goal`.
+- Roadmaps (es Rutas, pt Trilhas) are at `/roadmaps/`, from `contents/roadmaps/`. They were called "series" until December 2026: `scripts/old-addresses.mjs` forwards the old `/series/` addresses after the build. The English file decides stages and parts; `getRoadmapsOf()` gives a post's places. "Mark as read" and "Save for later" are localStorage (`src/lib/readState.ts`). "Download to read offline" (`src/lib/offline.ts`) writes to the service worker's cache; its name is in both files.
+- `ListenButton` uses only voices with `localService`, because the others send the text to a company. `Certificate` appears when every part of a roadmap is published and read; `RoadmapFinder` from three published roadmaps with a `goal`.
 - No comments: Facebook retired its comment plugin in February 2026. A post can link to a Facebook post (`facebook:`).
 
 ## Design

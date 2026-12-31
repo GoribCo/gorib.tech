@@ -7,8 +7,8 @@ import { T } from './I18n'
 
 type State = 'none' | 'idle' | 'busy' | 'done' | 'failed'
 
-/** Stores all published parts of a series, so they open without a connection. `pages`: their addresses, and the series page itself. */
-export default function DownloadSeries({ pages }: { pages: string[] }) {
+/** Stores all published parts of a roadmap, so they open without a connection. `pages`: their addresses, and the roadmap page itself. */
+export default function DownloadRoadmap({ pages }: { pages: string[] }) {
   const [state, setState] = useState<State>('none') // hidden until we know that the browser can store pages
   const [n, setN] = useState(0)
   const list = pages.join(' ')

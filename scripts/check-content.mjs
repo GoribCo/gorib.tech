@@ -114,8 +114,8 @@ const needAll = (item, langs) => {
 }
 for (const [key, langs] of posts) needAll(`contents/posts/${key}/`, langs)
 
-// Layout: contents/{authors,pages,series}/{id}/{lang}.md
-for (const kind of ['authors', 'pages', 'series']) {
+// Layout: contents/{authors,pages,roadmaps}/{id}/{lang}.md
+for (const kind of ['authors', 'pages', 'roadmaps']) {
   for (const f of mdFiles(path.join(root, kind))) errors.push(`contents/${kind}/${f}: must be in a folder, e.g. contents/${kind}/${f.slice(0, -3)}/en.md`)
   for (const id of subdirs(path.join(root, kind))) {
     const langs = mdFiles(path.join(root, kind, id)).map(f => f.slice(0, -3))
@@ -132,13 +132,13 @@ for (const kind of ['authors', 'pages', 'series']) {
   }
 }
 
-// Series: contents/series/{id}/{lang}.md. The English file (or the first) decides the stages and parts.
-for (const id of subdirs(path.join(root, 'series'))) {
-  const langs = mdFiles(path.join(root, 'series', id)).map(f => f.slice(0, -3)).filter(l => languages.includes(l))
+// Roadmaps: contents/roadmaps/{id}/{lang}.md. The English file (or the first) decides the stages and parts.
+for (const id of subdirs(path.join(root, 'roadmaps'))) {
+  const langs = mdFiles(path.join(root, 'roadmaps', id)).map(f => f.slice(0, -3)).filter(l => languages.includes(l))
   if (!langs.length) continue
   const main = langs.includes('en') ? 'en' : langs[0]
-  const file = `contents/series/${id}/${main}.md`
-  const { data } = read(path.join(root, 'series', id, `${main}.md`))
+  const file = `contents/roadmaps/${id}/${main}.md`
+  const { data } = read(path.join(root, 'roadmaps', id, `${main}.md`))
   if (data.level && !LEVELS.includes(data.level)) errors.push(`${file}: level must be ${LEVELS.join(', ')} (got "${data.level}")`)
   if (data.goal && !goals.includes(String(data.goal))) errors.push(`${file}: goal "${data.goal}" is not in goals.json (${goals.join(', ')})`)
   const stages = Array.isArray(data.stages) ? data.stages : []
@@ -150,16 +150,16 @@ for (const id of subdirs(path.join(root, 'series'))) {
     if (!p.post) return
     const key = String(p.post)
     if (!posts.has(key)) errors.push(`${where}: no post contents/posts/${key}/`)
-    else if (!data.draft && drafts.get(key)) warnings.push(`${where}: ${key} is a draft, so this published series shows it as "Coming soon"`)
-    if (seen.has(key)) errors.push(`${where}: ${key} is in this series twice`)
+    else if (!data.draft && drafts.get(key)) warnings.push(`${where}: ${key} is a draft, so this published roadmap shows it as "Coming soon"`)
+    if (seen.has(key)) errors.push(`${where}: ${key} is in this roadmap twice`)
     seen.add(key)
   }))
   // Translations repeat the same stages and parts, in the same order
   const shape = st => (Array.isArray(st) ? st : []).map(x => (Array.isArray(x?.parts) ? x.parts.length : 0)).join(',')
   for (const l of langs.filter(l => l !== main)) {
-    const other = read(path.join(root, 'series', id, `${l}.md`)).data.stages
+    const other = read(path.join(root, 'roadmaps', id, `${l}.md`)).data.stages
     if (other !== undefined && shape(other) !== shape(stages))
-      warnings.push(`contents/series/${id}/${l}.md: stages and parts do not match ${main}.md (parts per stage: ${shape(other) || 'none'} instead of ${shape(stages)})`)
+      warnings.push(`contents/roadmaps/${id}/${l}.md: stages and parts do not match ${main}.md (parts per stage: ${shape(other) || 'none'} instead of ${shape(stages)})`)
   }
 }
 
@@ -235,10 +235,14 @@ for (const [key, langs] of posts) for (const l of langs)
     if (languages.includes(to) && !posts.has(target)) errors.push(`contents/posts/${key}/${l}.md: links to /${to}/${target}/, but there is no such post`)
     else if (languages.includes(to) && !posts.get(target).includes(to)) warnings.push(`contents/posts/${key}/${l}.md: links to /${to}/${target}/, which has no ${to} version yet, so it is not a link`)
 
-// Links from a post to a series: the series must exist (a draft is fine, as above)
+// The address of roadmaps was /series/ until December 2026
 for (const [key, langs] of posts) for (const l of langs)
-  for (const [, id] of fs.readFileSync(path.join(postsDir, key, `${l}.md`), 'utf-8').replace(FENCES, '').matchAll(/\]\(\/series\/([\w-]+)\/?(?:#[^)]*)?\)/g))
-    if (!fs.existsSync(path.join(root, 'series', id))) errors.push(`contents/posts/${key}/${l}.md: links to /series/${id}/, but there is no such series`)
+  if (fs.readFileSync(path.join(postsDir, key, `${l}.md`), 'utf-8').includes('](/series/')) errors.push(`contents/posts/${key}/${l}.md: links to /series/, which is now /roadmaps/`)
+
+// Links from a post to a roadmap (contents/roadmaps/): it must exist (a draft is fine, as above)
+for (const [key, langs] of posts) for (const l of langs)
+  for (const [, id] of fs.readFileSync(path.join(postsDir, key, `${l}.md`), 'utf-8').replace(FENCES, '').matchAll(/\]\(\/roadmaps\/([\w-]+)\/?(?:#[^)]*)?\)/g))
+    if (!fs.existsSync(path.join(root, 'roadmaps', id))) errors.push(`contents/posts/${key}/${l}.md: links to /roadmaps/${id}/, but there is no contents/roadmaps/${id}/`)
 
 // Links to the glossary: the word must be there
 {

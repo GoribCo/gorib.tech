@@ -11,7 +11,7 @@
   "menu.faq": "প্রশ্নোত্তর",
   "menu.terms": "শর্তাবলি",
   "menu.privacy": "গোপনীয়তা",
-  "menu.series": "সিরিজ",
+  "menu.roadmaps": "রোডম্যাপ",
   "home.intro": "কম্পিউটার, কোড আর সিস্টেম কীভাবে কাজ করে, {name} তা সহজ ভাষায় বুঝিয়ে বলে। কোনো ফি নেই, অ্যাকাউন্টও লাগে না।",
   "home.seeAll": "সব দেখুন",
   "count.posts": {
@@ -55,7 +55,7 @@
   "count.parts": {
     "other": "{n}টি পর্ব"
   },
-  "series.empty": "প্রথম সিরিজ তৈরি হচ্ছে। ততদিন পোস্টগুলো দিয়ে শুরু করতে পারেন।",
+  "roadmap.empty": "প্রথম রোডম্যাপ তৈরি হচ্ছে। ততদিন পোস্টগুলো দিয়ে শুরু করতে পারেন।",
   "lang.title": "বাংলায় প্রযুক্তির লেখা",
   "lang.topicTitle": "{topic}: বাংলা লেখা",
   "lang.topicDescription": "{topic} নিয়ে সহজ ভাষায় লেখা, পড়তে কোনো টাকা লাগে না: {titles}।",
@@ -78,20 +78,19 @@
   "callout.caution": "সাবধান",
   "card.inLanguages": "{n}টি ভাষায় আছে",
   "post.otherLanguages": "অন্য ভাষায়:",
-  "series.part": "{total}টির মধ্যে {n} নম্বর পর্ব",
-  "series.comingSoon": "শিগগিরই আসছে",
-  "series.published": {
+  "roadmap.part": "{total}টির মধ্যে {n} নম্বর পর্ব",
+  "roadmap.comingSoon": "শিগগিরই আসছে",
+  "roadmap.published": {
     "other": "{n}টি প্রকাশিত"
   },
-  "series.progress": "{total}টি পর্বের {done}টি পড়েছেন",
-  "series.markRead": "পড়া হয়েছে চিহ্ন দিন",
-  "series.isRead": "পড়া হয়েছে",
-  "series.start": "১ নম্বর পর্ব দিয়ে শুরু করুন",
-  "series.continue": "{n} নম্বর পর্ব থেকে চালিয়ে যান",
-  "series.done": "প্রকাশিত সব পর্ব পড়া হয়ে গেছে।",
-  "series.inSeries": "সিরিজ",
-  "series.readTime": "মোট {n} মিনিটের পড়া",
-  "series.partN": "{n} নম্বর পর্ব",
+  "roadmap.progress": "{total}টি পর্বের {done}টি পড়েছেন",
+  "roadmap.markRead": "পড়া হয়েছে চিহ্ন দিন",
+  "roadmap.isRead": "পড়া হয়েছে",
+  "roadmap.start": "১ নম্বর পর্ব দিয়ে শুরু করুন",
+  "roadmap.continue": "{n} নম্বর পর্ব থেকে চালিয়ে যান",
+  "roadmap.done": "প্রকাশিত সব পর্ব পড়া হয়ে গেছে।",
+  "roadmap.readTime": "মোট {n} মিনিটের পড়া",
+  "roadmap.partN": "{n} নম্বর পর্ব",
   "menu.topics": "বিষয়",
   "feed.levels": "লেভেল",
   "feed.rss": "RSS ফিড",
@@ -147,7 +146,7 @@
   "cert.privacy": "ছবিটি আপনার ডিভাইসেই তৈরি হয়। নাম কোথাও পাঠানো বা জমা রাখা হয় না।",
   "cert.download": "ডাউনলোড করুন",
   "cert.share": "শেয়ার বা সেভ করুন",
-  "cert.completed": "সিরিজটি শেষ করেছেন",
+  "cert.completed": "রোডম্যাপটি শেষ করেছেন",
   "cert.parts": {"one": "{n}টি পর্ব", "other": "{n}টি পর্ব"},
   "cert.note": "সব পর্ব পড়ার জন্য। এতে কোনো পরীক্ষা ছিল না।"
 }

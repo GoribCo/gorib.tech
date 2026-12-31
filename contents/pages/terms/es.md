@@ -9,7 +9,7 @@ Puedes leer todo gratis. Puedes enlazar cualquier página y citar fragmentos bre
 
 ## Copiar
 
-No vuelvas a publicar artículos o series completos sin permiso. Todos los derechos reservados.
+No vuelvas a publicar artículos o rutas completos sin permiso. Todos los derechos reservados.
 
 ## Sin garantía
 

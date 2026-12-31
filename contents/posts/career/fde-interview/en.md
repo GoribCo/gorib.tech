@@ -196,6 +196,6 @@ And look beside it: Solutions Engineer, implementation engineer, support enginee
 >
 > A situation with an angry guest or an unused tool shows the same abilities. Invented stories collapse at the second question.
 
-**Next:** that was the last part of this series. Where would you like to go deeper? [All series](/series/) show further ways, for example [Become a Junior AI Engineer](/series/junior-ai-engineer/) or [Become a Mid-Level Backend Developer](/series/mid-level-backend-developer/).
+**Next:** that was the last part of this roadmap. Where would you like to go deeper? [All roadmaps](/roadmaps/) show further ways, for example [Become a Junior AI Engineer](/roadmaps/junior-ai-engineer/) or [Become a Mid-Level Backend Developer](/roadmaps/mid-level-backend-developer/).
 
 **Read more:** Exponent's [guide to the FDE interview](https://www.tryexponent.com/blog/forward-deployed-engineer-interview-the-definitive-2026-guide-fde), with reports from several companies. A commercial provider, so take the numbers as a guide and not as a fact.

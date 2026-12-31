@@ -165,6 +165,6 @@ You will notice: at least two lines remain "unclear". These are your questions f
 >
 > If there is no answer, then it is you. A good company has a handover, to the customer or to a team.
 
-**Next:** the role is clear. In the second stage of the series, you will find the technical basics, beginning with [Python Basics](/en/programming/python-basics/). If you know these already, continue with [Customer Discovery: Ask Before You Build](/en/career/customer-discovery/).
+**Next:** the role is clear. In the second stage of the roadmap, you will find the technical basics, beginning with [Python Basics](/en/programming/python-basics/). If you know these already, continue with [Customer Discovery: Ask Before You Build](/en/career/customer-discovery/).
 
 **Read more:** The Pragmatic Engineer's article on [forward deployed engineers](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers) also compares the role with Solutions Engineers. Its update from 2026 says that the difference has become smaller in many adverts.

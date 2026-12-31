@@ -193,6 +193,6 @@ Not really. It favours those who have time to practise and who are calm under ob
 >
 > What you have fetched from memory yourself stays. When reading, everything seems logical, and that deceives.
 
-**Next:** you have finished [Become a Better Programmer](/series/become-a-better-programmer/). From here, it goes on with [Become a Mid-Level Backend Developer](/series/mid-level-backend-developer/) or [System Design in Practice](/series/system-design-in-practice/).
+**Next:** you have finished [Become a Better Programmer](/roadmaps/become-a-better-programmer/). From here, it goes on with [Become a Mid-Level Backend Developer](/roadmaps/mid-level-backend-developer/) or [System Design in Practice](/roadmaps/system-design-in-practice/).
 
 **Read more:** the free [practice list by NeetCode](https://neetcode.io/practice), ordered by patterns.
