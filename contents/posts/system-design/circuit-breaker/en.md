@@ -159,6 +159,8 @@ An open circuit gives you an error quickly. What you show the user is a separate
 - **Do the work later.** Save the order and process the payment when the service is back, telling the user it is pending.
 - **Fail clearly.** Sometimes there is no good substitute. Then say so: "Payments are not available right now, please try again in a few minutes" is much better than a page that loads for 30 seconds and then breaks.
 
+How to choose a substitute that does no harm, and how to keep a slow part from taking everything, is in [Keep Working When a Part Fails](/en/system-design/graceful-degradation/).
+
 ## Choosing the settings
 
 The example counts failures in a row. Production libraries usually look at a recent **window** of calls, for example the failure **rate** over the last 100 calls or the last 60 seconds, and only decide after a minimum number of calls, so that two failures out of two calls at night do not open the breaker.

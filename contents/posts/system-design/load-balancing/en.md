@@ -3,6 +3,7 @@ title: "Load Balancing: Share the Work Between Servers"
 description: "Build a small load balancer, watch what happens when a server dies, and learn how to share requests fairly and what your app must do so that it works."
 author: gorib-tech
 date: 2026-12-26
+updated: 2027-01-01
 level: beginner
 tags: [load-balancing, system-design, nodejs, availability]
 ---
@@ -159,6 +160,18 @@ Good question. It is now the one place through which everything goes. So in seri
 
 The database behind the servers is also still alone. More app servers do not help if the database is the slow part. They can even make it worse, because they ask it more.
 
+## How does it know the servers?
+
+In our example, the three ports are written in the code. That is enough as long as the servers stay the same. But with [autoscaling](/en/cloud-devops/requests-limits-autoscaling/) or containers, they come and go all day, each time with a new address.
+
+So there has to be a list that is always up to date. Keeping and asking this list is called **service discovery**:
+
+- **Joining:** a new server is entered in the list, by itself or by the platform that started it.
+- **Leaving:** it signs off when it stops. If it crashes, the health check notices, and it is taken out.
+- **Asking:** whoever wants to reach "the order service" asks for the **name** and gets addresses that work.
+
+You rarely build this yourself. In Kubernetes, a [Service](https://kubernetes.io/docs/concepts/services-networking/service/) gives a changing group of pods one fixed name in DNS. In the cloud, the load balancer gets the list from the group of servers behind it. In your code, there is then only a name, such as `http://orders`.
+
 ## In real life
 
 Our 40 lines are for understanding. Do not use them in production. They lack encryption, protection against slow clients, and years of experience. Use:
@@ -182,6 +195,7 @@ You will read about **layer 4** and **layer 7**. A layer 4 balancer passes on co
 - The app must be stateless: sessions, files and counters live outside the servers.
 - Leave enough room for the failure of one server.
 - The balancer must not be alone either.
+- If servers come and go, service discovery keeps the list of them up to date.
 
 ## Check yourself
 

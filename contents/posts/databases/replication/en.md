@@ -149,7 +149,7 @@ You need both. Good backups let you go back to **one particular moment**, such a
 
 ## Does it make the database faster?
 
-For **reading**, yes. If your app reads much more than it writes, as most do, replicas can share this work.
+For **reading**, yes. If your app reads much more than it writes, as most do, replicas can share this work. Writing to the primary and reading from the replicas is called **read-write splitting**. Somebody has to decide for each query where it goes: your code, the database library or a proxy in between. And then the delay from above becomes your business.
 
 For **writing**, no. Every replica has to do all the changes as well. If one machine cannot handle the writes any more, you have to split the data over several machines, so that each has only a part. This is called **sharding**, and it is much more work. Before that, try the simpler things: [indexes](/en/databases/database-indexing/), a [cache](/en/system-design/caching/), a larger machine.
 

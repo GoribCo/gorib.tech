@@ -5,30 +5,40 @@ description: "Common tech words, explained in one or two sentences."
 read:   # "Read more" under a term: its address on this page, then the post. Only here, for all languages
   agent: ai/agent-loop
   api: backend/rest-api-design
+  api-gateway: system-design/api-gateway
   authentication: security/login-sessions-tokens
+  autoscaling: cloud-devops/requests-limits-autoscaling
   backup: cloud-devops/backups
   bug: programming/errors-and-debugging
+  bulkhead: system-design/graceful-degradation
   cache: system-design/caching
   cdn: system-design/cdn
   certificate: networking/https-and-tls
   ci-cd: cloud-devops/ci-basics
+  circuit-breaker: system-design/circuit-breaker
+  connection-pool: databases/connection-pools
   container: cloud-devops/docker-basics
   cookie: security/csrf-and-cookies
   cpu: programming/how-a-computer-runs-your-program
   database: databases/sql-basics
+  dead-letter-queue: backend/message-brokers
   dependency: security/dependencies
   deploy: cloud-devops/deploy-your-first-api
   dns: networking/dns
   embedding: ai/embeddings
   encryption: security/encryption-hashing-signing
+  eventual-consistency: system-design/consistency-models
+  fallback: system-design/circuit-breaker
   firewall: networking/ip-addresses-ports-firewalls
   git: cloud-devops/git-and-github
   hash: security/encryption-hashing-signing
+  health-check: system-design/load-balancing
   http: networking/how-the-web-works
   idempotent: backend/idempotency
   index: databases/database-indexing
   ip-address: networking/ip-addresses-ports-firewalls
   join: databases/sql-joins-and-grouping
+  jwt: security/login-sessions-tokens
   kafka: data-engineering/kafka-basics
   kubernetes: cloud-devops/kubernetes-basics
   latency: system-design/latency-and-throughput
@@ -39,6 +49,8 @@ read:   # "Read more" under a term: its address on this page, then the post. Onl
   log: backend/logging
   microservice: system-design/modular-monolith-or-microservices
   migration: databases/database-migrations
+  nat: networking/ip-addresses-ports-firewalls
+  observability: backend/observability
   port: networking/ip-addresses-ports-firewalls
   primary-key: databases/data-modelling
   process: operating-systems/processes-and-threads
@@ -49,6 +61,7 @@ read:   # "Read more" under a term: its address on this page, then the post. Onl
   queue: backend/background-jobs-and-queues
   rag: ai/rag-basics
   ram: programming/memory-stack-heap-gc
+  rate-limiting: backend/rate-limiting
   replication: databases/replication
   rest: backend/rest-api-design
   rollback: cloud-devops/zero-downtime-deployments
@@ -56,10 +69,14 @@ read:   # "Read more" under a term: its address on this page, then the post. Onl
   session: security/login-sessions-tokens
   sharding: system-design/sharding
   sql-injection: security/sql-injection
+  subnet: networking/subnets-routing-nat
+  tcp: networking/tcp-and-udp
   thread: operating-systems/processes-and-threads
   timeout: backend/timeouts-retries-backoff
   token: ai/tokens-and-context-windows
   transaction: databases/transactions-and-isolation
+  udp: networking/tcp-and-udp
+  vpn: networking/subnets-routing-nat
   webhook: backend/webhooks
   xss: security/cross-site-scripting
 ---
@@ -76,9 +93,17 @@ A set of clear steps that solves a problem or does a task, such as sorting a lis
 
 The rules by which one program asks another for something. A weather app uses a weather service's API to get today's forecast.
 
+## API gateway
+
+One entrance in front of several services. It checks who is asking, limits how often, and passes each request on to the right service.
+
 ## Authentication
 
 Checking who somebody is, for example with a password or a passkey. What this person may then do is a separate question: authorization.
+
+## Autoscaling
+
+Adding servers automatically when there is more work, and removing them when there is less.
 
 ## Backend
 
@@ -96,6 +121,10 @@ Writing numbers with only two digits, 0 and 1. Computers store everything this w
 
 A mistake in a program that makes it do something wrong.
 
+## Bulkhead
+
+A limit on how much one part of a system may use, so that a slow part cannot take everything from the others. Named after the walls inside a ship.
+
 ## Cache
 
 A copy of data kept in a faster or closer place, so that it does not have to be fetched or calculated again.
@@ -112,9 +141,17 @@ A file that proves that a server really belongs to the name in the address bar. 
 
 Continuous integration and delivery: after every change, machines build and test the program and prepare it for release, or release it.
 
+## Circuit breaker
+
+A switch in the code that stops calling a service after many failures, and carefully tries again after a while.
+
 ## Client
 
 The program that asks for something, such as your browser. The server answers it.
+
+## Connection pool
+
+A set of open database connections that a program keeps and shares, because opening a new one each time is slow.
 
 ## Container
 
@@ -131,6 +168,10 @@ The main chip of a computer. It carries out the instructions of programs.
 ## Database
 
 A program that stores data in an organised way and finds it again quickly.
+
+## Dead letter queue
+
+A separate place for messages that failed again and again, so that they do not block the others and somebody can look at them.
 
 ## Dependency
 
@@ -152,6 +193,14 @@ A list of numbers that stands for the meaning of a text or picture. Similar mean
 
 Changing data so that only someone with the right key can read it.
 
+## Eventual consistency
+
+Copies of data may differ for a short time after a change, but agree in the end if nothing more is changed.
+
+## Fallback
+
+What a program does or shows instead when the first choice does not work, such as an older copy.
+
 ## Firewall
 
 A filter that decides which network connections may pass and which are blocked.
@@ -167,6 +216,10 @@ A tool that keeps the history of your files, so that you can see each change and
 ## Hash
 
 A value of fixed length calculated from data. The same data always gives the same hash. With a cryptographic hash, nobody can practically calculate the data back from it.
+
+## Health check
+
+A short question that is sent to a server regularly to find out whether it can work. If it does not answer, it gets no more requests.
 
 ## HTTP
 
@@ -191,6 +244,10 @@ The part of an SQL query that puts together rows from two tables, such as each o
 ## JSON
 
 A text format for data that people and programs can both read, such as `{"name": "Asha"}`. Most web APIs use it.
+
+## JWT
+
+JSON Web Token: a signed piece of text that says who you are. A server can check it without asking a database, but everybody who has it can read it.
 
 ## Kafka
 
@@ -232,6 +289,14 @@ A small, independent part of a larger system with its own job and usually its ow
 
 A planned change to the structure of a database, such as a new column, written as a file so that it runs the same everywhere.
 
+## NAT
+
+Network Address Translation: the router replaces private addresses with its own public one, so that many devices can share it.
+
+## Observability
+
+How well you can see from outside what is happening inside a system, with the help of metrics, logs and traces.
+
 ## Port
 
 A number that says which program on a computer a network connection is for. Websites normally use 443.
@@ -272,6 +337,10 @@ Retrieval-augmented generation: the program first looks for matching texts and g
 
 The fast memory where a computer keeps the data it is working with. It is empty after the power goes off.
 
+## Rate limiting
+
+A limit on how many requests each client may send in a certain time.
+
 ## Replication
 
 Keeping the same data on several servers, so that reading is faster and nothing is lost when one fails.
@@ -304,6 +373,14 @@ Splitting a large database into parts on different servers, for example by custo
 
 An attack in which somebody types a piece of SQL into a form and the database runs it. Queries with parameters prevent it.
 
+## Subnet
+
+A range of IP addresses that belong together, such as `192.168.1.0/24`. Devices in it reach each other without a router.
+
+## TCP
+
+The rules by which two programs exchange data so that everything arrives, and in the right order. Websites and databases use it.
+
 ## Thread
 
 One line of work inside a process. Several threads in a process share its memory.
@@ -319,6 +396,14 @@ Two meanings: a piece of text, often part of a word, that a language model works
 ## Transaction
 
 Several changes to a database that count as one: either all of them happen, or none.
+
+## UDP
+
+A simple way to send single messages without checking whether they arrive. Calls, games and DNS use it because it does not wait.
+
+## VPN
+
+Virtual Private Network: an encrypted tunnel through the internet into another network, for example that of your company.
 
 ## Webhook
 

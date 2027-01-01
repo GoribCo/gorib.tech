@@ -3,6 +3,7 @@ title: "Trees and Graphs"
 description: "Folders, comments, routes, dependencies: data that point to each other. Walk through a tree, find the shortest way, and put tasks into the right order."
 author: gorib-tech
 date: 2026-12-27
+updated: 2027-01-01
 level: intermediate
 tags: [algorithms, data-structures, graphs, trees]
 ---
@@ -160,6 +161,44 @@ The idea: before a task is done, everything that it needs is done first. That is
 
 And what if A needs B, B needs C, and C needs A? Then there is no order. `inProgress` notices it: `Circle at a`. It is the same circle as with a [deadlock](/en/databases/locks-and-deadlocks/), and with two files that import each other.
 
+## Who belongs together?
+
+Another question about graphs: not "what is the way?", but only "**are** these two connected?" Two customer accounts share a phone number, a third one shares an address with the second. Do all three belong to the same household? And new connections keep coming.
+
+You could walk through the graph again for each question. It is quicker to give every group a **leader**. Two people are in the same group if they have the same leader. If two groups join, one leader simply gets the other as a boss. This is called **union-find**:
+
+```js title="groups.mjs"
+export class Groups {
+  #parent = new Map()
+
+  leader(item) {
+    if (!this.#parent.has(item)) this.#parent.set(item, item)
+    let top = item
+    while (this.#parent.get(top) !== top) top = this.#parent.get(top)
+    while (item !== top) {                       // shorten the way for next time
+      const next = this.#parent.get(item)
+      this.#parent.set(item, top)
+      item = next
+    }
+    return top
+  }
+
+  join(a, b) { this.#parent.set(this.leader(a), this.leader(b)) }
+  together(a, b) { return this.leader(a) === this.leader(b) }
+}
+```
+
+```js
+const groups = new Groups()
+groups.join('Amina', 'Ravi')
+groups.join('Lucía', 'João')
+groups.join('Ravi', 'João')
+groups.together('Amina', 'Lucía')   // true
+groups.together('Amina', 'Omar')    // false
+```
+
+Because each question shortens the way to the leader, later ones are answered almost at once. But it can only join. Separating a group again is not possible, and it does not tell you **how** two are connected.
+
 ## Where does this come up in your work?
 
 | Task | It is really |
@@ -168,6 +207,7 @@ And what if A needs B, B needs C, and C needs A? Then there is no order. `inProg
 | "Who is this person's highest boss?" | Tree, upwards |
 | "People you may know" | Graph, breadth to distance 2 |
 | Order of database migrations | Topological sorting |
+| "Do these accounts belong together?" | Union-find |
 | "What breaks if I change this module?" | Graph, backwards |
 | Remove unused packages | Everything that cannot be reached from the beginning |
 | Garbage collection | [The same](/en/programming/memory-stack-heap-gc/) |
@@ -192,6 +232,7 @@ Mostly not. A table `edge (from, to)` and `WITH RECURSIVE` are enough for trees 
 - Into the depth with a stack or recursion, into the breadth with a queue.
 - The breadth finds the way with the fewest steps. With weights, use Dijkstra.
 - Topological sorting puts dependent tasks in order and finds circles.
+- If you only want to know who belongs together, union-find is enough.
 - In graphs, always remember what has been visited.
 
 ## Check yourself

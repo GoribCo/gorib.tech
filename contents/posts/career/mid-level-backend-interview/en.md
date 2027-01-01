@@ -69,6 +69,8 @@ A time limit, few repetitions with growing random pauses, a circuit breaker, and
 
 Notice the form: **the core in one sentence, then the reason, then a limit.** And stop. They will ask if they want more.
 
+To test yourself on the other concepts, use [Backend Concepts for Interviews: A Revision Map](/en/career/backend-concepts-revision/).
+
 ## Design a small system
 
 For example: "Build a service that sends reminders." 45 minutes. A proven order:

@@ -25,6 +25,7 @@ stages:
     parts:
       - post: backend/timeouts-retries-backoff
       - post: system-design/circuit-breaker
+      - post: system-design/graceful-degradation
       - post: backend/idempotency
       - post: backend/observability
   - title: "Worked designs"

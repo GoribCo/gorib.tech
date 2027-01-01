@@ -38,6 +38,7 @@ stages:
     parts:
       - post: backend/timeouts-retries-backoff
       - post: system-design/circuit-breaker
+      - post: system-design/graceful-degradation
       - post: backend/observability
       - post: backend/load-testing
       - post: cloud-devops/zero-downtime-deployments
@@ -45,6 +46,7 @@ stages:
     parts:
       - post: career/code-review
       - post: career/technical-design-document
+      - post: career/backend-concepts-revision
       - post: career/mid-level-backend-interview
 ---
 

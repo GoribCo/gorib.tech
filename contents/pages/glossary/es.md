@@ -16,9 +16,17 @@ Un conjunto de pasos claros para resolver un problema o hacer una tarea, como or
 
 Las reglas con las que un programa le pide algo a otro. Una app del clima usa la API de un servicio meteorológico para obtener el pronóstico de hoy.
 
+## API gateway
+
+Una sola entrada delante de varios servicios. Comprueba quién pide, limita con qué frecuencia y pasa cada petición al servicio correcto.
+
 ## Authentication
 
 Comprobar quién es alguien, por ejemplo con una contraseña o una passkey. Lo que esa persona puede hacer después es otra cuestión: la autorización.
+
+## Autoscaling
+
+Añadir servidores automáticamente cuando hay más trabajo y quitarlos cuando hay menos.
 
 ## Backend
 
@@ -36,6 +44,10 @@ Una forma de escribir números con solo dos cifras, 0 y 1. Las computadoras guar
 
 Un error en un programa que hace que funcione mal.
 
+## Bulkhead
+
+Un límite a lo que puede usar una parte del sistema, para que una parte lenta no les quite todo a las demás. El nombre viene de las paredes internas de un barco.
+
 ## Cache
 
 Una copia de datos guardada en un lugar más rápido o cercano, para no tener que pedirlos o calcularlos otra vez.
@@ -52,9 +64,17 @@ Un archivo que demuestra que un servidor pertenece de verdad al nombre de la bar
 
 Integración y entrega continuas: después de cada cambio, las máquinas compilan y prueban el programa y lo dejan listo para publicar, o lo publican.
 
+## Circuit breaker
+
+Un interruptor en el código que deja de llamar a un servicio después de muchos fallos y, pasado un rato, vuelve a probar con cuidado.
+
 ## Client
 
 El programa que pide algo, como tu navegador. El servidor le responde.
+
+## Connection pool
+
+Un grupo de conexiones abiertas a la base de datos que un programa guarda y comparte, porque abrir una nueva cada vez es lento.
 
 ## Container
 
@@ -71,6 +91,10 @@ El chip principal de una computadora. Ejecuta las instrucciones de los programas
 ## Database
 
 Un programa que guarda datos de forma ordenada y los encuentra rápido.
+
+## Dead letter queue
+
+Un lugar aparte para los mensajes que fallaron una y otra vez, para que no bloqueen a los demás y alguien pueda revisarlos.
 
 ## Dependency
 
@@ -92,6 +116,14 @@ Una lista de números que representa el significado de un texto o una imagen. Si
 
 Transformar datos para que solo pueda leerlos quien tiene la clave correcta.
 
+## Eventual consistency
+
+Las copias de los datos pueden ser distintas un momento después de un cambio, pero al final coinciden si nada más cambia.
+
+## Fallback
+
+Lo que un programa hace o muestra en su lugar cuando la primera opción no funciona, como una copia más antigua.
+
 ## Firewall
 
 Un filtro que decide qué conexiones de red pueden pasar y cuáles se bloquean.
@@ -107,6 +139,10 @@ Una herramienta que guarda el historial de tus archivos, para ver cada cambio y 
 ## Hash
 
 Un valor de longitud fija calculado a partir de datos. Los mismos datos dan siempre el mismo hash. Si es un hash criptográfico, en la práctica nadie puede recuperar los datos a partir de él.
+
+## Health check
+
+Una pregunta corta que se envía con regularidad a un servidor para saber si puede trabajar. Si no responde, no recibe más peticiones.
 
 ## HTTP
 
@@ -131,6 +167,10 @@ La parte de una consulta SQL que une filas de dos tablas, como cada pedido con e
 ## JSON
 
 Un formato de texto para datos que leen tanto personas como programas, como `{"name": "Asha"}`. Lo usan la mayoría de las API web.
+
+## JWT
+
+JSON Web Token: un texto firmado que dice quién eres. Un servidor puede comprobarlo sin consultar una base de datos, pero cualquiera que lo tenga puede leerlo.
 
 ## Kafka
 
@@ -172,6 +212,14 @@ Una parte pequeña e independiente de un sistema mayor, con su propia tarea y no
 
 Un cambio planificado en la estructura de una base de datos, como una columna nueva, escrito en un archivo para que se ejecute igual en todas partes.
 
+## NAT
+
+Network Address Translation: el router cambia las direcciones privadas por su propia dirección pública, para que muchos dispositivos puedan compartirla.
+
+## Observability
+
+Qué tan bien puedes ver desde fuera lo que pasa dentro de un sistema, con ayuda de métricas, logs y trazas.
+
 ## Port
 
 Un número que indica para qué programa de una computadora es una conexión de red. Los sitios web usan normalmente el 443.
@@ -212,6 +260,10 @@ Retrieval-augmented generation: el programa busca primero textos que encajen y s
 
 La memoria rápida donde la computadora tiene los datos con los que está trabajando. Se vacía cuando se apaga.
 
+## Rate limiting
+
+Un límite a cuántas peticiones puede enviar cada cliente en cierto tiempo.
+
 ## Replication
 
 Mantener los mismos datos en varios servidores, para leer más rápido y no perder nada cuando uno falla.
@@ -244,6 +296,14 @@ Dividir una base de datos grande en partes en distintos servidores, por ejemplo 
 
 Un ataque en el que alguien escribe un trozo de SQL en un formulario y la base de datos lo ejecuta. Las consultas con parámetros lo evitan.
 
+## Subnet
+
+Un rango de direcciones IP que van juntas, como `192.168.1.0/24`. Sus dispositivos se comunican entre sí sin un router.
+
+## TCP
+
+Las reglas con las que dos programas intercambian datos para que llegue todo y en el orden correcto. Lo usan los sitios web y las bases de datos.
+
 ## Thread
 
 Una línea de trabajo dentro de un proceso. Los hilos de un mismo proceso comparten su memoria.
@@ -259,6 +319,14 @@ Dos significados: un trozo de texto, a menudo parte de una palabra, con el que t
 ## Transaction
 
 Varios cambios en una base de datos que cuentan como uno: o se hacen todos, o ninguno.
+
+## UDP
+
+Una forma sencilla de enviar mensajes sueltos sin comprobar si llegan. Lo usan las llamadas, los juegos y el DNS porque no espera.
+
+## VPN
+
+Virtual Private Network: un túnel cifrado a través de internet hacia otra red, por ejemplo la de tu empresa.
 
 ## Webhook
 
