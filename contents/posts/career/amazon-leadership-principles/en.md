@@ -15,7 +15,7 @@ These questions are not small talk. Amazon writes that **all** candidates are [e
 They are also worth reading if you never want to work there. Many of them describe, in a few words, what makes working in a team good or bad.
 
 > [!NOTE]
-> AWS is a part of Amazon and uses the same principles. So "AWS leadership principles" and "Amazon leadership principles" are the same list. This post explains them in our own words. Read the [official text](https://atoz.amazon/en-us/discover/leadership-principles) as well, because the list changes from time to time. Gorib.tech has no connection with Amazon.
+> AWS is a part of Amazon and uses [the same 16 principles](https://aws.amazon.com/executive-insights/content/leading-and-innovating-with-leadership-principles/). So "AWS leadership principles" and "Amazon leadership principles" are the same list. This post explains them in our own words. Read the [official text](https://atoz.amazon/en-us/discover/leadership-principles) as well, because the list changes from time to time. Gorib.tech has no connection with Amazon.
 
 ## What they are
 
@@ -198,6 +198,8 @@ What Amazon itself [says about it](https://atoz.amazon/en-us/jobs/hiring-process
 - A story about a failure is welcome, if you can say what you learned from it.
 - "Why Amazon?" is a common question.
 
+At AWS, the principles already count **before** this round. AWS describes [four steps](https://aws.amazon.com/careers/how-we-hire/): application, online assessments, phone interview and the interview loop. The assessments can contain questions about your way of working that are built around the principles, and the phone interview already asks about situations from your past. So have your stories ready before the first call.
+
 For technical roles, technical questions are added. For those, see [The Coding Interview](/en/career/coding-interview/) and [The System Design Interview](/en/career/system-design-interview/).
 
 ### How to tell a story: STAR
@@ -311,4 +313,4 @@ Concrete answers are a good sign. And you do not have to agree with every princi
 
 **Next:** the other parts of the day: [The System Design Interview](/en/career/system-design-interview/), or for experienced people [The Senior Engineer Interview](/en/career/senior-engineer-interview/).
 
-**Read more:** the [official Leadership Principles](https://atoz.amazon/en-us/discover/leadership-principles), each with a short video, and Amazon's own page on [how the interview loop works](https://atoz.amazon/en-us/jobs/hiring-process/interview-loop).
+**Read more:** the [official Leadership Principles](https://atoz.amazon/en-us/discover/leadership-principles), each with a short video, and Amazon's own page on [how the interview loop works](https://atoz.amazon/en-us/jobs/hiring-process/interview-loop). For AWS, see [Here's how we hire at AWS](https://aws.amazon.com/careers/how-we-hire/).
