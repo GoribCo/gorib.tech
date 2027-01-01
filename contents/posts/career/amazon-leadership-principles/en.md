@@ -216,8 +216,11 @@ Amazon suggests the **STAR** method as one possible way, not as a duty:
 An invented example, for the question "Tell me about a mistake":
 
 > **S:** "Our online shop sent the invoices at night. One morning, 300 customers had received two."
+>
 > **T:** "I had written this job, so it was mine to clear up."
+>
 > **A:** "First I stopped the job, and wrote to the customers on the same day, together with support. Then I looked for the cause: after a timeout, the job started again from the beginning. I had never tested that case. I gave each invoice a fixed key, so that sending it twice has no effect, and wrote a test that interrupts the job in the middle."
+>
 > **R:** "It has not happened since. And I learned to ask about every job: what happens if it stops halfway? This question is now in our review list."
 
 It contains Ownership, Earn Trust, Highest Standards and Dive Deep, without naming any of them. You do not have to say the names. The interviewers recognise them.
