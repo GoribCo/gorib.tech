@@ -76,6 +76,7 @@ stages:
       - post: career/backend-concepts-revision
       - post: career/coding-interview
       - post: career/system-design-interview
+      - post: career/amazon-leadership-principles
 ---
 
 **Who it is for:** students and developers who have interviews ahead of them, above all for backend and general software roles. It fits a first job with a strict selection as well as a change after some years.
@@ -84,7 +85,7 @@ stages:
 
 **What you can do at the end:** recognise the usual coding patterns, write SQL with joins and window functions, explain what happens between a browser and a server, find your way around a Linux machine, and discuss a system design with its trade-offs.
 
-**How to use it:** you do not have to read all 56 parts. Look at the job advert first, and then take the stages that it asks for. Skip what you can already explain aloud, and mark it as read. Coding patterns need the most time, because you learn them only by solving tasks, so do a little every day beside the other stages.
+**How to use it:** you do not have to read all 57 parts. Look at the job advert first, and then take the stages that it asks for. Skip what you can already explain aloud, and mark it as read. Coding patterns need the most time, because you learn them only by solving tasks, so do a little every day beside the other stages.
 
 **If you have only one week:** go straight to the last stage. Its first part is a list of concepts for testing yourself, with a link to the full explanation of each.
 
