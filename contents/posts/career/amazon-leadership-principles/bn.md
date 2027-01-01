@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2027-01-01
 level: intermediate
 tags: [career, interview, amazon, leadership]
-draft: true
 ---
 
 AWS-এ আপনার ইন্টারভিউ। কয়েক সপ্তাহ ধরে algorithm আর system design অনুশীলন করেছেন। হঠাৎ একজন জিজ্ঞেস করলেন, "এমন একটা সময়ের কথা বলুন, যখন ম্যানেজারের সঙ্গে আপনার মত মেলেনি।" পরের জন জানতে চাইলেন, "যে সমস্যা আপনার ছিল না, এমন কিছু শেষ কবে সমাধান করেছেন?"

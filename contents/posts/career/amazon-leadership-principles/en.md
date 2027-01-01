@@ -5,7 +5,6 @@ author: gorib-tech
 date: 2027-01-01
 level: intermediate
 tags: [career, interview, amazon, leadership]
-draft: true
 ---
 
 You have an interview at AWS. You have practised algorithms and system design for weeks. Then somebody asks: "Tell me about a time when you disagreed with your manager." And the next person: "When did you last solve a problem that was not yours?"
